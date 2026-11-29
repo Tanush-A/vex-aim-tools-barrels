@@ -42,6 +42,7 @@ class CamViewer(QObject):
 
         self._app = QGuiApplication.instance() or QGuiApplication([])
         self._crosshairs = False
+        self._barrels = None   # barrels.camview.BarrelOverlay while the 'b' key has the barrel boxes on
 
         self._provider = CameraImageProvider()
         self._provider.set_robot_ref(robot)
@@ -83,6 +84,9 @@ class CamViewer(QObject):
         self._sync_crosshair_to_qml()
 
     def stop(self) -> None:
+        if self._barrels is not None:
+            self._barrels.stop()
+            self._barrels = None
         self._timer.stop()
         self._view.close()
 
@@ -135,6 +139,28 @@ class CamViewer(QObject):
         self._crosshairs = enabled
         self._provider.set_crosshair_enabled(enabled)
         self._sync_crosshair_to_qml()
+
+    @pyqtSlot(result=str)
+    def toggleBarrels(self) -> str:
+        """'b': turn the barrel detector's boxes (the barrels/ package) on or off; returns a line for the banner."""
+        if self._barrels is not None:
+            self._barrels.stop()
+            self._barrels = None
+            self._provider.set_extra_overlay(None)
+            message = "Barrel boxes OFF"
+        else:
+            try:
+                from barrels.camview import BarrelOverlay
+                self._barrels = BarrelOverlay(self._robot)
+            except Exception as e:
+                message = f"Barrel boxes not available: {e}"
+                print(message)
+                return message
+            self._barrels.start()
+            self._provider.set_extra_overlay(self._barrels.draw)
+            message = "Barrel boxes ON (b to turn off)"
+        print(message)
+        return message
 
     @pyqtSlot()
     def requestQuit(self) -> None:

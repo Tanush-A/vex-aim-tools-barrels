@@ -5,6 +5,7 @@ Item {
 
     signal toggleCrosshair()
     signal toggleAnnotated()
+    signal toggleBarrels()
     signal snapshotRaw()
     signal snapshotAnnotated()
     signal helpRequested()
@@ -20,6 +21,10 @@ Item {
         switch (event.key) {
         case Qt.Key_C:
             toggleCrosshair()
+            event.accepted = true
+            break
+        case Qt.Key_B:
+            toggleBarrels()
             event.accepted = true
             break
         case Qt.Key_M:

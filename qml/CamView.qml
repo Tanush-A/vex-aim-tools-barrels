@@ -24,6 +24,14 @@ Item {
         }
     }
 
+    function toggleBarrels() {
+        if (typeof viewerApp === "undefined" || viewerApp === null || typeof viewerApp.toggleBarrels !== "function") {
+            return
+        }
+        lastSnapshotInfo = viewerApp.toggleBarrels()
+        snapshotToast.restart()
+    }
+
     function toggleHelp() {
         showHelp = !showHelp
     }
@@ -50,6 +58,7 @@ Item {
         focus: true
         onToggleCrosshair: root.toggleCrosshair()
         onToggleAnnotated: root.showAnnotated = !root.showAnnotated
+        onToggleBarrels: root.toggleBarrels()
         onSnapshotRaw: root.captureSnapshot(false)
         onSnapshotAnnotated: root.captureSnapshot(true)
         onHelpRequested: root.toggleHelp()

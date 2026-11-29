@@ -32,6 +32,7 @@ class CameraImageProvider(QQuickImageProvider):
         self._user_hook: Optional[Callable[[Any], Any]] = None
         self._robot_ref: Optional[Any] = None
         self._crosshair_enabled = False
+        self._extra_overlay: Optional[Callable[[Any], Any]] = None
 
     # Configuration ------------------------------------------------
 
@@ -48,6 +49,10 @@ class CameraImageProvider(QQuickImageProvider):
 
     def set_user_hook(self, hook: Optional[Callable[[Any], Any]]) -> None:
         self._user_hook = hook
+        self._refresh_annotation()
+
+    def set_extra_overlay(self, overlay: Optional[Callable[[Any], Any]]) -> None:
+        self._extra_overlay = overlay
         self._refresh_annotation()
 
     def set_robot_ref(self, robot: Optional[Any]) -> None:
@@ -169,6 +174,14 @@ class CameraImageProvider(QQuickImageProvider):
         if self._user_hook is not None:
             try:
                 maybe = self._user_hook(annotated)
+                if isinstance(maybe, _np.ndarray) and maybe.ndim == 3:
+                    annotated = maybe.copy()
+            except Exception:
+                pass
+
+        if self._extra_overlay is not None:
+            try:
+                maybe = self._extra_overlay(annotated)
                 if isinstance(maybe, _np.ndarray) and maybe.ndim == 3:
                     annotated = maybe.copy()
             except Exception:
