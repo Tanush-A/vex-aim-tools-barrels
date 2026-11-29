@@ -1,6 +1,6 @@
 # RUNBOOK.md — robot setup / ops
 
-**Updated:** 2026-11-29 (`BarrelCam`: our boxes in Dave's camera viewer, not yet live-checked) · 2026-11-19 (the vendor save checked on the robot: it works) · 2026-11-18 (`tm save` also stores the vendor detector's answer) · 2026-11-09 (hs front end is the default; `BARRELS_MODEL`). Tanush's robot: **AIM-4A8B6118**.
+**Updated:** 2026-11-19 (the vendor save checked on the robot: it works) · 2026-11-18 (`tm save` also stores the vendor detector's answer) · 2026-11-09 (hs front end is the default; `BARRELS_MODEL`). Tanush's robot: **AIM-4A8B6118**.
 
 ## Now — run the live view
 
@@ -11,15 +11,7 @@ ping -c 3 $ROBOT
 cd vex-aim-tools/barrels/live && simple_cli BarrelTracker     # or BarrelViewer (per frame, no persistence)
 ```
 
-**Our boxes in Dave's own camera viewer** (2026-11-29, not yet checked on the robot):
-
-```zsh
-cd ~/Desktop/Celeste/vex-aim-tools/barrels/live && simple_cli BarrelCam
-```
-
-The normal camera viewer opens with our boxes drawn on it (yellow = orange barrel, green = blue). At `C>`: `tm off` hides them (the detector stops too), `tm on` shows them again; `tm save` / `tm rec` as below. In the viewer window its own keys still work: `m` flips between the raw and the annotated picture (hides ours and the vendor's together), `S` saves the annotated picture with our boxes in it. Nothing in `viewer/` or `aim_fsm/` is changed: the viewer draws whatever the running program's `user_annotate` returns. The boxes lag the picture by one detector run (about 0.1 to 0.25 s).
-
-At `C>` in BarrelTracker / BarrelViewer: `tm boxes` / `tm seg` / `tm both` switch the view (`tm seg`: the main window dims everything that is not a barrel color and a second window shows only the segmented pixels); `tm save` writes a raw frame to `snapshots/` together with what the vendor detector reported for it (`robot_snapN_vendor.json`, and `robot_snapN_vendor.png` to look at); `tm rec` records ten seconds; `tm raw` (tracker) overlays the per-frame boxes. Quit with **Ctrl+\** before powering the robot off. Save a frame of anything that looks wrong and say which file.
+At `C>`: `tm boxes` / `tm seg` / `tm both` switch the view (`tm seg`: the main window dims everything that is not a barrel color and a second window shows only the segmented pixels); `tm save` writes a raw frame to `snapshots/` together with what the vendor detector reported for it (`robot_snapN_vendor.json`, and `robot_snapN_vendor.png` to look at); `tm rec` records ten seconds; `tm raw` (tracker) overlays the per-frame boxes. Quit with **Ctrl+\** before powering the robot off. Save a frame of anything that looks wrong and say which file.
 
 ---
 
@@ -38,13 +30,12 @@ simple_cli                       # or: simple_cli Celeste / simple_cli Lab6a
 
 ## The live barrel feed (`barrels/live/`)
 
-Three programs, same detector. `BarrelCam` draws into Dave's camera viewer (commands `tm on` / `tm off` / `tm save` / `tm rec`; above); the other two open their own windows, with the commands below:
+Two programs, same detector, same commands; pick one:
 
 ```zsh
 cd ~/Desktop/Celeste/vex-aim-tools/barrels/live
 simple_cli BarrelViewer          # the per-frame answer, once a second: what tools/detect_image.py would say about each frame
 simple_cli BarrelTracker         # boxes that persist: a barrel is shown after 3 of the last 4 frames agree (5 frames a second)
-simple_cli BarrelCam             # our boxes in the normal camera viewer, tm on / tm off
 genfsm BarrelViewer.fsm          # only after editing a .fsm — rewrites the .py next to it (both .py files are committed)
 ```
 

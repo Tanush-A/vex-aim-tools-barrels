@@ -12,8 +12,7 @@
 - **What runs:** fixed hs colors `eb863d84` → the collapsed detector (ten named stages, 18 numbers, no switches; `DETECTOR-MAP.md`) with the slack rule (merged 2026-11-27), then **stripe by contrast** (the default since 2026-11-27, `pipeline.detect_frame`).
 - **Numbers:** train, ordinary, 172 barrels counted once: 156.6 (135.4 before contrast). **Test look 2026-11-27:** frames with vendor files ours 18, vendor 23 of 32; home 9/9, campus 22/24. Vendor comparison (6 places, 108): today 70.8, contrast 92.3, vendor 83.3.
 - **Measuring:** `tools/judge.py` (one pass rule), `tools/report.py --places` (each barrel once), `--gate` (never-regress with a margin; six protected sets).
-- **Live in Dave's viewer (2026-11-29):** `barrels/live/BarrelCam` draws our boxes in the normal camera viewer, `tm on` / `tm off`, nothing upstream changed. Tested offline on saved frames; **live check on the robot with Tanush still to do** (`RUNBOOK.md`).
-- **Open:** live check of BarrelCam; walkthrough of contrast; the test look; a new warm-light place; the home white table with vendor files; questions for Dave (`MEETING-2026-11-27.md` section 9).
+- **Open:** walkthrough of contrast; the test look; a new warm-light place; the home white table with vendor files; questions for Dave (`MEETING-2026-11-27.md` section 9).
 
 ## (history) What runs
 
