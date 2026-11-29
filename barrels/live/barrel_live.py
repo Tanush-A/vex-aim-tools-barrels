@@ -2,6 +2,7 @@
 
     BarrelViewer.fsm   the per-frame answer: each frame, the detector's boxes for that frame (once a second)
     BarrelTracker.fsm  boxes that persist over frames: shown after 3 of the last 4 frames agree (5 frames a second)
+    BarrelCam.fsm      the boxes drawn in Dave's own camera viewer (viewer/cam_viewer.py), switched by tm on / tm off
 
 Both hold the detector as it stands (barrels.worldmap_bridge.BarrelDetectorHook.default()), the view modes, and
 the capture commands (barrels.capture). Commands at the C> prompt:
@@ -24,9 +25,9 @@ from barrels import capture, worldmap_bridge as wb
 
 
 class BarrelLive(StateMachineProgram):
-    def __init__(self):
+    def __init__(self, launch_cam_viewer=False):
         super().__init__(aruco=False, particle_filter=False, speech=False,
-                         launch_cam_viewer=False, launch_worldmap_viewer=False)
+                         launch_cam_viewer=launch_cam_viewer, launch_worldmap_viewer=False)
         self.hook = wb.BarrelDetectorHook.default()   # pipeline.detect_frame: hs colors + the detector + the stripe by contrast
         self.capture = capture.FrameCapture()         # snapshots/ next to the .fsm files
         self.mode = "boxes"

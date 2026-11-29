@@ -1,0 +1,85 @@
+"""BarrelCam: our barrel boxes drawn in Dave's own camera viewer (viewer/cam_viewer.py), switched on and off
+(Dave's ask, 2026-11-29). Nothing upstream is changed.
+
+How: every frame, the camera viewer asks the running program for user_annotate(image) and shows what comes back.
+This program opens that viewer, runs our detector on the newest frame in a background thread, and draws the last
+boxes in user_annotate (yellow = orange barrel, green = blue). The drawing is cheap, so the viewer keeps its speed;
+the boxes lag the picture by one detector run (about 0.1 to 0.25 s).
+
+Run (robot on, setup.zsh sourced, docs/RUNBOOK.md):
+
+    cd barrels/live
+    genfsm BarrelCam.fsm             # only needed after editing this file
+    simple_cli BarrelCam             # the camera viewer opens with our boxes on
+
+At the C> prompt:  tm off    -> hide our boxes (the detector stops too)
+                   tm on     -> show them again
+                   tm save   -> write the current raw frame to snapshots/robot_snapN.png (+ the vendor's answer)
+                   tm rec    -> write every frame for ten seconds to snapshots/rec_<stamp>/
+In the viewer:     m         -> the viewer's own key: raw picture / annotated picture (hides ours and the vendor's)
+                   S         -> the viewer's own annotated snapshot, with our boxes in it
+Quit with Ctrl+\\ before powering the robot off.
+"""
+import threading
+import time
+
+from aim_fsm import *
+from barrel_live import BarrelLive
+
+
+class BarrelCam(BarrelLive):
+    def __init__(self):
+        super().__init__(launch_cam_viewer=True)
+        self.boxes_on = True
+        self.drawn = []                               # the barrels of the last detector run (replaced whole, never edited)
+        self.worker = None
+
+    def start(self):
+        super().start()
+        self.worker = threading.Thread(target=self.detect_loop, name="BarrelCam detector", daemon=True)
+        self.worker.start()
+        print(f"{self.tag()}: our boxes are ON in the camera viewer (tm off / tm on)")
+
+    def detect_loop(self):
+        """Background thread: while the program runs and the boxes are on, run the detector on each new frame."""
+        while self.running:
+            image = self.new_frame() if self.boxes_on else None
+            if image is None:
+                time.sleep(0.05)
+                continue
+            try:
+                barrels = self.hook.on_image(image)
+            except Exception as e:                    # noqa: BLE001 — a bad frame must not end the thread
+                print(f"{self.tag()}: detector failed on a frame: {e}")
+                continue
+            if self.boxes_on:
+                self.drawn = barrels
+                self.report(barrels)
+
+    def user_annotate(self, image):
+        """Called by the camera viewer with each annotated RGB frame; returns it with our boxes drawn."""
+        if not self.boxes_on or not self.drawn:
+            return image
+        return self.hook.annotate(image, self.drawn)
+
+    class Switch(StateNode):
+        def __init__(self, on):
+            super().__init__()
+            self.on = on
+
+        def start(self, event=None):
+            super().start(event)
+            program = self.parent
+            program.boxes_on = self.on
+            if not self.on:
+                program.drawn = []
+                program.last_count = None
+            print(f"{program.tag()}: our boxes {'ON' if self.on else 'OFF'}")
+
+    $setup{
+        wait: StateNode()
+        wait =TM('on')=> self.Switch(True) =N=> wait
+        wait =TM('off')=> self.Switch(False) =N=> wait
+        wait =TM('save')=> self.Save() =N=> wait
+        wait =TM('rec')=> self.Record() =N=> wait
+    }
