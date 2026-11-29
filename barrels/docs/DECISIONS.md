@@ -21,6 +21,11 @@ Dated entries below, newest first.
 
 ---
 
+## 2026-11-29 — Dim, warm and glare light are ordinary places, not parked extremes (Dave, meeting 2026-11-27)
+
+**Decision:** light that is a little dark (dark, but a person sees fine), too warm, or has glare is now a place the detector should work. The parked list (orange wood under a lamp, black-table glare, brightness 1, ottoman mid 3) is reopened and judged like any other place. The stripe by contrast is the main tool for it. **Unchanged:** never correct the image; never regress on the protected sets beyond the noise margin; no false boxes.
+**Why:** Dave: these are places someone might work. **Who:** Dave with Tanush; logged by the navigator. **Alternatives:** keep them parked (rejected by Dave).
+
 ## 2026-11-27 — Stripe by contrast is the default's last stage; the slack rule is plain code
 
 - **Decision:** the default path is `pipeline.detect_frame`: fixed colors, the detector (with the seam reading of thin stripes), then stripe by contrast (a band redder or bluer than the body above and below it at the size its row predicts; that barrel's own colors painted inside its predicted box; boxes only added).

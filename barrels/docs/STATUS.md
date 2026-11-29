@@ -1,6 +1,11 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-11-27. Read `MEETING-2026-11-27.md` (the week, brief) and `REPORT-2026-11-27.md` (the two days of review and experiments). The history below this block is from before 2026-11-26 and is out of date in places (doc cleanup is on the TODO).
+**Updated:** 2026-11-29 (navigator). Read `MEETING-2026-11-27.md` (the week, brief) and `REPORT-2026-11-27.md` (the two days of review and experiments). The history below this block is from before 2026-11-26 and is out of date in places (doc cleanup is on the TODO).
+
+## Now (2026-11-29)
+
+- **Roles:** this chat is the navigator; a separate logic chat does code and experiments. Tasks are handed over by Tanush (paste).
+- **From the meeting with Dave (2026-11-27):** P1 our boxes on/off in the camera viewer; P2 frame rate per stage; P3 OpenCV vs our code, stage by stage; P4 the seg view tells orange-by-contrast from blue-by-contrast; P5 contrast under dim, warm and glare light (no longer parked); P6 later a seg mode in the camera viewer. Details and order: `TODO.md`, top.
 
 ## Now (2026-11-27)
 

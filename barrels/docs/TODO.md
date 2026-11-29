@@ -1,6 +1,19 @@
 # TODO.md — the plan for the week (meeting with Dave: Monday 2026-11-23)
 
-**Updated:** 2026-11-26 (reviewer session: the re-plan after the review, "Now" below) · 2026-11-23 (data session: 15 conditions in, boxed and slider-labelled) · 2026-11-21 (data session: the occlusion set shot, 18 of 19, `occlx_16` open) · 2026-11-20, later (data session: condition 6 in, kicker check passed, clutter-last shoot order) · 2026-11-20, later (data session: condition 5 in, close-up check passed) · 2026-11-20 (data session: the state of the shoot under "Tanush" and in "Done this week") · 2026-11-18 (evening). Re-planned with Tanush after the 2026-11-16 meeting with Dave. Rule (`CLAUDE.md`): updated whenever a task starts, finishes or changes priority, together with `STATUS.md`.
+**Updated:** 2026-11-29 (navigator: the meeting items P1–P6 on top) · 2026-11-26 (reviewer session: the re-plan after the review, "Now" below) · 2026-11-23 (data session: 15 conditions in, boxed and slider-labelled) · 2026-11-21 (data session: the occlusion set shot, 18 of 19, `occlx_16` open) · 2026-11-20, later (data session: condition 6 in, kicker check passed, clutter-last shoot order) · 2026-11-20, later (data session: condition 5 in, close-up check passed) · 2026-11-20 (data session: the state of the shoot under "Tanush" and in "Done this week") · 2026-11-18 (evening). Re-planned with Tanush after the 2026-11-16 meeting with Dave. Rule (`CLAUDE.md`): updated whenever a task starts, finishes or changes priority, together with `STATUS.md`.
+
+## Now: from the meeting with Dave, 2026-11-27 (planned 2026-11-29; navigator plans, the logic chat builds)
+
+Session roles from 2026-11-29: this chat is the navigator (plan, TODO, STATUS, tasks, Dave emails); the logic chat does code, experiments and measuring and records results in `EXPERIMENTS.md` / `STATUS.md`. Order: fast items first.
+
+| # | what | who | state |
+|---|---|---|---|
+| **P1** | **A key or button that turns our boxes on and off in Dave's camera viewer** (not only in our own live windows) | logic | open (task L1); question for Dave: a real button inside `viewer/` is an upstream change |
+| **P2** | **How fast is the detector, live?** Frames per second on the robot stream, and the time per stage, so we know which stage to speed up. Known: laptop, one thread, median 76 ms, 90th percentile 156 ms, worst 306 ms (`DETECTOR-MAP.md`, "Time") | logic | open (task L2) |
+| **P3** | **Tanush explains the main program himself:** for every stage, OpenCV or our code; which stage draws each box | logic writes, Tanush reads | open (task L3) |
+| **P4** | **The seg view shows the stripe by contrast properly:** "orange barrel by contrast" and "blue barrel by contrast" look different from each other and from the fixed colors, with a legend | logic | open (task L4) |
+| **P5** | **Contrast in ordinary hard light.** Dim (dark, but a person sees fine), too warm, glare. These are not edge cases any more, just places people work. The parked list is reopened (decision 2026-11-29) | Tanush shoots, logic measures | shoot list first (task L5), then experiments |
+| **P6** | Later: a seg mode in the camera viewer | logic | after P1 and P4 |
 
 ## Next shoot (agreed with Tanush 2026-11-27, from his phone)
 
