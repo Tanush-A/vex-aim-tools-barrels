@@ -1,0 +1,67 @@
+"""Our barrel boxes in Dave's camera viewer (viewer/cam_viewer.py), switched by its 'b' key (2026-11-29).
+
+The viewer makes one ``BarrelOverlay`` when 'b' is pressed and drops it on the next press. While it lives, a
+background thread runs the detector (``worldmap_bridge.BarrelDetectorHook.default()``: ``pipeline.detect_frame``, as
+everywhere else) on each new camera frame, and ``draw`` puts the last boxes on the viewer's annotated picture
+(yellow = orange barrel, green = blue). Drawing is cheap, so the viewer keeps its speed; the boxes lag the picture by
+one detector run (about 0.1 to 0.25 s on the laptop).
+
+Only the robot's ``camera_image`` and ``frame_count`` are read; nothing here imports aim_fsm.
+"""
+from __future__ import annotations
+
+import threading
+import time
+
+import numpy as np
+
+from . import worldmap_bridge as wb
+
+
+class BarrelOverlay:
+    def __init__(self, robot, hook: wb.BarrelDetectorHook | None = None):
+        self.robot = robot
+        self.hook = hook or wb.BarrelDetectorHook.default()
+        self.barrels: list = []                   # the last detector run's barrels (replaced whole, never edited)
+        self._running = False
+        self._thread: threading.Thread | None = None
+        self._last_frame = None
+        self._last_count = None
+
+    def start(self) -> None:
+        self._running = True
+        self._thread = threading.Thread(target=self._loop, name="barrel overlay", daemon=True)
+        self._thread.start()
+
+    def stop(self) -> None:
+        self._running = False
+        self.barrels = []
+
+    def _loop(self) -> None:
+        while self._running:
+            image = getattr(self.robot, "camera_image", None)
+            count = getattr(self.robot, "frame_count", None)
+            if image is None or (count is not None and count == self._last_frame):
+                time.sleep(0.03)
+                continue
+            self._last_frame = count
+            try:
+                barrels = self.hook.on_image(np.asarray(image))
+            except Exception as e:                # noqa: BLE001 — a bad frame must not end the thread
+                print(f"barrel boxes: the detector failed on a frame: {e}")
+                time.sleep(0.2)
+                continue
+            if not self._running:
+                break
+            self.barrels = barrels
+            if len(barrels) != self._last_count:
+                names = ", ".join(b.color_name for b in barrels) or "none"
+                print(f"barrel boxes: {len(barrels)} barrel{'s' if len(barrels) != 1 else ''} ({names})")
+                self._last_count = len(barrels)
+
+    def draw(self, image_rgb: np.ndarray) -> np.ndarray:
+        """The viewer's annotated RGB frame with our last boxes drawn on it."""
+        barrels = self.barrels
+        if not barrels:
+            return image_rgb
+        return self.hook.annotate(image_rgb, barrels)

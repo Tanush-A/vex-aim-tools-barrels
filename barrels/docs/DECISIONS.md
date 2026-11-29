@@ -371,3 +371,7 @@ Dated entries below, newest first.
 - **Decision:** v1 thresholds = an axis-aligned box in RGB. First plot labeled barrel pixels in 3D RGB to see the cluster shape. If elongated/diagonal, move to fancier functions or other color spaces (HSV, YUV, Lab) after v1.
 - **Why:** simplest thing that can work; the cluster-shape plot tells us if/why it can't.
 - **Who:** Dave (meeting 10/7).
+
+## 2026-11-29 — a `b` key in Dave's camera viewer for our boxes (upstream change, Tanush's call)
+
+Dave wants our boxes on and off in his normal camera viewer. Tanush: Dave runs plain `simple_cli` and the normal viewer, so the switch belongs there, as a key. **Decided:** add `b` to the viewer (`qml/ui/CamKeymap.qml`, `qml/CamView.qml`, `viewer/cam_viewer.py`, `viewer/camera_provider.py`, `viewer/help_texts.py`, 54 lines), which imports `barrels.camview` only when pressed. This breaks the "don't modify upstream" rule on purpose, with Tanush's go; the change is in its own commit so Dave can take it or drop it. **Alternatives:** a program in `barrels/live/` drawing through `user_annotate` with `tm on` / `tm off` (built, then reverted: Dave would have to run our program instead of his own); the viewer's own `m` key (hides the vendor's overlays too).
