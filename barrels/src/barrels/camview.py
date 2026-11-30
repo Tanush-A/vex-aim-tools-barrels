@@ -3,7 +3,7 @@
 The viewer makes one ``BarrelOverlay`` when 'b' is pressed and drops it on the next press. While it lives, a
 background thread runs the detector (``worldmap_bridge.BarrelDetectorHook.default()``: ``pipeline.detect_frame``, as
 everywhere else) on each new camera frame, and ``draw`` puts the last boxes on the viewer's annotated picture
-(yellow = orange barrel, green = blue). Drawing is cheap, so the viewer keeps its speed; the boxes lag the picture by
+(yellow = orange barrel, green = blue, 2 px: the viewer shows its annotated picture at 65 % opacity). Drawing is cheap, so the viewer keeps its speed; the boxes lag the picture by
 one detector run (about 0.1 to 0.25 s on the laptop).
 
 Only the robot's ``camera_image`` and ``frame_count`` are read; nothing here imports aim_fsm.
@@ -15,7 +15,9 @@ import time
 
 import numpy as np
 
-from . import worldmap_bridge as wb
+from . import detector as det, worldmap_bridge as wb
+
+THICKNESS = 2   # px; the live windows and the photo path keep 1 px
 
 
 class BarrelOverlay:
@@ -64,4 +66,4 @@ class BarrelOverlay:
         barrels = self.barrels
         if not barrels:
             return image_rgb
-        return self.hook.annotate(image_rgb, barrels)
+        return det.draw(image_rgb[..., ::-1], barrels, thickness=THICKNESS)[..., ::-1].copy()
