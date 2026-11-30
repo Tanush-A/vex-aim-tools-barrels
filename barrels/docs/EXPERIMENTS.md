@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-11-30 | **Frame rate: time per stage of `pipeline.detect_frame`** (Dave's question; measuring only, no detector change) | 105 ms per frame on average, 86 median, 168 at the 90th percentile, 287 worst (M1 Pro laptop, 154 ordinary train frames): about 9.5 frames a second if every frame is detected. The stripe by contrast is half the time; its `respond` step alone is 31 %. Slowest two: contrast `respond` (numpy, 33 ms) and `find_pieces` (OpenCV + Python, 15 ms mean, up to 97). Live rate on the robot not measured yet |
 | 2026-11-27 | **Side occlusion by a thing: the occluder's straight edge in the photo** (branch `wip/exp-occl-photo`; nothing adopted) | An end of the seen part is "cut" when the photo shows a straight, near-vertical edge above or below the barrel that lines up with that end and that the barrel's paint never crosses; the box is then W wide from the other end. Held out: weak PASS, +1.3 placements (2 gained, 0 lost: `occlx_02`, the ottoman's box-hidden barrel), no box off a barrel on any real frame, traps unchanged. Simulated side cuts at 75 % hidden: 28 → 197 found. Rests on 3 real barrels; more real side cuts needed. Comparing the photo beside the cut with further out does not work |
 | 2026-11-27 | **Contrast's gaps: close-ups, frame-cut, touching, other-color pairs, dark** (branch `wip/exp-contrast-gaps`; nothing adopted) | Five additions, each fixing barrels at one place only, so none can pass leave one place out (each held-out fold sees no gain). In-sample all five: 156.6 → 159.1 of 172 (8 gained, 0 lost), against the vendor 221 → 229 barrels with a box on them (vendor 211 of 258), vendor-better frames 16 → 11. Why the segmentation looks bad: warm-bathroom blue reads hue 20–55 (the hue gate stops all of it; contrast paints 80–100 % back); ottoman orange reads hue 16–17, just above 3–13. Dark ottoman: the brightness floor, not the method; V ≥ 10 finds 5 of 15 |
 | 2026-11-27 | **Test look 2 (planned; one configuration 125aed7)** | With stripe by contrast: frames with vendor files ours 15 → 18 of 32, vendor 23; bathroom 2 → 5 of 8 (vendor 3); ottoman 2 of 6 (vendor 6); glass 6 of 10 (vendor 8); orange wood 1 → 18 of 45; home 9/9, campus 22/24; no box on any of 27 empty frames. `results/2026-11-27_test_look/summary.md` |
@@ -75,6 +76,50 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-11-30 — Frame rate: time per stage of pipeline.detect_frame (Dave's question)
+
+**Question (Dave).** What frame rate can we get? Measuring only: no detector change.
+
+**Method.** `experiments/2026-11-30_timing/time_stages.py`: every stage of `pipeline.detect_frame` wrapped with a timer; the 154 ordinary train frames (`judge.train_frames()["ordinary"]`, no test frame), each run 3 times after a warm-up, the median of the 3 kept per frame. Boxes checked identical to an untimed run: yes. Machine: Apple M1 Pro laptop, Python 3.13, numpy 2.5, one thread. Output: `results/2026-11-30_timing/{summary.md, per_frame.csv}`.
+
+**Results (ms per frame).**
+
+| stage | kind | mean | median | 90th pct | worst | share |
+|---|---|---|---|---|---|---|
+| color step (`segment`) | numpy | 12.0 | 11.7 | 12.6 | 27.7 | 11 % |
+| sandwiches | OpenCV + numpy | 8.9 | 8.7 | 9.1 | 13.8 | 8 % |
+| 1 find_pieces | OpenCV + Python | 15.5 | 6.3 | 44.6 | 97.1 | 15 % |
+| 2 find_stripes | OpenCV + Python | 7.8 | 6.6 | 18.0 | 33.0 | 7 % |
+| 3 boxes_from_stripes | numpy + Python | 0.3 | 0.2 | 0.7 | 2.3 | 0 % |
+| 4 closeup_pieces | Python | 0.0 | 0.0 | 0.0 | 0.1 | 0 % |
+| 5 drop_seen_through | numpy + Python | 1.5 | 0.0 | 5.8 | 28.2 | 1 % |
+| 6 caps_behind | OpenCV + Python | 4.0 | 3.2 | 6.2 | 34.9 | 4 % |
+| 7 post_pairs | Python | 0.0 | 0.0 | 0.1 | 0.2 | 0 % |
+| 8 half_stripes | OpenCV + Python | 1.7 | 1.6 | 2.2 | 6.5 | 2 % |
+| 9 drop_seen_through | numpy + Python | 1.5 | 0.0 | 6.1 | 27.8 | 1 % |
+| drop_single_reading | Python | 0.0 | 0.0 | 0.0 | 0.1 | 0 % |
+| 11 contrast: respond | numpy | 32.8 | 32.4 | 34.1 | 67.1 | 31 % |
+| 11 contrast: find | numpy + Python | 2.5 | 2.5 | 2.9 | 3.9 | 2 % |
+| 11 contrast: features, measure, paint | numpy | 1.5 | 0.0 | 6.3 | 12.2 | 1 % |
+| 11 contrast: the detector run again on the painted mask | as above | 13.1 | 0.0 | 61.2 | 125.4 | 12 % |
+| **11 contrast, all** | | 50.3 | 35.3 | 105.6 | 169.1 | 48 % |
+| **detect_frame, all** | | **105.3** | **86.0** | **167.8** | **287.5** | 100 % |
+
+Slowest frame: `lampmid3_bathtile_core_01` (287 ms). "Kind": OpenCV = the stage calls `cv2` (closing, connected components); numpy = whole-array numpy, no Python loop over pixels; Python = loops over blobs, stripes or boxes. The detector re-run inside contrast only happens on frames where contrast painted something (median 0, but 61 ms at the 90th percentile).
+
+**Frames per second, on the laptop.** Detector on every frame: 1000 / 105 = about **9.5 answers a second** on average (11.6 at the median frame, 6.0 at the 90th percentile, 3.5 on the worst). On a simulated 15 frames-a-second stream (`camview.measure_rate`, same laptop, the stream and a watcher in other threads): 7.8 answers a second, 45 % of frames skipped, lag from a frame's arrival to its boxes 145 ms median, 245 ms at the 90th percentile, 413 ms worst. Lag is between one and two detector runs: the frame waits for the run in progress, then its own run.
+
+**On the robot: not measured yet** (Tanush is not at the robot). Ready: at the `simple_cli` prompt `from barrels import camview; camview.measure_rate(robot)` (20 s) prints the stream's frames a second, the detector's answers a second, the share skipped and the lag. Expect it a little below the laptop numbers: aim_fsm's image thread decodes the stream on the same machine. The camera-to-laptop delay is not included.
+
+**The two slowest stages and what could speed them up (not done; measuring only).**
+1. **Contrast `respond` (33 ms, every frame).** Pure numpy on the full 640 × 480 frame: four sliding-window means (`_hmean`: `cumsum` + `take_along_axis` in float64) and the band means. Faster: float32 instead of float64; the window width depends only on the row, so group rows of equal width and use one `cv2.blur` per group (OpenCV, several times faster); or skip rows above the gate row 50 and below the frame's lowest possible barrel. Should give the same boxes; would need the proof harness.
+2. **`find_pieces` (15 ms mean, 45 at the 90th percentile, 97 worst; and again in the contrast re-run).** Slow on frames with large barrel-colored areas (pale wood, the bathroom tile): `split_blob` copies a full-frame mask and runs `np.where` over the whole frame for every piece it cuts (529 calls on the 10 slowest frames, 0.6 s of 1.06 s). Faster: work in the blob's bounding box instead of the full frame; same answer.
+Also cheap: the contrast re-run could reuse the first run's work outside the painted areas, but that is a change to the logic, not just speed.
+
+**Takeaway.** About 9 to 10 frames a second on this laptop with the detector on every frame, boxes 0.1 to 0.25 s behind. Half the time is the stripe by contrast. Two plain speed-ups (contrast's window means in OpenCV, `split_blob` in the bounding box) look worth about a quarter of the time on a typical frame (more on pale-wood and tile frames, where `find_pieces` is slow) and should keep the answer the same (estimate, not measured); they would go through the proof harness.
+
+**Next.** The live measurement on the robot with Tanush (with the `b`-key check). The speed-ups only if Dave wants a higher rate.
 
 ## Experiment-log entry, ready to paste into `docs/EXPERIMENTS.md`
 

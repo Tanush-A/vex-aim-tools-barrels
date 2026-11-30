@@ -13,7 +13,8 @@
 - **Numbers:** train, ordinary, 172 barrels counted once: 156.6 (135.4 before contrast). **Test look 2026-11-27:** frames with vendor files ours 18, vendor 23 of 32; home 9/9, campus 22/24. Vendor comparison (6 places, 108): today 70.8, contrast 92.3, vendor 83.3.
 - **Measuring:** `tools/judge.py` (one pass rule), `tools/report.py --places` (each barrel once), `--gate` (never-regress with a margin; six protected sets).
 - **Boxes in Dave's camera viewer (2026-11-29):** press `b` in the normal viewer under plain `simple_cli` (`RUNBOOK.md`). Small upstream change in its own commit, for Dave to approve. Tested offscreen on saved frames; **live check on the robot with Tanush still to do**.
-- **Open:** live check of the `b` key; walkthrough of contrast; the test look; a new warm-light place; the home white table with vendor files; questions for Dave (`MEETING-2026-11-27.md` section 9).
+- **Frame rate (2026-11-30, Dave):** `detect_frame` 105 ms mean, 86 median, 168 p90, 287 worst on the laptop (154 ordinary train frames): about 9.5 frames a second with the detector on every frame; boxes 0.1 to 0.25 s behind. Contrast is half of it (`respond` 31 %), then `find_pieces` 15 %. Robot stream not measured yet: `camview.measure_rate(robot)` (`EXPERIMENTS.md`).
+- **Open:** live check of the `b` key and the live frame rate; walkthrough of contrast; the test look; a new warm-light place; the home white table with vendor files; questions for Dave (`MEETING-2026-11-27.md` section 9).
 
 ## (history) What runs
 

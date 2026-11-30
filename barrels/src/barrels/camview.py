@@ -67,3 +67,57 @@ class BarrelOverlay:
         if not barrels:
             return image_rgb
         return det.draw(image_rgb[..., ::-1], barrels, thickness=THICKNESS)[..., ::-1].copy()
+
+
+def measure_rate(robot, seconds: float = 20.0, hook: wb.BarrelDetectorHook | None = None) -> dict:
+    """Live frame rate on the robot stream with the detector on every frame it can take (Dave, 2026-11-30). At the
+    simple_cli prompt: ``from barrels import camview; camview.measure_rate(robot)``. Blocks for ``seconds``.
+
+    One thread watches ``robot.frame_count`` (every 2 ms) and notes when each new frame arrives; this thread runs the
+    detector on the newest frame again and again (as the viewer's 'b' overlay does). Prints and returns: the stream's
+    frames per second, the detector's answers per second, the share of frames it skipped, and the lag = the time from a
+    frame's arrival until its boxes are ready (median, 90th percentile, worst). The camera-to-laptop delay before a
+    frame arrives is not included (it cannot be seen from here)."""
+    hook = hook or wb.BarrelDetectorHook.default()
+    arrivals: dict = {}
+    stop = threading.Event()
+
+    def watch():
+        last = None
+        while not stop.is_set():
+            c = getattr(robot, "frame_count", None)
+            if c is not None and c != last:
+                arrivals[c] = time.perf_counter()
+                last = c
+            time.sleep(0.002)
+    w = threading.Thread(target=watch, daemon=True)
+    w.start()
+    t0 = time.perf_counter()
+    lags, runs, done = [], [], None
+    while time.perf_counter() - t0 < seconds:
+        c, image = getattr(robot, "frame_count", None), getattr(robot, "camera_image", None)
+        if image is None or c is None or c == done or c not in arrivals:
+            time.sleep(0.002)
+            continue
+        t = time.perf_counter()
+        hook.on_image(np.asarray(image))
+        end = time.perf_counter()
+        runs.append(end - t)
+        lags.append(end - arrivals[c])
+        done = c
+    stop.set()
+    w.join()
+    span = time.perf_counter() - t0
+    n_frames = len(arrivals)
+    if not runs:
+        print("measure_rate: no frames arrived")
+        return {}
+    q = lambda v, p: float(np.percentile(np.array(v) * 1000, p))
+    out = {"seconds": span, "stream_fps": n_frames / span, "detector_fps": len(runs) / span,
+           "skipped_share": 1 - len(runs) / max(1, n_frames), "run_ms_median": q(runs, 50), "run_ms_p90": q(runs, 90),
+           "lag_ms_median": q(lags, 50), "lag_ms_p90": q(lags, 90), "lag_ms_worst": q(lags, 100)}
+    print(f"stream {out['stream_fps']:.1f} frames/s | detector {out['detector_fps']:.1f} answers/s "
+          f"(skips {100 * out['skipped_share']:.0f} % of frames) | detector run {out['run_ms_median']:.0f} ms median, "
+          f"{out['run_ms_p90']:.0f} ms p90 | lag from arrival to boxes {out['lag_ms_median']:.0f} ms median, "
+          f"{out['lag_ms_p90']:.0f} ms p90, {out['lag_ms_worst']:.0f} ms worst")
+    return out
