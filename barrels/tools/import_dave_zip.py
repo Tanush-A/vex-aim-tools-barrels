@@ -7,7 +7,7 @@ ground-truth boxes drawn in a separate <snap>_ground_truth.png (yellow = orange 
 Copies snapNN.png -> data/raw/DAVE_office_<speckle|dark>_snap_NN.png (snap00-11: the speckled gray desk;
 snap12-19: the dark table) and recovers each drawn box as the pixels that differ between the ground-truth
 image and the raw snapshot -> data/labels/<stem>_boxes.json (source "dave_gt", reviewed). Dave's own
-notes (the zip's CLAUDE.md) are copied to docs/DAVE-barrels-zip-notes.md. Nothing is assigned to a split:
+notes (the zip's CLAUDE.md) are copied to docs/reports/DAVE-barrels-zip-notes.md. Nothing is assigned to a split:
 these frames are an outside check, never tuned on (DATA.md).
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def main(argv=None) -> int:
                         "barrels": boxes}
                 io.save_boxes(stem, meta, args.labels); n_gt += 1
         if not args.dry_run and notes.exists():
-            out = io.PKG_ROOT / "docs" / "DAVE-barrels-zip-notes.md"
+            out = io.PKG_ROOT / "docs" / "reports/DAVE-barrels-zip-notes.md"
             out.write_text("<!-- Dave's CLAUDE.md from barrels.zip (2026-09-28), copied verbatim 2026-11-03. Reference only. -->\n\n" + notes.read_text())
             print(f"notes -> {out.relative_to(io.PKG_ROOT)}")
         print(f"{n_img} images, {n_gt} box files" + (" (dry run)" if args.dry_run else ""))

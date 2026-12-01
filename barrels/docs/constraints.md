@@ -1,18 +1,21 @@
 # constraints.md — the physical facts we exploit
 
-**Version:** v1 (2026-10-14) with additions through 2026-11-09. Foundation doc: the list of every exploitable constraint. Update when a fact is measured or an unknown resolved; scope changes via `DECISIONS.md`. **Read "Now" and stop unless you need the derivation.**
+Foundation doc: every exploitable constraint. Update when a fact is measured; scope changes go through `DECISIONS.md`. **Updated:** 2026-11-30 (doc cleanup: facts from the experiments of 2026-11-16 to 2026-11-27 added, each with its source). **Read "Now" and stop unless you need the derivation.**
 
-## Now — the numbers in use (2026-11-09)
+## Now (2026-11-30)
 
-| what | value in use | where it is set |
+| what | value in use | source |
 |---|---|---|
-| camera preset | **`AIM_4A8B6118_BOXFIT`: f = 400 px, tilt = 22.25°, horizon row ≈ 76**, height 43.47 mm, 27 mm ahead of the robot's center, principal point (320, 240), 640 × 480 | `src/barrels/geometry.py` (presets); provisional until the ruler calibration in TODO step 3 |
-| how sure | f measured 355–405, tilt 21.5–25.5° (2026-10-19, methods disagree); the labeled boxes pin only the horizon row (76), not f and tilt separately (2026-11-03) | `EXPERIMENTS.md` 2026-10-19, 2026-11-03 |
+| camera preset | **`AIM_4A8B6118_BOXFIT`: f = 400 px, tilt = 22.25°, horizon row ≈ 76**, height 43.47 mm, 27 mm ahead of the robot's center, principal point (320, 240), 640 × 480 | `src/barrels/geometry.py`. Kept after the ruler calibration (2026-11-18, not adopted; closed 2026-11-20) |
+| how sure | f 355–405, tilt 21.5–25.5° (2026-10-19, methods disagree); the labeled boxes pin the horizon row (76), not f and tilt separately (2026-11-03); the 12 ruler frames fit a lower camera (tilt 20.4°, height 40.2 mm, horizon 91) that misplaces the train boxes; each session wants a tilt about 0.3° from the others | `EXPERIMENTS.md` 2026-10-19, 2026-11-03, 2026-11-18 |
 | horizon gate | nothing above **row 50** is a barrel (safe across every fit) | `pipeline.Config.horizon_row` |
+| brightness floor | V ≥ **40** for the fixed colors | `pipeline.Config.v_min` |
 | barrel | **24 mm tall, 18 mm at lid and base, 25.5 mm at the bulge, 6 mm stripe** at mid-height; orange body + blue stripe, or blue body + orange stripe | measured 2026-10-19 |
-| expected size by distance | 7 cm: ≈ 146 px wide; 15 cm: ≈ 68; 20 cm: ≈ 51 wide, 55 tall, bottom row ≈ 174; 30 cm: ≈ 34. Bottom edge leaves the frame when the base is nearer than ≈ 28 mm | `python -m barrels.geometry` prints the table |
-| scene | upright barrels on the surface the robot drives on; frames may be empty; clutter incl. orange/blue objects expected; **any table, wood included (2026-11-09)**, any light | `PROBLEM.md` v2 |
-| other robots | cameras differ (color response, maybe geometry); calibrate per robot with the `calib` frames | unknowns #2, #3 |
+| expected size by distance | 7 cm: ≈ 146 px wide; 15 cm: ≈ 68; 20 cm: ≈ 51 wide, 55 tall, bottom row ≈ 174; 30 cm: ≈ 34. The bottom edge leaves the frame when the base is nearer than ≈ 28 mm | `python -m barrels.geometry` |
+| barrel colors, fixed model | orange hue 3–13, S ≥ 140; blue hue 103–119, S ≥ 113 (OpenCV units), fit once on the home frames | config `eb863d84` (2026-11-09) |
+| how the colors move with the light | below, "Barrel colors under other lights" | `EXPERIMENTS.md` 2026-11-16 to 2026-11-27 |
+| scene | upright barrels on the surface the robot drives on; frames may be empty; clutter incl. orange/blue objects; any table, wood included (2026-11-09); any light a person works in, dim, warm and glare included (2026-11-29) | `PROBLEM.md` |
+| other robots | cameras differ (color response, maybe geometry); calibrate per robot with `calib` frames | unknowns #2, #3 |
 
 Everything below is the derivation and the record.
 
@@ -22,7 +25,7 @@ Everything below is the derivation and the record.
 
 - VEX AIM camera: **640×480 color**.
 - Camera height above the ground plane: **43.47 mm** (`aim_fsm/aim_kin.py`). The camera sits **27 mm ahead of the robot's center** (`camera_from_origin`); distances in this doc are horizontal distances from the camera unless stated.
-- Tilt of AIM-4A8B6118: **21.5–25.5°** (measured 2026-10-19, three methods disagree; `experiments/2026-10-19_camera_geometry/`). **2026-11-03:** the labeled barrels on the v1 frames pin the **horizon row at ≈ 76** (the preset's 66 put predicted bottoms ≈ 20 px too low); with f = 400 that is tilt **22.25°** — the provisional preset `AIM_4A8B6118_BOXFIT` until the `calib` session (`EXPERIMENTS.md` 2026-11-03). Dave's "18–25°, assume 23°" holds. `aim_kin.py` has other robots: 25.4° (AIM-5A888218), 23.7° (AIM-32A57C18); the design spec says 18°. Measurement procedure used there: abut a ruler to the robot's front edge, read the distance d to the horizontal crosshair on the ruler surface, then `camera_tilt = atan2(43.47, d + 3) * 180/pi`.
+- Tilt of AIM-4A8B6118: **21.5–25.5°** (measured 2026-10-19, three methods disagree; `experiments/2026-10-19_camera_geometry/`). **2026-11-03:** the labeled barrels on the v1 frames pin the **horizon row at ≈ 76** (the preset's 66 put predicted bottoms ≈ 20 px too low); with f = 400 that is tilt **22.25°** — the provisional preset `AIM_4A8B6118_BOXFIT` until the `calib` session (`EXPERIMENTS.md` 2026-11-03). Dave's "18–25°, assume 23°" holds. **2026-11-18 (ruler calibration, 12 `calib` frames 0–300 mm):** they fit only with a lower camera, tilt 20.4° and height 40.2 mm (horizon row 91, 3 px rms against 14 for the preset), but that camera puts the train boxes' bottoms 4–8 px off and their sizes 5–7 % large; a second round (height 40.2, tilt 20.95°) broke never-regress. The preset stays; a bottom inferred from the box width is right to 1–2 px with any of these cameras (`EXPERIMENTS.md` 2026-11-18; calibration closed 2026-11-20). `aim_kin.py` has other robots: 25.4° (AIM-5A888218), 23.7° (AIM-32A57C18); the design spec says 18°. Measurement procedure used there: abut a ruler to the robot's front edge, read the distance d to the horizontal crosshair on the ruler surface, then `camera_tilt = atan2(43.47, d + 3) * 180/pi`.
 - Focal length of AIM-4A8B6118: **≈ 355–405 px** (measured 2026-10-19). Barrel width at 5 distances gives 356 with the measured 25.5 mm diameter (very consistent across distances); the ruler-mark fit prefers 405–420 unless the tape zero was ~8 mm off; barrel bottom rows give 388. `aim_fsm/camera.py`'s hardcoded 400 is in range (Dave: an estimate; 2026-10-30: it should not differ much between robots — calibrate once per robot with the v2 `calib` frames); its 70°×50° FOV figures (f ≈ 457/515) are not. Principal point assumed **(320, 240)**.
 - The vendor detector (aivision) runs **on the robot at 320×240**; `worldmap.py` scales its boxes ×2 to the 640×480 frame.
 - Tanush's robot: **AIM-4A8B6118**. Another seen: AIM-627D8818. **Cameras differ between robots** (color response, possibly geometry).
@@ -34,7 +37,7 @@ Everything below is the derivation and the record.
 - Size (**measured with a tape 2026-10-19**): **24 mm tall; 18 mm diameter at the lid and base; ≈ 25.5 mm at the widest point** (circumference 80 mm, ± ~1 mm); **6 mm stripe**. Dave's draft spec / `worldmap.py` say 25 tall × 22 diameter — the 22 sits between the end and bulge diameters; the planners' obstacle radius should use the bulge (12.7 mm).
 - **Barrel height (24 mm) is less than camera height (43.47 mm).** The horizon rule below depends on this.
 
-## Geometry (for later; documented now)
+## Geometry
 
 Pinhole model: tilt θ below horizontal, focal length f, principal-point row c_y = 240, camera height h = 43.47 mm, ground plane = the surface the robot drives on.
 
@@ -62,18 +65,36 @@ Pinhole model: tilt θ below horizontal, focal length f, principal-point row c_y
 - Rows above the horizon: wall/background, never a barrel. Rows between the horizon and the visible table edge **can** contain barrels (seen against the wall).
 - **Frames may contain no barrels** (Dave, 2026-10-14). Every prior and every adaptive step must work on a barrel-free frame; `neg` scenes are in every capture set.
 - **Clutter is expected (v2):** ordinary objects, hands, and a few orange/blue objects used as distractors; all are negatives (must not be boxed). Nothing is placed specifically to fool the detector. The stripe is what distinguishes a barrel from another orange/blue object.
-- v1 data: white table, window light, no distractors. v2.0 data: one table and one background, varied arrangements and clutter (`DATA.md`; Tanush 2026-11-03). v2.1: more tables. Wood was out (Dave 2026-10-24) and is **in scope since 2026-11-09** (`DECISIONS.md`). Goal: works on a table never seen in training.
-- Barrels are upright (knocked-over barrels: question for Dave). A barrel held in the robot's kicker sits barely off the ground (Tanush 2026-11-02) and is treated as on the ground.
+- Data today: 8 ordinary places (two white tables at home and on campus, glass, a bathroom floor, a black ottoman lid, pale wood, a glossy gray table, a second white table for occlusion) plus the black table and the home wood desk; per condition in `DATA.md`. Wood is in scope since 2026-11-09; dim, warm and glare light since 2026-11-29. Goal: works on a table never seen in training.
+- Barrels are upright (knocked-over barrels: question for Dave). A barrel held in the robot's kicker sits barely off the ground (Tanush 2026-11-02) and is treated as on the ground; on real frames it is boxed like any other (kicker check passed 2026-11-20, `DATA.md`).
+- The camera's auto exposure evens out the lamp settings: at lamp mid 3 the glass table and the bathroom floor read mean gray 123–138, like brightness 6; only the black ottoman under mid 3 stays dark (mean gray 9–18). It reacts strongly to a hand entering the frame (`DATA.md`, as-shot notes 2026-11-19, 2026-11-23).
 
-## Known confusers (from the 10/7 baselines; details in `EXPERIMENTS.md`)
+## Barrel colors under other lights (measured 2026-11-16 to 2026-11-27)
 
-Things that look like barrel colors to naive fixed thresholds. **v1 scenes deliberately exclude similar-looking objects and backgrounds**, so these are constraints for later milestones, not v1 test cases. Which component is expected to handle each one is noted; the table prior covers only what appears in the bottom band.
+| condition | what the camera does | source |
+|---|---|---|
+| lamp ladder, black table (histograms) | hue drifts 3–5 units (orange) and 4–11 (blue) toward yellow/green; blue loses saturation under warm light, orange does not; the black table under window light shifts colors as much as a lamp does | `EXPERIMENTS.md` 2026-11-16 |
+| black ottoman lid under the lamp | orange body reads hue 14–19 (16–17 at the barrel), just above 3–13 | `DATA.md` 2026-11-19; `EXPERIMENTS.md` 2026-11-27 contrast gaps |
+| dark ottoman (lamp mid 3) | 80–100 % of a blue barrel's body and of an orange barrel's stripe have V under 25; the stripe contrast is still about 10× the pixel noise, so the brightness floor, not the signal, is the limit | `EXPERIMENTS.md` 2026-11-27 contrast gaps |
+| bathroom floor, warm lamp | blue paint reads hue 20–55, gray-olive (saturation about 94 against the floor of 113 at lamp mid 6); the floor itself reads hue 16–24 | `EXPERIMENTS.md` 2026-11-26 place ceiling, 2026-11-27 contrast gaps; `DATA.md` 2026-11-23 |
+| glossy gray table (ABP), window + yellow overhead | orange paint reads very red, hue 0–4 (stripe 0–2 and 178) | `DATA.md` 2026-11-20 |
+| pale wood (UC), weak overhead | the bare table reads hue 8–13, S 104–188: inside the orange range in places | `DATA.md` 2026-11-20 |
+| glass table | a mirror image of every barrel in the table under it | `DATA.md` 2026-11-23 |
+| the light itself | the brightest pixels that are not barrel-colored track the blue paint's saturation (r −0.96); no reading predicts the orange hue; under a yellow lamp the nearly colorless pixels are the blue barrels | `EXPERIMENTS.md` 2026-11-26 light |
+| image correction (numbers for Dave, not used) | gray world at half strength recovers 38 barrels, 34 of which stripe by contrast finds without touching a pixel | `EXPERIMENTS.md` 2026-11-27 white balance |
 
-- **Wood under warm light** falls inside naive orange thresholds (H ≈ 15, S ≈ 170 vs. barrel orange H ≈ 2–7, S ≈ 225; 70% of wood flagged by fixed HSV with no table prior). **This is the case the table prior is designed for.** Open questions are whether the bottom band represents far wood too (lighting gradient, grain) and whether rejection can be tight enough to drop wood without eating barrel orange.
-- **Skin** (Lab a* ≈ 29) and **orange cardboard** (a* ≈ 33) sit near barrel orange (a* ≈ 50). Not in the table band, so the table prior says nothing about them; the RGB box has to separate them (a* suggests it can).
-- **Barrel reflections on glossy tables** create orange/blue smears *below* the barrel's ground contact. Likely worse on a glossy black table — check the first black-table frames. Geometry can reject them later: they are below the contact row.
-- **The blue stripe under warm light** darkens and desaturates (S 236 → 103, V ≈ 60). It is the weakest class.
-- **Black table (expected, not yet observed):** the table prior's color will be nearly black, so rejection-by-table-similarity will mostly remove dark pixels and won't touch bright distractors. The saturation floor and background prior do that work (the barrel-referenced re-fit was tried 2026-10-20 and tied on one light). Verify on the first black-table frames.
+**What a fixed range cannot do:** one range for every table fails (wide paints the wood table and the home wall, tight misses the barrels; 2026-11-16). What rescues most ordinary cases is relative color: a stripe band redder or bluer than the body above and below it (stripe by contrast, 2026-11-27).
+
+## Known confusers
+
+Things that look like barrels or barrel colors. Nothing is placed to fool the detector, but ordinary clutter includes these.
+
+- **Wood under warm light** falls inside orange thresholds (H ≈ 15, S ≈ 170 vs. barrel orange H ≈ 2–7, S ≈ 225 on 2026-10-07). On the home wood desk under the lamp, orange barrels overlap the table in color (2026-11-16); parked then, reopened 2026-11-29.
+- **Printed labels and striped clutter:** a jar's label on the glass table, a tin's red-and-blue label, an orange thing with a blue band, a fruit-printed wrapper (the vendor boxed it on `occlx_15`). The mask alone cannot tell a printed band from a stripe (`EXPERIMENTS.md` 2026-11-26 near-miss, 2026-11-27 bluer-than-light; `TODO.md` N6).
+- **Skin** (Lab a* ≈ 29) and **orange cardboard** (a* ≈ 33) sit near barrel orange (a* ≈ 50); cardboard and wrappers are painted orange on wood (2026-11-16).
+- **Reflections on glossy tables** (black table, glass) make orange/blue smears *below* the barrel's ground contact. They are never labeled as barrels.
+- **Glare** on the black table under window light blows the wall and white objects out to white (2026-11-16).
+- **Real side cuts:** a barrel's own side bulges about half of what the camera model predicts, so a bulge test reads real edges weakly; a straight edge of the occluder in the photo is the better cue (`EXPERIMENTS.md` 2026-11-26 side cut, 2026-11-27 occlusion by photo).
 
 ## How barrels feed the robot (context for the eventual drop-in)
 
@@ -87,10 +108,10 @@ Things that look like barrel colors to naive fixed thresholds. **v1 scenes delib
 | # | Unknown | How to measure |
 |---|---------|----------------|
 | 1 | ~~Barrel dimensions~~ **done** (2026-10-19): 24 tall, 18 ends, 25.5 bulge, 6 stripe | — |
-| 2 | Focal length: **355–405 px** (2026-10-19, methods disagree). Principal point assumed (320, 240) | Direct horizon measurement (mark at camera height, far wall) + a cleaner ruler frame with the tape zero clearly at the front edge |
-| 3 | Camera tilt: **21.5–25.5°** (2026-10-19) | Same as #2 |
-| 4 | Barrel RGB distribution — **measured for the white table / window light** (2026-10-20, `EXPERIMENTS.md`): both clusters are brightness-elongated smears (PCA linearity 0.59 orange / 0.47 blue, axis ≈ gray axis), 1–99 box fullness ≈ 0.3 at voxel 8; a box alone admits 55–86 % of table/wall. Still to measure under other lights/tables | Re-run `experiments/2026-10-19_data_analysis/analyze.py` on each new labeled set |
-| 5 | Table + background distributions — **measured for white table / window light**: table sat 95th pct 32, wall band 38, but the wall between horizon and table edge keeps 26 % at sat ≥ 40 (bluish); see `EXPERIMENTS.md` 2026-10-20. Other surfaces/lights still open | From labeled data, same script |
-| 6 | How much auto-exposure/auto-white-balance shifts colors | Already partially characterized (see `EXPERIMENTS.md` 2026-10-07: camera does NOT fully auto-WB; mean blue 134 → 73 under warm light); extend with new data |
-| 7 | Horizon row: **55–100** (2026-10-19); gate at 50 | Direct check: a mark at camera height (43.47 mm) on a vertical surface ≥ 1 m away projects onto the horizon row |
-| 8 | Does the robot's own body or kicker appear in the bottom rows? A held barrel sits barely off the ground (Tanush 2026-11-02) → detected as a normal barrel | The v2 `held` frames |
+| 2 | Focal length: **355–405 px** (2026-10-19, methods disagree); the ruler set (2026-11-18) did not settle it (it wants a lower camera). Principal point assumed (320, 240) | Direct horizon measurement (mark at camera height, far wall) + a cleaner ruler frame with the tape zero clearly at the front edge |
+| 3 | Camera tilt: **21.5–25.5°** (2026-10-19); ruler fit 20.4° with height 40.2 mm (2026-11-18, not adopted) | Same as #2 |
+| 4 | Barrel RGB distribution — **measured for the white table / window light** (2026-10-20, `EXPERIMENTS.md`): both clusters are brightness-elongated smears (PCA linearity 0.59 orange / 0.47 blue, axis ≈ gray axis), 1–99 box fullness ≈ 0.3 at voxel 8; a box alone admits 55–86 % of table/wall. Under other lights and tables: how hue and saturation move is measured ("Barrel colors under other lights"); full RGB clusters were not re-measured | Re-run `experiments/2026-10-19_data_analysis/analyze.py` on each new labeled set |
+| 5 | Table + background distributions — **measured for white table / window light**: table sat 95th pct 32, wall band 38, but the wall between horizon and table edge keeps 26 % at sat ≥ 40 (bluish); see `EXPERIMENTS.md` 2026-10-20. Other surfaces: per-place notes in `DATA.md`; not measured as distributions | From labeled data, same script |
+| 6 | How much auto-exposure/auto-white-balance shifts colors. Known: the camera does NOT fully auto-WB (mean blue 134 → 73 under warm light, 2026-10-07); auto exposure evens out the lamp's brightness steps (2026-11-23) | Question for Dave: can exposure and white balance be locked (`TODO.md`) |
+| 7 | Horizon row: **55–100** (2026-10-19; ruler fit 91, 2026-11-18); gate at 50 | Direct check: a mark at camera height (43.47 mm) on a vertical surface ≥ 1 m away projects onto the horizon row |
+| 8 | ~~Does the kicker break detection of a held barrel?~~ **done** (2026-11-20): a blue barrel seated in the kicker on the ABP gray table was boxed by ours and by the vendor | — |

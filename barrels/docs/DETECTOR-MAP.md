@@ -1,8 +1,8 @@
 # DETECTOR-MAP.md — what `detect()` does, check by check
 
-**Now (2026-11-27, after the collapse, its second pass, and the seam reading).** This is the map of `barrels/src/barrels/detector.py`. The detector has **no on/off switches**. It has 18 numbers (`DetConfig`) and ten stages, each one function. The collapse drew exactly the boxes the detector drew before it: 6152 boxes on 5435 masks, box for box (section 5). Since then one rule was adopted: **the second reading at the seams** (stage 2, checks 1 and 3; from the experiment `2026-11-26_slack`, rule D). It changes the boxes of 54 of the 5435 masks (section 5, last part). *Branch `wip/adopt-slack`: the walkthrough is owed, awaiting Tanush's "understood".*
+**Updated:** 2026-11-30.
 
-**Also 2026-11-27: stage 11, the stripe by contrast** (`src/barrels/contrast.py`, `contrast.add_boxes`; from the experiment `2026-11-26_contrast`). It is not inside `detect(mask)`: it runs after it, on the picture itself, in `pipeline.detect_frame` (the photo-in, boxes-out path every caller uses). It finds a stripe that is bluer (or redder) than the body above **and** below it, paints that barrel in its own colors, runs `detect` again on the painted mask and **adds** the boxes that are on no box of the first run. `detect(mask)` itself is unchanged. Its checks and its 23 numbers: section 3, "Stage 11", and section 4.4. On the ordinary train frames: 135.4 → 156.6 of 172 placements, 63 barrels gained, none lost, no box on an empty frame (section 5, last part).
+**Now (2026-11-30).** This is the map of `src/barrels/detector.py` and `src/barrels/contrast.py`, check by check. `pipeline.detect_frame(frame)` is the one path from a photo to boxes: the color step (`segment`, hs model `eb863d84`), then `detect(mask)` (stages 1–10, 18 numbers in `DetConfig`, no switches), then stage 11, the stripe by contrast (`contrast.add_boxes`, 23 numbers in `ContrastConfig`). Both rules adopted since the collapse are merged (2026-11-27): the **second reading at the seams** (stage 2; merge `fa3b289`) and **stage 11** (merge `125aed7`). On the 154 ordinary train frames `detect_frame` takes 105 ms a frame on average on the laptop, half of it stage 11 (section 5, "Time").
 
 - Every name in `code font` is a function or a field of that file. There are no line numbers: search for the name.
 - W = the width, H = the height, "a stripe height" = the stripe's height that the geometry expects of a barrel at the row in question.
@@ -468,25 +468,9 @@ Fixed in the code, not in `ContrastConfig`: the middle 60 % of the width for the
 
 ---
 
-## 5. What the collapse removed, and why it is safe
+## 5. How it got here: the collapse (2026-11-26) and the two rules adopted since
 
-Before: 1904 lines, 51 `DetConfig` fields (30 on/off switches read at 63 places, 20 numbers, 1 mode). After the collapse: 1825 lines, 20 numbers. After its second pass, which took out what was proved dead (below): 1823 lines, 18 numbers. The file is not much shorter: about 420 lines of switches and dead code went, and the docstrings that now say what each check asks came in.
-
-| step | what went or changed | why no box can change |
-|---|---|---|
-| A1 | the 7 switches that were off (`dark_stripe`, `occl_body_side`, `slice_box`, `cover_unpinned`, `stripe_two`, `slice_behind`, `own_close`), the "bands" finder, and their code | every line sat behind an `if` that was false |
-| A2 | the 23 switches that were on are plain code; step 1 alone (`detect_step1`, `--step1`) is gone | every `if` was true |
-| A3 | `detect` is ten named stages; the partly seen branch is small functions | code moved |
-| A4 | one helper per idea (`edge_tol`, `same_rows`, `same_barrel`, `ends_against`, `standing_nearer`, `widest_barrel`, `sandwiches`; `widest_barrel` went in the second pass) | each is called with the number its site had |
-| A5 | `BarrelAt`: the geometry's barrel, built once per stripe | same row in, same numbers out |
-| A6 | each box carries its evidence (`Found`); the verify stages no longer search the reason log | not certain in advance; the check decided |
-| A7 | the horizon fact is a check of its own (`above_horizon`) | not certain in advance; the check decided |
-| A8 | three clauses that never decide are gone | argued below |
-| A9 | the history is out of the comments (`archive/DETECTOR-HISTORY.md`) | comments |
-
-**The proof.** The detector is a pure function of the mask and the camera. So 5435 masks were fixed before the first change: every train frame as the color step paints it (261), each with one pixel eroded and dilated (522), the 45 frames with hand-set thresholds, the 53 masks the occlusion scorecard is built from, 666 damaged masks and all 3888 simulated occlusion scenes. No test frame. The detector before the collapse draws 6152 boxes on them. After **every** step the detector drew the same 6152 boxes: same color, box, flags, source and confidence, in the same order. The scripts and the boxes are in `experiments/2026-11-26_collapse/` and `results/2026-11-26_collapse/`.
-
-The reason logs are the same too, except in one step, A7. On 224 of the 5435 masks a piece with its top above the horizon is now refused as "above_horizon" where the log said "height" (473 notes) or "width" (22 notes) before. They are the same pieces, refused one check earlier.
+The collapse (2026-11-26) took `DetConfig` from 51 fields (30 on/off switches, 20 numbers, 1 mode) to 20 numbers, made `detect` ten named stages and gave each box its evidence (`Found`). **Proof:** on 5435 fixed masks (every train frame as the color step paints it, each eroded and dilated by one pixel, the hand-threshold frames, the occlusion-scorecard masks, 666 damaged masks, all 3888 simulated scenes; no test frame) the detector drew the same 6152 boxes after every one of its nine steps (A1–A9). The step table, the proof and the removed tests: EXPERIMENTS 2026-11-26, "The collapse of the detector"; scripts and boxes in `experiments/2026-11-26_collapse/` and `results/2026-11-26_collapse/`. Old experiments that name switches run at the git tag `pre-collapse-2026-11-26`. Two steps change what the code says, and are explained here:
 
 **A7, the horizon.** Before, nothing said "a barrel's top is below the horizon". A piece with its top above the horizon has no distance from its top row. The close-up rule read "no distance" as "the stripe is below the frame" and would have boxed it. What stopped it was the height check, written for one jacket: such a piece is always more than 1.5 × too tall for its bottom row (1.63 × or more, for every pair of rows). Now `find_pieces` asks the fact itself (its check 2), and the close-up rule no longer reads "no distance" as "below the frame". One case differs in theory: a piece that touches the **frame top** skipped the height check before, so it could pass; now it is refused. The color step paints nothing above row 50, so no mask has such a piece.
 
@@ -494,10 +478,6 @@ The reason logs are the same too, except in one step, A7. On 224 of the 5435 mas
 - "The stripe is at least 4 px tall" next to "the barrel is at least 16 px wide" (stripes, half stripes). A barrel 16 px wide has a stripe 4.3 px tall with this camera, and both grow together. `on_the_table` keeps an assertion that says so, and a test checks it for the three camera presets.
 - "Is it a full slice?" inside `thin_slice`. A thin stripe with a predicted edge is refused one step earlier (`box_from_stripe`, step 1), so the answer was always yes.
 - "A thin stripe never replaces a found box" in step 4 of `boxes_from_stripes`. Its step 3 has already refused every thin stripe whose box sits on a found box.
-
-**Tests.** 930 before, 907 after (30 removed, 7 added). With the measurement work of `barrels` merged in afterwards (975 tests there): 952. The tests of deleted off paths went with them. The others were rewritten to state what the detector does, without the switch. The table of removed tests is in `experiments/2026-11-26_collapse/ENTRY.md`.
-
-**Old experiments** that name switches run at the git tag `pre-collapse-2026-11-26` (`experiments/README.md`).
 
 ### The second pass (2026-11-26): what was proved dead went
 
@@ -525,7 +505,7 @@ The same rule as the collapse: after every step the same 6152 boxes on the 5435 
 
 ### The seam reading (2026-11-27): the first rule adopted after the collapse
 
-*Branch `wip/adopt-slack`. Awaiting Tanush's "understood" (the walkthrough is owed).*
+*Merged 2026-11-27 (`fa3b289`; Tanush: understood).*
 
 Rule D of the experiment `2026-11-26_slack` (`experiments/2026-11-26_slack/PREREG.md` with its addendum; results `results/2026-11-26_slack/round2/`) is plain code: `read_at_seams`, `rest_of_barrel_agrees`, `Stripe.own_px`, and the second reading of `find_stripes` (stage 2 above). There is no switch. The other arms (A: a scaled area floor; B: a small stripe seen whole by its width; C: one floor missed by a pixel forgiven) are not in the code. The old second reading (too thin and 0.8 W wide by its own columns) is one case of the new one.
 
@@ -537,11 +517,26 @@ Rule D of the experiment `2026-11-26_slack` (`experiments/2026-11-26_slack/PRERE
 
 ### The stripe by contrast (2026-11-27): stage 11, after `detect`
 
-*Branch `wip/adopt-contrast`, Tanush's go 2026-11-27 ("we're go on adopting stripe by contrast").* The experiment `2026-11-26_contrast` (branch `wip/exp-contrast`) is plain code: `src/barrels/contrast.py`, with the numbers its fold rule picked on all eight places as the fixed defaults of `ContrastConfig` (section 4.4) and the experiment's switches gone. `pipeline.detect_frame` (the color step, `detect`, `contrast.add_boxes`) is the one path from a frame to boxes, and every caller uses it. **`detect(mask)` is not changed**: the collapse harness's 5435 masks give the boxes they gave.
+*Merged 2026-11-27 (`125aed7`; Tanush's go).* The experiment `2026-11-26_contrast` (branch `wip/exp-contrast`) is plain code: `src/barrels/contrast.py`, with the numbers its fold rule picked on all eight places as the fixed defaults of `ContrastConfig` (section 4.4) and the experiment's switches gone. `pipeline.detect_frame` (the color step, `detect`, `contrast.add_boxes`) is the one path from a frame to boxes, and every caller uses it. **`detect(mask)` is not changed**: the collapse harness's 5435 masks give the boxes they gave.
 
 **The proof** (`experiments/2026-11-27_adopt_contrast/prove.py`, `results/2026-11-27_adopt_contrast/prove.md`). (A) On all 231 train frames the new default draws the same boxes, box for box, as the judged code (`candidate.py:detect_frame` with the experiment's own `contrast.py`, read from git): 392 boxes, 149 of them added by stage 11. (B) With the detector as it was when the experiment was judged (before the seam reading), the judge gives the experiment's in-sample numbers exactly: 133.80 → 156.97 of 172 placements, 211 → 278 per frame, boxes not on their barrel 1.93 → 2.43; bathroom / ottoman / gray table 13.5 / 10.7 / 15.0. (C) As it runs now, against the previous default: **PASS**, 135.38 → 156.63 (214 → 277 per frame), 63 barrels gained, 0 lost, boxes 1.93 → 2.43, no box on any empty frame. The two adopted rules meet on one frame only: on `lampmid6_ottoman_edge_01` the seam reading's box (on its barrel, off) now holds the stripe point, so stage 11 leaves that barrel alone where it would have found it (−0.33 of a placement). **The gate** (`tools/report.py --gate`, against the baseline of the seam reading): PASS; ABP white +1, bathroom cool +1, the other protected sets the same; outside them (information only) every lamp set gains (bathroom mid 3, mid 6, warm 6: 1 → 13 of 15 each; the parked orange wood 0–2 → 11–16 of 21), 4 sets get one more box that is not on its barrel, and Dave's office frames get 7 (his boxes group touching barrels: `results/2026-11-27_adopt_contrast/gate.md`). Baseline and margins re-measured after it (`experiments/2026-11-26_noise_floor/run.py`): found better above +1.00 placements (was +4.00), worse below −2.79 (was −9.42), boxes worse above +2.10 (was +1.85), every place and protected set at the one-unit floor. The noise floor is made of one-step moves of the color thresholds, and with stage 11 behind the color step those moves change far fewer barrels.
 
-**Time.** One thread, 154 ordinary frames: median 43 → 76 ms, 90th percentile 77 → 156 ms, at most 306 ms (`timing.md`). The second `detect` runs on 30 of the 154 frames.
+**Time** (2026-11-30, EXPERIMENTS "Frame rate"; `experiments/2026-11-30_timing/time_stages.py`, `results/2026-11-30_timing/summary.md`). Apple M1 Pro laptop, one thread, 154 ordinary train frames, median of 3 runs per frame, boxes identical to an untimed run. In ms per frame:
+
+| part | mean | median | 90th pct | worst | share |
+|---|---|---|---|---|---|
+| color step (`segment`) | 12.0 | 11.7 | 12.6 | 27.7 | 11 % |
+| `sandwiches` | 8.9 | 8.7 | 9.1 | 13.8 | 8 % |
+| 1 `find_pieces` | 15.5 | 6.3 | 44.6 | 97.1 | 15 % |
+| 2 `find_stripes` | 7.8 | 6.6 | 18.0 | 33.0 | 7 % |
+| 6 `caps_behind` | 4.0 | 3.2 | 6.2 | 34.9 | 4 % |
+| stages 3, 4, 5, 7, 8, 9, 10 together | about 5 | | | | 4 % |
+| 11 contrast: `respond` | 32.8 | 32.4 | 34.1 | 67.1 | 31 % |
+| 11 contrast: the detector run again on the painted mask | 13.1 | 0.0 | 61.2 | 125.4 | 12 % |
+| 11 contrast, all | 50.3 | 35.3 | 105.6 | 169.1 | 48 % |
+| **`detect_frame`, all** | **105.3** | **86.0** | **167.8** | **287.5** | 100 % |
+
+About 9.5 answers a second on average. Slowest frame: `lampmid3_bathtile_core_01`. `find_pieces` is slow on frames with large barrel-colored areas (`split_blob` works on the full frame). The speed-up on branch `wip/speed` (same boxes, 105 → 81 ms mean) is not merged: it waits for Tanush's walkthrough. The live rate on the robot is not measured yet (`camview.measure_rate`, RUNBOOK).
 
 **Tests.** 972 before, 999 after: `tests/test_contrast.py` (27: the experiment's tests, ported, without the switches that are gone; the add step; `detect_frame`).
 
@@ -561,7 +556,7 @@ The collapse changed how the code reads, not what it does. Everything below **wo
 | B7 | `drop_single_reading` reads the span that `seen_span` measured | it measures the span again with another row and without leaving out other stripes' columns. Tried in the second pass: of the 43 boxes the last stage asks on the 5435 masks, 3 get the other answer (stage 3 says the body shows the whole width; the last stage measures under 0.8 W and drops the box). So it changes boxes, and it stays here |
 | B8 | the detector and the scorer agree on the bottom edge (15 % against 10 %) | a bottom the detector calls "agrees" can be outside what the scorer accepts |
 | B9 | one rule for a barrel cut at the side, without the cliff at 0.4 W. It replaces the centred guess | the guess (`centred`) is the weakest exit of the partly seen branch |
-| B10 | a close-up must be a solid face | "reaches the frame bottom" is decided on a box that stage 1 may have stretched; wood grain gets a box 330 px wide |
+| B10 | a close-up must be a solid face (its painted pixels reach the frame bottom; a least fill of barrel color) | "reaches the frame bottom" is decided on a box that stage 1 may have stretched; wood grain gets a box 330 px wide. With wide orange thresholds (not the adopted ones) a lid rim and its reflection got one: `lampmid6_ottoman_occl_02`, orange hue −30 to 20, S ≥ 40: box (154, 244, 315, 480), its paint ends at row 455 and fills 12 %; `lampwarm6_ottoman_core_01`, −30 to 20, S ≥ 0: box (165, 240, 283, 480), fill 18 % (inbox 2026-11-21) |
 | B11 | a cap's least height gets its own number | it borrows `width_min` |
 | B12 | a join that does not depend on left and right | `_join_pieces` is greedy from the left: mirroring a mask changes boxes on 6 of 199 real frame-runs (the audit) |
 

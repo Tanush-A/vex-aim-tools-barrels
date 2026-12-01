@@ -18,7 +18,7 @@ Scores: home = leave-one-scene-out over the 16 home train frames (v2 rule, pixel
 Dave = his 12 frames, indicative only (his boxes group touching barrels). The 10 campus test frames and the 5 home
 test frames are never loaded.
 
-Selection rule — PROPOSED to Tanush in OVERNIGHT-2026-11-08.md, not yet agreed, written here before the run: home
+Selection rule — PROPOSED to Tanush in reports/OVERNIGHT-2026-11-08.md, not yet agreed, written here before the run: home
 LOSO v2 >= 0.91; zero false detections on every negative frame of both sessions (home LOSO negatives, campus
 negatives); then the highest campus v2 score; ties by home v2, then the lower blue percentile.
 Whatever it picks is a candidate for the walkthrough, not an adoption. Results: results/2026-11-08_seg_hs_v2/.

@@ -4,7 +4,7 @@ one page per light / table condition, 3-D bars with every bar in the color of it
 
     python barrels/experiments/2026-11-16_hs_hist/for_dave.py
 
-Writes ``docs/HISTOGRAMS-FOR-DAVE.pdf`` (one page per condition + an overview page) and the same pages as PNG in
+Writes ``docs/reports/HISTOGRAMS-FOR-DAVE.pdf`` (one page per condition + an overview page) and the same pages as PNG in
 ``results/2026-11-16_hs_hist/for_dave/``. Per page: a sample frame, then three 3-D bar plots over a 16 x 16 grid
 (hue x HSV saturation, OpenCV units): all pixels, the barrel pixels, everything else. Bar height = log10(1 +
 pixel count). Pixels are the ones below the horizon row (50) with brightness V >= 40, i.e. what the color model
@@ -31,7 +31,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 
 OUT = PKG_ROOT / "results" / "2026-11-16_hs_hist" / "for_dave"
-PDF = PKG_ROOT / "docs" / "HISTOGRAMS-FOR-DAVE.pdf"
+PDF = PKG_ROOT / "docs" / "reports/HISTOGRAMS-FOR-DAVE.pdf"
 BINS = (16, 16)
 # (name filter, page title, short title, frames have per-barrel boxes)
 CONDITIONS = [

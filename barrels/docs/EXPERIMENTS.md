@@ -2,7 +2,7 @@
 
 One entry per experiment, newest first; the index is the fast path, the entries carry the tables. Template at the bottom.
 
-**Now (2026-11-16):** step-3 frames split and looked at through H × S histograms (entry 2026-11-16): the fixed model keeps about half of the orange and a third of the blue body on wood. Before that (2026-11-09): the front end is the hs model `eb863d84` and the detector has hardening a–g. Numbers that define the state: campus train v2 **0.99** vs 0.41 for the v1 front end, home LOSO **0.93**, no false detection on any negative of either session, median box width / true width 0.96 (entries 2026-11-08 later, 2026-11-09 ×2). Test frames: untouched since the v1 pixel test of 2026-10-20.
+**Now (2026-11-30):** the default is `pipeline.detect_frame`: the hs color step `eb863d84`, the collapsed detector with the seam reading (adopted 2026-11-27), and stage 11, the stripe by contrast (adopted 2026-11-27, merge 125aed7). Ordinary train: 156.6 of 172 placements (135.4 before contrast). Test look 2026-11-27: home 9/9, campus 22/24, frames with vendor files ours 18 vs vendor 23 of 32, no box on an empty frame. Latest entry: frame rate, 105 ms mean per frame on the laptop (2026-11-30). Every experiment is judged by `tools/judge.py` (entry M3).
 
 ## Index (newest first; the headline of each entry)
 
@@ -33,7 +33,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-11-25 | **Color step with ~8 places** (`wip/color`; pre-registered, two rounds; nothing adopted) | Warm-bathroom blue reads hue 26–44 (outside the blue range); ottoman stripes partly under the brightness gate; slider tool extended. No histogram relation leave one place out. Re-centred constant 212 / 11 vs fixed 211 / 13; light rule 233 / 19 with 3 boxes on empty frames; both fail. 138 non-monotone events, 65 from the bottom tolerance. |
 | 2026-11-25 | **Verify step against false boxes** (`wip/occl-strict`; pre-registered) | Logical audit of every box-making rule against six barrel facts. `verify_front` + `verify_readings`: real no-barrel boxes 6 → 2, false 20 → 15, 0 real lost (237 / 237), gate passes on all new data; scorecard no-barrel 48 → 23. |
 | 2026-11-24 | **Box proposals by Claude, checked against Tanush's boxes** (12 train frames he had boxed, proposed blind) | 27 of 27 barrels found, 0 extra, 0 color mistakes; IoU median 0.89 (worst 0.80); edges median 1 px, worst 5 px; proposals sit about 2 px inside on the left and top; 3 flag / `clean` differences in 12 frames. Tooling merged (`box_look.py`, proposals in `box_tool.py`). `results/2026-11-24_box_proposals/` |
-| 2026-11-24 | **Overnight: vendor, adaptive, close-up, bulge** (`OVERNIGHT-2026-11-24.md`) | Vendor files sound (center slope 1.99 / 2.03, IoU 0.82); ours 59 / 123 (6 false) vs vendor 99 / 123 (8) on 7 new conditions, gap = color on ottoman and gray. Adaptive: 6 places, 3 labelled, no relation leave-one-place-out; pre-registered rule fails (+1 barrel, ottoman worse, 1 box on an empty frame); frozen for tomorrow. Close-up: `closeup_side` + `closeup_stripe` remove the fruit box on `occlx_15`, find palewood `close_01`, nothing else moves, gate passes. Bulge (own side): barrel-cut ends are flat on the mask (853 ends), no separation; `own_close` makes 0 wrong-side calls in 400 but loses 3 same-colored-pair scenes; stays off. |
+| 2026-11-24 | **Overnight: vendor, adaptive, close-up, bulge** (`reports/OVERNIGHT-2026-11-24.md`) | Vendor files sound (center slope 1.99 / 2.03, IoU 0.82); ours 59 / 123 (6 false) vs vendor 99 / 123 (8) on 7 new conditions, gap = color on ottoman and gray. Adaptive: 6 places, 3 labelled, no relation leave-one-place-out; pre-registered rule fails (+1 barrel, ottoman worse, 1 box on an empty frame); frozen for tomorrow. Close-up: `closeup_side` + `closeup_stripe` remove the fruit box on `occlx_15`, find palewood `close_01`, nothing else moves, gate passes. Bulge (own side): barrel-cut ends are flat on the mask (853 ends), no separation; `own_close` makes 0 wrong-side calls in 400 but loses 3 same-colored-pair scenes; stays off. |
 | 2026-11-20 | **A cut stripe, and a sliver with stripe and body** (A8; pre-registered, two rounds; branch `wip/occl-sliver`, waits on Tanush) | On: `thin_span` (stripe-colored block hiding 75 % 3 → 77 of 100; scorecard 2737 → 2811, wrong boxes 45 → 45, gate passes, nothing else moves). Off: `stripe_bridge` (pieces on the same rows with body over every gap column are one stripe; 0 of 114 two-barrel pairs joined; bad day 547 (5) → 563 (0); fails on scorecard wrong boxes 45 → 48 and medium 3 → 4), `thin_frame` (frame edge 75 %: 29 → 88; fails "too big" 3 → 8 by 2–3 px), `own_close` (own side by closure, right in 1330 of 1330 calls on full slices; straight edge 28 → 57, slanted 0 → 62; fails where a back barrel's cut end follows a front barrel's round outline). Both sides cut at 75 %: no cue in the mask. Results on the branch: `results/2026-11-20_occl_sliver/verdict.md`. |
 | 2026-11-20 | **Occlusion, combined** (five branches on `wip/occl-combined`, pre-registered against `wip/detector-occl`; waits on Tanush) | Scorecard 2153 (`barrels`) → 2417 → 2737 of 3888 found, boxes where no barrel is 88 → 45 → 45; home 28 / 1 / 0, campus 35 / 0 / 0, nothing on a negative; false boxes at every damage level unchanged against the stack. On: `half_stripe`, `half_thin` (cut from above or below to about half), `post_pair`, `stripe_wide` (same-colored pair), `cap_low`, `pin_outline`, `pin_thin` (a cut barrel placed by the rounded corners of its own side). Off: `slice_behind`, the cover box, the stencil verifier. Parts: damage realism (old "medium" is not white-table damage: real stripes whole on 37 of 38 barrels), occl_vertical, occl_pin (top arc 1 px, corners 10–17 px), stencil (alone 2233, fails never-regress; 10 wrong boxes against 45). Not possible from the mask: three quarters hidden by a non-barrel. Every number simulated. Results on the branch: `results/2026-11-20_occl_combined/` (`scorecard.md`, `walkthrough.md`, `verdict.md`). |
 | 2026-11-19 | **Occlusion: the scorecard, and one idea** (pre-registered, two rounds; branch `wip/detector-occl`, waits on Tanush) | 3888 simulated scenes (50 free-standing train barrels, 25 / 50 / 75 % hidden by 15 kinds of thing), scored against the full box. Found 2401 → 2417 with the two parts that pass and are on (`edge_check`, `cap_same`); 3155 with `slice_box` + `cover_unpinned` + `stripe_two`, which are OFF: three quarters hidden by a straight edge 0 → 73 of 100, both sides 0 → 44 of 50, same color beside at a half 36 → 88 of 100; home 28 / 29 and campus 35 / 35 unchanged in every arm, nothing on negatives; but medium damage false boxes 1 → 4 (found 99 → 124 of 145), which breaks the rule. Not handled: hidden from above or below by half or more, a same-colored barrel straight in front. Results on the branch: `results/2026-11-19_det_occl/` (`scorecard.md`, `verdict.md`). |
@@ -120,8 +120,6 @@ Also cheap: the contrast re-run could reuse the first run's work outside the pai
 **Takeaway.** About 9 to 10 frames a second on this laptop with the detector on every frame, boxes 0.1 to 0.25 s behind. Half the time is the stripe by contrast. Two plain speed-ups (contrast's window means in OpenCV, `split_blob` in the bounding box) look worth about a quarter of the time on a typical frame (more on pale-wood and tile frames, where `find_pieces` is slow) and should keep the answer the same (estimate, not measured); they would go through the proof harness.
 
 **Next.** The live measurement on the robot with Tanush (with the `b`-key check). The speed-ups only if Dave wants a higher rate.
-
-## Experiment-log entry, ready to paste into `docs/EXPERIMENTS.md`
 
 ## 2026-11-27 — A barrel hidden at the side by a thing that is not a barrel: the cut line in the photo. WEAK PASS, small
 
@@ -279,7 +277,7 @@ Tanush's idea: barrels show up as peaks in the histogram; read their colors from
 
 ## 2026-11-27 — "Bluer than the light", with the false boxes taken away by geometry (branch `wip/exp-bluer-geom`)
 
-Ready to paste into `docs/EXPERIMENTS.md`. Plan: `experiments/2026-11-27_bluer_geom/PREREG.md`, committed (3094b20)
+Plan: `experiments/2026-11-27_bluer_geom/PREREG.md`, committed (3094b20)
 before any judged run. One round. Nothing that runs by default was changed. `detector.py` was not edited.
 
 ##### Hypothesis
@@ -790,7 +788,7 @@ and in the thin branch, after `thin_outline` — no: "exactly one side bulges (t
 
 ## 2026-11-26 — The stripe by color difference, then the barrel's own colors (branch `wip/exp-contrast`)
 
-Branch `wip/exp-contrast`. TODO item C4 and part of C6. Ready to paste into `docs/EXPERIMENTS.md`.
+Branch `wip/exp-contrast`. TODO item C4 and part of C6.
 Plan: `experiments/2026-11-26_contrast/PREREG.md`, committed (66a747d) before any judged run. One round was run.
 Nothing that runs by default was changed. `detector.py` was not edited.
 
@@ -1483,7 +1481,7 @@ Renamed, same test: `test_dark_gap_alone_is_not_a_stripe_unless_asked` → `test
 
 ## 2026-11-26 — What to read the light from; blue follows the light, a clean try (branch `wip/exp-light`)
 
-Branch `wip/exp-light`. TODO items C3 and the light part of E6. Ready to paste into `docs/EXPERIMENTS.md`.
+Branch `wip/exp-light`. TODO items C3 and the light part of E6.
 Plan: `experiments/2026-11-26_light/PREREG.md`, committed before any judged run. One round was run. No second round.
 Nothing that runs by default was changed.
 
@@ -1850,7 +1848,7 @@ Transfer (best H × S lookup of one set used on another): the home lookup on war
 
 **Takeaway.** H1 half right: hue drifts 3–5 units (orange) and 4–11 (blue), both toward yellow/green, about the body's own spread and enough to leave a sector fit at home; S collapses for blue under warm light, not for orange. The black table under window light shifts the colors as much as the lamp does, so the camera's own exposure / white balance is a likely cause (untested). H2 holds: the orange ceiling is under 90 % in five of six bright wood settings; blue and the black table are a pure threshold-placement problem (ceiling 99–100 %). H3 holds. On wood the fixed model's failure is missed barrel pixels, not a flooded table (clutter aside: cardboard and wrappers are painted orange). The box-core shortcut reads a few points high (HOME 99 / 97 % against 93 / 80 % from the masks).
 
-**Next.** Note for Tanush: `docs/HS-HISTOGRAMS-2026-11-16.md` (pictures in `docs/img/hs_hist/`). Leads for the adaptive model, each to be pre-registered: the frame's own blue peak as the hue-shift estimate; the table peak as the scene reference; a brightness gate that follows the frame; and measuring where the detector stands on the wood train frames today (`tools/report.py`).
+**Next.** Note for Tanush: `docs/reports/HS-HISTOGRAMS-2026-11-16.md` (pictures in `docs/img/hs_hist/`). Leads for the adaptive model, each to be pre-registered: the frame's own blue peak as the hue-shift estimate; the table peak as the scene reference; a brightness gate that follows the frame; and measuring where the detector stands on the wood train frames today (`tools/report.py`).
 
 ---
 
@@ -1970,7 +1968,7 @@ False boxes on negative frames: 0 for every arm and set. Candidate median width 
 
 - **Setting:** Tanush boxed all 31 campus frames (`data/labels/4A8B_campus_light_*_boxes.json`; his counts matched the eyeball counts of the attribution except `held_01`, which he left without a box at first and boxed later the same evening as a blue barrel without the `held` flag; the sweep was re-run after that, and the table below is the re-run, with the first run's difference noted). The 21 train frames are now scored under the v2 rule like the home frames; the 10 test frames are untouched. The hardened detector gained (e): a stripe cut by the frame edge is hidden on that side, so the full box is drawn into the edge (`edge_01` had been widened leftward onto the table).
 - **Hypothesis:** a per-class S floor — orange at the 5th–10th percentile (the far blue barrels' orange stripes), blue at the 15th–20th (the bluish home wall) — keeps home ≥ 0.91, draws nothing on any negative of either session, and beats the single-percentile runner-up on the campus v2 score.
-- **Method / params:** `experiments/2026-11-08_seg_hs_v2/run.py`; `pipeline.Config(color_model="hs", hs_s_pct=(orange, blue), hs_h_pct=(5, 95), hs_h_margin=m)`, orange ∈ {5, 10, 15} × blue ∈ {10, 15, 20} × m ∈ {2, 4} = 18; baselines v1 + old detector (= `barrels`), v1 + hardened, and the count-level runner-up `s15 h5-95 m4`. Home = LOSO over the 16 train frames (v2 + pixel IoU); campus = one model fit on all 16 home frames, v2 on the 21 train frames (`held_01`: a negative in the first run, a positive in the re-run); Dave indicative. **Proposed rule** (`archive/OVERNIGHT-2026-11-08.md`, accepted 2026-11-09): home ≥ 0.91, zero false detections on every negative of both sessions, then campus v2, then home v2, then the lower blue percentile.
+- **Method / params:** `experiments/2026-11-08_seg_hs_v2/run.py`; `pipeline.Config(color_model="hs", hs_s_pct=(orange, blue), hs_h_pct=(5, 95), hs_h_margin=m)`, orange ∈ {5, 10, 15} × blue ∈ {10, 15, 20} × m ∈ {2, 4} = 18; baselines v1 + old detector (= `barrels`), v1 + hardened, and the count-level runner-up `s15 h5-95 m4`. Home = LOSO over the 16 train frames (v2 + pixel IoU); campus = one model fit on all 16 home frames, v2 on the 21 train frames (`held_01`: a negative in the first run, a positive in the re-run); Dave indicative. **Proposed rule** (`reports/OVERNIGHT-2026-11-08.md`, accepted 2026-11-09): home ≥ 0.91, zero false detections on every negative of both sessions, then campus v2, then home v2, then the lower blue percentile.
 - **Results** (mean F1 under the v2 rule):
 
 | config | home LOSO (o / b) | **campus train** (o / b) | campus neg FD | Dave |
