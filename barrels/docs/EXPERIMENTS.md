@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-11-30 | **Speed: two helpers made faster, same answers** (branch `wip/speed`; awaiting Tanush's walkthrough) | 110 → 81 ms mean per frame, 90 → 69 median, 192 → 129 at the 90th percentile, 292 → 199 worst (same laptop, back to back): about 9 → 12 frames a second. Bit-identical window means, identical boxes and reason logs on 5435 masks and 261 photos |
 | 2026-11-30 | **Frame rate: time per stage of `pipeline.detect_frame`** (Dave's question; measuring only, no detector change) | 105 ms per frame on average, 86 median, 168 at the 90th percentile, 287 worst (M1 Pro laptop, 154 ordinary train frames): about 9.5 frames a second if every frame is detected. The stripe by contrast is half the time; its `respond` step alone is 31 %. Slowest two: contrast `respond` (numpy, 33 ms) and `find_pieces` (OpenCV + Python, 15 ms mean, up to 97). Live rate on the robot not measured yet |
 | 2026-11-27 | **Side occlusion by a thing: the occluder's straight edge in the photo** (branch `wip/exp-occl-photo`; nothing adopted) | An end of the seen part is "cut" when the photo shows a straight, near-vertical edge above or below the barrel that lines up with that end and that the barrel's paint never crosses; the box is then W wide from the other end. Held out: weak PASS, +1.3 placements (2 gained, 0 lost: `occlx_02`, the ottoman's box-hidden barrel), no box off a barrel on any real frame, traps unchanged. Simulated side cuts at 75 % hidden: 28 → 197 found. Rests on 3 real barrels; more real side cuts needed. Comparing the photo beside the cut with further out does not work |
 | 2026-11-27 | **Contrast's gaps: close-ups, frame-cut, touching, other-color pairs, dark** (branch `wip/exp-contrast-gaps`; nothing adopted) | Five additions, each fixing barrels at one place only, so none can pass leave one place out (each held-out fold sees no gain). In-sample all five: 156.6 → 159.1 of 172 (8 gained, 0 lost), against the vendor 221 → 229 barrels with a box on them (vendor 211 of 258), vendor-better frames 16 → 11. Why the segmentation looks bad: warm-bathroom blue reads hue 20–55 (the hue gate stops all of it; contrast paints 80–100 % back); ottoman orange reads hue 16–17, just above 3–13. Dark ottoman: the brightness floor, not the method; V ≥ 10 finds 5 of 15 |
@@ -76,6 +77,32 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-11-30 — Speed: two helpers made faster, the same answers (branch `wip/speed`)
+
+**Why.** Dave asked what frame rate we get (entry below). Tanush: speed up without changing what the code decides.
+
+**What changed (only the inside of two helpers; no stage, setting or check changed).**
+1. `contrast._hmean`, the counting-window mean: it summed and gathered all 480 rows with a per-pixel index lookup. Now it skips rows that are all zero (their mean is 0 anyway) and, for each window width, reads the two needed columns once for all rows of that width. Same additions and divisions in the same order, so the same numbers bit for bit.
+2. `detector.split_blob`: for each piece it copied the whole 640 × 480 blob mask and searched the whole frame for the piece's pixels. Now it does both inside the blob's own box. Same pieces.
+
+**Proofs (`experiments/2026-11-30_speed/`).** The window means: 1344 maps from the 261 non-test train frames plus 300 random inputs, old against new: **bit-identical**. The 5435 golden masks through `detect`: **identical boxes and identical reason logs**. The 261 non-test train photos through `pipeline.detect_frame`: **identical boxes and logs** (392 boxes). No test frame was used.
+
+**Timing (154 ordinary train frames, 3 reps, the old and the new code run back to back on the same laptop; ms).**
+
+| | mean | median | 90th pct | worst |
+|---|---|---|---|---|
+| whole frame, before | 110.5 | 90.2 | 191.9 | 292.0 |
+| **whole frame, after** | **81.3** | **68.5** | **129.4** | **198.9** |
+| find_pieces, before → after | 16.0 → 4.7 | 6.6 → 3.2 | 45.8 → 10.2 | 97.8 → 31.4 |
+| contrast respond, before → after | 34.0 → 24.3 | 33.2 → 24.2 | 35.6 → 25.5 | 49.7 → 51.4 |
+| contrast's detector re-run, before → after | 13.8 → 9.5 | 0 → 0 | 64.3 → 51.2 | 132.0 → 89.1 |
+
+About 9 → 12 frames a second on average with the detector on every frame (11 → 15 on the median frame). (The "before" here is 110.5 against 105.3 in the timing entry: the same code, a busier machine; compare within one table.)
+
+**Not done.** A third version of the window mean using column slices instead of an index lookup: also bit-identical, but only about 2 ms a frame faster and harder to read. What is left in `respond`: the window means (about 11 ms), the band means (about 8 ms, a running sum down each column in float64), the usable-pixel test (4 ms). Running contrast's `respond` on a second core while the detector runs would hide most of its 24 ms, but it changes how `detect_frame` is put together; not tried.
+
+**Next.** Tanush's walkthrough, then merge. The live rate on the robot (`camview.measure_rate`).
 
 ## 2026-11-30 — Frame rate: time per stage of pipeline.detect_frame (Dave's question)
 

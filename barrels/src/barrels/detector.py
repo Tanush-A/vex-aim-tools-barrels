@@ -387,13 +387,15 @@ def split_blob(blob: Blob, mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfi
     pieces = []
     edges = [x0, *cuts, x1]
     for a, b in zip(edges[:-1], edges[1:]):
-        sel = blob.pixels.copy()
-        sel[:, :a] = False; sel[:, b:] = False
-        ys, xs = np.where(sel)
+        crop = blob.pixels[y0:y1, a:b]                       # the blob lies inside its box: work in the box only
+        ys, xs = np.nonzero(crop)
         if len(xs) == 0:
             continue
-        bb = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
-        pieces.append(Blob(bb, sel, int((mask[sel] == ORANGE).sum()), int((mask[sel] == BLUE).sum())))
+        sel = np.zeros_like(blob.pixels)
+        sel[y0:y1, a:b] = crop
+        bb = (a + int(xs.min()), y0 + int(ys.min()), a + int(xs.max()) + 1, y0 + int(ys.max()) + 1)
+        m = mask[y0:y1, a:b][crop]
+        pieces.append(Blob(bb, sel, int((m == ORANGE).sum()), int((m == BLUE).sum())))
     return pieces or [blob]
 
 

@@ -73,6 +73,8 @@ The stages, in the order `detect` runs them:
 
 **Cannot.** A barrel with no visible stripe (close-ups, tipped barrels); very dark scenes (the black ottoman); a thing that really is orange with a blue band at barrel size (the jar on the glass table); a barrel inside a wrong box of the detector.
 
+Speed (2026-11-30): about 81 ms a frame on the laptop (was 110), the same boxes on every input; `EXPERIMENTS.md` 2026-11-30.
+
 ## 4. Scoring (`eval_det.py`)
 
 A predicted box matches a true box if same color and overlap (intersection over union) ≥ 0.5; greedy, each true barrel used once. Precision = hits ÷ boxes drawn; recall = hits ÷ barrels; F1 blends them; the headline is the mean of the orange and blue F1. The v2 rule (`--rule v2`) adds "bottom edge within a tenth of the box height" and counts every barrel, occluded ones included; a box on a clean empty frame disqualifies.
