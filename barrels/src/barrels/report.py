@@ -267,9 +267,11 @@ def parse_det_overrides(items: list[str] | None) -> dict:
 
 
 def default_arms() -> tuple[Arm, Arm]:
-    """(candidate, baseline) when nothing is said: what runs today, and the v1 front end with the same detector."""
+    """(candidate, baseline) when nothing is said: what runs today, and today without the contrast stage (the default
+    until 2026-11-27), so the plain table shows what the stripe by contrast adds. Until 2026-12-01 the baseline was the
+    v1 front end (``--base-model v1`` still gives it)."""
     from . import worldmap_bridge as wb
-    return Arm("candidate", wb.DEFAULT_MODEL), Arm("baseline", wb.V1_MODEL)
+    return Arm("candidate", wb.DEFAULT_MODEL), Arm("baseline", wb.DEFAULT_MODEL, contrast=False)
 
 
 class FrameCache:

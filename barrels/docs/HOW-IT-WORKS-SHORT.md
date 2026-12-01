@@ -1,6 +1,6 @@
 # HOW-IT-WORKS, the short version — start here
 
-**Updated:** 2026-11-30. One page to understand, or re-explain, the detector. The long form with worked numbers is `HOW-IT-WORKS.md`; every check with its number is in `DETECTOR-MAP.md`; how the files fit is in `ARCHITECTURE.md`.
+**Updated:** 2026-12-01 (scoring: every condition judged, every place protected, new margins). One page to understand, or re-explain, the detector. The long form with worked numbers is `HOW-IT-WORKS.md`; every check with its number is in `DETECTOR-MAP.md`; how the files fit is in `ARCHITECTURE.md`.
 
 ## The chain
 
@@ -14,7 +14,7 @@ Nothing is learned from the photo being looked at, and no pixel is changed. The 
 
 ## Stage by stage: what uses OpenCV, what is our code, what draws a box
 
-In the order `detect_frame` runs them. "OpenCV" names the exact call; everything else is our code in numpy and plain Python. "Boxes" is the number of final boxes each stage drew on the 154 ordinary train frames (288 in all; checked 2026-11-30 by tracing every run).
+In the order `detect_frame` runs them. "OpenCV" names the exact call; everything else is our code in numpy and plain Python. "Boxes" is the number of final boxes each stage drew on the 154 train frames judged on 2026-11-30 (288 in all; checked 2026-11-30 by tracing every run).
 
 | # | stage (function) | what it does, in one line | OpenCV or our code | draws a box? | boxes |
 |---|---|---|---|---|---|
@@ -54,14 +54,17 @@ One idea: *what is seen fixes the distance; the distance fixes the full size; th
 
 **Why.** Under a warm or dim lamp one of a barrel's colors leaves its fixed range and stages 1–10, which need both, see nothing. **The question instead:** is this band bluer (or redder) than what is right above it and right below it, at the size its row predicts? Per pixel, `log((R + 8) / (B + 8))`; a change of light shifts every pixel about the same, and the difference between two bands removes it. A candidate needs half of a 0.8-barrel-wide window to agree and a mean difference of at least 1.15. Two checks: the part that should be orange reads reddish at all, and what is just above the predicted top and just below the bottom is not the body color (a band that goes on is not a barrel's end). Then that barrel is painted in its own colors, only inside its predicted box and only where the fixed colors painted nothing; stages 1–10 run again and a box on no existing box is added. A barrel found by stages 1–10 is never lost or moved. 23 numbers in `ContrastConfig`; every check in `DETECTOR-MAP.md`, "Stage 11".
 
-**Numbers** (ordinary train frames, 172 placements): 135.4 → 156.6 found, 63 gained, none lost, no box on an empty frame. **Cannot:** a barrel with no visible stripe, very dark scenes, a real orange thing with a blue band at barrel size.
+**Numbers** (2026-11-27, on the 172 placements judged then): 135.4 → 156.6 found, 63 gained, none lost, no box on an empty frame. **Cannot:** a barrel with no visible stripe, very dark scenes, a real orange thing with a blue band at barrel size.
 
 ## 4. Scoring
 
 - **Strict rule** (`eval_det.py`, v2): same color, IoU ≥ 0.5, bottom edge within a tenth of the height.
 - **Counting** (`counting.py`, `report.py --places`): each physical barrel once (one placement, however many lamp settings); a box *on* a barrel (half of the smaller box inside the other) is never a false box.
-- **Never-regress** (`gate.py`, `report.py --gate`): six protected sets (home, campus, glass, pale wood, ABP white, cool-lamp bathroom) against `results/baseline/`, each with a measured margin; a new box on a clean empty frame always fails.
-- **The pass rule** (`judge.py`, `tools/judge.py`): any candidate against today on the 154 ordinary train frames, PASS / FAIL / NO CLEAR DIFFERENCE, leave one place out for fitted candidates. Margins in `results/baseline/margins.json` (since contrast: better above +1.0 placements, worse below −2.79; boxes off a barrel worse above +2.1). `EVAL.md` has the full rule. Test frames are refused unless asked for by name.
+- **What is judged** (since 2026-12-01): every condition, the black table, the wood lamp ladder and the dark ottoman included. 28 conditions, 261 train frames, 219 placements at 10 places. Today: 168.1 found (362 of 537 per frame), 3.0 boxes not on their barrel.
+- **Never-regress** (`gate.py`, `report.py --gate`): every place is a protected set, ten in all (home, campus, glass, pale wood, ABP white, bathroom, ottoman, ABP gray, black table, wood desk), against `results/baseline/` (re-saved 2026-12-01), each with a measured margin; a new box on a clean empty frame always fails.
+- **The pass rule** (`judge.py`, `tools/judge.py`): any candidate against today on all 261 train frames, PASS / FAIL / NO CLEAR DIFFERENCE, leave one place out for fitted candidates. Margins in `results/baseline/margins.json`: found better above +5.70 placements, worse below −4.75; boxes off a barrel worse above +6.17. `EVAL.md` has the full rule. Test frames are refused unless asked for by name.
+- **Where the margins come from** (`experiments/2026-12-01_noise_contrast/`): changes that mean nothing: a color number one step, a contrast number one step, and the photo re-shot with camera-like noise. Re-shooting moves found the most (up to +5.7). The older margins (+1.00 / −2.79, color moves only) are history.
+- **The one table** (`tools/report.py`): with no arguments, today against `previous` (today without the contrast stage); `--base-model v1` still gives the v1 front end.
 
 ## 5. On the robot
 

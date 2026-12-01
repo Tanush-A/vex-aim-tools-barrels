@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-30.
 
-**Now (2026-11-30).** This is the map of `src/barrels/detector.py` and `src/barrels/contrast.py`, check by check. `pipeline.detect_frame(frame)` is the one path from a photo to boxes: the color step (`segment`, hs model `eb863d84`), then `detect(mask)` (stages 1–10, 18 numbers in `DetConfig`, no switches), then stage 11, the stripe by contrast (`contrast.add_boxes`, 23 numbers in `ContrastConfig`). Both rules adopted since the collapse are merged (2026-11-27): the **second reading at the seams** (stage 2; merge `fa3b289`) and **stage 11** (merge `125aed7`). On the 154 ordinary train frames `detect_frame` takes 105 ms a frame on average on the laptop, half of it stage 11 (section 5, "Time").
+**Now (2026-11-30).** This is the map of `src/barrels/detector.py` and `src/barrels/contrast.py`, check by check. `pipeline.detect_frame(frame)` is the one path from a photo to boxes: the color step (`segment`, hs model `eb863d84`), then `detect(mask)` (stages 1–10, 18 numbers in `DetConfig`, no switches), then stage 11, the stripe by contrast (`contrast.add_boxes`, 23 numbers in `ContrastConfig`). Both rules adopted since the collapse are merged (2026-11-27): the **second reading at the seams** (stage 2; merge `fa3b289`) and **stage 11** (merge `125aed7`). On the 154 train frames judged on 2026-11-30 (261 since 2026-12-01, when every condition became judged) `detect_frame` took 105 ms a frame on average on the laptop, half of it stage 11 (section 5, "Time").
 
 - Every name in `code font` is a function or a field of that file. There are no line numbers: search for the name.
 - W = the width, H = the height, "a stripe height" = the stripe's height that the geometry expects of a barrel at the row in question.

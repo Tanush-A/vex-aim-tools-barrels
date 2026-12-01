@@ -255,9 +255,10 @@ def test_every_train_arrangement_holds_the_same_barrels_under_every_light():
         assert len({ct.place_of(s) for s in new}) >= 6
 
 
-def test_condition_classes_match_the_list_the_color_experiment_used():
-    """ordinary / extreme / excluded now live in data/conditions.json; they must say what
-    experiments/2026-11-25_color/common.py said, so "the ordinary conditions" are the same 17."""
+def test_condition_classes_every_condition_ordinary_since_2026_12_01():
+    """ordinary / extreme / excluded live in data/conditions.json. Until 2026-12-01 they said what
+    experiments/2026-11-25_color/common.py said (17 ordinary at 8 places); since then every condition is ordinary
+    (Tanush: the judge counts the hard-light sets too), so the color experiment's 17 are a part of them."""
     import importlib.util
     from pathlib import Path
     path = Path(__file__).resolve().parents[1] / "experiments" / "2026-11-25_color" / "common.py"
@@ -267,9 +268,9 @@ def test_condition_classes_match_the_list_the_color_experiment_used():
     cm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cm)
     table = cd.load_table()
-    for key in table:
-        assert cd.info(key).klass == cm.class_of(key), key
     ordinary = [k for k in table if cd.info(k).klass == cd.ORDINARY]
-    assert len(ordinary) == 17 and len({cd.info(k).place for k in ordinary}) == 8
+    assert ordinary == list(table) and len({cd.info(k).place for k in ordinary}) == 10
+    assert {k for k in table if cm.class_of(k) == cd.ORDINARY} <= set(ordinary)
+    assert sum(cm.class_of(k) == cd.ORDINARY for k in table) == 17
     assert cd.info("not_listed").klass == cd.UNLISTED and not cd.info("not_listed").vendor_assumed
     assert [k for k in table if cd.info(k).vendor_assumed] == ["window_light", "campus_light"]

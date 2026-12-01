@@ -2,7 +2,7 @@
 """ONE TABLE: what is better where (TODO step 6). Rows = data set x scenario; columns = found / missed / false /
 width ratio / bottom error for a candidate and a baseline side by side, and the difference.
 
-    python barrels/tools/report.py                                   # what runs today vs the v1 front end
+    python barrels/tools/report.py                                   # what runs today vs today without the contrast stage
     python barrels/tools/report.py --base-model default --base-det body_width=1.0    # today vs today with boxes at most one barrel wide
     python barrels/tools/report.py --cand-det stripe_merge=1.68 --base-model default # a detector number vs today
     python barrels/tools/report.py --cand-model results/<x>/config.json --base-model default   # a new color model vs today
@@ -15,14 +15,15 @@ width ratio / bottom error for a candidate and a baseline side by side, and the 
     python barrels/tools/report.py --save-baseline                   # store today's numbers as the baseline the check compares with
 
 An arm is a color-model file plus DetConfig overrides. --cand-model / --base-model take a results config.json,
-or the words ``default`` (worldmap_bridge.DEFAULT_MODEL, what runs today), ``v1`` (V1_MODEL) or ``vendor``.
+or the words ``default`` (worldmap_bridge.DEFAULT_MODEL, what runs today), ``previous`` (the default model without the
+contrast stage: the default until 2026-11-27), ``v1`` (V1_MODEL) or ``vendor``.
 --cand-det / --base-det take DetConfig fields as field=value (repeat the flag or separate with commas). DetConfig holds the
 detector's 18 numbers; its on/off switches were removed on 2026-11-26 (naming one stops with a message; the detector with
 switches is at the git tag pre-collapse-2026-11-26).
 Every detector arm runs pipeline.detect_frame: the color step, the detector, then the stripe by contrast (since
 2026-11-27). --cand-no-contrast / --base-no-contrast stop before the contrast stage (the default until 2026-11-27):
     python barrels/tools/report.py --base-model default --base-no-contrast --places   # today vs the default until 2026-11-27
-Defaults: candidate = default model + DetConfig(); baseline = v1 model + DetConfig().
+Defaults: candidate = default model + DetConfig(); baseline = ``previous`` (since 2026-12-01; until then the v1 model).
 
 The vendor arm (``--vendor`` = ``--base-model vendor``) runs nothing: it reads the boxes the robot's own detector
 reported for each frame (data/vendor/<stem>_vendor.json, saved by ``tm save``) and scores them by the same rule
@@ -66,6 +67,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from barrels import cv, gate as gt, io, report as rp, worldmap_bridge as wb  # noqa: E402
 
+PREVIOUS_WORD = "previous"     # the default model without the contrast stage (the default until 2026-11-27)
 MODEL_WORDS = {"default": wb.DEFAULT_MODEL, "v1": wb.V1_MODEL}
 VENDOR_WORD = "vendor"
 
@@ -88,6 +90,8 @@ def make_arm(name: str, model: str, det_items: list[str], contrast: bool = True)
         if det_items or not contrast:
             raise SystemExit(f"the vendor arm reads saved boxes and has no DetConfig or contrast stage: drop the --{name[:4]}-det / --{name[:4]}-no-contrast option")
         return rp.vendor_arm(name)
+    if model == PREVIOUS_WORD:                       # the default model, without the contrast stage
+        return rp.Arm(name, model_path("default"), rp.parse_det_overrides(det_items), contrast=False)
     return rp.Arm(name, model_path(model), rp.parse_det_overrides(det_items), contrast=contrast)
 
 
@@ -141,7 +145,7 @@ def run_gate(args, cand: rp.Arm) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cand-model", default="default", help="candidate color model: config.json path, 'default', 'v1', or 'vendor' (default: default)")
-    ap.add_argument("--base-model", default="v1", help="baseline color model: config.json path, 'default', 'v1', or 'vendor' (default: v1)")
+    ap.add_argument("--base-model", default="previous", help="baseline color model: config.json path, 'default', 'previous' (default without contrast), 'v1', or 'vendor' (default: previous)")
     ap.add_argument("--cand-det", action="append", default=[], metavar="FIELD=VALUE", help="DetConfig override(s) for the candidate")
     ap.add_argument("--base-det", action="append", default=[], metavar="FIELD=VALUE", help="DetConfig override(s) for the baseline")
     ap.add_argument("--vendor", action="store_true",

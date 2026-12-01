@@ -122,8 +122,10 @@ def test_train_frames_by_class_and_never_a_test_frame(tmp_path):
     for s in SPLITS["train"] + SPLITS["test"] + ["DAVE_office_speckle_snap_01", "4A8B_sun_light_core_01"]:
         (tmp_path / f"{s}_boxes.json").write_text("{}")
     fr = jg.train_frames(tmp_path, SPLITS)
-    assert fr[cnd.ORDINARY] == [f"{HOME}_core_01", f"{HOME}_neg_01", f"{CAMPUS}_core_01", f"{GB}_core_01", f"{GA}_core_01"]
-    assert fr[cnd.EXTREME] == [f"{BLACK}_core_01"] and fr[cnd.EXCLUDED] == ["4A8B_lampwarm1_wood_core_01"]
+    # since 2026-12-01 every listed condition is ordinary: the black table and lamp brightness 1 are judged too
+    assert set(fr[cnd.ORDINARY]) == {f"{HOME}_core_01", f"{HOME}_neg_01", f"{CAMPUS}_core_01", f"{GB}_core_01", f"{GA}_core_01",
+                                     f"{BLACK}_core_01", "4A8B_lampwarm1_wood_core_01"}
+    assert fr[cnd.EXTREME] == [] and fr[cnd.EXCLUDED] == []
     assert fr[cnd.UNLISTED] == ["4A8B_window_shop_core_01"]            # not in data/conditions.json: reported, never judged
     everything = [s for v in fr.values() for s in v]
     assert not set(everything) & set(SPLITS["test"]) and not any(s.startswith("DAVE") or "calib" in s or "sun" in s for s in everything)

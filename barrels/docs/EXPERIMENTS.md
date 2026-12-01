@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`; awaiting Tanush's walkthrough) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
 | 2026-11-30 | **Frame rate: time per stage of `pipeline.detect_frame`** (Dave's question; measuring only, no detector change) | 105 ms per frame on average, 86 median, 168 at the 90th percentile, 287 worst (M1 Pro laptop, 154 ordinary train frames): about 9.5 frames a second if every frame is detected. The stripe by contrast is half the time; its `respond` step alone is 31 %. Slowest two: contrast `respond` (numpy, 33 ms) and `find_pieces` (OpenCV + Python, 15 ms mean, up to 97). Live rate on the robot not measured yet |
 | 2026-11-27 | **Side occlusion by a thing: the occluder's straight edge in the photo** (branch `wip/exp-occl-photo`; nothing adopted) | An end of the seen part is "cut" when the photo shows a straight, near-vertical edge above or below the barrel that lines up with that end and that the barrel's paint never crosses; the box is then W wide from the other end. Held out: weak PASS, +1.3 placements (2 gained, 0 lost: `occlx_02`, the ottoman's box-hidden barrel), no box off a barrel on any real frame, traps unchanged. Simulated side cuts at 75 % hidden: 28 → 197 found. Rests on 3 real barrels; more real side cuts needed. Comparing the photo beside the cut with further out does not work |
 | 2026-11-27 | **Contrast's gaps: close-ups, frame-cut, touching, other-color pairs, dark** (branch `wip/exp-contrast-gaps`; nothing adopted) | Five additions, each fixing barrels at one place only, so none can pass leave one place out (each held-out fold sees no gain). In-sample all five: 156.6 → 159.1 of 172 (8 gained, 0 lost), against the vendor 221 → 229 barrels with a box on them (vendor 211 of 258), vendor-better frames 16 → 11. Why the segmentation looks bad: warm-bathroom blue reads hue 20–55 (the hue gate stops all of it; contrast paints 80–100 % back); ottoman orange reads hue 16–17, just above 3–13. Dark ottoman: the brightness floor, not the method; V ≥ 10 finds 5 of 15 |
@@ -76,6 +77,37 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-12-01 — Eval rebuilt for contrast: every condition judged, a new noise floor (branch `wip/eval-contrast`)
+
+**Why (Tanush, 2026-12-01).** "The judge should count those now, especially since we are now also comparing against vendor ... edit the rules and lowk everything based on contrast, since a lot of metrics and eval things got broken." Since contrast became the default: the margins fell to +1.00 / −2.79 because one-step color moves no longer move the counts (N7); the hard-light sets were never judged although P5 made them ordinary; the gate protected 6 of 10 places; `report.py` still compared with the October v1 front end; `tools/vs_vendor.py` ran the experiment's copy of contrast.
+
+**What changed.**
+1. `data/conditions.json`: every condition is ordinary. Newly judged: the black table, the wood desk under the lamp (brightness 1 included), the very dark ottoman. 261 train frames, 219 placements at 10 places.
+2. `results/baseline/protected.json`: every place is a protected set (10). Baseline re-saved (273 frames); gate PASS.
+3. A new noise floor, `experiments/2026-12-01_noise_contrast` (PREREG written and committed before the run): color one step (14), the contrast stage's ten deciding numbers one step (20), the photo re-shot with camera-like noise (6 seeds), and a check set (12 joint moves, 4 more seeds).
+4. `report.py` with no arguments: today against today without contrast (word `previous`; `--base-model v1` still gives v1).
+5. `tools/vs_vendor.py` runs `pipeline.detect_frame`.
+
+**Results** (`results/2026-12-01_noise_contrast/summary.md`). Largest fall / rise in found over all places, per kind of change:
+
+| change that means nothing | found: fall / rise | boxes not on a barrel: rise |
+|---|---|---|
+| color, one step (14) | −1.33 / +2.11 | +1.75 |
+| contrast, one step (20) | −1.08 / +2.08 | +4.00 |
+| the photo re-shot (6) | +0.16 / +5.33 | +3.14 |
+| check: joint moves and 4 more re-shots (16) | −4.75 / +5.69 | +6.16 |
+
+Rule 2 fired (11 of 16 check neighbours broke the margins from the first three), so the margins come from all four: **found better above +5.70, worse below −4.75 placements; boxes not on their barrel worse above +6.17**; empty frames with clutter +3.60; every place and every protected set 1.00 for found (boxes: GLASS 2, PALEWOOD 2, ABPGRAY 3, the rest 1). **Clean empty frames stay at 0**, the hard line of 2026-11-26, although two joint moves (check05, check10) put a box on one: a deviation from PREREG rule 1, decided after the first run and written in the summary.
+
+**Findings.**
+- **The photo itself is the biggest noise.** The same scene with camera-like noise moves found by +0.2 to +5.7 placements, always up, more than any one-step setting. So small gains are not to be trusted, and today's default sits on an edge on some frames (noise helps it there).
+- **No single place moved by more than one placement** under any change, so every place margin stays at the floor of 1.
+- **Today on all ten places** (found of placements; without contrast in brackets): home white 28.0 of 29 (28.0), campus 35.0 of 35 (35.0), ABP white 27.0 of 32 (26.0), ABP gray 15.0 of 16 (11.0), glass 14.8 of 15 (14.8), pale wood 13.0 of 15 (13.0), bathroom 13.5 of 15 (4.2), **ottoman 8.0 of 15** (2.8; the very dark lamp setting now counts), **wood desk 8.8 of 21** (0.8), **black table 5.0 of 26** (5.0). All places: 168.1 of 219, boxes not on their barrel 3.0.
+
+**Takeaway.** The pass rule now needs a gain of about 6 placements (of 219) to say PASS, and the gate guards every place. Old verdicts stand as judged under the margins of their day (17 conditions, 172 placements). The weakest places, black table and wood desk, are now inside the judge.
+
+**Next.** Tanush's walkthrough, then merge. Then edge cases and logic fixes, on his go.
 
 ## 2026-11-30 — Frame rate: time per stage of pipeline.detect_frame (Dave's question)
 

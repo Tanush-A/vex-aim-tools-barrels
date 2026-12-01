@@ -1,28 +1,30 @@
 {
  "version": 1,
- "made": "2026-11-27",
- "git": "50a7e7f",
+ "made": "2026-12-01",
+ "git": "30ae402",
  "model_config_hash": "eb863d84",
- "source": "python barrels/experiments/2026-11-26_noise_floor/run.py (results/2026-11-26_noise_floor/summary.md)",
- "rule": "each margin = the largest change, in that direction, that a change which means nothing produced at that level, never less than one whole unit. The changes: the fixed color model with one number moved one step (one hue unit, three saturation units, two brightness units; 14 neighbours) and 12 seeded moves of several numbers at once (they broke the one-step margins, so they are included). found_gain / extra_fall: the largest improvement; found_loss / extra_rise / place / groups: the largest worsening.",
+ "source": "python barrels/experiments/2026-12-01_noise_contrast/run.py --write (results/2026-12-01_noise_contrast/summary.md)",
+ "rule": "each margin = the largest change, in that direction, that a change which means nothing produced at that level, never less than one whole unit. The changes: the fixed color model one step (14), the contrast stage's ten deciding numbers one step (20), the photo re-shot with camera-like noise (6 seeds), and 16 check neighbours (joint moves, more seeds), included because more than 2 of them broke the margins.",
  "units": "found: placements (each physical barrel once, by the share of its lights). extra / cluttered_empty: boxes, each once per arrangement. clean_empty: boxes.",
- "widened_with_set_b": true,
+ "widened_with_check_set": true,
  "judge": {
-  "found_gain": 1.0,
-  "found_loss": 2.79,
-  "extra_rise": 2.1,
-  "extra_fall": 1.24,
-  "cluttered_empty": 1.0,
+  "found_gain": 5.7,
+  "found_loss": 4.75,
+  "extra_rise": 6.17,
+  "extra_fall": 1.6,
+  "cluttered_empty": 3.6,
   "clean_empty": 0.0,
   "place": {
    "home_white": 1.0,
    "campus_study": 1.0,
    "abp_gray": 1.0,
+   "home_wooddesk": 1.0,
    "home_bathtile": 1.0,
    "home_glass": 1.0,
    "home_ottoman": 1.0,
    "uc_palewood": 1.0,
-   "abp_white": 1.0
+   "abp_white": 1.0,
+   "home_black": 1.0
   },
   "place_default": 1.0
  },
@@ -38,74 +40,39 @@
    },
    "GLASS": {
     "found": 1.0,
-    "extra": 1.0
+    "extra": 2.0
    },
    "PALEWOOD": {
     "found": 1.0,
-    "extra": 1.0
+    "extra": 2.0
    },
    "ABPWHITE": {
     "found": 1.0,
     "extra": 1.0
    },
-   "BATH-COOL": {
+   "BATHROOM": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "OTTOMAN": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "ABPGRAY": {
+    "found": 1.0,
+    "extra": 3.0
+   },
+   "BLACK": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "WOODDESK": {
     "found": 1.0,
     "extra": 1.0
    }
   },
-  "cluttered_empty": 1.0,
+  "cluttered_empty": 3.6,
   "clean_empty": 0.0
  },
- "as_first_registered": {
-  "note": "PREREG rule 1 before its addendum: the largest ABSOLUTE change, the same in both directions",
-  "judge": {
-   "found_gain": 2.79,
-   "found_loss": 2.79,
-   "extra_rise": 2.1,
-   "extra_fall": 2.1,
-   "cluttered_empty": 1.0,
-   "clean_empty": 0.0,
-   "place": {
-    "home_white": 1.0,
-    "campus_study": 1.0,
-    "abp_gray": 1.0,
-    "home_bathtile": 1.0,
-    "home_glass": 1.0,
-    "home_ottoman": 1.0,
-    "uc_palewood": 1.0,
-    "abp_white": 1.0
-   },
-   "place_default": 1.0
-  },
-  "gate": {
-   "groups": {
-    "HOME": {
-     "found": 1.0,
-     "extra": 1.0
-    },
-    "CAMPUS": {
-     "found": 1.0,
-     "extra": 1.0
-    },
-    "GLASS": {
-     "found": 1.0,
-     "extra": 1.0
-    },
-    "PALEWOOD": {
-     "found": 1.0,
-     "extra": 1.0
-    },
-    "ABPWHITE": {
-     "found": 1.0,
-     "extra": 1.0
-    },
-    "BATH-COOL": {
-     "found": 1.0,
-     "extra": 1.0
-    }
-   },
-   "cluttered_empty": 1.0,
-   "clean_empty": 0.0
-  }
- }
+ "previous": "2026-11-27: color one-step and joint moves only (found +1.00 / -2.79, boxes +2.10)"
 }

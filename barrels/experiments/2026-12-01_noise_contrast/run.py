@@ -158,6 +158,8 @@ def main() -> int:
     broke = [n for n, c in chk.items() if c["verdict"] != jg.NO_CLEAR or c["gate"]]
     widened = len(broke) > 2
     jm, gm = nf1.make_margins(D, ade + (sets["C"] if widened else []), levels, signed=True) if widened else (jm1, gm1)
+    clean_hits = [n for n in D if D[n]["overall"]["all train"]["clean_empty"] > 0]
+    jm["clean_empty"] = gm["clean_empty"] = 0.0          # the hard line (decision 2026-11-26): a new box on a clean empty frame always fails
     final = check(list(D), jm, gm)
 
     def worst(names, lv="overall", u="ordinary", m="found_w"):
@@ -177,7 +179,8 @@ def main() -> int:
           "## The margins", "",
           f"- Pass rule, found over the ordinary conditions: better above **+{jm['found_gain']:.2f}**, worse below **-{jm['found_loss']:.2f}** placements.",
           f"- Pass rule, boxes not on their barrel: worse above **+{jm['extra_rise']:.2f}**, better below -{jm['extra_fall']:.2f}.",
-          f"- Boxes on empty frames with clutter: +{jm['cluttered_empty']:.2f}; clean: {jm['clean_empty']:g}.",
+          f"- Boxes on empty frames with clutter: +{jm['cluttered_empty']:.2f}; clean: {jm['clean_empty']:g} (the hard line of 2026-11-26, kept although "
+          f"{', '.join(clean_hits) or 'no neighbour'} put a box on a clean empty frame: a deviation from PREREG rule 1, decided after the first run).",
           "- Each place (drop in found larger than): " + ", ".join(f"{p} {v:.2f}" for p, v in jm["place"].items()) + ".",
           "- Never-regress, each protected set (found drop / boxes rise): " + ", ".join(f"{g} {v['found']:.2f} / {v['extra']:.2f}" for g, v in gm["groups"].items()) + ".", "",
           "## Every neighbour (neighbour minus today, ordinary conditions together)", "",
@@ -194,7 +197,7 @@ def main() -> int:
                                                  "check": chk, "widened_with_c": widened}, indent=1, default=str) + "\n")
     if a.write:
         gt.MARGINS_PATH.write_text(json.dumps({
-            "version": 2, "made": dt.date.today().isoformat(), "git": bcv.git_hash(), "model_config_hash": hl.adopted_model().cfg.short_hash(),
+            "version": 1, "made": dt.date.today().isoformat(), "git": bcv.git_hash(), "model_config_hash": hl.adopted_model().cfg.short_hash(),
             "source": "python barrels/experiments/2026-12-01_noise_contrast/run.py --write (results/2026-12-01_noise_contrast/summary.md)",
             "rule": "each margin = the largest change, in that direction, that a change which means nothing produced at that level, never less than one whole unit. "
                     "The changes: the fixed color model one step (14), the contrast stage's ten deciding numbers one step (20), the photo re-shot with camera-like "
