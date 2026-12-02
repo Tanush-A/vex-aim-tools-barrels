@@ -239,12 +239,19 @@ def _hmean(a: np.ndarray, half: np.ndarray) -> np.ndarray:
     """Per row y, the mean of ``a`` over the columns x - half[y] .. x + half[y] (clipped at the frame; the divisor
     stays the full window, so a window the frame cuts counts its missing part as "does not agree")."""
     h, w = a.shape
-    cs = np.zeros((h, w + 1), np.float64)
-    np.cumsum(a, axis=1, out=cs[:, 1:])
-    x = np.arange(w)[None, :]
-    hi = np.clip(x + half[:, None] + 1, 0, w)
-    lo = np.clip(x - half[:, None], 0, w)
-    return (np.take_along_axis(cs, hi, 1) - np.take_along_axis(cs, lo, 1)) / (2 * half[:, None] + 1)
+    out = np.zeros((h, w), np.float64)
+    rows = np.flatnonzero(a.any(axis=1))                 # a row of zeros has mean 0: only the others are summed
+    if rows.size == 0:
+        return out
+    cs = np.zeros((rows.size, w + 1), np.float64)
+    np.cumsum(a[rows], axis=1, out=cs[:, 1:])
+    x = np.arange(w)
+    hr = np.asarray(half)[rows]
+    for k in np.unique(hr):                             # rows with the same window share one pair of column indices
+        g = np.flatnonzero(hr == k)
+        hi, lo = np.clip(x + k + 1, 0, w), np.clip(x - k, 0, w)
+        out[rows[g]] = (cs[g][:, hi] - cs[g][:, lo]) / (2 * k + 1)
+    return out
 
 
 # ---------------------------------------------------------------- 5. candidates
