@@ -91,3 +91,23 @@ reason is written in ENTRY.md. Otherwise every arm is judged.
 ## Not in this experiment
 
 Learned models; any change to the color model, the detector or contrast; test frames.
+
+---
+
+## Addendum, round 2 (2026-12-02, written and committed before any round-2 run)
+
+Asked by the coordinator after round 1 (D in mode W passed by +7.4, only 1.7 above the +5.70 margin). Same rules: train
+frames only, nothing tuned, no merge. Arms checked: D-W, D-K, A2-K, each against today's default.
+
+1. **Photo-noise robustness** (`noise.py`). The photo re-shot exactly as in `experiments/2026-12-01_noise_contrast/run.py`
+   (`noisy`): per frame one gain from uniform(0.97, 1.03) and Gaussian noise sigma 2 per channel, rounded and held in
+   0..255, the generator seeded by (seed, crc32(stem)); seeds 1–6 (its set E). For each seed, today's default and
+   each arm run on the SAME noisy picture (the correction is applied after the noise); `judge.compare` per seed.
+   Reported per seed: found(arm) − found(today), boxes not on a barrel, clean-empty boxes, the verdict. Read-outs
+   written now: "robust" = Δ > 0 on all 6 seeds; "passes under noise" = Δ > +5.70 and verdict PASS on all 6 seeds.
+   **If D-W is not robust, or passes on fewer seeds than D-K, D-K is named the better pick**; otherwise D-W stays.
+2. **Vendor and Dave's frames** (`vendor_check.py`). `tools/report.py --vendor --places` (train frames with a vendor
+   file), once for today and once with `pipeline.detect_frame` replaced in-process by D-W (as `gate_check.py`); and
+   `report.py --places` rows for Dave's office frames (indicative: his boxes group touching barrels) for today vs D-W.
+3. **The 15 barrels D-W loses** (`losses.py`): one picture each (today's box, D-W's box, the hand box, and the color
+   step's paint on the original and on the corrected picture), looked at and each given a one-line reason.
