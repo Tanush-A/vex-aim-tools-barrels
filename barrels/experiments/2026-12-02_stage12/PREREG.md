@@ -81,3 +81,40 @@ The fitted number is only `match` (the others are taken from stage 11 or selfcal
 - NO CLEAR DIFFERENCE with gains: reported with every changed barrel; not proposed for adoption on its own.
 - FAIL: reported with the clause that failed and the pictures of the boxes it got wrong.
 - Not done here: no number is changed after the judged run. A second round, if any, gets its own PREREG addendum.
+
+---
+
+## ADDENDUM — round 2 (2026-12-02), written and committed before any round-2 judged run
+
+**Designed after seeing round 1's wrong boxes** (`ENTRY.md`): 6 small orange boxes on the dark wall under the warm
+bathroom lamp, 2 on orange jar labels, a 284 x 117 box on the pale-wood table (bottom cut by the frame), one blue box
+on an orange barrel's top. So these guards are shaped on the same train frames they are judged on: a pass here is
+optimistic, and a new place is the clean check. Code: `stage12.guard`, `table_floor`, the `g_*` fields of
+`Stage12Config` (all off = round 1, unchanged); `run2.py`. Only the unit tests were run before this commit.
+
+**The guards (numbers fixed now):**
+
+- **G1, extent and size** (`g_extent`). An added box is refused when (a) its bottom touches the frame's bottom row
+  (the bottom is not seen, so its size cannot be checked); (b) it touches neither the left nor the right edge and its
+  width / the width its bottom row predicts (`expected_barrel_width_px`) is outside **[0.7, 1.3]**; (c) stage 11's
+  extent check, with the frame's reference of the box's color as the body: the median feature of the usable pixels
+  of the cell just above the top (rows top − 0.1 h − band .. top − 0.1 h, band = max(2, 0.15 h), the middle 60 % of the
+  columns) or just below the bottom (bottom + 0.1 h .. + band) is nearer than **0.15 x d** to that reference (a cell
+  with under 4 usable pixels, or off the frame, does not refuse).
+- **G2, table rows and a stripe** (`g_table`). Paint only in rows at or below the top row of the farthest barrel at
+  least **16 px** wide (`DetConfig.min_width_px`; row 90 for this camera); and an added box needs at least **10**
+  pixels of the OTHER color in its rows 0.3 h .. 0.7 h (a stripe, not body alone).
+- **G3, trust** (`g_trust`). Stage 12 runs only when both colors have a reference, each from at least **150** pixels
+  inside found boxes; the one-color fallback is off.
+
+**Arms:** `F_all` (round 1 again; must reproduce +6.11, else the run is reported broken), `F_G1`, `F_G2`, `F_G3`,
+`F_G123` (all three). Judged against today's `pipeline.detect_frame` (standard pass rule, 2026-12-01 margins). No
+fitted number.
+
+**Best arm:** among `F_G1`, `F_G2`, `F_G3`, `F_G123`: not FAIL, no box on any empty frame; the most found; within 0.5,
+fewer boxes not on their barrel; then that order. **The gate is part of the plan:** the best arm is gated; if it
+fails, the next eligible arm by found, until one passes or none is left. The answer is the first arm that is not FAIL
+and passes the gate; if it is NO CLEAR DIFFERENCE it is reported as such, not proposed for adoption.
+
+**Pictures:** every frame where `F_G123` or any gated arm changes a barrel or a box: a sheet; every new box looked at
+and described in ENTRY.md. Every refused box is listed with its reason (`refused.csv`).

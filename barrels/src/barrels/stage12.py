@@ -79,6 +79,16 @@ class Stage12Config:
     near_h: tuple[float, float] = (0.5, 0.25)   # ... and from this share of its height above its top to this below its bottom
     # the boxes it adds
     min_new_px: int = 20            # an added box holds at least this many pixels stage 12 painted
+    # round 2 guards (PREREG addendum 2026-12-02; all off = round 1)
+    g_extent: bool = False          # G1: an added box passes the extent and size checks below
+    extent: float = 0.15            # G1: just above the top / below the bottom is NOT within this x d of the box's color (stage 11's)
+    size_ratio: tuple[float, float] = (0.7, 1.3)   # G1: seen width / the width its bottom row predicts (frame-cut sides exempt)
+    g_table: bool = False           # G2: paint only rows a barrel at least min_width_px wide can reach, and ...
+    min_width_px: float = 16.0      # G2: (DetConfig.min_width_px; the top row of that barrel is the floor)
+    stripe_px: int = 10             # G2: ... an added box holds this many pixels of the other color in its middle rows
+    stripe_rows: tuple[float, float] = (0.3, 0.7)  # G2: the middle rows, as shares of the box height
+    g_trust: bool = False           # G3: both colors referenced, each from at least trust_px pixels; no one-color fallback
+    trust_px: int = 150
     # hs variant (selfcal's frame_ranges numbers)
     hs_pct: tuple[float, float] = (5.0, 95.0)
     hue_margin: float = 3.0
@@ -220,9 +230,17 @@ def paint_feat(frame: pl.Frame, b: Base, cfg: Stage12Config, info: dict) -> np.n
     info["refs"] = sorted(int(c) for c in refs)
     if not refs:
         return None
+    if cfg.g_trust:
+        inbox = box_mask(b.boxes, shape)
+        if len(refs) < 2 or any(int((inbox & good & (b.painted == c)).sum()) < cfg.trust_px for c in CLASSES):
+            info["trust"] = False
+            return None
+    info["_refs"] = refs
     blocked = box_mask(b.boxes, shape, cfg.box_grow)
     under = np.zeros(shape, bool)
     under[cfg.top_row:] = True
+    if cfg.g_table:
+        under[:max(cfg.top_row, int(math.floor(table_floor(cfg.min_width_px))))] = False
     free = under & good & (b.painted == OTHER) & ~blocked
     ys, xs, f = _feat_at(frame.rgb, free, cfg)
     d = float(np.linalg.norm(refs[ORANGE] - refs[BLUE])) if len(refs) == 2 else None
@@ -233,6 +251,7 @@ def paint_feat(frame: pl.Frame, b: Base, cfg: Stage12Config, info: dict) -> np.n
         d = float(np.linalg.norm(next(iter(refs.values())) - table))
         bgs = [m for m in bgs if all(np.linalg.norm(m - r) >= cfg.distinct * d for r in refs.values())]
     info["d"] = round(d, 3)
+    info["_d"] = d
     info["n_bg"] = len(bgs)
     if d <= 0:
         return None
@@ -311,6 +330,49 @@ def paint_hs(frame: pl.Frame, b: Base, model: pl.Model, cfg: Stage12Config, info
     return out
 
 
+def table_floor(min_width_px: float, cam=None) -> float:
+    """G2: the top row of the farthest barrel at least ``min_width_px`` wide (row 90 for the 4A8B camera)."""
+    cam = cam if cam is not None else geo.AIM_4A8B6118_BOXFIT
+    return cam.barrel_rows(cam.d_axis_from_bottom_row(cam.bottom_row_from_width(min_width_px))).top
+
+
+def guard(nb, frame: pl.Frame, mask: np.ndarray, cfg: Stage12Config, cam, info: dict) -> str:
+    """Round 2: why an added box is refused ('' = kept)."""
+    h, w = mask.shape
+    x0, y0, x1, y1 = nb.bbox
+    bh, bw = y1 - y0, x1 - x0
+    if cfg.g_table:
+        a, z = int(round(y0 + cfg.stripe_rows[0] * bh)), int(round(y0 + cfg.stripe_rows[1] * bh))
+        other = BLUE if nb.color == ORANGE else ORANGE
+        if int((mask[max(0, a):min(h, z), max(0, x0):min(w, x1)] == other).sum()) < cfg.stripe_px:
+            return "no_stripe"
+    if cfg.g_extent:
+        if y1 >= h - 1:
+            return "bottom_cut"
+        if x0 > 0 and x1 < w - 1:
+            want = cam.expected_barrel_width_px(bottom_row=float(y1))
+            if not (cfg.size_ratio[0] <= bw / max(want, 1e-6) <= cfg.size_ratio[1]):
+                return "size"
+        refs, d = info.get("_refs"), info.get("_d")
+        if refs is not None and d and nb.color in refs:
+            v = np.asarray(frame.rgb).max(-1)
+            good = (v >= cfg.v_min) & (v < cfg.clip)
+            band = max(2.0, 0.15 * bh)
+            cx0, cx1 = x0 + 0.2 * bw, x1 - 0.2 * bw
+            for name, (ra, rb) in (("extent_top", (y0 - 0.1 * bh - band, y0 - 0.1 * bh)), ("extent_bottom", (y1 + 0.1 * bh, y1 + 0.1 * bh + band))):
+                r = _clip(cx0, ra, cx1, rb, h, w)
+                if r is None:
+                    continue
+                sel = np.zeros((h, w), bool)
+                sel[r[1]:r[3], r[0]:r[2]] = good[r[1]:r[3], r[0]:r[2]]
+                if int(sel.sum()) < 4:
+                    continue
+                m = np.median(_feat_at(frame.rgb, sel, cfg)[2], axis=0)
+                if np.linalg.norm(m - refs[nb.color]) < cfg.extent * d:
+                    return name
+    return ""
+
+
 class Stage12:
     """Today's path plus stage 12. ``detect_frame(stem, frame)`` is the judge's interface."""
 
@@ -358,6 +420,10 @@ class Stage12:
                 continue
             r = _clip(*nb.bbox, h, w)
             if r is None or int(newp[r[1]:r[3], r[0]:r[2]].sum()) < cfg.min_new_px:
+                continue
+            why = guard(nb, frame, mask, cfg, self.cam, info)
+            if why:
+                info.setdefault("refused", []).append((nb.bbox, why))
                 continue
             res.added.append(replace(nb, source=SOURCE))
         res.boxes = sorted(list(b.boxes) + res.added, key=lambda x: x.bbox[0])

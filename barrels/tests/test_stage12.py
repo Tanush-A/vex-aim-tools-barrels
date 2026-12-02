@@ -69,6 +69,20 @@ def test_flood_guard_drops_a_color():
     assert info["flood"][ORANGE] > 0.03 and not (out == ORANGE).any()
 
 
+def test_table_floor_is_the_top_of_a_16px_barrel():
+    assert 85 < s12.table_floor(16.0) < 95
+
+
+def test_guard_g2_needs_the_other_color_in_the_middle_rows():
+    mask = np.zeros((120, 160), np.uint8)
+    mask[60:100, 20:40] = ORANGE
+    cfg = s12.Stage12Config(g_table=True)
+    b = Barrel(ORANGE, (20, 60, 40, 100))
+    assert s12.guard(b, None, mask, cfg, None, {}) == "no_stripe"
+    mask[76:84, 20:40] = BLUE
+    assert s12.guard(b, None, mask, cfg, None, {}) == ""
+
+
 def test_no_boxes_means_no_change():
     h, w = 120, 160
     bgr = np.full((h, w, 3), 200, np.uint8)
