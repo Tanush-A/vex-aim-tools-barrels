@@ -107,7 +107,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 5 readable, no contrast signal (held in the hand 6, close-ups 2, hidden 7) | 15 | 3 | 10 | 2 | 0 |
 | 6 box on the barrel, fails the strict rule | 14 | 2 | 10 | 2 | 0 |
 
-**Takeaway.** The brightness-1 lamp at the wood desk is 63 misses by itself: every barrel there. Its pixels read 7 to 20 of 255; nothing is left to read without changing the picture. The biggest readable cause is an orange barrel whose blue stripe goes dark under a warm or dim lamp (53). The black table's misses are mostly weak contrast under glare (12 of 18).
+**Takeaway.** The brightness-1 lamp at the wood desk is 63 misses by itself: every barrel there. Its pixels read 7 to 20 of 255; nothing is left to read without changing the picture. The biggest readable cause is an orange barrel whose blue stripe goes dark under a warm or dim lamp (53). The black table's misses are mostly weak contrast under glare (12 of 21).
 
 **Next.** Two fixes written down before running (`experiments/2026-12-02_miss_causes/PROPOSALS.md`): the dark stripe of an orange barrel, and a weak stripe with a second reading (its edges where the row predicts them). Each on its own branch after Tanush's go.
 

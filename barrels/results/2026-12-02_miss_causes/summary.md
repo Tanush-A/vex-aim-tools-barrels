@@ -244,6 +244,6 @@ Train frames only; today's `detect_frame`. Per frame (not placements). Script: `
 | 4 a contrast candidate refused (extent, orange_min) or blocked (a box already there, a re-run box on an existing box) | 15 | 3 | 10 | 2 | 0 |
 | 5 readable, no contrast signal: a barrel held in the hand (6, off the table), close-ups (2), hidden (7) | 15 | 3 | 10 | 2 | 0 |
 | 6 a box on the barrel that fails the strict rule | 14 | 2 | 10 | 2 | 0 |
-| **all** | **165** | 18 | 110 | 28 | 6 |
+| **all** | **165** | 21 | 110 | 28 | 6 |
 
 (Per frame; the black table's 21 non-found barrels split 19 missed + 2 off, etc.)
