@@ -1,0 +1,11 @@
+{
+ "A1_gray_world": 17.14,
+ "A2_gray_world_half": 16.77,
+ "B_white_patch99": 18.2,
+ "C_exposure": 6.36,
+ "D_exposure_halfgray": 24.35,
+ "E_clahe_L": 5.32,
+ "F1_tone_lift": 8.97,
+ "F2_tone_lift_halfgray": 28.92,
+ "_baseline_pipeline_ms": 118.0
+}

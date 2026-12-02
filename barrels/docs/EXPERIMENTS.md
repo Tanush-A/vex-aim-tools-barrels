@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Image correction before the pipeline** (branch `wip/exp-imgcorr`; pre-registered, 8 corrections x 2 modes, no fitted number) | Best: exposure gain then half gray world, whole pipeline: **PASS 168.1 → 175.4 of 219 (+7.4)**, 41 gained / 15 lost, boxes not on a barrel 3.0 → 3.6, no clean-empty box; gate PASS; +19 ms per frame. Helps black table +3, ottoman +1.75, wood desk +1.7. Full gray world, white patch, CLAHE fail or flood blue; brightness-1 frames stay unread (2 gained) |
 | 2026-12-02 | **Fix 1, the dark stripe of an orange barrel** (branch `wip/exp-dark-stripe`; written before running) | NO CLEAR DIFFERENCE: 168.1 → 168.6 of 219 (+3 per frame, 0 lost, no new false box). The lower body is rarely orange under the lamp either, and some "stripe lost" misses are an orange barrel behind a grayed blue one. Not adopted as written |
 | 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
@@ -78,6 +79,12 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — Image correction before the pipeline (branch `wip/exp-imgcorr`)
+
+Full entry: `experiments/2026-12-02_imgcorr/ENTRY.md` on the branch; plan `PREREG.md` (committed before any judged run). Eight corrections (gray world full and half, white patch 99th percentile, exposure gain to p99 = 200 capped at 4, exposure then half gray world, CLAHE on LAB L, tone lift V^0.65, tone lift then half gray world), each with the whole pipeline seeing the corrected picture (W) or only the color step (K). **Best: exposure then half gray world, W: PASS**, 168.1 → 175.4 of 219 placements (+7.4, margin +5.7), 41 gained, 15 lost (10 of them box moved off), boxes not on a barrel 3.0 → 3.6, no box on a clean empty frame; gate PASS (GLASS, BATHROOM, WOODDESK lower inside the margin); 19 ms per frame. The same in mode K: PASS +5.9 with boxes 1.6; half gray world alone in K: PASS on boxes (+5.3, 1.4). Full gray world (W) and CLAHE (W) FAIL; tone lift + half gray world (W) FAILs on cluttered empty frames. Exposure gain alone does nothing useful: lifted brightness-1 barrels have no readable color; it helps only as a first step that lets gray world read dark frames (ottoman). **Next:** Tanush decides; adoption would need a walkthrough and a cheaper gray-world estimate.
 
 ---
 

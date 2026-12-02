@@ -1,0 +1,39 @@
+{
+ "A1_gray_world": {
+  "mean_ms": 13.61,
+  "median_ms": 14.75
+ },
+ "A2_gray_world_half": {
+  "mean_ms": 13.58,
+  "median_ms": 14.73
+ },
+ "B_white_patch99": {
+  "mean_ms": 14.23,
+  "median_ms": 15.34
+ },
+ "C_exposure": {
+  "mean_ms": 4.94,
+  "median_ms": 4.01
+ },
+ "D_exposure_halfgray": {
+  "mean_ms": 19.41,
+  "median_ms": 19.15
+ },
+ "E_clahe_L": {
+  "mean_ms": 1.66,
+  "median_ms": 1.26
+ },
+ "F1_tone_lift": {
+  "mean_ms": 6.66,
+  "median_ms": 6.64
+ },
+ "F2_tone_lift_halfgray": {
+  "mean_ms": 21.61,
+  "median_ms": 21.83
+ },
+ "_default_pipeline": {
+  "mean_ms": 77.3,
+  "median_ms": 67.12
+ },
+ "_frames": 261
+}
