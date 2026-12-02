@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Fix 2, the weak stripe painted and re-checked** (branch `wip/exp-weak-stripe`; pre-registered, arms A/B/C) | All three FAIL. A (floor 0.75, Tanush's paint-and-recheck): 168.1 → 175.9 of 219, 25 gained, 0 lost, but 30 new boxes on nothing (pill packs, red cube, jars, tins) and one on a clean empty frame. B (A + the edge check): 175.5, 22 gained, 0 lost, boxes not on a barrel 3.0 → 5.9 (within), black table 5 → 9; fails only on one clean empty frame (a red-and-white package, `campus_light_neg_04`); gate FAIL on the same frame. C (floor 0.9): 175.0, 19 new boxes on nothing. Not adopted |
 | 2026-12-02 | **Fix 1, the dark stripe of an orange barrel** (branch `wip/exp-dark-stripe`; written before running) | NO CLEAR DIFFERENCE: 168.1 → 168.6 of 219 (+3 per frame, 0 lost, no new false box). The lower body is rarely orange under the lamp either, and some "stripe lost" misses are an orange barrel behind a grayed blue one. Not adopted as written |
 | 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
@@ -78,6 +79,12 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — Fix 2, the weak stripe painted and re-checked by stages 1-10 (branch `wip/exp-weak-stripe`)
+
+Full entry: `experiments/2026-12-02_weak_stripe/ENTRY.md` on the branch (pre-registration `PREREG.md`, committed before running). `ContrastConfig.weak_min` / `weak_edge`; weak candidates rank after every strong one and paint only what strong ones left. **All arms FAIL.** A (weak floor 0.75): +7.9 placements, 25 gained, 0 lost, 30 new boxes on nothing, one on a clean empty frame. **B (A + edges within max(1, 0.25 stripe heights) of the predicted stripe top and bottom): +7.4 (168.1 → 175.5), 22 gained, 0 lost, black table 5 → 9, boxes not on a barrel 3.0 → 5.9 (within the margin), but one box on a clean empty frame (`campus_light_neg_04`, a red-and-white package) — judge FAIL, gate FAIL on that frame only.** C (floor 0.9): +6.9, 19 new boxes on nothing. **Takeaway:** the stages 1-10 re-run is not a second check on its own (it boxes whatever is painted); the edge check is (30 → 6 wrong boxes, 22 of 25 gains kept). **Next:** Tanush decides on a further pre-registered check for B's six.
 
 ---
 

@@ -81,6 +81,13 @@ class ContrastConfig:
     min_width_px: float = 16.0      # ... nor rows whose predicted barrel is narrower (beyond the table; DetConfig.min_width_px)
     top_row: int = 50               # the horizon gate of the color step: no stripe point above it
     max_candidates: int = 20        # at most this many candidates a frame, the strongest first
+    # the weak stripe (experiment 2026-12-02_weak_stripe, branch wip/exp-weak-stripe; not adopted)
+    weak_min: float | None = None   # candidates with strength in [weak_min, strength_min) are also taken ("weak"); None
+    #                                 (the default) = strength_min: there are none and the answer is today's. They rank after
+    #                                 every strong one (strongest first), and paint only what strong ones left OTHER
+    weak_edge: float = 0.0          # > 0: a weak candidate is kept only when the channel's strongest row-to-row steps over
+    #                                 its window lie within max(1 px, weak_edge x stripe height) of the predicted stripe
+    #                                 top and bottom (``edges``); 0 = no such check
     # the two checks (measure)
     orange_min: float = 0.8         # the orange part (an orange barrel's body, a blue barrel's stripe) reads at least this
     #                                 in the channel: reddish at all (a blue tin's "orange body" is not)
@@ -267,6 +274,7 @@ class Candidate:
     stripe: tuple[float, float]     # the predicted stripe rows
     width: float
     info: dict = field(default_factory=dict)    # measure(): the colors read, the checks; contrast_mask(): "painted"
+    weak: bool = False              # its strength is under strength_min (at least weak_min): see ContrastConfig.weak_min
 
     @property
     def stripe_color(self) -> int:
@@ -361,8 +369,9 @@ def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: C
     rb = resp.rb
     limit = cfg.max_candidates if limit is None else limit
     pts = []
+    floor = cfg.strength_min if cfg.weak_min is None else min(cfg.strength_min, cfg.weak_min)          # weak points sort after every strong one: they never displace one
     for color in (ORANGE, BLUE):
-        ys, xs = np.nonzero((resp.share[color] >= cfg.width_share) & (resp.strength[color] >= cfg.strength_min))
+        ys, xs = np.nonzero((resp.share[color] >= cfg.width_share) & (resp.strength[color] >= floor))
         if len(ys) == 0:
             continue
         st = resp.strength[color][ys, xs]
@@ -390,7 +399,7 @@ def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: C
         w = float(rb.width[y])
         box = (x + 0.5 - w / 2, float(rb.top[y]), x + 0.5 + w / 2, float(rb.bottom[y]))
         out.append(Candidate(color, y, x, float(resp.share[color][y, x]), float(resp.strength[color][y, x]), box,
-                             (float(rb.s_top[y]), float(rb.s_bot[y])), w))
+                             (float(rb.s_top[y]), float(rb.s_bot[y])), w, weak=bool(a[i, 0] < cfg.strength_min)))
         if len(out) >= limit:
             break
         # drop every weaker point inside this box (grown by a quarter of a width at the sides: no second stripe can
@@ -399,6 +408,36 @@ def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: C
         inside = (xa >= box[0] - gx) & (xa < box[2] + gx) & (ya >= box[1] - gy) & (ya < box[3] + gy)
         holds = (np.abs(xa - x) <= 0.75 * wj) & (tj - 0.1 * hj <= y) & (y < bj + 0.1 * hj)
         alive &= ~(inside | holds)
+    return out
+
+
+def edges(c: Candidate, resp: Response, cfg: ContrastConfig = ContrastConfig()) -> dict:
+    """The second reading of a weak candidate (``weak_edge`` > 0): are the stripe's two edges where its row predicts
+    them? Over the candidate's counting window (columns x +- half), rows from the top of its upper body band to the
+    bottom of its lower body band, the per-row mean of the channel over usable pixels (a row with under half its
+    pixels usable is unread). The step between rows r-1 and r sits at r. Entering the stripe the channel falls (an
+    orange barrel's bluer stripe) or rises (a blue barrel's redder one): the strongest step of that sign must lie within
+    max(1, weak_edge x stripe height) of the predicted stripe top, the strongest of the other sign as near the bottom.
+    Returns {"ok", "top_at", "bottom_at", "tol"}."""
+    rb, y = resp.rb, c.row
+    h, w = resp.chan.shape
+    half = int(rb.half[y])
+    xa, xb = max(0, c.x - half), min(w, c.x + half + 1)
+    ya, yb = int(rb.u0[y]), int(rb.l1[y])
+    ch, g = resp.chan[ya:yb, xa:xb], resp.good[ya:yb, xa:xb]
+    n = g.sum(1)
+    prof = np.where(n >= 0.5 * max(1, xb - xa), np.where(g, ch, 0.0).sum(1) / np.maximum(n, 1), np.nan)
+    step = np.diff(prof)                                  # step[k] = prof[k+1] - prof[k], at row ya + k + 1
+    sgn = -1.0 if c.color == ORANGE else 1.0              # entering the stripe
+    tol = max(1.0, cfg.weak_edge * (c.stripe[1] - c.stripe[0]))
+    out = {"ok": False, "top_at": None, "bottom_at": None, "tol": tol}
+    a, b = sgn * step, -sgn * step
+    if step.size == 0 or np.all(np.isnan(step)) or np.nanmax(a) <= 0 or np.nanmax(b) <= 0:
+        return out
+    top_at = ya + int(np.nanargmax(a)) + 1
+    bot_at = ya + int(np.nanargmax(b)) + 1
+    out.update(top_at=top_at, bottom_at=bot_at,
+               ok=bool(abs(top_at - c.stripe[0]) <= tol and abs(bot_at - c.stripe[1]) <= tol))
     return out
 
 
@@ -529,10 +568,16 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
         if any(_inside(b, c.x, c.row) for b in skip_boxes):
             c.info = {"reasons": ["found_already"], "painted": 0}
             continue
+        if c.weak and cfg.weak_edge > 0:
+            e = edges(c, resp, cfg)
+            if not e["ok"]:
+                c.info = {"reasons": ["weak_edges"], "painted": 0, "edges": e}
+                continue
         if feat is None:
             feat = features(rgb, cfg.feat_offset, cfg.bright)
         measure(c, resp, feat, cfg)
-        c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
+        # a weak candidate paints only what the strong ones (painted before it: strongest first) left OTHER
+        c.info["painted"] = paint(c, feat, resp.good, out, cfg, (free & (out == OTHER)) if c.weak else free)
     return out, cands
 
 
@@ -550,7 +595,7 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     from . import counting as ct, detector as det
     painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes))
     if log is not None:
-        log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
+        log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3), "weak": c.weak,
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)
     if not any(c.info.get("painted") for c in cands):
         return list(boxes)

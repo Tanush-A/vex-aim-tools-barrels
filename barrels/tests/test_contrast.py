@@ -333,3 +333,38 @@ def test_detect_frame_is_color_step_then_detector_then_contrast():
     assert all(b in now for b in before)                                # nothing found is lost
     assert pl.detect_frame(frame, mask=mask) == now
     assert pl.detect_frame(_frame(scene())) == []                       # an empty table: no box
+
+
+# ---------------------------------------------------------------- the weak stripe (experiment 2026-12-02_weak_stripe)
+
+def test_weak_candidates_come_after_every_strong_one_and_never_displace_one():
+    rgb = scene([(ORANGE, 200, 150), (BLUE, 250, 330), (ORANGE, 320, 500)]).astype(np.float64)
+    rgb[:, 440:560] = 0.6 * rgb[:, 440:560] + 0.4 * np.array(TABLE_RGB)  # the third barrel faded: a weaker stripe
+    rgb = rgb.astype(np.int16)
+    base = cn.find(rgb, CAM)
+    assert len(base) == 3 and not any(c.weak for c in base)
+    lo = min(c.strength for c in base)
+    assert base[-1].x > 440 and lo < 0.9 * base[0].strength
+    cfg = cn.ContrastConfig(strength_min=lo + 1e-6, weak_min=0.0)        # the weakest of the three is now "weak"
+    both = cn.find(rgb, CAM, cfg)
+    assert [c.weak for c in both] == [False, False, True]
+    assert [(c.row, c.x) for c in both] == [(c.row, c.x) for c in base]
+    two = cn.find(rgb, CAM, cn.ContrastConfig(strength_min=lo + 1e-6, weak_min=0.0, max_candidates=2))
+    assert [(c.row, c.x, c.weak) for c in two] == [(c.row, c.x, c.weak) for c in both[:2]]   # the limit cuts the weak one
+
+
+def test_weak_min_default_is_strength_min():
+    rgb = scene([(ORANGE, 200, 150)])
+    assert cn.ContrastConfig().weak_min is None
+    assert cn.find(rgb, CAM, cn.ContrastConfig(strength_min=50.0)) == []
+
+
+def test_edges_finds_the_predicted_stripe_edges_of_a_drawn_barrel():
+    rgb = scene([(ORANGE, 220, 320)])
+    resp = cn.respond(rgb, CAM)
+    c = cn.find(rgb, CAM, resp=resp)[0]
+    e = cn.edges(c, resp, cn.ContrastConfig(weak_edge=0.25))
+    assert e["ok"] and abs(e["top_at"] - c.stripe[0]) <= e["tol"] and abs(e["bottom_at"] - c.stripe[1]) <= e["tol"]
+    flat = scene([(ORANGE, 220, 320, 2.0)])                             # a stripe twice too tall: its edges are elsewhere
+    c2 = cn.Candidate(c.color, c.row, c.x, c.share, c.strength, c.box, c.stripe, c.width)
+    assert not cn.edges(c2, cn.respond(flat, CAM), cn.ContrastConfig(weak_edge=0.25))["ok"]
