@@ -1,7 +1,7 @@
 {
  "version": 2,
- "made": "2026-11-27",
- "git": "50a7e7f",
+ "made": "2026-12-01",
+ "git": "30ae402",
  "arm": "2026-11-09_hs_candidate/config.json; DetConfig defaults",
  "model_config_hash": "eb863d84",
  "det": {

@@ -1,6 +1,6 @@
 # HOW-IT-WORKS.md — the main code, in plain English
 
-Updated: 2026-11-30
+Updated: 2026-12-01 (section 4: every condition judged, every place protected, new margins)
 
 **Now (2026-11-30).** One function runs the default path, `pipeline.detect_frame(frame)`: the color step (section 1, the hs model `eb863d84`), the detector (section 3: ten stages, 18 numbers, no switches, with the seam reading of a thin stripe), and stage 11, the stripe by contrast (section 3b, adopted 2026-11-27). Every caller goes through it: the photo tool, the live programs, the `b` key in Dave's camera viewer, `report.py`, the never-regress check and the pass rule. Results are counted per placement (section 4) and judged by `tools/judge.py`. Nothing below describes code that is not merged.
 
@@ -231,7 +231,7 @@ All four pass both checks, are painted, boxed on the painted mask, and found und
 
 **Where it runs: `pipeline.detect_frame(frame, model, cam, det_cfg)`.** `segment` (section 1) → `detector.detect` (section 3) → `contrast.add_boxes`. The photo tool, the live hook, the viewer's `b` key, `report.py` (and so `--gate`) and `judge.py` all call it, so they cannot drift apart. `contrast=False` stops after section 3 (the default until 2026-11-27), kept for comparisons: `judge.py --base-previous`, `report.py --cand-no-contrast / --base-no-contrast`. `mask=` passes a class mask already computed (the live hook keeps it for the seg view); `log=` collects the reason log plus one line per contrast candidate.
 
-**The numbers.** 23, fixed, in `ContrastConfig` (`DETECTOR-MAP.md` section 4.4), chosen by the experiment's fold rule. Leave one place out: 133.8 → 155.3 of 172 placements, 64 gained, none lost. As adopted, in-sample: 135.4 → 156.6 placements (214 → 277 per frame), 63 gained, 0 lost, no box on an empty frame (`EXPERIMENTS.md` 2026-11-27). Time (2026-11-30, laptop): `detect_frame` 105 ms mean, 86 median on the 154 ordinary train frames; contrast is about half of it. **Speed (2026-11-30):** the counting-window mean (`_hmean`) sums only rows that have any score and reads each window width's columns once for all its rows; the same numbers bit for bit; with the blob cut of section 3 the whole frame went 105 → 81 ms mean.
+**The numbers.** 23, fixed, in `ContrastConfig` (`DETECTOR-MAP.md` section 4.4), chosen by the experiment's fold rule. Leave one place out: 133.8 → 155.3 of 172 placements, 64 gained, none lost. As adopted, in-sample: 135.4 → 156.6 placements (214 → 277 per frame), 63 gained, 0 lost, no box on an empty frame (`EXPERIMENTS.md` 2026-11-27). Time (2026-11-30, laptop): `detect_frame` 105 ms mean, 86 median on the 154 train frames judged then; contrast is about half of it. **Speed (2026-11-30):** the counting-window mean (`_hmean`) sums only rows that have any score and reads each window width's columns once for all its rows; the same numbers bit for bit; with the blob cut of section 3 the whole frame went 105 → 81 ms mean.
 
 **Why add and not merge.** Taking the detector's whole answer on the painted mask failed its judge: second boxes on barrels already found, boxes on a jar. Adding keeps every section-3 box as it is.
 
@@ -259,7 +259,7 @@ Five layers, each on top of the last: **a hit** (`eval_det`), **the one table** 
 4. *One cell* (`summarize`). found, missed, false, width (median box width ÷ true width over found barrels), bot (median |bottom error|), and per set the score, false boxes on empty frames and the disqualifier.
 5. *Rows and out* (`build_rows`, `delta`, `format_text`, `write_all`). One row per scenario, a subtotal per set, an ALL row of counts (no pooled score). `--out` writes `report.md/csv/json` to `results/<date>_<name>/`.
 
-**How to run.** `python barrels/tools/report.py` = today (hs model + `DetConfig()` + contrast) against the v1 front end with the same detector and contrast. `--cand-det field=value` or `--cand-model results/<x>/config.json` for a candidate; `--base-model default` to compare with today; `--sets HOME,CAMPUS` limits the rows. A full `python -m pytest` prints the default table at the end (`BARRELS_NO_REPORT=1` skips it).
+**How to run.** `python barrels/tools/report.py` = today (hs model + `DetConfig()` + contrast) against **`previous`**: the same model and detector without the contrast stage (the default until 2026-11-27), so the plain table shows what contrast adds. Since 2026-12-01; until then the baseline was the v1 front end, still there as `--base-model v1`. `--cand-det field=value` or `--cand-model results/<x>/config.json` for a candidate; `--base-model default` to compare with today; `--sets HOME,CAMPUS` limits the rows. A full `python -m pytest` prints the default table at the end (`BARRELS_NO_REPORT=1` skips it).
 
 **Today (2026-11-30, git 8650b52, train):** HOME 28 of 29 found, score 0.98; CAMPUS 35 of 35, score 1.00; no box on an empty frame. (The published 0.93 / 0.99 of 2026-11-09 were before the detector hardening and contrast.)
 
@@ -284,38 +284,40 @@ Since 2026-11-18 `tm save` stores, with every frame, what the robot's own detect
 2. *On a barrel* (`is_on`, `on_share`). At least half of the smaller box lies inside the other. Any IoU ≥ 0.5 pair passes, so strict hit ⊂ on the barrel. *Worked example:* glass table `occl_02`, cool lamp. True box (254, 114)–(300, 163), 46 × 49. Vendor box (246, 102)–(308, 172) holds it, IoU 0.52, but its bottom is 9 px low (tolerance 4.9): strict = a miss and a false box; second accounting = found, box off.
 3. *Which barrel is which* (`build_placements`). A **place** is a table in a room (`data/conditions.json`); an **arrangement** one scene at one place, one frame per light; a **placement** one barrel in one arrangement. Boxes in each light take the number of the same-colored box they overlap most in the first light. Different barrels across lights raise `ArrangementMismatch` naming the frames.
 4. *The tally* (`tally`). A placement in k frames found in j adds j / k to found. A box not on its barrel adds 1 / k. *Worked example:* the glass table, 15 placements × 5 lights = 75 barrels; finding 74 of 75 is 14.8 of 15.
-5. *The rows* (`group_stems`, `report.place_tables`, `format_places`). One row per place over the ordinary conditions, then one per condition; extreme conditions in the by-condition table only, marked.
+5. *The rows* (`group_stems`, `report.place_tables`, `format_places`). One row per place over the ordinary conditions, then one per condition. Since 2026-12-01 every condition is ordinary; a condition marked extreme would appear in the by-condition table only, marked.
 6. *The vendor where it was not measured* (`report.assumed_vendor_stems`, `counting.assumed_perfect`). Decision 2026-11-26: on a white table under window or overhead light (conditions marked `vendor_assumed`) the vendor counts as finding every barrel. Those rows are marked ASSUMED and starred; the measured total never holds them.
 
 `--places` adds this view under the table; `--vendor` always prints it; `--out` writes `places.md/json`.
 
-**Numbers** (train). Ordinary conditions: 172 placements at 8 places; today 156.6 found. Against the vendor on the six measured places (108 placements): ours 92.3, vendor 83.3; ours still behind at the gray table (15.0 against 16.0) and the ottoman (10.0 against 12.3) (`EXPERIMENTS.md` 2026-11-27).
+**Numbers** (train). Since 2026-12-01 every condition is judged: 28 conditions, 261 frames, 219 placements at 10 places; today 168.1 found (362 of 537 per frame), boxes not on their barrel 3.0. Until 2026-11-30 the judged set was 172 placements at 8 places (156.6 found). Against the vendor on the six measured places, 2026-11-27 (108 placements): ours 92.3, vendor 83.3; ours still behind at the gray table (15.0 against 16.0) and the ottoman (10.0 against 12.3) (`EXPERIMENTS.md` 2026-11-27).
 
 **What can go wrong.** A small box inside a barrel's box counts as on it wherever it sits (only one box per barrel gets that credit). Lights are weighted equally. The ASSUMED rows are an assumption: on the only white table with vendor files (ABP occlusion) the vendor found 24 of 32.
 
-### The noise floor — `experiments/2026-11-26_noise_floor/run.py` → `results/baseline/margins.json`
+### The noise floor — `experiments/2026-12-01_noise_contrast/run.py` → `results/baseline/margins.json`
 
-**What it does.** Measures how much the counts move under a change that means nothing, so the gate and the pass rule can tell a real difference from one hue unit.
+**What it does.** Measures how much the counts move under a change that means nothing, so the gate and the pass rule can tell a real difference from noise.
 
-**The idea.** The fixed color model has seven numbers (two hue edges and an S floor per color, the brightness floor). Set A moves one by one step (one hue unit, three S units, two brightness units): 14 neighbours. Set B moves several at once: 12 seeded draws. Each runs on every train frame with today's detector. Each margin = the largest change in that direction any of the 26 produced at that level, never less than one whole unit. Set C (12 more joint moves) only checks them.
+**The idea.** Four sets of neighbours, each run on every train frame. **A**: the fixed color model's seven numbers, one moved by one step (one hue unit, three S units, two brightness units): 14. **D**: the contrast stage's ten deciding numbers (`margin`, `width_share`, `window`, `strength_min`, `orange_min`, `extent`, `match`, `distinct`, `v_min`, `offset`), each one step down and up: 20. **E**: the photo re-shot, as the camera would: one gain from 0.97–1.03 for the whole frame, plus Gaussian noise of sigma 2 per channel: 6 seeds. That changes the measurement, never the detector. **C**: 12 joint moves of A and D numbers and 4 more noise seeds, a check. Each margin = the largest change in that direction a neighbour produced at that level, never less than one whole unit. If more than 2 of the 16 check neighbours break the A+D+E margins, C is used too (plan: `PREREG.md`, written before the run).
 
-**The numbers** (re-run 2026-11-27 with contrast, git 50a7e7f; `results/2026-11-26_noise_floor/summary.md`). Over the ordinary conditions a neighbour moves found by up to 2.78 placements down and 0.33 up; it is one-sided because the fixed model was picked for scoring well. At one place, at most 1. No neighbour puts a box on a clean empty frame. Margins written: pass rule found +1.00 / −2.79, boxes not on their barrel +2.10 / −1.24, every place 1.00; gate 1.00 / 1.00 for every protected set.
+**The numbers** (2026-12-01, git 30ae402; `results/2026-12-01_noise_contrast/summary.md`). 11 of 16 check neighbours broke the A+D+E margins, so the margins come from all four sets. Over all places found moves by up to 4.75 placements down and 5.69 up. Re-shooting the photo moves it by +0.2 to +5.7, always up: more than any one-step number change. At one place, at most 1. Two joint moves (`check05`, `check10`) put a box on a clean empty frame; the hard line is kept anyway (a deviation from the plan, stated in the summary). Margins written: pass rule found +5.70 / −4.75, boxes not on their barrel +6.17 / −1.60, empty frames with clutter 3.60, clean empty frames 0, every place 1.00; gate found 1.00 for every set, boxes 1.00 except GLASS 2, PALEWOOD 2, ABPGRAY 3.
 
-**How to run.** About 2 minutes on 8 processes. Re-run when the default color model or detector changes, and commit `margins.json`.
+**History.** The first noise floor (`experiments/2026-11-26_noise_floor/run.py`) moved only the color numbers. With contrast in the default (2026-11-27) it gave +1.00 / −2.79, boxes +2.10: contrast repaints most barrels a color move loses, so those moves barely moved the counts. Older verdicts were judged under the margins of their day, on 17 conditions / 172 placements.
+
+**How to run.** `python barrels/experiments/2026-12-01_noise_contrast/run.py --jobs 8 --write`. Re-run when the default color model, detector or contrast stage changes, or a place is added, and commit `margins.json`.
 
 ### The never-regress check — `src/barrels/gate.py`, `tools/report.py --gate` / `--save-baseline`
 
 **What it does.** A change may not make a protected set worse by more than a change that means nothing would (Tanush, 2026-11-26: a principle, not a strict rule). Prints every barrel and box that changed and ends in `RESULT: PASS` (exit 0) or `RESULT: FAIL` (1).
 
 1. *The stored run* (`snapshot`, `save_baseline`). `results/baseline/baseline.json`: one line per frame with its data set, arrangement, which placement each true barrel is, and one letter per barrel and box (F found, O box off, M missed; W wrong color, S second box, N on nothing). A change is a one-line diff.
-2. *What is protected* (`load_protected`, `results/baseline/protected.json`): HOME, CAMPUS, GLASS (the glass table under five lights), PALEWOOD, ABPWHITE (the occlusion set), BATH-COOL (the bathroom under the cool lamp).
-3. *The margins* (`load_margins`): the `gate` block of `margins.json`, today 1.00 / 1.00 for every set. Without the file: one unit.
+2. *What is protected* (`load_protected`, `results/baseline/protected.json`): every place, since 2026-12-01. Ten sets: HOME, CAMPUS, GLASS (5 lights), PALEWOOD, ABPWHITE (the occlusion set), BATHROOM (4 lamps; until then only the cool lamp), OTTOMAN (4), ABPGRAY, BLACK, WOODDESK (9). One table under several lights is one set.
+3. *The margins* (`load_margins`): the `gate` block of `margins.json`. Today found 1.00 for every set; boxes 1.00, except GLASS 2, PALEWOOD 2, ABPGRAY 3. Without the file: one unit.
 4. *Set by set* (`compare`, `SetChange`). Tallied per placement in baseline and run. **WORSE** = found lower, or boxes not on their barrel higher, by more than the margin; **lower, within the margin**; **better**; **same**; **cannot be compared** (other frames or labels than the baseline). Changed barrels are listed whatever the state.
-5. *Empty frames.* Any new box on a clean empty frame fails, in any set. Boxes on empty frames with clutter may rise by their margin (1.00).
+5. *Empty frames.* Any new box on a clean empty frame fails, in any set. Boxes on empty frames with clutter may rise by their margin (3.60).
 6. *Pass or fail* (`GateResult.passed`). Fail: a protected set WORSE or not comparable; a new box on a clean empty frame; clutter-frame boxes up by more than the margin. Other sets are printed for information.
 7. *The reference does not slide.* A run lower within a margin passes, but `--save-baseline` refuses to store it without `--force`; otherwise ten changes losing one barrel each would all pass.
 
-**How to run.** `python barrels/tools/report.py --gate` before every merge that touches the pipeline, detector or geometry; `--cand-det` / `--cand-model` for a change not yet default; `--save-baseline` after a merge that changed the numbers on purpose (commit the file). To protect another condition: add it to `protected.json`, re-run the noise floor, save the baseline, commit the three files. (The first version of 2026-11-18 compared scenario rows of home and campus with no margin; replaced 2026-11-26, `DECISIONS.md`.)
+**How to run.** `python barrels/tools/report.py --gate` before every merge that touches the pipeline, detector or geometry; `--cand-det` / `--cand-model` for a change not yet default; `--save-baseline` after a merge that changed the numbers on purpose (commit the file; last re-saved 2026-12-01, 273 frames, gate PASS). To protect another condition: add it to `protected.json`, re-run the noise floor, save the baseline, commit the three files. (The first version of 2026-11-18 compared scenario rows of home and campus with no margin; replaced 2026-11-26, `DECISIONS.md`.)
 
 **What can go wrong.** A margin of one placement on a set of 15 is 7 %. HOME is scored leave one scene out here, while its margin was measured with the model as it is.
 
@@ -324,14 +326,14 @@ Since 2026-11-18 `tm save` stores, with every frame, what the robot's own detect
 **What it does.** Says whether a candidate is better than a baseline: PASS, FAIL or NO CLEAR DIFFERENCE. One rule for a color idea, a detector idea or a whole new pipeline.
 
 1. *A detector is a function* `detect_frame(stem, frame) -> list[Barrel]`. `model_detector(model, det_overrides)` wraps a model file and `DetConfig` fields; `fixed_detector()` is today's default; `previous_detector()` is today's without the contrast stage. Anything else can be handed in as it is.
-2. *Which frames* (`train_frames`). Every train frame with a box label, by the class of its condition in `data/conditions.json`: ordinary (154 frames, 8 places), extreme, excluded, unlisted. Dave's and the geometry frames are left out.
+2. *Which frames* (`train_frames`). Every train frame with a box label, by the class of its condition in `data/conditions.json`: ordinary, extreme, excluded, unlisted. Since 2026-12-01 every condition is ordinary: 261 frames, 219 placements, 10 places (until then 154 frames, 8 places). Dave's and the geometry frames are left out.
 3. *The guard* (`require_train`, `load_frame`). A test frame, or a frame in no split, raises before any image is opened. Pictures are handed out read-only.
 4. *Run and compare* (`run_many`, `compare`). Each image is read once for both detectors; boxes go through `counting.classify_frame`. Tallies per place, per condition and over all ordinary conditions (extreme ones reported apart). Every barrel gained or lost is listed.
 5. *The verdict* (`decide`). Four clauses, candidate minus baseline, margins from `margins.json` (today's values):
-   - found over all ordinary places: up by more than 1.00 = better; down by more than 2.79 = worse;
+   - found over all ordinary places: up by more than 5.70 = better; down by more than 4.75 = worse;
    - found at any one place: down by more than that place's margin (1.00 everywhere) = worse;
-   - boxes not on their barrel: up by more than 2.10 = worse; down by more than 1.24 = better;
-   - empty frames: any new box on a clean one = worse; with clutter, up by more than 1.00 = worse.
+   - boxes not on their barrel: up by more than 6.17 = worse; down by more than 1.60 = better;
+   - empty frames: any new box on a clean one = worse; with clutter, up by more than 3.60 = worse.
    FAIL if any clause says worse. PASS if none does and found is better (or boxes are better and found is not lower). Else NO CLEAR DIFFERENCE.
 6. *Fitted numbers* (`leave_one_place_out`). A candidate that learns from frames is given as `fit(train_stems, held_place) -> detect_frame`; it is called with the ordinary train frames of the other places, and its result used for the held place only.
 
@@ -345,7 +347,7 @@ python barrels/tools/judge.py --cand-fit path/to/idea.py:fit              # leav
 python barrels/tools/judge.py ... --base-previous                         # against the default before contrast
 ```
 
-From Python: `judge.judge(detect_frame)` or `judge.judge(fit=fit)` → a `Judgement`. One run takes about 50 s (2026-11-30). Exit 0 = PASS, 1 = FAIL, 3 = NO CLEAR DIFFERENCE. Example candidates: `experiments/2026-11-26_judge/example_candidate.py`. *Today against itself:* NO CLEAR DIFFERENCE, 156.6 → 156.6 of 172, nothing changed. *Contrast against the previous default:* PASS, 135.4 → 156.6 (2026-11-27).
+From Python: `judge.judge(detect_frame)` or `judge.judge(fit=fit)` → a `Judgement`. One run takes about 50 s (2026-11-30). Exit 0 = PASS, 1 = FAIL, 3 = NO CLEAR DIFFERENCE. Example candidates: `experiments/2026-11-26_judge/example_candidate.py`. *Today against itself:* NO CLEAR DIFFERENCE, 156.6 → 156.6 of 172, nothing changed. *Contrast against the previous default:* PASS, 135.4 → 156.6 (2026-11-27). Both on the 172 placements judged then, under the margins of that day.
 
 **What can go wrong.** NO CLEAR DIFFERENCE is not "no effect": a gain under one placement cannot be told from noise. A PASS close to the margin is weak. A candidate's `fit` is handed train frames of other places only, and `load_frame` refuses the rest.
 

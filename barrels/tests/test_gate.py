@@ -193,7 +193,10 @@ def test_a_protected_set_that_cannot_be_compared_fails_and_says_why():
 def test_the_protected_list(tmp_path):
     assert gt.load_protected(tmp_path / "missing.json") == gt.DEFAULT_PROTECTED
     names = [g.name for g in gt.load_protected()]                   # the committed list
-    assert names[:2] == ["HOME", "CAMPUS"] and len(names) == 6
+    assert names[:2] == ["HOME", "CAMPUS"] and len(names) == 10                # every place since 2026-12-01
+    from barrels import conditions as cnd
+    covered = {s[len("4A8B_"):] for g in gt.load_protected() for s in g.sets}
+    assert covered == set(cnd.load_table())                                     # every listed condition is in exactly one set
     glass = next(g for g in gt.load_protected() if g.name == "GLASS")
     assert len(glass.sets) == 5 and all(s.endswith("_glass") for s in glass.sets)                 # one table, five lights, one set
     p = tmp_path / "protected.json"

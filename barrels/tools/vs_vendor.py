@@ -12,15 +12,14 @@ One picture per frame, three panels side by side:
   3. SEGMENTATION: what the fixed colors paint (orange / blue) and, in yellow, what stripe by contrast added.
 The title says how many labelled barrels each found (strict rule: same color, overlap >= 0.5, bottom within 10 %).
 
-Train frames only (test frames are refused before they are opened). The contrast code is read from the checkout named
-by --contrast-from (default: this checkout if it has experiments/2026-11-26_contrast, else the experiment's worktree).
+Train frames only (test frames are refused before they are opened). Ours = ``pipeline.detect_frame`` (what runs today;
+since 2026-12-01, before that the contrast experiment's own copy).
 Outputs: results/2026-11-27_vs_vendor/ (pictures are not committed).
 """
 from __future__ import annotations
 
 import argparse
 import html
-import importlib.util
 import json
 import subprocess
 import sys
@@ -31,19 +30,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 BARRELS = HERE.parent
-WORKTREE = Path("/Users/tanush/Desktop/Celeste/vex-aim-tools/.claude/worktrees/agent-a97476ecf23649985/barrels")
 OUT = BARRELS / "results" / "2026-11-27_vs_vendor"
-
-
-def load_contrast(src: Path):
-    sys.path.insert(0, str(src / "src"))
-    exp = src / "experiments" / "2026-11-26_contrast"
-    sys.path.insert(0, str(exp))
-    spec = importlib.util.spec_from_file_location("contrast_candidate", exp / "candidate.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["contrast_candidate"] = mod
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def main() -> int:
@@ -52,11 +39,10 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="every train frame with a vendor file")
     ap.add_argument("--like", default=None, help="every train frame whose name contains this text (vendor file or not), e.g. window_light or campus_light")
     ap.add_argument("--open", action="store_true", help="open the picture(s) when done (macOS)")
-    ap.add_argument("--contrast-from", default=None, help="a barrels/ folder that has experiments/2026-11-26_contrast")
     a = ap.parse_args()
-    src = Path(a.contrast_from) if a.contrast_from else (BARRELS if (BARRELS / "experiments" / "2026-11-26_contrast" / "candidate.py").exists() else WORKTREE)
-    cand = load_contrast(src)
-    from barrels import counting as ct, eval_det as ed, geometry as geo, io, judge as jg
+    sys.path.insert(0, str(BARRELS / "src"))
+    from barrels import contrast as cn, counting as ct, detector as det, eval_det as ed, geometry as geo, io, judge as jg, pipeline as pl
+    model = pl.default_model()
     cam = geo.AIM_4A8B6118_BOXFIT
     splits = json.loads((BARRELS / "data" / "splits.json").read_text())
     test = set(splits["test"])
@@ -76,10 +62,9 @@ def main() -> int:
     rows = []
     for s in stems:
         frame = jg.load_frame(s)
-        fw = cand.FrameWork(frame)
-        ours = fw.detect(cand.BEST)
-        mask, _ = fw.masks(cand.BEST)
-        base = fw.base_mask
+        ours = pl.detect_frame(frame, model, cam)
+        base = pl.segment(frame, model)[0]
+        mask = cn.contrast_mask(frame.rgb, base, cam, skip_boxes=tuple(b.bbox for b in det.detect(base, det.DetConfig(), cam)))[0]
         try:
             vend, _ = io.vendor_barrels(io.load_vendor(s))
         except (FileNotFoundError, ValueError):

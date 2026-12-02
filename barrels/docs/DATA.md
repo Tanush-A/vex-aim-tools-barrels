@@ -1,11 +1,11 @@
 # DATA.md — the frames, their labels, the splits, what to shoot
 
-**Updated:** 2026-11-30 (doc cleanup: the shoot logs condensed into one table of conditions, counted from `data/` and `data/splits.json`; the open shot requests brought up to date). Before capturing or using data, read "Now". New frames get their split at import, before any method sees them.
+**Updated:** 2026-12-01 (every condition ordinary, so judged; every place protected). 2026-11-30: doc cleanup, the shoot logs condensed into one table of conditions, counted from `data/` and `data/splits.json`. Before capturing or using data, read "Now". New frames get their split at import, before any method sees them.
 
-## Now (2026-11-30)
+## Now (2026-12-01)
 
 - **396 frames** in `data/raw/`; **261 train, 78 test** (`data/splits.json`; dev and `measured` empty). 155 frames have a vendor file (`data/vendor/`).
-- **Ordinary (judged) conditions:** 17 conditions at 8 places, 154 train frames, 172 placements. The others are marked `extreme` or `excluded` in `data/conditions.json` and only reported. Since 2026-11-29 dim, warm and glare light count as ordinary places (`DECISIONS.md`), but `conditions.json` has not been changed yet.
+- **Ordinary (judged) conditions:** since 2026-12-01 every condition: 28 conditions at 10 places, 261 train frames, 219 placements. The black table, the wood lamp ladder (brightness 1 included) and the very dark ottoman were `extreme` or `excluded` until then; the classes stay in the code for a condition set aside later, and none uses them. (Until 2026-11-30: 17 conditions at 8 places, 154 train frames, 172 placements.)
 - **Labels:** every split frame has box labels; slider labels (`_hs.json`) on 3 train frames of each of the 15 new conditions (45). No test frame is ever opened outside a planned look.
 - **Next:** the shoot in "Open shot requests" below. After it: import, split, Claude proposes boxes, Tanush reviews, then score.
 
@@ -63,21 +63,21 @@ Every set in `data/raw/`. Place, light and class from `data/conditions.json`. Fr
 | `window_light` (HOME) | home_white | ordinary, vendor assumed | 2026-10-19 | 21 | 16 / 5 | 0 | 0 | `core_04, edge_02, far_01, neg_03, touch_01` (locked 2026-10-19) |
 | `campus_light` (CAMPUS) | campus_study | ordinary, vendor assumed | 2026-11-07 | 31 | 21 / 10 | 0 | 0 | one per scene tag with ≥ 2 frames |
 | `lamp{warm,mid,cool}6_ottoman` | home_ottoman | ordinary | 2026-11-19 | 27 | 21 / 6 | 27 | 9 | `neg_01`, `occl_01` × 3 lights |
-| `lampmid3_ottoman` | home_ottoman | extreme (very dark) | 2026-11-19 | 9 | 7 / 2 | 9 | 3 | `neg_01`, `occl_01` |
+| `lampmid3_ottoman` | home_ottoman | ordinary (very dark; extreme until 2026-11-30) | 2026-11-19 | 9 | 7 / 2 | 9 | 3 | `neg_01`, `occl_01` |
 | `overheaddim_palewood` | uc_palewood | ordinary | 2026-11-20 | 9 | 7 / 2 | 9 | 3 | `neg_01`, `occl_01` |
 | `both_abpgray` | abp_gray | ordinary | 2026-11-20 | 10 | 8 / 2 | 10 | 3 | `neg_01`, `occl_01` |
 | `window_abpwhite` (R1 occlusion set) | abp_white | ordinary | 2026-11-21 | 18 | 17 / 1 | 18 | 0 | `occlx_12` |
 | `lamp{warm,mid,cool}6_glass`, `lampmid3_glass` | home_glass | ordinary | 2026-11-23 | 36 | 28 / 8 | 36 | 12 | `neg_01`, `occl_01` × 4 lights |
 | `window_glass` (+ `occlx_16`) | home_glass | ordinary | 2026-11-23 | 10 | 8 / 2 | 10 | 3 | `neg_01`, `occl_01` |
 | `lamp{warm,mid,cool}6_bathtile`, `lampmid3_bathtile` | home_bathtile | ordinary | 2026-11-23 | 36 | 28 / 8 | 36 | 12 | `neg_01`, `occl_01` × 4 lights |
-| `window_black` | home_black | extreme (glare) | 2026-11-16 | 15 | 10 / 5 | 0 | 0 | `close_01, clutter_01, neg_02, occl_01, touch_01` |
-| `lamp{warm,mid,cool}{3,6}_wood` | home_wooddesk | extreme (orange wood under a lamp) | 2026-11-16 | 78 | 60 / 18 | 0 | 0 | `neg_01`, `occl_03`, `touch_01` × 6 lights |
-| `lamp{warm,mid,cool}1_wood` | home_wooddesk | excluded (brightness 1, nearly black) | 2026-11-16 | 39 | 30 / 9 | 0 | 0 | the same × 3 lights |
+| `window_black` | home_black | ordinary (glare; extreme until 2026-11-30) | 2026-11-16 | 15 | 10 / 5 | 0 | 0 | `close_01, clutter_01, neg_02, occl_01, touch_01` |
+| `lamp{warm,mid,cool}{3,6}_wood` | home_wooddesk | ordinary (orange wood under a lamp; extreme until 2026-11-30) | 2026-11-16 | 78 | 60 / 18 | 0 | 0 | `neg_01`, `occl_03`, `touch_01` × 6 lights |
+| `lamp{warm,mid,cool}1_wood` | home_wooddesk | ordinary (brightness 1, nearly black; excluded until 2026-11-30) | 2026-11-16 | 39 | 30 / 9 | 0 | 0 | the same × 3 lights |
 | **total in splits** | | | | **339** | **261 / 78** | 155 | 45 | |
 
 Not in any split (57 frames): the ruler set `4A8B_lampmid6_wood_calib_01–12` (boxed; geometry only); Dave's 20 office frames (12 with his boxes; outside check); the 25 home wood-desk frames of 2026-10-07/19 (unlabeled: 19 lamp-color baselines `{up,at,away}{cool,mid,warm}_wood_*`, and `upcool_wood_calib_01–05` + `ruler_01` for the first camera measurement).
 
-The ordinary set: `window_light`, `campus_light`, the three bright ottoman lights, pale wood, ABP gray, ABP white, the five glass lights, the four bathroom lights = 17 conditions, 154 train frames. Protected by the never-regress check: HOME, CAMPUS, GLASS, PALEWOOD, ABPWHITE, BATH-COOL (`results/baseline/protected.json`).
+The ordinary set (since 2026-12-01): every condition above = 28 conditions at 10 places, 261 train frames, 219 placements. Protected by the never-regress check: every place, ten sets: HOME, CAMPUS, GLASS, PALEWOOD, ABPWHITE, BATHROOM, OTTOMAN, ABPGRAY, BLACK, WOODDESK (`results/baseline/protected.json`). Until 2026-11-30 the ordinary set was 17 conditions, 154 train frames, and six sets were protected.
 
 Recordings (gitignored, on Tanush's laptop): `data/recordings/2026-11-07_campus/{r1_static,r2_pan,r3_enter_leave,r4_hand_occlusion}/` (54–63 frames each, about 6 a second); `data/recordings/2026-11-16_wood/rec_2026-11-16_121306` (49), `data/recordings/2026-11-16_black/rec_2026-11-16_131933` (51); the 2026-11-09 live frame from Dave's desk, `data/recordings/LIVE-1109_robot_snap0.png`. Originals and check frames of every 2026-11-19 to 2026-11-23 shoot: `live/snapshots/{shot,check}_<date>_<surface>/` (local, not imported).
 
