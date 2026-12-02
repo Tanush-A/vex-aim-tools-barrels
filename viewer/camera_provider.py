@@ -164,6 +164,7 @@ class CameraImageProvider(QQuickImageProvider):
                 status,
                 int(AIVISION_RESOLUTION_SCALE) or 1,
                 self._aruco_detector,
+                hide_aiobj=self._extra_overlay is not None,  # our barrel boxes replace the vendor's
             )
             if isinstance(maybe, _np.ndarray) and maybe.ndim == 3:
                 annotated = maybe.copy()

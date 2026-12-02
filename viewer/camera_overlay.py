@@ -121,6 +121,7 @@ def apply_overlays(
     status: Optional[dict],
     scale: int,
     aruco_detector: Optional[object],
+    hide_aiobj: bool = False,
 ) -> _np.ndarray:
     if image_rgb is None or image_rgb.ndim != 3:
         return image_rgb
@@ -137,7 +138,7 @@ def apply_overlays(
         ai_items = [item for item in items if str(item.get("type_str")) == "aiobj"]
     except Exception:
         ai_items = []
-    if ai_items:
+    if ai_items and not hide_aiobj:
         try:
             draw_aiobj_boxes(out, ai_items, scale)
         except Exception:

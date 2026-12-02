@@ -158,7 +158,7 @@ class CamViewer(QObject):
                 return message
             self._barrels.start()
             self._provider.set_extra_overlay(self._barrels.draw)
-            message = "Barrel boxes ON (b to turn off)"
+            message = "Barrel boxes ON, vendor boxes hidden (b to turn off)"
         print(message)
         return message
 

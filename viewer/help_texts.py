@@ -5,7 +5,7 @@ from __future__ import annotations
 CAMERA_HELP_TEXT = (
     "Camera viewer help:\n"
     "    Type 'c' to toggle crosshairs.\n"
-    "    Type 'b' to toggle barrel boxes (barrels/ detector).\n"
+    "    Type 'b' to toggle barrel boxes (barrels/ detector; hides the vendor's boxes).\n"
     "    Type 's' to take a snapshot of the raw camera image.\n"
     "    Type 'S' to take an annotated snapshot (includes bounding boxes and crosshairs).\n"
     "    Press Esc to close the viewer.\n"
