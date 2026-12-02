@@ -1,13 +1,13 @@
 # TODO.md — what is next
 
-**Updated:** 2026-11-30 (doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+**Updated:** 2026-12-02 (`wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
 
 ## Now: from the meeting with Dave, 2026-11-27
 
 | # | what | who | state |
 |---|---|---|---|
-| **P1** | Our boxes on and off in Dave's camera viewer | logic | **built 2026-11-29**: the `b` key (upstream change in its own commit, `0c5f52d`, for Dave to approve) + `src/barrels/camview.py`, 2 px boxes. Tested offscreen. **Live check with Tanush open** |
-| **P2** | How fast is the detector, live? Time per stage | logic | **laptop measured 2026-11-30**: 105 ms mean, 86 median, 168 p90, 287 worst; contrast half of it. Speed-up on `wip/speed` (same boxes, 105 → 81 ms) **waits for Tanush's "understood"**. **Live rate open**: `camview.measure_rate(robot)` |
+| **P1** | Our boxes on and off in Dave's camera viewer | logic | **checked live 2026-12-02**: on/off, 2 px visible, lag fine, `S` snapshot. Same day, on Tanush's ask: the vendor's boxes are hidden while ours are on (not yet seen live). Upstream commits for Dave to approve |
+| **P2** | How fast is the detector, live? Time per stage | logic | **laptop measured 2026-11-30**: 105 ms mean, 86 median, 168 p90, 287 worst; contrast half of it. Speed-up (same boxes, 105 → 81 ms) **merged 2026-12-02**. **Live rate open**: `camview.measure_rate(robot)` |
 | **P3** | Tanush explains the main program: per stage, OpenCV or our code, which stage draws a box | logic writes, Tanush reads | **table done 2026-11-30** (`HOW-IT-WORKS-SHORT.md`); walkthrough in chat |
 | **P4** | The seg view shows the stripe by contrast: orange-by-contrast and blue-by-contrast look different from each other and from the fixed colors, with a legend | logic | open |
 | **P5** | Contrast in ordinary hard light: dim, too warm, glare (no longer parked; navigator decision 2026-11-29) | Tanush shoots, logic measures | shoot list first, then experiments |
@@ -15,7 +15,7 @@
 
 ## Tanush, at the robot (one sitting)
 
-1. Plain `simple_cli`, `show viewer`, click the window, `b`: on and off, the 2 px boxes visible, the lag, an `S` snapshot.
+1. ~~The `b` key~~ done 2026-12-02. Look once that the vendor's boxes go away with `b`.
 2. `from barrels import camview; camview.measure_rate(robot)`: the live frame rate.
 3. Then the logic chat records it and drafts the email to Dave (approve the viewer change).
 
@@ -29,17 +29,16 @@
 
 | what | where | needs |
 |---|---|---|
-| Speed-up, same boxes (105 → 81 ms) | `wip/speed` | Tanush's "understood" |
 | Side occlusion by the occluder's straight edge in the photo: weak PASS, +2 barrels, 0 lost | `wip/exp-occl-photo` | more real side cuts (shoot), then judge again |
 | Contrast gaps (close-ups, frame-cut, touching): +8 in-sample, each fix at one place | `wip/exp-contrast-gaps` | frames of those cases at other places |
 | The viewer's `b` key | `viewer/`, `qml/` (commit `0c5f52d`) | Dave's approval |
-| Judge the hard-light sets? `data/conditions.json` still marks black table and wood `extreme` and brightness 1 `excluded`, so `judge.py` ignores them, though P5 made dim, warm and glare ordinary. Reclassifying changes the totals and the margins; is brightness 1 a target? | `data/conditions.json` | Tanush (with P5) |
 
 ## Open (logic)
 
 | # | what | note |
 |---|---|---|
-| **N7** | A new noise source for the pass rule | since contrast, one-step color moves barely move the counts, so the margins fell to +1.0 / −2.79 and the rule calls small gains PASS |
+| **F1** | Boxes flicker live under very small changes (Tanush 2026-12-02, black table outdoors) | the photo-noise run says the same: re-shooting moves found by up to 5.7 of 219. Options: the viewer's `b` uses the tracker's 3-of-4 rule (display only), and/or find which checks sit at an edge (logic, on Tanush's go) |
+| **F2** | Strong backlight: barrels in shadow, bright background, black table outdoors; the vendor finds them fairly well (Tanush 2026-12-02) | a good new place: shoot it with `tm save` (vendor files) and `tm rec` |
 | **N9** | Dave's office: contrast adds 7 boxes | looked at 2026-11-27: mostly correct single barrels inside his grouped labels; one real wrong-color duplicate on snap 07 |
 | **N6** | A photo-based check for near-barrel traps | the mask cannot tell a printed label from a barrel; the safe shape checks caught 2 of 24 |
 | **B10** | A box with no stripe on bad paint near the frame bottom | only with wide orange thresholds (`lampmid6_ottoman_occl_02`, `lampwarm6_ottoman_core_01`); `closeup_pieces` tests the box bottom, not where the paint ends, and no fill check. Try: the paint must reach the frame bottom and fill at least half the box (`DETECTOR-MAP.md` B10) |
@@ -66,6 +65,7 @@
 
 ## Done (newest first; details in `EXPERIMENTS.md` and `DECISIONS.md`)
 
+- **2026-12-02:** `wip/speed` and `wip/eval-contrast` merged (every condition judged, 261 frames, 219 placements, 10 places; margins +5.70 / −4.75; every place protected; N7 done); the `b` key checked live; vendor boxes hidden under `b`.
 - **2026-11-30:** frame rate per stage measured; speed-up built on `wip/speed`; doc cleanup (meetings and reports in their own folders, TODO and STATUS rewritten); P3 OpenCV table.
 - **2026-11-29:** the `b` key in Dave's camera viewer.
 - **2026-11-27:** stripe by contrast adopted (`125aed7`); test look 2 (vendor frames ours 15 → 18 of 32, vendor 23); slack rule merged; contrast gaps and side occlusion by photo measured; the second pass of the collapse (18 numbers).

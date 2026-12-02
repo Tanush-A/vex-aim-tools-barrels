@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-30. Tanush's robot: **AIM-4A8B6118**.
 
-**Now (2026-11-30).** Two ways to see our boxes live: the `b` key in Dave's normal camera viewer (2026-11-29, not yet checked on the robot), or our own programs `BarrelTracker` / `BarrelViewer` in `barrels/live/`. Both run `pipeline.detect_frame` (color step, detector, stripe by contrast), about 105 ms a frame on the laptop (EXPERIMENTS 2026-11-30). The live rate on the robot is not measured yet: `camview.measure_rate(robot)`, below.
+**Now (2026-12-02).** Two ways to see our boxes live: the `b` key in Dave's normal camera viewer (2026-11-29, checked on the robot 2026-12-02), or our own programs `BarrelTracker` / `BarrelViewer` in `barrels/live/`. Both run `pipeline.detect_frame` (color step, detector, stripe by contrast), about 81 ms a frame on the laptop (EXPERIMENTS 2026-11-30, after the speed-up). The live rate on the robot is not measured yet: `camview.measure_rate(robot)`, below.
 
 ```zsh
 cd ~/Desktop/Celeste && source setup.zsh        # venv, aim_fsm, simple_cli, ROBOT=192.168.4.1 (AP mode)
@@ -15,11 +15,11 @@ Quit with **Ctrl+\** before powering the robot off. Save a frame of anything tha
 
 ## Our boxes in Dave's camera viewer (the `b` key, 2026-11-29)
 
-Start plain `simple_cli` (from `vex-aim-tools/`, any program), open the camera viewer if it is not up (`show viewer`), click the viewer window and press **`b`**. Our boxes are drawn on the viewer's annotated picture (yellow = orange barrel, green = blue, 2 px; our own live windows keep 1 px) and a banner says `Barrel boxes ON`; `b` again turns them off and stops our detector. The console prints a line when the number of barrels changes. `S` saves the annotated picture with our boxes in it; `m` hides all annotation. The boxes lag the picture by one detector run (about 0.1 to 0.25 s on the laptop).
+Start plain `simple_cli` (from `vex-aim-tools/`, any program), open the camera viewer if it is not up (`show viewer`), click the viewer window and press **`b`**. Our boxes are drawn on the viewer's annotated picture (yellow = orange barrel, green = blue, 2 px; our own live windows keep 1 px) and a banner says `Barrel boxes ON, vendor boxes hidden`: while ours are on, the vendor's object boxes are not drawn (AprilTag outlines and the crosshair stay). `b` again turns ours off, stops our detector and brings the vendor's boxes back. Checked on the robot 2026-12-02 (on/off, 2 px visible, lag fine, `S` snapshot); hiding the vendor's boxes added the same day, not yet seen live. The console prints a line when the number of barrels changes. `S` saves the annotated picture with our boxes in it; `m` hides all annotation. The boxes lag the picture by one detector run (about 0.1 to 0.25 s on the laptop).
 
 **Live frame rate** (Dave's question, 2026-11-30): at `C>` type `from barrels import camview; camview.measure_rate(robot)`. For 20 s it runs the detector on every frame it can take and prints the stream's frames a second, the detector's answers a second, the share skipped and the lag from a frame's arrival to its boxes. On the laptop with a simulated 15 fps stream: 7.8 answers a second, lag 145 ms median.
 
-Code: a small upstream change (the `b` key in `qml/ui/CamKeymap.qml` and `qml/CamView.qml`, `toggleBarrels` in `viewer/cam_viewer.py`, an extra overlay slot in `viewer/camera_provider.py`, the help line); our side is `src/barrels/camview.py` (`BarrelOverlay`, `measure_rate`).
+Code: a small upstream change (the `b` key in `qml/ui/CamKeymap.qml` and `qml/CamView.qml`, `toggleBarrels` in `viewer/cam_viewer.py`, an extra overlay slot in `viewer/camera_provider.py` that also hides the vendor's object boxes while it is set, a `hide_aiobj` switch in `viewer/camera_overlay.py`, the help line); our side is `src/barrels/camview.py` (`BarrelOverlay`, `measure_rate`).
 
 ---
 
