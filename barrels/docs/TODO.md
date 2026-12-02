@@ -23,7 +23,7 @@
 
 **One new place: the gray wood table (low gloss) under a warm lamp.** It is the first place none of our methods were shaped on, so it is the fair test of contrast against the vendor. The 9-shot list (`DATA.md`), clutter last, with the tin and the jar among the clutter; vendor files on every frame. Claude boxes the frames (Claude proposes, Tanush reviews) and makes the split before running anything.
 
-**Add at every place from now on** (the two unadopted experiments below need them): a close-up, a barrel cut by the frame side, a touching pair of the same color, a barrel half behind a box or a book. **Also asked:** the home white table with vendor files (makes the ASSUMED vendor rows measured).
+**Add at every place from now on** (the two unadopted experiments below need them): a close-up, a barrel cut by the frame side, a touching pair of the same color, a barrel half behind a box or a book. **Also asked:** the home white table with vendor files (makes the ASSUMED vendor rows measured). **Added 2026-12-02 (Tanush):** barrels off the table (on a book, held above the table), with vendor files, to see who copes when the geometry's "stands on the table" fails; vendor files at the wood desk and the black table under the dim lamp (is "too dark" a miss for the vendor too?); the backlit black table outdoors (F2).
 
 ## Waiting on a decision
 
