@@ -45,3 +45,31 @@ judge outright. C shows the floor is not the lever: 0.9 keeps most of the clutte
 **Next (Tanush decides).** B + a further check aimed at the six (e.g. the weak candidate's body must read as one of
 the barrel colors in the fixed model's looser sense, or the black-table-only regime: weak candidates only where the
 frame has glare); pre-register before running. Not adopted; nothing merged.
+
+## Round 2 (PREREG.md addendum, committed before running; checks designed after seeing round 1's false boxes)
+
+Check 1 `weak_fill = 0.5`: a full-width body (painted body class in at least half the window's columns) in both body
+bands. Check 2 `weak_side = 0.15`: left or right of the predicted box differs from the body by 0.15 d.
+
+| arm | verdict | found | gained / lost | of B's 22 gains kept | boxes on nothing (per frame) | not on barrel | empty: clean / clutter |
+|---|---|---|---|---|---|---|---|
+| B (round 1) | FAIL | 175.5 | 22 / 0 | 22 | 12 | 5.9 | 1 / 1.0 |
+| B1 (+ fill) | **FAIL** | 173.0 (+4.9, within noise) | 18 / 0 | 18 | 11 | 4.9 | **1** / 0.0 |
+| B2 (+ side) | **FAIL** | 175.5 | 22 / 0 | 22 | 12 | 5.9 | 1 / 1.0 |
+| B12 (both) | **FAIL** | 173.0 | 18 / 0 | 18 | 11 | 4.9 | 1 / 0.0 |
+
+- **Check 2 changes nothing at all** (B2's boxes are identical to B's): every false object already differs from its
+  body on at least one side.
+- **Check 1 removes only the blue-lidded tin** (the clutter empty frame), and costs 4 real barrels: both black-table
+  `held_01` barrels and two ottoman barrels (`lampcool6_ottoman_occl_02`, `lampmid6_ottoman_clutter_01`). B12 = B1.
+- The **red-and-white package on the clean frame `campus_light_neg_04` passes both checks**, as do the gold-lidded
+  jar (3 bathroom frames) and the cardboard edge: their paint does fill the width above and below the band, and their
+  sides differ. **Gate (B1): FAIL** on `campus_light_neg_04` only; BLACK 5 → 7, OTTOMAN 8.0 → 9.0, no protected set lower; Dave's speckle frames (information only) boxes not on their barrel 11 → 22 as in round 1.
+- Every new box was looked at: the 18 B1 gains are the same real barrels as round 1 (a subset); the 5 boxes on nothing
+  are the package, the jar x3 and the cardboard; nothing new appeared.
+
+**Takeaway.** Neither physics check tells these objects from a barrel at weak strength: a band-shaped label on a
+box-shaped object with uniform color above and below is, to stage 11's measurements, a barrel. The gains are real but
+cannot be had without the clean-frame box with these checks. Recommendation: stop the weak-stripe line, or look for a
+check of a different kind (e.g. the barrel's curved outline / bulge, or the body colors being within the barrel
+family) as its own pre-registered experiment.

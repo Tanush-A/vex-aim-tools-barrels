@@ -88,6 +88,11 @@ class ContrastConfig:
     weak_edge: float = 0.0          # > 0: a weak candidate is kept only when the channel's strongest row-to-row steps over
     #                                 its window lie within max(1 px, weak_edge x stripe height) of the predicted stripe
     #                                 top and bottom (``edges``); 0 = no such check
+    weak_fill: float = 0.0          # > 0: a weak candidate's paint is kept only when, in its upper AND lower body band, at
+    #                                 least this share of the counting window's columns are body (half the band's rows or
+    #                                 more) in the painted mask: a full-width body on both sides of the stripe; 0 = off
+    weak_side: float = 0.0          # > 0: a weak candidate is kept only when what is left OR right of its predicted box
+    #                                 differs from the body by at least this x d (a side the frame cuts counts); 0 = off
     # the two checks (measure)
     orange_min: float = 0.8         # the orange part (an orange barrel's body, a blue barrel's stripe) reads at least this
     #                                 in the channel: reddish at all (a blue tin's "orange body" is not)
@@ -441,6 +446,26 @@ def edges(c: Candidate, resp: Response, cfg: ContrastConfig = ContrastConfig()) 
     return out
 
 
+def _side_ok(c: Candidate, cfg: ContrastConfig) -> bool:
+    """``weak_side``: left or right of the predicted box differs from the body by at least ``weak_side`` x d (None, a
+    side the frame cuts or that is unreadable, counts as differing)."""
+    off = c.info.get("off", {})
+    return any(off.get(k) is None or off[k] >= cfg.weak_side for k in ("left", "right"))
+
+
+def _fill_ok(c: Candidate, painted: np.ndarray, rb: RowBands, cfg: ContrastConfig) -> bool:
+    """``weak_fill``: in the upper and the lower body band, the share of the counting window's columns (frame-cut
+    columns count as not filled) whose rows are at least half body class is at least ``weak_fill``."""
+    y, w = c.row, painted.shape[1]
+    half = int(rb.half[y])
+    xa, xb = max(0, c.x - half), min(w, c.x + half + 1)
+    for a, b in ((rb.u0[y], rb.u1[y]), (rb.l0[y], rb.l1[y])):
+        band = painted[int(a):int(b), xa:xb] == c.color
+        if band.size == 0 or (band.mean(0) >= 0.5).sum() / (2 * half + 1) < cfg.weak_fill:
+            return False
+    return True
+
+
 # ---------------------------------------------------------------- 6. the barrel's own colors
 
 def _cell(feat: np.ndarray, good: np.ndarray, x0: float, y0: float, x1: float, y1: float) -> np.ndarray | None:
@@ -576,8 +601,20 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
         if feat is None:
             feat = features(rgb, cfg.feat_offset, cfg.bright)
         measure(c, resp, feat, cfg)
+        if not c.weak:
+            c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
+            continue
+        if cfg.weak_side > 0 and not c.info["reasons"] and not _side_ok(c, cfg):
+            c.info["reasons"].append("weak_side")
         # a weak candidate paints only what the strong ones (painted before it: strongest first) left OTHER
-        c.info["painted"] = paint(c, feat, resp.good, out, cfg, (free & (out == OTHER)) if c.weak else free)
+        trial = out.copy()
+        n = paint(c, feat, resp.good, trial, cfg, free & (out == OTHER))
+        if n and cfg.weak_fill > 0 and not _fill_ok(c, trial, resp.rb, cfg):
+            c.info["reasons"].append("weak_fill")
+            n = 0
+        if n:
+            out[:] = trial
+        c.info["painted"] = n
     return out, cands
 
 

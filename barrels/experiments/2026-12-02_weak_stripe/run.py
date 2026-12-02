@@ -21,6 +21,10 @@ ARMS = {
     "A": {"weak_min": 0.75},
     "B": {"weak_min": 0.75, "weak_edge": 0.25},
     "C": {"weak_min": 0.9},
+    # round 2 (PREREG.md addendum): arm B plus one or both checks
+    "B1": {"weak_min": 0.75, "weak_edge": 0.25, "weak_fill": 0.5},
+    "B2": {"weak_min": 0.75, "weak_edge": 0.25, "weak_side": 0.15},
+    "B12": {"weak_min": 0.75, "weak_edge": 0.25, "weak_fill": 0.5, "weak_side": 0.15},
 }
 
 
