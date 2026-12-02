@@ -3,7 +3,11 @@
 The viewer makes one ``BarrelOverlay`` when 'b' is pressed and drops it on the next press. While it lives, a
 background thread runs the detector (``worldmap_bridge.BarrelDetectorHook.default()``: ``pipeline.detect_frame``, as
 everywhere else) on each new camera frame, and ``draw`` puts the last boxes on the viewer's annotated picture
-(yellow = orange barrel, green = blue, 2 px: the viewer shows its annotated picture at 65 % opacity). Drawing is cheap, so the viewer keeps its speed; the boxes lag the picture by
+(yellow = orange barrel, green = blue, 2 px: the viewer shows its annotated picture at 65 % opacity). Since 2026-12-02
+the boxes shown are steadied by ``tracker.Tracker`` (as in ``live/BarrelTracker.fsm``): a barrel shows after 3 of the
+last 4 detector runs agree, stays through one missed run, and its box is the per-edge median of the last 3, so a box
+that flickers on and off frame to frame (Tanush, live, 2026-12-02) does not blink. Display only: the detector's own
+per-frame answer is unchanged and is in ``raw``. Drawing is cheap, so the viewer keeps its speed; the boxes lag the picture by
 one detector run (about 0.1 to 0.25 s on the laptop).
 
 Only the robot's ``camera_image`` and ``frame_count`` are read; nothing here imports aim_fsm.
@@ -15,7 +19,7 @@ import time
 
 import numpy as np
 
-from . import detector as det, worldmap_bridge as wb
+from . import detector as det, tracker as trk, worldmap_bridge as wb
 
 THICKNESS = 2   # px; the live windows and the photo path keep 1 px
 
@@ -24,13 +28,16 @@ class BarrelOverlay:
     def __init__(self, robot, hook: wb.BarrelDetectorHook | None = None):
         self.robot = robot
         self.hook = hook or wb.BarrelDetectorHook.default()
-        self.barrels: list = []                   # the last detector run's barrels (replaced whole, never edited)
+        self.barrels: list = []                   # the barrels shown: what the last runs agree on (replaced whole)
+        self.raw: list = []                       # the last detector run's own answer
+        self.tracker = trk.Tracker()              # TrackConfig(): 3 of the last 4 runs, overlap >= 0.3, forget after 4 misses
         self._running = False
         self._thread: threading.Thread | None = None
         self._last_frame = None
         self._last_count = None
 
     def start(self) -> None:
+        self.tracker.reset()
         self._running = True
         self._thread = threading.Thread(target=self._loop, name="barrel overlay", daemon=True)
         self._thread.start()
@@ -38,6 +45,7 @@ class BarrelOverlay:
     def stop(self) -> None:
         self._running = False
         self.barrels = []
+        self.raw = []
 
     def _loop(self) -> None:
         while self._running:
@@ -55,7 +63,8 @@ class BarrelOverlay:
                 continue
             if not self._running:
                 break
-            self.barrels = barrels
+            self.raw = barrels
+            self.barrels = barrels = self.tracker.update(barrels)
             if len(barrels) != self._last_count:
                 names = ", ".join(b.color_name for b in barrels) or "none"
                 print(f"barrel boxes: {len(barrels)} barrel{'s' if len(barrels) != 1 else ''} ({names})")

@@ -69,7 +69,7 @@ One idea: *what is seen fixes the distance; the distance fixes the full size; th
 ## 5. On the robot
 
 - `cd barrels/live && simple_cli BarrelViewer` (once a second) or `BarrelTracker` (a barrel shown after 3 of the last 4 frames), in their own windows; `tm seg`, `tm boxes`, `tm save`, `tm rec`.
-- In Dave's normal camera viewer under plain `simple_cli`: press **`b`** to turn our boxes on or off (`src/barrels/camview.py`; not yet checked on the robot).
+- In Dave's normal camera viewer under plain `simple_cli`: press **`b`** to turn our boxes on or off (`src/barrels/camview.py`; checked on the robot 2026-12-02). The vendor's boxes are hidden while ours are on, and ours are steadied by the 3-of-4 rule of `BarrelTracker`.
 - About 81 ms per frame on the laptop since the speed-up (was 105; same boxes), about 12 frames a second with the detector on every frame (`EXPERIMENTS.md` 2026-11-30); `camview.measure_rate(robot)` measures it live. Commands: `RUNBOOK.md`.
 
 ## What code to read, in order

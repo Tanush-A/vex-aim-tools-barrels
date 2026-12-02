@@ -37,7 +37,7 @@
 
 | # | what | note |
 |---|---|---|
-| **F1** | Boxes flicker live under very small changes (Tanush 2026-12-02, black table outdoors) | the photo-noise run says the same: re-shooting moves found by up to 5.7 of 219. Options: the viewer's `b` uses the tracker's 3-of-4 rule (display only), and/or find which checks sit at an edge (logic, on Tanush's go) |
+| **F1** | Boxes flicker live under very small changes (Tanush 2026-12-02, black table outdoors) | the photo-noise run says the same: re-shooting moves found by up to 5.7 of 219. **Display half done 2026-12-02:** `b` now uses the tracker's 3-of-4 rule (not yet seen live). **Later:** find which checks the flickering barrels sit at the edge of (logic) |
 | **F2** | Strong backlight: barrels in shadow, bright background, black table outdoors; the vendor finds them fairly well (Tanush 2026-12-02) | a good new place: shoot it with `tm save` (vendor files) and `tm rec` |
 | **N9** | Dave's office: contrast adds 7 boxes | looked at 2026-11-27: mostly correct single barrels inside his grouped labels; one real wrong-color duplicate on snap 07 |
 | **N6** | A photo-based check for near-barrel traps | the mask cannot tell a printed label from a barrel; the safe shape checks caught 2 of 24 |
