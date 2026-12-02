@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Fix 1, the dark stripe of an orange barrel** (branch `wip/exp-dark-stripe`; written before running) | NO CLEAR DIFFERENCE: 168.1 → 168.6 of 219 (+3 per frame, 0 lost, no new false box). The lower body is rarely orange under the lamp either, and some "stripe lost" misses are an orange barrel behind a grayed blue one. Not adopted as written |
 | 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
 | 2026-11-30 | **Speed: two helpers made faster, same answers** (branch `wip/speed`, merged 2026-12-02) | 110 → 81 ms mean per frame, 90 → 69 median, 192 → 129 at the 90th percentile, 292 → 199 worst (same laptop, back to back): about 9 → 12 frames a second. Bit-identical window means, identical boxes and reason logs on 5435 masks and 261 photos |
@@ -77,6 +78,12 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — Fix 1, the dark stripe of an orange barrel (branch `wip/exp-dark-stripe`)
+
+Full entry: `experiments/2026-12-02_dark_stripe/ENTRY.md` on the branch. Rule as written in `experiments/2026-12-02_miss_causes/PROPOSALS.md` (both body bands mostly orange in the fixed mask, the stripe band under 0.6 x their brightness). **NO CLEAR DIFFERENCE:** 168.1 → 168.6 of 219 placements, 3 gained per frame, 0 lost, boxes not on a barrel 3.0 → 3.0, no box on an empty frame. **Why so little:** under the lamp the lower body goes brown or gray with the stripe (upper band 0.85 orange, lower 0.0 on `lampwarm1_wood_touch_02`), and some of the 53 "stripe lost" misses are an orange barrel behind a blue barrel whose blue went gray. **Next:** not adopted as written; Tanush decides whether to loosen it to one orange body band or drop it.
 
 ---
 
