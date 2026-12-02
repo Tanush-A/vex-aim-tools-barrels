@@ -5,7 +5,7 @@
 
 Replaces ``pipeline.detect_frame`` IN THIS PROCESS ONLY by the corrected one (``corr.patched_detect_frame``) and runs
 ``tools/report.py --gate``: the stored baseline, protected sets and margins unchanged; HOME with its
-leave-one-scene-out model as always. Nothing in the repo is changed. Writes results/2026-12-02_imgcorr/gate_<arm>.txt.
+leave-one-scene-out model as always. Nothing in the repo is changed. Writes results/2026-12-02_imgcorr/gate_<arm>.md.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def main() -> int:
     with contextlib.redirect_stdout(buf):
         rc = mod.main(["--gate"])
     text = buf.getvalue()
-    out = corr.BARRELS / "results" / "2026-12-02_imgcorr" / f"gate_{name}_{mode}.txt"
+    out = corr.BARRELS / "results" / "2026-12-02_imgcorr" / f"gate_{name}_{mode}.md"
     out.write_text(f"# gate, {name} mode {mode} (pipeline.detect_frame patched in-process)\n\n{text}")
     print(text)
     print("written to", out)

@@ -5,7 +5,7 @@
 
 Four panels per lost barrel, cropped around it: (1) original, hand box green, today's boxes; (2) original, D-W's
 boxes; (3) paint of the color step on the original; (4) paint on the corrected picture. Box colors: yellow orange
-barrel, cyan blue barrel. Writes results/2026-12-02_imgcorr/losses/<n>_<stem>.png and losses.txt (the box numbers).
+barrel, cyan blue barrel. Writes results/2026-12-02_imgcorr/losses/<n>_<stem>.png and losses.md (the box numbers).
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def main() -> None:
         near = lambda ps: [(("orange" if p.color == ORANGE else "blue"), tuple(int(v) for v in p.bbox)) for p in ps
                            if p.bbox[0] < gt[2] and p.bbox[2] > gt[0] and p.bbox[1] < gt[3] and p.bbox[3] > gt[1]]
         txt.append(f"{i:02d} {s} {r['color']} gt {gt} {r['before']}->{r['after']}\n   today {near(pb)}\n   D-W   {near(pc)}")
-    (RES / "losses.txt").write_text("\n".join(txt) + "\n")
+    (RES / "losses.md").write_text("\n".join(txt) + "\n")
     print("\n".join(txt))
 
 

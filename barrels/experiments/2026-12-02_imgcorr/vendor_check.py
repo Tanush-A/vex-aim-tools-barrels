@@ -6,7 +6,7 @@ in-process, as ``gate_check.py``). Train frames only (report.py's default).
     python barrels/experiments/2026-12-02_imgcorr/vendor_check.py today
     python barrels/experiments/2026-12-02_imgcorr/vendor_check.py D_exposure_halfgray W
 
-Writes results/2026-12-02_imgcorr/vendor_<arm>.txt and places_<arm>.txt.
+Writes results/2026-12-02_imgcorr/vendor_<arm>.md and places_<arm>.md.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def main() -> None:
         buf = sio.StringIO()
         with contextlib.redirect_stdout(buf):
             mod.main(argv)
-        out = corr.BARRELS / "results" / "2026-12-02_imgcorr" / f"{kind}_{tag}.txt"
+        out = corr.BARRELS / "results" / "2026-12-02_imgcorr" / f"{kind}_{tag}.md"
         out.write_text(f"# report.py {' '.join(argv)}; candidate = {tag} (pipeline.detect_frame patched in-process)\n\n{buf.getvalue()}")
         print("wrote", out)
 

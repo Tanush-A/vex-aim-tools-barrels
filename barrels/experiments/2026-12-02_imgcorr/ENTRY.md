@@ -2,8 +2,8 @@
 
 Branch `wip/exp-imgcorr` (from `barrels` e3c0674). Plan: `PREREG.md` (committed d137a63 before any judged run).
 Code: `corr.py` (the corrections), `sheets.py` (the look), `run.py` (judge all arms), `gate_check.py` (the gate),
-`timing.py`. Outputs: `results/2026-12-02_imgcorr/` (`summary.json`, `run.log`, `judge_<arm>_<mode>/`,
-`gate_*.txt`, `timing_single.json`; `sheets/*.png` not committed, 10 MB: `python barrels/experiments/2026-12-02_imgcorr/sheets.py`). Train frames only (261 ordinary, 219 placements at 10 places);
+`timing.py`. Outputs: `results/2026-12-02_imgcorr/` (`summary.json`, `run_log.md`, `judge_<arm>_<mode>/`,
+`gate_*.md`, `timing_single.json`; `sheets/*.png` not committed, 10 MB: `python barrels/experiments/2026-12-02_imgcorr/sheets.py`). Train frames only (261 ordinary, 219 placements at 10 places);
 no test frame was opened. Baseline = today's default, 168.1 of 219. Experiment only: nothing adopted.
 
 **Modes.** W = the whole pipeline sees the corrected picture (color step and contrast). K = the color step (and
@@ -114,7 +114,7 @@ not above 0 on every seed, or passes on fewer seeds than D-K), **D-W stays the p
 one seed (the black table) and D-K never fails, finds 0.5 less on average, and leaves fewer stray boxes. If the choice
 is for safety rather than the top number, D-K is the steadier one.
 
-### 3. Against the vendor, and Dave's frames (`vendor_check.py`; `vendor_*.txt`, `places_*.txt`)
+### 3. Against the vendor, and Dave's frames (`vendor_check.py`; `vendor_*.md`, `places_*.md`)
 
 Train frames with a vendor file: 124 frames, 108 placements at 6 measured places.
 
@@ -134,7 +134,7 @@ Per frame: today 215, D-W 223, vendor 187 of 258. The ottoman still trails the v
 4 against 10). Dave's office frames (indicative, 34 barrels per frame, his boxes group touching barrels): today 23
 strict, 13 not strict; D-W 22 and 12.
 
-### 4. The 15 barrels D-W loses (`losses.py`; `losses.txt`, pictures in `losses/`, not committed)
+### 4. The 15 barrels D-W loses (`losses.py`; `losses.md`, pictures in `losses/`, not committed)
 
 Looked at one by one (today's box, D-W's box, the hand box, the paint before and after):
 
