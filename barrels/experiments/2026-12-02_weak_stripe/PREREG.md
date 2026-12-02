@@ -44,3 +44,31 @@ barrel, boxes on empty frames, place by place. Every new box and every lost barr
 The best arm is the one with a PASS (or the highest found with no FAIL) **and no box on a clean empty frame and no new
 box that is not on a barrel**; between A and B, B is preferred unless A finds more with no new wrong box (a box in
 the wrong place is worse than a miss). C is reported only. Nothing is merged; adoption is Tanush's call.
+
+## ADDENDUM — round 2 (written 2026-12-02 after round 1, before any round-2 run)
+
+**Plainly: these checks were designed after seeing round 1's false boxes** (arm B: a red-and-white package on the
+clean frame `campus_light_neg_04`, the gold-lidded jar on the bathroom floor x3, a cardboard/book edge on the wood
+desk, a blue-lidded cream tin). That is an in-sample risk: the checks are shaped by these six. So besides the verdict
+we report how many of round 1's 22 B gains each arm keeps. No new free number: both checks reuse numbers stage 11
+already has (0.5, the window share; 0.15 d, the extent check). Weak candidates (strength < 1.15) only; strong ones
+are untouched.
+
+**Check 1 — a full-width body on both sides of the stripe (`weak_fill = 0.5`).** Physics: a barrel is a solid
+cylinder; above and below its stripe the body spans the full predicted width. A label band on a package, a jar's lid
+band, a book edge give a stripe-sized band but the "body" around it is not a barrel-wide block of one color. Rule:
+paint the weak candidate as today into a trial copy; in its upper body band and its lower body band (the rows stage 11
+already reads), over its counting window (0.8 of the predicted width), a column counts when at least half the band's
+rows are the barrel's body class in the painted mask (fixed paint included); the share of counting columns must be at
+least **0.5 in both bands**. Fails: the paint is discarded (reason `weak_fill`).
+
+**Check 2 — the barrel ends at its predicted sides (`weak_side = 0.15`).** Physics: `measure` already asks that the
+body color stops at the predicted top and bottom; a barrel is also only W wide, while a table edge, a book, a package
+or a band running across the picture continues sideways. Rule: of the surround cells left and right of the predicted
+box (`measure`'s `around`), at least one differs from the body by **at least 0.15 d** (a side the frame cuts off
+counts as differing). At least one, not both, so a barrel touching a same-colored barrel on one side is kept. Fails:
+reason `weak_side`.
+
+**Arms** (all = arm B plus): **B1** check 1; **B2** check 2; **B12** both. Same judge against today, gate on the best
+(same rule as before: no clean-empty box, then fewest new boxes not on a barrel, then most found), every new box
+looked at.
