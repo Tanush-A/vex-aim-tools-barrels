@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
 | 2026-11-30 | **Speed: two helpers made faster, same answers** (branch `wip/speed`, merged 2026-12-02) | 110 → 81 ms mean per frame, 90 → 69 median, 192 → 129 at the 90th percentile, 292 → 199 worst (same laptop, back to back): about 9 → 12 frames a second. Bit-identical window means, identical boxes and reason logs on 5435 masks and 261 photos |
 | 2026-11-30 | **Frame rate: time per stage of `pipeline.detect_frame`** (Dave's question; measuring only, no detector change) | 105 ms per frame on average, 86 median, 168 at the 90th percentile, 287 worst (M1 Pro laptop, 154 ordinary train frames): about 9.5 frames a second if every frame is detected. The stripe by contrast is half the time; its `respond` step alone is 31 %. Slowest two: contrast `respond` (numpy, 33 ms) and `find_pieces` (OpenCV + Python, 15 ms mean, up to 97). Live rate on the robot not measured yet |
@@ -76,6 +77,39 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — Why the barrels at the hard-light places are missed (navigator request; measuring only)
+
+**Question.** For every barrel missed at the black table, the wood desk under the lamp, the ottoman and the bathroom (train frames only), which stage drops it: the color step, stages 1-10, or stage 11 (no candidate, too weak, refused by `measure`, suppressed)?
+
+**Method.** `experiments/2026-12-02_miss_causes/run.py`: today's `detect_frame` per frame, `counting.classify_frame` for missed and off barrels. The color step is to blame when the fixed mask lost one of the barrel's two colors (under a tenth of the box in the body color, or of the stripe rows in the stripe color); else the most telling entry of the detector's reason log on the barrel. Stage 11: the contrast candidates inside the true box (with their `measure` reasons), or, without one, the best share and strength of the barrel's color in its stripe rows. A first version named the last log entry and blamed stage 6's cap check for nearly everything (it tries every leftover blob); replaced before reading any result further.
+
+**Results** (per frame; `results/2026-12-02_miss_causes/summary.md`, `misses.csv`).
+
+| place | true barrels | found | box off | missed |
+|---|---|---|---|---|
+| black table | 26 | 5 | 2 | 19 |
+| wood desk (lamp) | 189 | 79 | 10 | 100 |
+| ottoman | 60 | 32 | 2 | 26 |
+| bathroom | 60 | 54 | 0 | 6 |
+
+- **Stages 1-10 drop almost nothing on their own:** 151 of the 165 lost a color at the color step; 14 had both colors (mostly boxes off and blocked contrast candidates).
+- **Stage 11:** no candidate 93 (every one: the window share never reaches one half), too weak 38 (strength 0.62 to 1.15), refused 17 (extent_top on the wrong color 6, a box already there 6, extent_bottom 2, orange_min 2, extent_top 1), painted but the re-run box was on an existing box 3, box off 14. Nothing was suppressed by a stronger candidate.
+
+| group | misses | black | wood | ottoman | bath |
+|---|---|---|---|---|---|
+| 1 orange body painted, the blue stripe lost (dark or brown under the lamp) | 53 | 0 | 38 | 12 | 3 |
+| 2 too dark to read (under half the box above brightness 25) | 42 | 1 | 36 | 5 | 0 |
+| 3 contrast signal there, too weak (0.6 to 1.15) | 26 | 12 | 6 | 5 | 3 |
+| 4 contrast candidate refused or blocked | 15 | 3 | 10 | 2 | 0 |
+| 5 readable, no contrast signal (held in the hand 6, close-ups 2, hidden 7) | 15 | 3 | 10 | 2 | 0 |
+| 6 box on the barrel, fails the strict rule | 14 | 2 | 10 | 2 | 0 |
+
+**Takeaway.** The brightness-1 lamp at the wood desk is 63 misses by itself: every barrel there. Its pixels read 7 to 20 of 255; nothing is left to read without changing the picture. The biggest readable cause is an orange barrel whose blue stripe goes dark under a warm or dim lamp (53). The black table's misses are mostly weak contrast under glare (12 of 18).
+
+**Next.** Two fixes written down before running (`experiments/2026-12-02_miss_causes/PROPOSALS.md`): the dark stripe of an orange barrel, and a weak stripe with a second reading (its edges where the row predicts them). Each on its own branch after Tanush's go.
 
 ---
 
