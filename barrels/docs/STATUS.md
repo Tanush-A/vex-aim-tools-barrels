@@ -27,7 +27,7 @@
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.
 - **Dave:** approve the viewer's `b` key; the questions in `TODO.md`, "Ask Dave".
-- **Logic, next:** edge cases and logic fixes on Tanush's go; F1 (flicker); P4 (the seg view shows contrast).
+- **Logic, running (2026-12-02, Tanush: "go crazy, come back with what works"):** four branches, each pre-registered: `wip/exp-contrast-gaps-2` (re-judged under the new eval), `wip/exp-imgcorr` (image correction, now on the table: DECISIONS 2026-12-02), `wip/exp-stage12` (a round after stage 11 with the frame's own colors), `wip/exp-weak-stripe` (fix 2). Fix 1 (dark stripe) done: NO CLEAR DIFFERENCE. Later: F1 part two (which checks flicker), P4.
 
 ## Measuring
 
