@@ -1,0 +1,4 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampmid3_wood_clutter_01,2,orange,236 118 280 166,missed,found,gained,home_wooddesk,lampmid3_wood,1
+4A8B_lampmid6_wood_core_01,1,orange,0 168 78 309,missed,found,gained,home_wooddesk,lampmid6_wood,1
+4A8B_lampwarm6_bathtile_occl_02,1,orange,346 107 376 137,missed,found,gained,home_bathtile,lampwarm6_bathtile,1

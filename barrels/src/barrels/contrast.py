@@ -94,6 +94,9 @@ class ContrastConfig:
     distinct: float = 0.35          # a surround sample nearer than this x d to the body or the stripe is a neighbour (or a
     #                                 table of the barrel's color), not something to tell apart
     stripe_zone: float = 0.75       # stripe paint only within this many stripe heights beyond the predicted stripe rows
+    # the dark stripe (experiment 2026-12-02, wip/exp-dark-stripe): an orange barrel whose blue stripe went dark
+    dark_ratio: float = 0.6         # the stripe band's mean brightness (max of R, G, B) is under this x the darker of the
+    #                                 two body bands; 0 = no dark-stripe candidates
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -533,7 +536,94 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
             feat = features(rgb, cfg.feat_offset, cfg.bright)
         measure(c, resp, feat, cfg)
         c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
+    if cfg.dark_ratio > 0:
+        taken = tuple(c.box for c in cands if c.info.get("painted"))
+        for c in find_dark(rgb, base, cam, cfg, rb=resp.rb):
+            if any(_inside(b, c.x, c.row) for b in skip_boxes + taken):
+                c.info = {"reasons": ["found_already"], "painted": 0}
+            else:
+                c.info["painted"] = paint_dark(c, rgb, out, cfg, free) if not c.info["reasons"] else 0
+            cands.append(c)
     return out, cands
+
+
+# ---------------------------------------------------------------- 7b. the dark stripe (experiment, 2026-12-02)
+
+def find_dark(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT,
+              cfg: ContrastConfig = ContrastConfig(), rb: RowBands | None = None) -> list[Candidate]:
+    """Orange barrels whose blue stripe went dark (experiment 2026-12-02, ``wip/exp-dark-stripe``). Under a warm or
+    dim lamp the blue stripe reflects little of the light there is: the fixed blue range and the red-against-blue
+    difference both lose it, while the orange body above and below stays orange in the fixed mask.
+
+    Per column, at a row taken as a stripe's middle (the same bands as ``band_means``): the upper and the lower body
+    band are mostly orange in the fixed mask (over half their pixels), the stripe band mostly not (under half), and
+    the stripe band's mean brightness (max of R, G, B) is under ``dark_ratio`` x the darker body band's. A candidate
+    is the point where the share of passing columns over the counting window is highest, at least ``width_share``;
+    weaker points inside its box are dropped as in ``find``. Its check (``info["reasons"]``): the barrel ends where
+    the row says, i.e. the band just above the predicted top and just below the bottom is not mostly orange in the
+    fixed mask (``extent_top`` / ``extent_bottom``; ``measure`` cannot be used: it reads only pixels of brightness
+    25 and up, and these stripes are darker). ``strength`` holds the share."""
+    h, w = base.shape
+    rb = rb or row_bands(cam, h, cfg)
+    every = np.ones((h, w), bool)
+    So, Uo, Lo, valid = band_means((base == ORANGE).astype(np.float64), every, rb, cfg)
+    Sv, Uv, Lv, _ = band_means(np.asarray(rgb).max(-1).astype(np.float64), every, rb, cfg)
+    ok = valid & (Uo > 0.5) & (Lo > 0.5) & (So < 0.5) & (Sv < cfg.dark_ratio * np.minimum(Uv, Lv))
+    share = _hmean(ok.astype(np.float64), rb.half)
+    ys, xs = np.nonzero(share >= cfg.width_share)
+    if len(ys) == 0:
+        return []
+    order = np.argsort(-share[ys, xs], kind="stable")
+    ys, xs = ys[order], xs[order]
+    alive = np.ones(len(ys), bool)
+    out: list[Candidate] = []
+    orange = base == ORANGE
+    for i in range(len(ys)):
+        if not alive[i]:
+            continue
+        y, x = int(ys[i]), int(xs[i])
+        wd = float(rb.width[y])
+        box = (x + 0.5 - wd / 2, float(rb.top[y]), x + 0.5 + wd / 2, float(rb.bottom[y]))
+        c = Candidate(ORANGE, y, x, float(share[y, x]), float(share[y, x]), box, (float(rb.s_top[y]), float(rb.s_bot[y])), wd)
+        hgt, hs = box[3] - box[1], c.stripe[1] - c.stripe[0]
+        band = max(2.0, 0.6 * hs)
+        cx0, cx1 = max(0, int(round(x + 0.5 - 0.3 * wd))), min(w, int(round(x + 0.5 + 0.3 * wd)))
+        reasons = []
+        for name, a, b in (("extent_top", box[1] - 0.1 * hgt - band, box[1] - 0.1 * hgt),
+                           ("extent_bottom", box[3] + 0.1 * hgt, box[3] + 0.1 * hgt + band)):
+            ra, rb_ = max(0, int(round(a))), min(h, int(round(b)))
+            if rb_ > ra and cx1 > cx0 and orange[ra:rb_, cx0:cx1].mean() > 0.5:
+                reasons.append(name)
+        c.info = {"reasons": reasons, "dark": True,
+                  "body_v": float(min(Uv[y, x], Lv[y, x])), "stripe_v": float(Sv[y, x])}
+        out.append(c)
+        if len(out) >= cfg.max_candidates:
+            break
+        gx, gy = 0.25 * wd, 0.1 * hgt
+        inside = (xs >= box[0] - gx) & (xs < box[2] + gx) & (ys >= box[1] - gy) & (ys < box[3] + gy)
+        holds = (np.abs(xs - x) <= 0.75 * rb.width[ys]) & (rb.top[ys] - 0.1 * rb.height[ys] <= y) & (y < rb.bottom[ys] + 0.1 * rb.height[ys])
+        alive &= ~(inside | holds)
+    return out
+
+
+def paint_dark(c: Candidate, rgb: np.ndarray, out: np.ndarray, cfg: ContrastConfig = ContrastConfig(),
+               free: np.ndarray | None = None) -> int:
+    """Paint a dark-stripe candidate: inside its predicted box grown by ``box_slack``, within ``stripe_zone`` stripe
+    heights of the predicted stripe rows, a pixel the fixed colors left OTHER and darker than ``dark_ratio`` x the
+    body's brightness becomes the blue stripe. The orange body is the fixed mask's already; nothing else is painted."""
+    h, w = out.shape
+    x0, top, x1, bottom = c.box
+    sx, sy = cfg.box_slack * (x1 - x0), cfg.box_slack * (bottom - top)
+    xa, xb = max(0, int(round(x0 - sx))), min(w, int(round(x1 + sx)))
+    hs = c.stripe[1] - c.stripe[0]
+    ya = max(0, int(round(max(top - sy, c.stripe[0] - cfg.stripe_zone * hs))))
+    yb = min(h, int(round(min(bottom + sy, c.stripe[1] + cfg.stripe_zone * hs))))
+    if xb - xa < 2 or yb - ya < 1:
+        return 0
+    v = np.asarray(rgb)[ya:yb, xa:xb].max(-1).astype(np.float64)
+    ok = (free[ya:yb, xa:xb] if free is not None else out[ya:yb, xa:xb] == OTHER) & (v < cfg.dark_ratio * c.info["body_v"])
+    out[ya:yb, xa:xb][ok] = BLUE
+    return int(ok.sum())
 
 
 # ---------------------------------------------------------------- 8. the boxes it adds
