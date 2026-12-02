@@ -1,0 +1,5 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampmid3_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampmid3_bathtile,1
+4A8B_lampmid6_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampmid6_bathtile,1
+4A8B_lampwarm6_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampwarm6_bathtile,1
+4A8B_window_black_clutter_02,1,blue,0 135 73 212,missed,found,gained,home_black,window_black,1

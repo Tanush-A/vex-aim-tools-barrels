@@ -1,0 +1,317 @@
+{
+ "made": "2026-12-02",
+ "git": "ca416ab",
+ "rows": [
+  {
+   "arm": "F_all",
+   "verdict": "PASS",
+   "found_w": 174.19,
+   "base_found_w": 168.08,
+   "d_found_w": 6.11,
+   "found": 372,
+   "base_found": 362,
+   "gained": 10,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 6.08,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 5.0
+   },
+   "eligible": true,
+   "reason": "found is up by more than the noise, and nothing is worse by more than the noise."
+  },
+  {
+   "arm": "F_near",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 169.44,
+   "base_found_w": 168.08,
+   "d_found_w": 1.36,
+   "found": 365,
+   "base_found": 362,
+   "gained": 3,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 4.13,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_ottoman": 0.25,
+    "home_black": 1.0
+   },
+   "eligible": true,
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "arm": "F_edge",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 169.83,
+   "base_found_w": 168.08,
+   "d_found_w": 1.75,
+   "found": 366,
+   "base_found": 362,
+   "gained": 4,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 3.22,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_bathtile": 0.75,
+    "home_black": 1.0
+   },
+   "eligible": true,
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "arm": "H_all",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 171.41,
+   "base_found_w": 168.08,
+   "d_found_w": 3.33,
+   "found": 368,
+   "base_found": 362,
+   "gained": 6,
+   "lost": 0,
+   "other": 3,
+   "extra_w": 5.27,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.33,
+    "home_black": 3.0
+   },
+   "eligible": true,
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "arm": "F_all_m035",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 173.19,
+   "base_found_w": 168.08,
+   "d_found_w": 5.11,
+   "found": 371,
+   "base_found": 362,
+   "gained": 9,
+   "lost": 0,
+   "other": 1,
+   "extra_w": 5.53,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 4.0
+   },
+   "eligible": false,
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "arm": "F_all_m065",
+   "verdict": "PASS",
+   "found_w": 175.19,
+   "base_found_w": 168.08,
+   "d_found_w": 7.11,
+   "found": 373,
+   "base_found": 362,
+   "gained": 11,
+   "lost": 0,
+   "other": 1,
+   "extra_w": 6.08,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 6.0
+   },
+   "eligible": false,
+   "reason": "found is up by more than the noise, and nothing is worse by more than the noise."
+  },
+  {
+   "arm": "F_all_lopo",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 173.19,
+   "base_found_w": 168.08,
+   "d_found_w": 5.11,
+   "found": 371,
+   "base_found": 362,
+   "gained": 9,
+   "lost": 0,
+   "other": 1,
+   "extra_w": 6.08,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 4.0
+   },
+   "eligible": true,
+   "reason": "no count moved by more than a change that means nothing moves it."
+  }
+ ],
+ "best": "F_all",
+ "lopo_chosen": {
+  "abp_gray": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 147.133,
+    "0.5": 147.033,
+    "0.65": 148.033
+   }
+  },
+  "abp_white": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 135.133,
+    "0.5": 135.033,
+    "0.65": 136.033
+   }
+  },
+  "campus_study": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 127.133,
+    "0.5": 127.033,
+    "0.65": 128.033
+   }
+  },
+  "home_bathtile": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 150.883,
+    "0.5": 152.283,
+    "0.65": 153.283
+   }
+  },
+  "home_black": {
+   "match": 0.35,
+   "scores": {
+    "0.35": 153.133,
+    "0.5": 152.033,
+    "0.65": 152.033
+   }
+  },
+  "home_glass": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 149.333,
+    "0.5": 148.833,
+    "0.65": 149.833
+   }
+  },
+  "home_ottoman": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 154.383,
+    "0.5": 154.283,
+    "0.65": 155.283
+   }
+  },
+  "home_white": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 134.133,
+    "0.5": 134.033,
+    "0.65": 135.033
+   }
+  },
+  "home_wooddesk": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 154.8,
+    "0.5": 154.7,
+    "0.65": 155.7
+   }
+  },
+  "uc_palewood": {
+   "match": 0.65,
+   "scores": {
+    "0.35": 153.133,
+    "0.5": 153.033,
+    "0.65": 154.033
+   }
+  }
+ },
+ "timing": {
+  "frames": 261,
+  "today_ms": 80.98845800092279,
+  "stage12_extra_ms": {
+   "F_all": 98.91056273510802,
+   "F_near": 91.47444398631252,
+   "F_edge": 88.47914208476057,
+   "H_all": 31.648880800310792,
+   "F_all_m035": 57.22407849462724,
+   "F_all_m065": 127.45451741812614
+  }
+ },
+ "gained_groups": {
+  "F_all": {
+   "1": 2,
+   "3": 5,
+   "4": 3
+  },
+  "F_near": {
+   "1": 2,
+   "4": 1
+  },
+  "F_edge": {
+   "3": 3,
+   "4": 1
+  },
+  "H_all": {
+   "3": 3,
+   "1": 1,
+   "4": 2
+  },
+  "F_all_m035": {
+   "1": 2,
+   "3": 4,
+   "4": 3
+  },
+  "F_all_m065": {
+   "1": 2,
+   "3": 6,
+   "4": 3
+  },
+  "F_all_lopo": {
+   "1": 2,
+   "3": 4,
+   "4": 3
+  }
+ },
+ "gate": {
+  "F_all": {
+   "passed": false,
+   "lower": [
+    "GLASS",
+    "PALEWOOD",
+    "BATHROOM",
+    "WOODDESK"
+   ]
+  }
+ }
+}
