@@ -6,7 +6,7 @@ Short records: decision, why, who, alternatives. Newest first.
 
 | rule | since | entry |
 |---|---|---|
-| **Never correct the image** (no white balance); thresholds adapt or are invariant, the image is untouched | 2026-10-07 | below |
+| **Image correction is on the table** (white balance, exposure gain, local contrast), judged like any other candidate; until one is adopted the default path changes no pixel. Was "never correct the image" (2026-10-07) | 2026-12-02 | 2026-12-02 |
 | **Front end = the hs model** `eb863d84` (hue sector + HSV-saturation floor per class, fit once on the home frames); v1 `afd85483` is history | 2026-11-09 | 2026-11-09 |
 | **The stripe is the barrel anchor**; stripeless pieces only where a stripe could not be seen; hardening a–g in force | 2026-11-05 / 2026-11-09 | 2026-11-05, 2026-11-09 |
 | **Score = the v2 rule** (IoU ≥ 0.5 + bottom within a tenth of the height, every barrel counts, clean-negative box disqualifies); width ratio reported alongside | 2026-11-02 / 2026-11-09 | 2026-11-02 |
@@ -18,6 +18,13 @@ Short records: decision, why, who, alternatives. Newest first.
 | **Display-only persistence in the live view is allowed** (`BarrelTracker`); nothing temporal feeds the per-image answer | 2026-11-06 | 2026-11-06 |
 
 Dated entries below, newest first.
+
+## 2026-12-02 — Image correction is on the table; a long logic block
+
+- **Decision (Tanush, 2026-12-02):** "the whole thing abt image correction, its on the table now. dave js said it as an initial thing super long ago cuz it was too complex for the time when we had other ideas." Correcting the picture before the color step (white balance, exposure gain, local contrast) is now a candidate like any other: pre-registered, judged with `judge.py` (leave one place out when anything is fitted), `--gate`, no test frames, merged only on Tanush's "understood". **To tell Dave** in the next email.
+- **Still out:** learned models (a depth map from one picture would need one).
+- **Same day, the block Tanush asked for** ("go crazy, come back with what works"): four experiment branches, each pre-registered: contrast-gaps re-judged under the 2026-12-01 eval; image correction on today's detector; stage 12, a round after stage 11 that paints with the colors of barrels found in the same frame (the close-up and hidden cases); weak stripes painted and checked by the stage 1-10 re-run (fix 2, Tanush's version).
+- **Alternatives:** keep the rule (it cost about 4 barrels on 2026-11-27, before contrast; unknown since).
 
 ---
 
