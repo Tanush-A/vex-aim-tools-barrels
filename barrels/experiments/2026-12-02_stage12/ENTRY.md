@@ -54,3 +54,38 @@
   geometry allows for a barrel on the table (the wall boxes are above the far table edge); (2) require an added box's
   pixels to also pass stage 11's extent check (top and bottom not the body color) — the jar and table boxes fail it;
   (3) `F_all` restricted that way, judged and gated again. Not proposed for adoption; nothing in the default changed.
+
+### Round 2 (2026-12-02): guards against round 1's wrong boxes (PREREG addendum, committed before the run; designed after seeing round 1's wrong boxes, so optimistic)
+
+`run2.py`, `results/2026-12-02_stage12/round2/`. G1 = an added box passes stage 11's extent check (with the frame's
+reference color) and its width agrees with its bottom row (0.7-1.3; bottom-cut boxes refused). G2 = paint only rows
+≥ 90 (top of a 16 px barrel) and the box needs ≥ 10 px of the other color in its middle rows. G3 = both colors
+referenced from ≥ 150 px each. Today: 168.08, boxes off 3.02.
+
+| arm | verdict | found of 219 | gained / lost (per frame) | boxes off a barrel | empty-frame boxes | gate | stage 12 ms/frame |
+|---|---|---|---|---|---|---|---|
+| `F_all` (round 1 again, reproduced) | PASS +6.11 | 174.19 | 10 / 0 | 6.08 | 0 | FAIL (round 1) | 103 |
+| **`F_G1`** (best by the rule) | **PASS +6.00** | **174.08** | 9 / 0 | **4.22** | 0 | **PASS** (GLASS, BATHROOM lower inside the margin) | 104 |
+| `F_G2` | no clear difference +5.69 | 173.77 | 13 / 0 (2 box off) | 5.05 | 0 | — | 97 |
+| `F_G3` | PASS +6.11 | 174.19 | 10 / 0 | 5.83 | 0 | — | 98 |
+| `F_G123` | no clear difference +5.58 | 173.66 | 12 / 0 (2 box off) | 3.69 | 0 | — | 94 |
+
+Today's path: 86 ms/frame in the same run (the laptop was loaded).
+
+- **Answer by the plan: `F_G1`: PASS and the gate passes.** It refused 6 round-1 boxes (extent_bottom 4, extent_top 1,
+  bottom_cut 1: the pale-wood box, the wrong-color box and wall boxes) and lost one right box (wood desk
+  `lampcool6_wood_clutter_01`, −0.11 against `F_all`).
+- **Pictures, F_G1** (all 15 added boxes looked at): 9 right (the blue cut at the left edge of the bathroom floor
+  under 3 lamps, the near orange on the ottoman, 3 on the black-table far row, the cut blue and the touching orange
+  on the black table). **5 still wrong:** 2 small orange boxes on the dark bathroom wall (`lampmid3_bathtile_edge_01`),
+  1 on the wall in `lampmid6_bathtile_touch_01`, 2 on orange jar labels (bathroom, glass). The wall boxes pass G1
+  because just above and below them the wall reads differently from the barrel's orange reference.
+- **F_G123** has fewer wrong boxes (4: one wall, one jar, a blue box on an orange barrel's top, a tiny orange box on
+  the wood) and finds frame-cut wood-desk close-ups G1 alone does not (G2's row floor changes the background
+  colors), but it is inside the noise.
+- G3 skipped 16 frames and removed one wall box against `F_all`. Gained by miss group (F_G1): group 3: 5, group 4: 3,
+  group 1: 1. **Group 5 (held, close-ups, hidden) still none.**
+- **Takeaway:** with G1, stage 12 is +6.0 placements (mostly the black table +5.0), PASS, and passes never-regress,
+  but **one box in three that it adds is still wrong** (wall, jar labels), at about +100 ms a frame on a loaded
+  laptop. A box in the wrong place is worse than a miss: not proposed for adoption without Tanush seeing the 5 wrong
+  boxes. G1 + G2 together (not pre-registered) would be a round 3 with its own addendum.

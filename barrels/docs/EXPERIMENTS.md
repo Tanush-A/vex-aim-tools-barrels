@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Stage 12, colors from this frame** (branch `wip/exp-stage12`; two pre-registered rounds) | Round 1 `F_all` PASS +6.11 (174.2 of 219) but gate FAIL (BATHROOM: boxes on the warm wall). Round 2 with the extent + size guard `F_G1`: PASS +6.00, 9 gained / 0 lost, boxes off 3.02 → 4.22, gate PASS; still 5 wrong boxes (wall, jar labels) of 15 added. Not adopted |
 | 2026-12-02 | **Fix 1, the dark stripe of an orange barrel** (branch `wip/exp-dark-stripe`; written before running) | NO CLEAR DIFFERENCE: 168.1 → 168.6 of 219 (+3 per frame, 0 lost, no new false box). The lower body is rarely orange under the lamp either, and some "stripe lost" misses are an orange barrel behind a grayed blue one. Not adopted as written |
 | 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
@@ -78,6 +79,12 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — Stage 12, colors from this frame (branch `wip/exp-stage12`)
+
+Full entry: `experiments/2026-12-02_stage12/ENTRY.md` on the branch; plan `PREREG.md` (round 1, then a round-2 addendum written after seeing round 1's wrong boxes; each committed before its run). After stages 1-11, the found barrels' own orange and blue (median features) paint the frame's other pixels that are nearer to them than to any background color; stages 1-10 run again; boxes only added. **Round 1:** `F_all` PASS +6.11 (168.1 → 174.2 of 219, 10 gained, 0 lost) but the never-regress check FAILS on BATHROOM boxes (6 on the warm wall, 2 on jar labels, one on the table, one wrong color); paint only near found boxes / at the frame edge / selfcal's hs ranges: no clear difference. **Round 2:** `F_G1` (stage 11's extent check and a size check on every added box) PASS +6.00, 9 gained, 0 lost, boxes not on a barrel 3.02 → 4.22, no box on an empty frame, gate PASS; 5 of its 15 added boxes still wrong (3 on the wall, 2 on jar labels). Gains: black table +5.0, bathroom frame-cut blue +0.75, ottoman +0.25; miss groups 3, 4, 1; none from group 5 (held, close-ups, hidden). About +100 ms a frame (loaded laptop). **Not adopted;** Tanush to look at the 5 wrong boxes.
 
 ---
 

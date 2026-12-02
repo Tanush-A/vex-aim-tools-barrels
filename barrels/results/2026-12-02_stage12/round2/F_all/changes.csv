@@ -1,0 +1,11 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampcool6_wood_clutter_01,2,orange,236 118 280 166,missed,found,gained,home_wooddesk,lampcool6_wood,1
+4A8B_lampmid3_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampmid3_bathtile,1
+4A8B_lampmid6_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampmid6_bathtile,1
+4A8B_lampwarm6_bathtile_edge_01,1,blue,0 127 31 196,missed,found,gained,home_bathtile,lampwarm6_bathtile,1
+4A8B_lampwarm6_ottoman_core_01,2,orange,155 166 280 311,missed,found,gained,home_ottoman,lampwarm6_ottoman,1
+4A8B_window_black_clutter_02,1,blue,0 135 73 212,missed,found,gained,home_black,window_black,1
+4A8B_window_black_far_01,1,blue,194 115 239 160,missed,found,gained,home_black,window_black,1
+4A8B_window_black_far_01,2,orange,279 112 323 157,missed,found,gained,home_black,window_black,1
+4A8B_window_black_far_01,4,blue,508 116 565 166,missed,found,gained,home_black,window_black,1
+4A8B_window_black_touch_02,2,orange,304 136 384 219,missed,found,gained,home_black,window_black,1

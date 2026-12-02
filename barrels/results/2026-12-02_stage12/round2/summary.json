@@ -1,0 +1,174 @@
+{
+ "made": "2026-12-02",
+ "git": "52decd2",
+ "rows": [
+  {
+   "arm": "F_all",
+   "verdict": "PASS",
+   "found_w": 174.19,
+   "base_found_w": 168.08,
+   "d_found_w": 6.11,
+   "found": 372,
+   "base_found": 362,
+   "gained": 10,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 6.08,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "eligible": false,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 5.0
+   }
+  },
+  {
+   "arm": "F_G1",
+   "verdict": "PASS",
+   "found_w": 174.08,
+   "base_found_w": 168.08,
+   "d_found_w": 6.0,
+   "found": 371,
+   "base_found": 362,
+   "gained": 9,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 4.22,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "eligible": true,
+   "places_moved": {
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 5.0
+   }
+  },
+  {
+   "arm": "F_G2",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 173.77,
+   "base_found_w": 168.08,
+   "d_found_w": 5.69,
+   "found": 375,
+   "base_found": 362,
+   "gained": 13,
+   "lost": 0,
+   "other": 2,
+   "extra_w": 5.05,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "eligible": true,
+   "places_moved": {
+    "home_wooddesk": 0.44,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.5,
+    "home_black": 4.0
+   }
+  },
+  {
+   "arm": "F_G3",
+   "verdict": "PASS",
+   "found_w": 174.19,
+   "base_found_w": 168.08,
+   "d_found_w": 6.11,
+   "found": 372,
+   "base_found": 362,
+   "gained": 10,
+   "lost": 0,
+   "other": 0,
+   "extra_w": 5.83,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "eligible": true,
+   "places_moved": {
+    "home_wooddesk": 0.11,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.25,
+    "home_black": 5.0
+   }
+  },
+  {
+   "arm": "F_G123",
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found_w": 173.66,
+   "base_found_w": 168.08,
+   "d_found_w": 5.58,
+   "found": 374,
+   "base_found": 362,
+   "gained": 12,
+   "lost": 0,
+   "other": 2,
+   "extra_w": 3.69,
+   "base_extra_w": 3.02,
+   "empty": 0,
+   "clean_empty": 0,
+   "base_empty": 0,
+   "eligible": true,
+   "places_moved": {
+    "home_wooddesk": 0.33,
+    "home_bathtile": 0.75,
+    "home_ottoman": 0.5,
+    "home_black": 4.0
+   }
+  }
+ ],
+ "best": "F_G1",
+ "lopo_chosen": {},
+ "timing": {
+  "frames": 261,
+  "today_ms": 85.67033894003237,
+  "stage12_extra_ms": {
+   "F_all": 103.2231900220116,
+   "F_G1": 103.69924792548878,
+   "F_G2": 97.23393849393361,
+   "F_G3": 98.24048098662004,
+   "F_G123": 93.89929152432815
+  }
+ },
+ "gained_groups": {
+  "F_all": {
+   "1": 2,
+   "3": 5,
+   "4": 3
+  },
+  "F_G1": {
+   "3": 5,
+   "1": 1,
+   "4": 3
+  },
+  "F_G2": {
+   "1": 5,
+   "3": 5,
+   "4": 3
+  },
+  "F_G3": {
+   "1": 2,
+   "3": 5,
+   "4": 3
+  },
+  "F_G123": {
+   "1": 4,
+   "3": 5,
+   "4": 3
+  }
+ },
+ "gate": {
+  "F_G1": {
+   "passed": true,
+   "lower": [
+    "GLASS",
+    "BATHROOM"
+   ]
+  }
+ }
+}

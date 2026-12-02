@@ -1,0 +1,46 @@
+arm,stem,bbox,why
+F_G3,4A8B_window_light_core_03,,trust (frame skipped)
+F_G123,4A8B_window_light_core_03,,trust (frame skipped)
+F_G3,4A8B_window_light_top_01,,trust (frame skipped)
+F_G123,4A8B_window_light_top_01,,trust (frame skipped)
+F_G3,4A8B_campus_light_held_01,,trust (frame skipped)
+F_G123,4A8B_campus_light_held_01,,trust (frame skipped)
+F_G3,4A8B_campus_light_top_01,,trust (frame skipped)
+F_G123,4A8B_campus_light_top_01,,trust (frame skipped)
+F_G3,4A8B_both_abpgray_close_01,,trust (frame skipped)
+F_G123,4A8B_both_abpgray_close_01,,trust (frame skipped)
+F_G3,4A8B_both_abpgray_held_01,,trust (frame skipped)
+F_G123,4A8B_both_abpgray_held_01,,trust (frame skipped)
+F_G3,4A8B_both_abpgray_occl_02,,trust (frame skipped)
+F_G123,4A8B_both_abpgray_occl_02,,trust (frame skipped)
+F_G1,4A8B_lampcool3_wood_occl_02,185 103 217 138,extent_bottom
+F_G123,4A8B_lampcool3_wood_occl_02,185 103 217 138,extent_bottom
+F_G3,4A8B_lampcool6_bathtile_close_01,,trust (frame skipped)
+F_G123,4A8B_lampcool6_bathtile_close_01,,trust (frame skipped)
+F_G3,4A8B_lampcool6_bathtile_occl_02,,trust (frame skipped)
+F_G123,4A8B_lampcool6_bathtile_occl_02,,trust (frame skipped)
+F_G1,4A8B_lampcool6_wood_clutter_01,234 115 286 166,extent_top
+F_G123,4A8B_lampcool6_wood_clutter_01,234 115 285 166,extent_top
+F_G3,4A8B_lampcool6_wood_touch_02,,trust (frame skipped)
+F_G123,4A8B_lampcool6_wood_touch_02,,trust (frame skipped)
+F_G3,4A8B_lampmid3_bathtile_close_01,,trust (frame skipped)
+F_G123,4A8B_lampmid3_bathtile_close_01,,trust (frame skipped)
+F_G1,4A8B_lampmid3_bathtile_edge_01,280 99 305 128,extent_bottom
+F_G1,4A8B_lampmid3_bathtile_edge_01,305 99 335 128,extent_bottom
+F_G123,4A8B_lampmid3_bathtile_edge_01,280 98 305 127,extent_bottom
+F_G123,4A8B_lampmid3_bathtile_edge_01,305 99 335 128,extent_bottom
+F_G1,4A8B_lampmid3_bathtile_touch_01,292 102 320 128,extent_bottom
+F_G123,4A8B_lampmid3_bathtile_touch_01,292 102 320 128,extent_bottom
+F_G3,4A8B_lampmid3_ottoman_close_01,,trust (frame skipped)
+F_G123,4A8B_lampmid3_ottoman_close_01,,trust (frame skipped)
+F_G3,4A8B_lampmid6_bathtile_close_01,,trust (frame skipped)
+F_G123,4A8B_lampmid6_bathtile_close_01,,trust (frame skipped)
+F_G3,4A8B_lampwarm6_bathtile_close_01,,trust (frame skipped)
+F_G123,4A8B_lampwarm6_bathtile_close_01,,trust (frame skipped)
+F_G1,4A8B_overheaddim_palewood_clutter_01,288 363 572 480,bottom_cut
+F_G2,4A8B_overheaddim_palewood_clutter_01,288 363 572 480,no_stripe
+F_G123,4A8B_overheaddim_palewood_clutter_01,288 363 572 480,no_stripe
+F_G3,4A8B_window_black_close_02,,trust (frame skipped)
+F_G123,4A8B_window_black_close_02,,trust (frame skipped)
+F_G3,4A8B_window_black_held_01,,trust (frame skipped)
+F_G123,4A8B_window_black_held_01,,trust (frame skipped)
