@@ -94,6 +94,10 @@ class ContrastConfig:
     distinct: float = 0.35          # a surround sample nearer than this x d to the body or the stripe is a neighbour (or a
     #                                 table of the barrel's color), not something to tell apart
     stripe_zone: float = 0.75       # stripe paint only within this many stripe heights beyond the predicted stripe rows
+    # EXPERIMENT (flicker, 2026-12-03), live only: inside a "hint" box (a barrel the live view showed last frame) a
+    # candidate needs only these. A still photo has no hints, so these never change its answer.
+    hint_strength_min: float = 0.9   # (strength_min elsewhere)
+    hint_orange_min: float = 0.5     # (orange_min elsewhere)
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -351,8 +355,18 @@ def _recentre_row(col: np.ndarray, y: int, reach: int, keep: float = 0.9) -> int
     return (a + b + 1) // 2
 
 
+def _hint_mask(shape, hints) -> np.ndarray | None:
+    """True inside any hint box (x0, y0, x1, y1); None when there are none."""
+    if not hints:
+        return None
+    m = np.zeros(shape[:2], bool)
+    for x0, y0, x1, y1 in hints:
+        m[max(0, int(y0)):max(0, int(y1)), max(0, int(x0)):max(0, int(x1))] = True
+    return m
+
+
 def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
-         rb: RowBands | None = None, resp: Response | None = None, limit: int | None = None) -> list[Candidate]:
+         rb: RowBands | None = None, resp: Response | None = None, limit: int | None = None, hints: tuple = ()) -> list[Candidate]:
     """The candidates of one picture, the strongest first, at most ``limit`` (default ``cfg.max_candidates``). A
     candidate is the strongest point of its neighbourhood where ``share >= width_share`` and the mean score over the
     window is at least ``strength_min``; a weaker candidate of either color whose stripe point lies inside a stronger
@@ -361,8 +375,12 @@ def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: C
     rb = resp.rb
     limit = cfg.max_candidates if limit is None else limit
     pts = []
+    hm = _hint_mask(rgb.shape, hints)
     for color in (ORANGE, BLUE):
-        ys, xs = np.nonzero((resp.share[color] >= cfg.width_share) & (resp.strength[color] >= cfg.strength_min))
+        strong = resp.strength[color] >= cfg.strength_min
+        if hm is not None:
+            strong |= hm & (resp.strength[color] >= cfg.hint_strength_min)
+        ys, xs = np.nonzero((resp.share[color] >= cfg.width_share) & strong)
         if len(ys) == 0:
             continue
         st = resp.strength[color][ys, xs]
@@ -416,7 +434,7 @@ def _cell(feat: np.ndarray, good: np.ndarray, x0: float, y0: float, x1: float, y
     return np.median(feat[ya:yb, xa:xb][g], axis=0)
 
 
-def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig = ContrastConfig()) -> dict:
+def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig = ContrastConfig(), hints: tuple = ()) -> dict:
     """Read candidate ``c``'s own colors and what stands around its predicted box, and ask the two checks. Fills and
     returns ``c.info``:
 
@@ -465,7 +483,7 @@ def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig 
     rs = info["reasons"]
     if d <= 0:
         rs.append("unreadable")
-    if info["orange_part"] < cfg.orange_min:
+    if info["orange_part"] < (cfg.hint_orange_min if any(_inside(b, c.x, c.row) for b in hints) else cfg.orange_min):
         rs.append("orange_min")
     if info["off"]["above"] is not None and info["off"]["above"] < cfg.extent:
         rs.append("extent_top")
@@ -515,7 +533,7 @@ def paint(c: Candidate, feat: np.ndarray, good: np.ndarray, out: np.ndarray, cfg
 
 
 def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
-                  skip_boxes: tuple = ()) -> tuple[np.ndarray, list[Candidate]]:
+                  skip_boxes: tuple = (), hints: tuple = ()) -> tuple[np.ndarray, list[Candidate]]:
     """A copy of the class mask ``base`` (the fixed colors' mask; kept as it is, only pixels it left OTHER are
     painted) with the paint of every candidate that passes its checks. ``skip_boxes``: boxes (x0, y0, x1, y1) of
     barrels already found; a candidate whose stripe point lies in one is left alone. Returns (mask, candidates); each
@@ -523,7 +541,7 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
     out = np.asarray(base).copy()
     free = out == OTHER
     resp = respond(rgb, cam, cfg)
-    cands = find(rgb, cam, cfg, resp=resp)
+    cands = find(rgb, cam, cfg, resp=resp, hints=hints)
     feat = None
     for c in cands:
         if any(_inside(b, c.x, c.row) for b in skip_boxes):
@@ -531,7 +549,7 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
             continue
         if feat is None:
             feat = features(rgb, cfg.feat_offset, cfg.bright)
-        measure(c, resp, feat, cfg)
+        measure(c, resp, feat, cfg, hints)
         c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
     return out, cands
 
@@ -539,7 +557,7 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
 # ---------------------------------------------------------------- 8. the boxes it adds
 
 def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, det_cfg=None,
-              cfg: ContrastConfig = ContrastConfig(), log: list | None = None) -> list:
+              cfg: ContrastConfig = ContrastConfig(), log: list | None = None, hints: tuple = ()) -> list:
     """The boxes of one frame with the contrast stage's boxes added. ``rgb``: the picture (H x W x 3, R, G, B; not
     written to). ``mask``: the fixed colors' class mask. ``boxes``: what ``detector.detect`` gave on that mask (with
     ``det_cfg``, which the second run uses too). Returns ``boxes`` unchanged when no candidate was painted; else
@@ -548,7 +566,7 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     ``log``: pass a list to get one dict per candidate (its color, stripe point, strength and ``reasons``,
     ``painted``); diagnostics only, the answer never depends on it."""
     from . import counting as ct, detector as det
-    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes))
+    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints))
     if log is not None:
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)

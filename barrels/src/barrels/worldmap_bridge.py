@@ -172,17 +172,18 @@ class BarrelDetectorHook:
         self.last_mask = mask
         return mask
 
-    def on_image(self, image_rgb: np.ndarray) -> list[Barrel]:
+    def on_image(self, image_rgb: np.ndarray, hints: tuple = ()) -> list[Barrel]:
         """What runs by default on one frame: ``pipeline.detect_frame`` (the color step, the detector, the stripe by
         contrast), the same function the photo tools and the eval run. The class mask of the color step is kept as
         ``last_mask`` (the seg view), the barrels as ``last_barrels``. A hook built with another mask-to-boxes
         ``detector`` (the CC floor in the tests) runs that on the mask instead, without the contrast stage, which
-        needs ``detector.detect``."""
+        needs ``detector.detect``. ``hints``: boxes the live view showed on the frame before (the stripe by contrast asks
+        a little less inside them, ``ContrastConfig.hint_*``); a still photo has none."""
         frame = self._frame(image_rgb)
         mask, _ = pl.segment(frame, self.model)
         self.last_mask = mask
         if self.detector is det.detect:
-            self.last_barrels = pl.detect_frame(frame, self.model, self.cam, self.det_cfg, mask=mask)
+            self.last_barrels = pl.detect_frame(frame, self.model, self.cam, self.det_cfg, mask=mask, hints=hints)
         else:
             self.last_barrels = self.detector(mask, self.det_cfg, cam=self.cam)
         return self.last_barrels

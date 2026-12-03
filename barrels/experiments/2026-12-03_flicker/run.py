@@ -199,6 +199,15 @@ def rec_work(seq: Path) -> list[dict]:
     return rows
 
 
+def _arm_init(arm):
+    if arm:
+        import dataclasses
+        import arms as A
+        sp = A.ARMS[arm]
+        tr.DCFG = dataclasses.replace(tr.DCFG, **sp.get("det", {}))
+        tr.CCFG = dataclasses.replace(tr.CCFG, **sp.get("contrast", {}))
+
+
 def check(stems) -> int:
     bad = 0
     for s in stems:
@@ -217,7 +226,11 @@ def main() -> int:
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--arm", default=None, help="trace an arm of arms.py (its DetConfig and ContrastConfig numbers; no hints)")
     a = ap.parse_args()
+    global OUT
+    if a.arm:
+        OUT = OUT / f"diag_{a.arm}"
     stems = sorted(judge.train_frames()["ordinary"])
     if a.check:
         return 1 if check(stems) else 0
@@ -225,7 +238,7 @@ def main() -> int:
     seeds = list(range(1, a.seeds + 1))
     work = [(s, truth.gts[s], truth.clean[s], seeds) for s in stems]
     seqs = sorted(p for p in RECS.glob("*/*") if p.is_dir())
-    with Pool(a.jobs) as pool:
+    with Pool(a.jobs, initializer=_arm_init, initargs=(a.arm,)) as pool:
         rec_rows = [r for rs in pool.map(rec_work, seqs) for r in rs]
         rows = [r for rs in pool.imap_unordered(noise_work, work, chunksize=2) for r in rs]
     OUT.mkdir(parents=True, exist_ok=True)

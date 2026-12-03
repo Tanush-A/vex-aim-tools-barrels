@@ -56,7 +56,7 @@ class BarrelOverlay:
                 continue
             self._last_frame = count
             try:
-                barrels = self.hook.on_image(np.asarray(image))
+                barrels = self.hook.on_image(np.asarray(image), hints=tuple(b.bbox for b in self.barrels))
             except Exception as e:                # noqa: BLE001 — a bad frame must not end the thread
                 print(f"barrel boxes: the detector failed on a frame: {e}")
                 time.sleep(0.2)

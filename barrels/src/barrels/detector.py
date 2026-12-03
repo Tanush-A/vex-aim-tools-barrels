@@ -59,6 +59,9 @@ class DetConfig:
     body_width: float = 1.2      # one barrel is at most this x W wide: the box, the seen span, a joined stripe, a cap, a pair, a half stripe.
                                  # Never under 1: a barrel is one barrel wide
     pin_good: float = 0.05       # an end of the seen part is the barrel's own side when the outline's three lines lie within this x H of the seen ones
+    edge_mix: float = 0.0        # EXPERIMENT (flicker, 2026-12-03): 0 = a seen top/bottom within the tolerance is drawn as seen (today).
+                                 # > 0: drawn as predicted + w x (seen - predicted), w = 1 - edge_mix while the two are within half the
+                                 # tolerance, falling to 0 at the tolerance (no jump where seen gives way to predicted)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -1017,6 +1020,15 @@ class Edges:
     inferred: frozenset                  # "top_inferred" / "bottom_inferred": that edge is the predicted one, not a seen one
 
 
+def _mixed(seen: int, predicted: float, tol: float, cfg: DetConfig) -> int:
+    """The row drawn for a seen end that agrees with the predicted one (``edge_mix``; 0 = the seen row, today)."""
+    if cfg.edge_mix <= 0:
+        return seen
+    a = abs(seen - predicted)
+    w = (1 - cfg.edge_mix) * min(1.0, max(0.0, 2 * (1 - a / tol))) if tol > 0 else 0.0
+    return int(round(predicted + w * (seen - predicted)))
+
+
 def read_edges(s: Stripe, at: BarrelAt, mask: np.ndarray, cfg: DetConfig) -> Edges | None:
     """Where are the top and the bottom of this stripe's barrel? ``at`` = the barrel the stripe's row predicts.
 
@@ -1035,10 +1047,10 @@ def read_edges(s: Stripe, at: BarrelAt, mask: np.ndarray, cfg: DetConfig) -> Edg
     inferred: set[str] = set()
     top_seen, bottom_seen = _body_extent(mask, s.body, x0, x1, y0, y1)
     tol = at.tol(cfg)
-    top = top_seen
+    top = _mixed(top_seen, at.top, tol, cfg)
     if abs(top_seen - at.top) > tol:
         top = int(round(at.top)); inferred.add("top_inferred")
-    bottom = bottom_seen
+    bottom = bottom_seen if (bottom_seen >= h and at.bottom >= h) else _mixed(bottom_seen, at.bottom, tol, cfg)
     if abs(bottom_seen - at.bottom) > tol and not (bottom_seen >= h and at.bottom >= h):
         bottom = int(round(at.bottom)); inferred.add("bottom_inferred")
     other = (_other(s.body),)

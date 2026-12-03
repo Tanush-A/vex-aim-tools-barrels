@@ -3,6 +3,7 @@ gap in the recordings. Writes results/2026-12-03_flicker/summary.md. Measuring o
 from __future__ import annotations
 
 import json
+import sys
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -43,6 +44,9 @@ def cause(r: dict) -> str:
 
 
 def main() -> int:
+    global OUT
+    if len(sys.argv) > 1:
+        OUT = OUT / f"diag_{sys.argv[1]}"
     N = json.loads((OUT / "noise_rows.json").read_text())
     Rr = json.loads((OUT / "rec_rows.json").read_text())
     per = defaultdict(list)
