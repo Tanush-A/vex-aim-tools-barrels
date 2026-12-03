@@ -38,7 +38,7 @@ EDGE = 0.6                              # every leave-one-place-out fold of the 
 G1 = s12.Stage12Config(g_extent=True)
 
 
-def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None) -> list:
+def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = ()) -> list:
     """``corr_mode``: None (no correction), "W" or "K"."""
     model = model if model is not None else pl.default_model()
     cam = cam if cam is not None else CAM
@@ -53,7 +53,7 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
     h, w = rgb.shape[:2]
     mask0 = pl.segment(fc, model)[0]
     b10 = det.detect(mask0, dcfg, cam)
-    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in b10))
+    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in b10), hints=tuple(hints))   # hints: live only (2026-12-03)
     out = list(b10)
     if any(c.info.get("painted") for c in cands):
         run2 = det.detect(painted, dcfg, cam)
