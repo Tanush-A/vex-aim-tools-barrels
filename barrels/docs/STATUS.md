@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-02. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-03. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -28,6 +28,7 @@
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.
 - **Dave:** approve the viewer's `b` key; the questions in `TODO.md`, "Ask Dave".
 - **Logic, done 2026-12-02 (the experiment block, `reports/OVERNIGHT-2026-12-02.md`):** the stack S4 on `wip/exp-stack` (image correction + frame edge + stage 12) finds 180.4 of 219 against 168.1, above the noise on every re-shot photo, gate PASS, no box on a clean empty frame; 3.5× slower, a few new wrong boxes. **Waiting for Tanush:** adopt S4, the cautious S3, or neither; a test look first. Later: F1 part two, P4.
+- **Logic, done 2026-12-03 (overnight; report in chat):** flicker part (b) on `wip/exp-flicker` (edge blend + live hysteresis; flickering barrels 60 → 39, black-table recording gaps 7 → 0, gate PASS). The stack with the edge blend, S3F on `wip/exp-stack-flicker`: 182.9 of 219, worst noise seed +8.17, stray boxes 2.53 (today 3.02), gate PASS, 191 ms a frame. **Waiting for Tanush:** pick (S3F recommended), a planned test look, then a walkthrough.
 - **The venv** broke when Homebrew upgraded Python (3.13.9 → 3.13.15); re-pointed 2026-12-02 to Homebrew's stable path, tests pass.
 
 ## Measuring
