@@ -393,7 +393,7 @@ def default_model() -> Model:
 
 
 def detect_frame(frame: Frame, model: Model | None = None, cam=None, det_cfg=None, *, contrast: bool = True,
-                 mask: np.ndarray | None = None, log: list | None = None) -> list:
+                 mask: np.ndarray | None = None, log: list | None = None, hints: tuple = (), contrast_cfg=None) -> list:
     """What runs by default, photo in, boxes out (2026-11-27): the one function every frame goes through (the live
     hook, ``tools/detect_image.py``, ``report.py`` and so ``--gate``, ``judge.py``).
 
@@ -416,4 +416,4 @@ def detect_frame(frame: Frame, model: Model | None = None, cam=None, det_cfg=Non
     boxes = det.detect(mask, det_cfg, cam, log)
     if not contrast:
         return boxes
-    return cn.add_boxes(frame.rgb, mask, boxes, cam, det_cfg, log=log)
+    return cn.add_boxes(frame.rgb, mask, boxes, cam, det_cfg, cfg=contrast_cfg or cn.ContrastConfig(), log=log, hints=tuple(hints))

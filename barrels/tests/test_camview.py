@@ -21,7 +21,7 @@ class FakeHook:
         self.answers = list(answers)
         self.calls = 0
 
-    def on_image(self, image):
+    def on_image(self, image, hints=()):
         a = self.answers[min(self.calls, len(self.answers) - 1)]
         self.calls += 1
         return a
