@@ -8,6 +8,11 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-02 | **Stack: image correction D + frame-edge E + stage 12 (S4)** (branch `wip/exp-stack`; pre-registered pick rule) | **PASS, and above the noise on every re-shot photo:** 168.1 → 180.4 of 219 (+12.3; worst of 6 photo-noise seeds +6.4 > the +5.70 margin), 51 gained / 14 lost per frame, boxes not on a barrel 3.0 → 4.9 (inside +6.17), no box on a clean empty frame on any run, gate PASS. Black table 5 → 12 of 26. 3.5× slower (273 ms a frame). Waiting for Tanush |
+| 2026-12-02 | **Stage 12, colors from this frame** (branch `wip/exp-stage12`; two rounds) | Round 1: PASS +6.1 but gate FAIL (bathroom-wall boxes). Round 2, guard G1 (extent check, width agrees with the row): PASS +6.0, gate PASS, but 5 of its 15 added boxes are wrong (dark wall, jar labels). Close-ups, held and too-dark barrels: nothing |
+| 2026-12-02 | **Image correction on today's detector** (branch `wip/exp-imgcorr`; allowed since DECISIONS 2026-12-02) | Best: exposure gain then half gray world on the whole picture (D-W), PASS +7.4 on the clean run, gate PASS; under photo noise +1.6 to +6.1 (mean +4.3): real but inside the noise alone. Full gray world, white patch, CLAHE fail or do nothing. Against the vendor (108 placements): 94.0 vs today 91.3 vs vendor 82.8 |
+| 2026-12-02 | **Weak stripes, fix 2** (branch `wip/exp-weak-stripe`; two rounds) | Paint weak stripes and let the stage 1–10 re-run check them: FAIL (30 wrong boxes); with the edge check: +7.4, 22 gained / 0 lost, but a box on the clean empty campus frame (a red-and-white package). Two more checks do not remove it. Line stopped |
+| 2026-12-02 | **Contrast gaps re-judged under the new eval** (branch `wip/exp-contrast-gaps-2`) | All five additions NO CLEAR DIFFERENCE held out (ALL +1.1, in-sample +2.3), gate PASS, no false box except B's campus blue box. E (frame edge) is the one that gains held out |
 | 2026-12-02 | **Fix 1, the dark stripe of an orange barrel** (branch `wip/exp-dark-stripe`; written before running) | NO CLEAR DIFFERENCE: 168.1 → 168.6 of 219 (+3 per frame, 0 lost, no new false box). The lower body is rarely orange under the lamp either, and some "stripe lost" misses are an orange barrel behind a grayed blue one. Not adopted as written |
 | 2026-12-02 | **Why the barrels at the hard-light places are missed** (navigator request; measuring only) | 165 non-found barrels (per frame) at the black table, wood desk, ottoman and bathroom: 151 lost a color at the color step; then stage 11 had no candidate for 93, too weak for 38. Six groups: orange body kept but the blue stripe lost 53, too dark to read 42, signal too weak 26, refused or blocked 15, readable but no signal 15, box off 14. Fixes proposed for the first and third, written before running |
 | 2026-12-01 | **Eval rebuilt for contrast: every condition judged, a new noise floor** (branch `wip/eval-contrast`, merged 2026-12-02) | 261 frames, 219 placements at 10 places (was 154 / 172 / 8); today 168.1 found. Margins from color, contrast and photo-noise changes: found +5.70 / −4.75 (were +1.00 / −2.79). Re-shooting a photo moves found by up to +5.7. Every place protected by the gate |
@@ -78,6 +83,23 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-19 | Camera geometry of AIM-4A8B6118 | f 355–405 px, tilt 21.5–25.5°, horizon row 55–100; gate at 50 |
 | 2026-10-07 | Color baselines: fixed HSV vs lighting | fails under warm light (blue stripe 17 % recall, wood 70 % flagged orange); adaptation needed |
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
+
+---
+
+## 2026-12-02 — The experiment block (Tanush: "go crazy, come back with what works")
+
+Four branches, each pre-registered, each judged against today (168.1 of 219 placements) with the 2026-12-01 eval; full entries in each branch's `experiments/2026-12-02_*/ENTRY.md`. Plain-English story: `reports/OVERNIGHT-2026-12-02.md`.
+
+| branch | best arm | found of 219 | photo-noise Δ min / mean | boxes not on a barrel | clean empty | gate |
+|---|---|---|---|---|---|---|
+| `wip/exp-contrast-gaps-2` | ALL (held out) | 169.2 | — | 3.9 | 0 | PASS |
+| `wip/exp-weak-stripe` | B (edge check) | 175.5 | — | 5.9 | **1** | FAIL |
+| `wip/exp-imgcorr` | D-W (exposure, half gray world) | 175.4 | +1.6 / +4.3 | 3.6 | 0 | PASS |
+| `wip/exp-stage12` | F_G1 | 174.1 | — | 4.2 | 0 | PASS |
+| **`wip/exp-stack`** | **S4 = D-W + E + F_G1** | **180.4** | **+6.4 / +8.7** | 4.9 | 0 | PASS |
+| `wip/exp-stack` | S3 = D-K + E + F_G1 (cautious) | 179.8 | +5.1 / +7.8 | 2.8 | 0 | PASS |
+
+**Takeaway.** No single fix clears the noise on its own; the pieces add up almost exactly, and the stack S4 clears it on every re-shot photo. Its cost: 14 barrels lost (boxes drawn short on half-painted blue bodies, orange-behind-blue pairs merged), new wrong boxes on a jar label (6 frames), a blue tube, the warm bathroom floor, and blue boxes on orange barrels too dark to read; 3.5× slower. **Cautions:** stage 12's guard and fix 2's checks were designed after seeing their round-1 false boxes, and every method was shaped while looking at these train frames; only the test frames can say whether it holds. **Next:** Tanush decides; if he wants it, a pre-registered test look, then a walkthrough, then merge.
 
 ---
 

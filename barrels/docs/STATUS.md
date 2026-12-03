@@ -27,7 +27,8 @@
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.
 - **Dave:** approve the viewer's `b` key; the questions in `TODO.md`, "Ask Dave".
-- **Logic, running (2026-12-02, Tanush: "go crazy, come back with what works"):** four branches, each pre-registered: `wip/exp-contrast-gaps-2` (re-judged under the new eval), `wip/exp-imgcorr` (image correction, now on the table: DECISIONS 2026-12-02), `wip/exp-stage12` (a round after stage 11 with the frame's own colors), `wip/exp-weak-stripe` (fix 2). Fix 1 (dark stripe) done: NO CLEAR DIFFERENCE. Later: F1 part two (which checks flicker), P4.
+- **Logic, done 2026-12-02 (the experiment block, `reports/OVERNIGHT-2026-12-02.md`):** the stack S4 on `wip/exp-stack` (image correction + frame edge + stage 12) finds 180.4 of 219 against 168.1, above the noise on every re-shot photo, gate PASS, no box on a clean empty frame; 3.5× slower, a few new wrong boxes. **Waiting for Tanush:** adopt S4, the cautious S3, or neither; a test look first. Later: F1 part two, P4.
+- **The venv** broke when Homebrew upgraded Python (3.13.9 → 3.13.15); re-pointed 2026-12-02 to Homebrew's stable path, tests pass.
 
 ## Measuring
 
