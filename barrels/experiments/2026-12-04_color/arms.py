@@ -1,0 +1,131 @@
+"""The arms of the color + logic block (2026-12-04): today, the stack S3F, and changes to the color windows and to
+detector logic, as ``detect(frame) -> list[Barrel]``. EXPERIMENT ONLY. An arm is a dict:
+
+- ``stack``: None (today's ``pipeline.detect_frame`` path) or (corr_mode, edge, stage12) as experiments/2026-12-02_stack;
+- ``det``: DetConfig fields changed (e.g. ``edge_mix``);
+- ``color``: the color windows changed: ``o_hi`` (orange hue high end, today 13), ``o_lo`` (3), ``o_s`` (orange S floor,
+  140), ``b_lo`` (blue hue low end, 103), ``b_hi`` (119), ``b_s`` (blue S floor, 113).
+"""
+from __future__ import annotations
+
+import copy
+import dataclasses
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "2026-12-02_stack"))
+import stack  # noqa: E402
+sys.path.insert(0, str(HERE))
+import colorx  # noqa: E402
+
+from barrels import boxfit as bf, contrast as cn, detector as det, geometry as geo, pipeline as pl  # noqa: E402
+from barrels.io import BLUE, ORANGE  # noqa: E402
+
+CAM = geo.AIM_4A8B6118_BOXFIT
+S3 = ("K", True, True)
+F = {"edge_mix": 0.25}
+
+ARMS: dict[str, dict] = {"base": {}, "S3F": {"stack": S3, "det": F}}
+for h in (15, 16, 18, 20, 22):
+    ARMS[f"O{h}"] = {"color": {"o_hi": h}}
+for h in (100, 97, 95, 92):
+    ARMS[f"B{h}"] = {"color": {"b_lo": h}}
+for s in (100, 90, 70, 50):
+    ARMS[f"BS{s}"] = {"color": {"b_s": s}}
+for s in (120, 100):
+    ARMS[f"OS{s}"] = {"color": {"o_s": s}}
+
+
+WIN = {"O20": {"o_hi": 20}, "B95": {"b_lo": 95}, "BS60": {"b_s": 60}, "ALL": {"o_hi": 20, "b_lo": 95, "b_s": 60},
+       "ALL2": {"o_hi": 22, "o_s": 120, "b_lo": 92, "b_s": 50}}
+for w, win in WIN.items():
+    ARMS[f"Z{w}"] = {"sized": {"win": win}}
+    ARMS[f"S3F_Z{w}"] = {"stack": S3, "det": F, "sized": {"win": win}}
+for md in ("weak", "nodown"):
+    for w in ("ALL", "B95", "BS60", "O20"):
+        ARMS[f"Z{w}_{md}"] = {"sized": {"win": WIN[w], "mode": md}}
+        ARMS[f"S3F_Z{w}_{md}"] = {"stack": S3, "det": F, "sized": {"win": WIN[w], "mode": md}}
+for L in (3, 6):
+    for fl in (0.0, 0.4):
+        for w in ("ALL", "O20", "B95", "BS60"):
+            ARMS[f"Z{w}_L{L}f{int(fl*10)}"] = {"sized": {"win": WIN[w], "mode": "nodown", "link": L, "fill": fl}}
+for k in ("ALL_L3f0", "ALL_L3f4", "ALL_L6f4"):
+    ARMS[f"S3F_Z{k}"] = {**ARMS[f"Z{k}"], "stack": S3, "det": F}
+C1 = ARMS["ZALL_L6f4"]["sized"]
+LOGIC = {"H": {"x_horizon_clip": True}, "C2": {"x_closeup_two": 0.5}, "J10": {"x_join_span": 1.0}, "J09": {"x_join_span": 0.9}}
+for k, d in LOGIC.items():
+    ARMS[k] = {"det": d}
+    ARMS[f"S3FC_{k}"] = {"stack": S3, "det": {**F, **d}, "sized": C1}
+ARMS["S3FC"] = {"stack": S3, "det": F, "sized": C1}
+LOGIC["C2"] = {"x_closeup_two": 0.4}
+CON = {"P": {"x_pass_mean": True}, "P3": {"x_pass_mean": True, "width_share": 0.3}, "K25": {"x_low_keep": 0.25},
+       "K0": {"x_low_keep": 0.05}, "PK": {"x_pass_mean": True, "x_low_keep": 0.25}}
+for k, c in CON.items():
+    ARMS[k] = {"contrast": c}
+    ARMS[f"S3FC_{k}"] = {"stack": S3, "det": F, "sized": C1, "contrast": c}
+for k, gcfg in {"G": {}, "Gs": {"share": 0.65, "body_min": 0.7}, "Gl": {"share": 0.4}}.items():
+    ARMS[f"S3FC_{k}"] = {"stack": S3, "det": F, "sized": C1, "gray": gcfg}
+ARMS["NEW"] = {"stack": S3, "det": {**F, "x_horizon_clip": True, "x_closeup_two": 0.4}, "sized": C1, "yield": True}
+for v in (0.2, 0.3, 0.4):
+    ARMS[f"SF{int(v*10)}"] = {"det": {"x_stripe_fill": v}}
+    ARMS[f"NEW_SF{int(v*10)}"] = {**ARMS["NEW"], "det": {**ARMS["NEW"]["det"], "x_stripe_fill": v}}
+ARMS["S3FC_Y"] = {"stack": S3, "det": F, "sized": C1, "yield": True}
+ARMS["ZALLk2"] = {"sized": {"win": WIN["ALL"], "k_w": 2.2, "k_h": 1.6}}
+
+
+def model_for(color: dict):
+    m = pl.default_model()
+    if not color:
+        return m
+    m = copy.deepcopy(m)
+    ob, bb = m.boxes[ORANGE], m.boxes[BLUE]
+    sh = pl.HUE_SHIFT[ORANGE]
+    olo, ohi = list(ob.lo), list(ob.hi)
+    blo, bhi = list(bb.lo), list(bb.hi)
+    if "o_hi" in color: ohi[0] = color["o_hi"] + sh
+    if "o_lo" in color: olo[0] = color["o_lo"] + sh
+    if "o_s" in color: olo[1] = color["o_s"]
+    if "b_lo" in color: blo[0] = color["b_lo"]
+    if "b_hi" in color: bhi[0] = color["b_hi"]
+    if "b_s" in color: blo[1] = color["b_s"]
+    m.boxes = {ORANGE: dataclasses.replace(ob, lo=type(ob.lo)(olo) if not isinstance(ob.lo, list) else olo, hi=type(ob.hi)(ohi) if not isinstance(ob.hi, list) else ohi),
+               BLUE: dataclasses.replace(bb, lo=type(bb.lo)(blo) if not isinstance(bb.lo, list) else blo, hi=type(bb.hi)(bhi) if not isinstance(bb.hi, list) else bhi)}
+    return m
+
+
+def make(arm: str | dict):
+    spec = ARMS[arm] if isinstance(arm, str) else arm
+    dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
+    ccfg = dataclasses.replace(cn.ContrastConfig(), **spec.get("contrast", {}))
+    state = {}
+
+    def detect(frame, hints=()):
+        if "model" not in state:
+            state["model"] = model_for(spec.get("color", {}))
+        m = state["model"]
+        seg = None
+        if "sized" in spec:
+            if "wide" not in state:
+                state["wide"] = model_for(spec["sized"]["win"])
+            kw = {k: v for k, v in spec["sized"].items() if k != "win"}
+            seg = lambda fr: colorx.sized(fr, m, state["wide"], CAM, **kw)
+        if spec.get("stack"):
+            return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=tuple(hints), seg=seg, ccfg=ccfg,
+                             yield_closeups=bool(spec.get("yield")), gray=spec.get("gray"))
+        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg)
+    return detect
+
+
+def color_mask(arm, frame):
+    """The color step's mask of an arm (what stages 1-10 read first): for looking, not for scoring."""
+    import numpy as np
+    spec = ARMS[arm] if isinstance(arm, str) else arm
+    m = model_for(spec.get("color", {}))
+    fc = frame
+    if spec.get("stack") and spec["stack"][0]:
+        fc = pl.Frame.from_image(stack.corr.exposure_then_half_gray(np.asarray(frame.bgr)))
+    if "sized" in spec:
+        kw = {k: v for k, v in spec["sized"].items() if k != "win"}
+        return colorx.sized(fc, m, model_for(spec["sized"]["win"]), CAM, **kw)
+    return pl.segment(fc, m)[0]

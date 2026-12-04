@@ -98,6 +98,11 @@ class ContrastConfig:
     # candidate needs only these. A still photo has no hints, so these never change its answer.
     hint_strength_min: float = 0.9   # (strength_min elsewhere)
     hint_orange_min: float = 0.5     # (orange_min elsewhere)
+    # EXPERIMENTS (color + logic block, 2026-12-04); every default is today's behaviour
+    x_pass_mean: bool = False       # True: the strength is the mean score over the columns that pass the margin only (a barrel half
+    #                                 hidden by something in front is not diluted by its hidden half); the share still has to pass
+    x_low_keep: float = 0.5         # the frame may cut the LOWER body band to this share of its rows (0.5 today; a close-up's lower
+    #                                 body runs out of the frame)
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -192,7 +197,8 @@ def _row_bands(cam: geo.CameraModel, h: int, cfg: ContrastConfig) -> RowBands:
         want = (r[1] - r[0], r[3] - r[2], r[5] - r[4])
         c = [min(max(v, 0), h) for v in r]
         got = (c[1] - c[0], c[3] - c[2], c[5] - c[4])
-        if any(g < 0.5 * w_ or g < 1 for g, w_ in zip(got, want)):
+        keep = (0.5, 0.5, cfg.x_low_keep)                  # stripe, upper body, lower body
+        if any(g < k * w_ or g < 1 for g, w_, k in zip(got, want, keep)):
             continue                                        # the frame cuts a band: no sandwich to read here
         ok[y] = True
         f["top"][y], f["bottom"][y], f["s_top"][y], f["s_bot"][y], f["width"][y] = b.top, b.bottom, b.stripe_top, b.stripe_bottom, b.width_px
@@ -305,7 +311,10 @@ def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg
     for color, sgn in ((ORANGE, 1.0), (BLUE, -1.0)):
         s = np.maximum(sgn * score, 0.0)
         share[color] = _hmean((s > cfg.margin).astype(np.float64), rb.half)
-        strength[color] = _hmean(s, rb.half)
+        if cfg.x_pass_mean:
+            strength[color] = _hmean(np.where(s > cfg.margin, s, 0.0), rb.half) / np.maximum(share[color], 1e-9)
+        else:
+            strength[color] = _hmean(s, rb.half)
     return Response(chan, good, score, share, strength, rb, S, U, L)
 
 

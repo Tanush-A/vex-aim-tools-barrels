@@ -62,6 +62,15 @@ class DetConfig:
     edge_mix: float = 0.0        # EXPERIMENT (flicker, 2026-12-03): 0 = a seen top/bottom within the tolerance is drawn as seen (today).
                                  # > 0: drawn as predicted + w x (seen - predicted), w = 1 - edge_mix while the two are within half the
                                  # tolerance, falling to 0 at the tolerance (no jump where seen gives way to predicted)
+    # EXPERIMENTS (color + logic block, 2026-12-04); every default is today's behaviour
+    x_horizon_clip: bool = False # True: pixels at or above the horizon are cleared before anything is read (a piece that reaches
+                                 # past the horizon, a hand joined to a barrel, is judged by its part on the table, not refused)
+    x_closeup_two: float = 0.0   # > 0: a piece whose body ends inside the frame is still a close-up when the OTHER color runs
+                                 # from its bottom to the frame bottom under at least this share of its columns (body + stripe,
+                                 # the stripe cut by the frame); its box is drawn to the frame bottom
+    x_join_span: float = 0.0     # > 0: stripe pieces join only when together at most this x W (body_width otherwise)
+    x_stripe_fill: float = 0.0   # > 0: a stripe whose painted pixels fill under this share of its box draws no box (a few specks
+                                 # of stripe color joined across two touching barrels); stage 11 reads such barrels by contrast
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -214,6 +223,19 @@ def axis_from_top_row(cam: geo.CameraModel, top_row: float) -> float:
     return cam._d_axis_from_point_row(top_row, geo.BARREL_HEIGHT_MM, +geo.BARREL_END_DIAMETER_MM / 2)
 
 
+_HZ: dict = {}
+
+
+def _horizon_rows(cam: geo.CameraModel) -> int:
+    """The number of rows at or above the horizon (``above_horizon``) - EXPERIMENT x_horizon_clip."""
+    if cam not in _HZ:
+        r = 0
+        while r < 480 and above_horizon(cam, r):
+            r += 1
+        _HZ[cam] = r
+    return _HZ[cam]
+
+
 def above_horizon(cam: geo.CameraModel, top_row: float) -> bool:
     """Is ``top_row`` at or above the horizon? Then it is not the top of a barrel on the table. A barrel is 24 mm tall and
     the camera is 43 mm above the table, so the camera looks down on every barrel's lid: the lid's far edge is always
@@ -320,9 +342,17 @@ def detect(mask: np.ndarray, cfg: DetConfig = DetConfig(), cam: geo.CameraModel 
     the distance gives the expected width, height and stripe height). Later stages only add boxes, except that the two
     verify stages (5 and 9) delete boxes and a half stripe (8) may replace a box of stage 3. docs/DETECTOR-MAP.md walks
     through every check."""
+    if cfg.x_horizon_clip:
+        mask = mask.copy()
+        mask[:_horizon_rows(cam)] = 0
     layers = sandwiches(mask, cam, cfg)                                        #    per body color: where the other color has it right above / below
     pieces = find_pieces(mask, cam, cfg, log)                                  # 1  blobs of barrel color, barrel-shaped. No box yet
     stripes, leftover = find_stripes(mask, cam, cfg, log, layers)              # 2  stripes: one color with the other right above and below
+    if cfg.x_stripe_fill > 0:
+        thin = [st for st in stripes if st.n_other < cfg.x_stripe_fill * (st.bbox[2] - st.bbox[0]) * (st.bbox[3] - st.bbox[1])]
+        for st in thin:
+            _note(log, "stripe", "sparse", st.bbox, body=st.body)
+        stripes = [st for st in stripes if st not in thin]
     found, unplaced, lost = boxes_from_stripes(stripes, mask, cam, cfg, log)   # 3  one box per stripe
     found = found + closeup_pieces(pieces, found, mask, cam, cfg, log)         # 4  a piece with no stripe: only as a close-up
     found = drop_seen_through(found, mask, cam, cfg, log)                      # 5  verify: not read from a nearer barrel's picture
@@ -553,7 +583,7 @@ def _join_pieces(st: np.ndarray, cam: geo.CameraModel, cfg: DetConfig, lab: np.n
         hs = at.Hs
         shaped = bh <= bw and bh <= cfg.stripe_h_max * hs
         core_ok = core(i) <= cfg.stripe_h_max * hs
-        span = cfg.body_width * at.W
+        span = (cfg.x_join_span or cfg.body_width) * at.W
         for grp in reversed(groups):
             ids, gx0, gx1, gy0, gy1, gsh, gco = grp
             if not same_rows(y, y + bh, gy0, gy1) or max(gx1, x + bw) - min(gx0, x) > span:
@@ -1418,6 +1448,9 @@ def closeup_pieces(pieces: list[Piece], found: list[Found], mask: np.ndarray, ca
         rule = "closeup" if p.bbox[3] >= h else None                                       # 2.
         if rule is None and _closeup_stripe_rows(cam, p.bbox[1])[1] >= h:
             rule = "closeup_stripe"
+        if rule is None and cfg.x_closeup_two > 0 and _other_runs_to_bottom(mask, p, cfg.x_closeup_two):
+            rule = "closeup_two"
+            p = replace(p, bbox=(p.bbox[0], p.bbox[1], p.bbox[2], h), flags=frozenset(set(p.flags) | {"truncated"}))
         if rule is None:
             _note(log, "piece", "stripeless", p.bbox, body=p.color)
             continue
@@ -1426,6 +1459,20 @@ def closeup_pieces(pieces: list[Piece], found: list[Found], mask: np.ndarray, ca
             continue                                                                       # 3.
         new.append(Found(p, rule))
     return new
+
+
+def _other_runs_to_bottom(mask: np.ndarray, p: Barrel, share: float) -> bool:
+    """EXPERIMENT x_closeup_two: in at least ``share`` of the piece's columns the other color reaches the frame bottom
+    and fills at least half of the rows between the piece's bottom and the frame bottom."""
+    h = mask.shape[0]
+    x0, y0, x1, y1 = p.bbox
+    r0 = max(y0, y1 - (y1 - y0) // 10)
+    if r0 >= h - 2:
+        return False
+    sub = mask[r0:h, x0:x1] == _other(p.color)
+    below = (h - y1) / max(1, h - r0)                       # the share of these rows that lie under the body
+    cols = sub[-3:].any(0) & (sub.mean(0) >= 0.5 * below)  # reaches the frame bottom, and covers half the rows under the body
+    return bool(cols.mean() >= share)
 
 
 # ================================================================ stages 5 and 9: the verify step

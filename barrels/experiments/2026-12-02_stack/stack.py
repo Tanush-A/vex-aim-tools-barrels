@@ -38,7 +38,7 @@ EDGE = 0.6                              # every leave-one-place-out fold of the 
 G1 = s12.Stage12Config(g_extent=True)
 
 
-def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = ()) -> list:
+def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None) -> list:
     """``corr_mode``: None (no correction), "W" or "K"."""
     model = model if model is not None else pl.default_model()
     cam = cam if cam is not None else CAM
@@ -51,9 +51,16 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
         later = fc if corr_mode == "W" else frame
     rgb = later.rgb
     h, w = rgb.shape[:2]
-    mask0 = pl.segment(fc, model)[0]
+    mask0 = seg(fc) if seg is not None else pl.segment(fc, model)[0]   # seg: a color step of an experiment (2026-12-04)
     b10 = det.detect(mask0, dcfg, cam)
-    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in b10), hints=tuple(hints))   # hints: live only (2026-12-03)
+    CFG = ccfg if ccfg is not None else globals()["CFG"]
+    # yield_closeups (2026-12-04): a close-up box (stage 4, source det1) does not stop stage 11; a stripe of the other
+    # color that stage 11 paints inside it replaces it
+    skip = [b for b in b10 if not (yield_closeups and b.source == "det1")]
+    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints))   # hints: live only (2026-12-03)
+    if yield_closeups:
+        gone = [b for b in b10 if b.source == "det1" and any(c.info.get("painted") and c.color != b.color and cn._inside(b.bbox, c.x, c.row) for c in cands)]
+        b10 = [b for b in b10 if b not in gone]
     out = list(b10)
     if any(c.info.get("painted") for c in cands):
         run2 = det.detect(painted, dcfg, cam)
@@ -83,6 +90,16 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
                 out += [replace(b, source="contrast_edge") for b in final if not any(ct.is_on(b, o) for o in out)]
                 mask = painted2
         out = sorted(out, key=lambda b: b.bbox[0])
+    if gray is not None:                 # stage 11b, the stripe by structure (2026-12-04, experiments/2026-12-04_color/gray.py)
+        import gray as g11
+        kept, rbg = g11.candidates(mask, np.asarray(fc.val), cam, CFG, tuple(b.bbox for b in out), **gray)
+        if kept:
+            m2 = g11.paint(mask, kept, rbg)
+            run3 = det.detect(m2, dcfg, cam)
+            new = [replace(b, source="gray") for b in run3 if not any(ct.is_on(b, o) for o in out)]
+            if new:
+                out = sorted(out + new, key=lambda b: b.bbox[0])
+                mask = m2
     if stage12:
         base = s12.Base(mask0, mask, list(out), list(b10))
         out = s12.Stage12(G1, model, cam, dcfg).run(later, base).boxes

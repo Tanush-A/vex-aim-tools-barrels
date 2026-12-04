@@ -1,0 +1,54 @@
+"""Color steps of the 2026-12-04 block. EXPERIMENT ONLY.
+
+``sized``: today's windows (the core), plus wider windows (the extension) accepted only in a patch the size of a
+barrel. Per class: the pixels the core paints and the pixels only the wide windows paint are joined into connected
+patches (8-neighbours); a patch with extension pixels keeps them only when it is at most ``k_w`` x the width one
+barrel has at its bottom row (``detector.expected_width_px``) and at most ``k_h`` x that width tall. A wood table, a
+wall or a hand is bigger than a barrel, so it keeps today's colors only. Core pixels are never removed."""
+from __future__ import annotations
+
+import cv2
+import numpy as np
+
+from barrels import detector as det, pipeline as pl
+from barrels.io import BLUE, ORANGE, OTHER
+
+
+def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5, log: list | None = None, mode: str = "any", weak: float = 0.5, link: int = 0, fill: float = 0.0) -> np.ndarray:
+    core = pl.segment(frame, core_model)[0]
+    wide = pl.segment(frame, wide_model)[0]
+    out = core.copy()
+    H = core.shape[0]
+    for c in (ORANGE, BLUE):
+        ext = (wide == c) & (core == OTHER)
+        if not ext.any():
+            continue
+        union = ((core == c) | ext).astype(np.uint8)
+        if link:                                      # patches within ``link`` px of each other are one patch: a speckled
+            grown = cv2.dilate(union, np.ones((2 * link + 1, 2 * link + 1), np.uint8))   # table is one big patch, not many
+            n, lab, st, _ = cv2.connectedComponentsWithStats(grown, connectivity=8)
+            lab = np.where(union > 0, lab, 0)
+        else:
+            n, lab, st, _ = cv2.connectedComponentsWithStats(union, connectivity=8)
+        has_ext = np.bincount(lab[ext], minlength=n) > 0
+        for i in np.nonzero(has_ext)[0]:
+            if i == 0:
+                continue
+            x, y, w, h = (int(v) for v in st[i][:4])
+            W = det.expected_width_px((x, y, x + w, y + h), cam, H)
+            ok = bool(np.isfinite(W)) and w <= k_w * W and h <= k_h * W     # a patch reaching above the horizon has no width: refused
+            if log is not None:
+                log.append({"cls": c, "box": (x, y, x + w, y + h), "W": round(W, 1), "ok": ok})
+            sel = (lab == i)
+            if ok and fill:                           # a barrel is a solid patch: its pixels fill its box
+                ok = sel.sum() >= fill * w * h
+            if ok and mode == "weak":                 # only a barrel the core paints poorly: under ``weak`` of the patch
+                ok = (sel & (core == c)).sum() < weak * sel.sum()
+            if ok:
+                add = sel & ext
+                if mode == "nodown":                  # no extension pixel below the lowest core pixel of the patch
+                    ys = np.nonzero((sel & (core == c)).any(1))[0]   # (shadows and reflections lie under a barrel)
+                    if ys.size:
+                        add[ys.max() + 1:] = False
+                out[add] = c
+    return out
