@@ -14,7 +14,7 @@ from barrels import detector as det, pipeline as pl
 from barrels.io import BLUE, ORANGE, OTHER
 
 
-def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5, log: list | None = None, mode: str = "any", weak: float = 0.5, link: int = 0, fill: float = 0.0) -> np.ndarray:
+def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5, log: list | None = None, mode: str = "any", weak: float = 0.5, link: int = 0, fill: float = 0.0, hints: tuple = ()) -> np.ndarray:
     core = pl.segment(frame, core_model)[0]
     wide = pl.segment(frame, wide_model)[0]
     out = core.copy()
@@ -55,4 +55,10 @@ def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5
                     if cy.size:
                         add[cy.max() + 1:] = False
                 out[add] = c
+    if hints:                                         # live only (flicker, 2026-12-04): inside a box the view showed on the last
+        hm = np.zeros(core.shape, bool)               # frame the wide windows apply as they are (a barrel on screen needs less
+        for x0, y0, x1, y1 in hints:                  # evidence to stay)
+            hm[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)] = True
+        for c in (ORANGE, BLUE):
+            out[(wide == c) & (core == OTHER) & (out == OTHER) & hm] = c
     return out

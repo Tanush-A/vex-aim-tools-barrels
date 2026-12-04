@@ -38,7 +38,7 @@ EDGE = 0.6                              # every leave-one-place-out fold of the 
 G1 = s12.Stage12Config(g_extent=True)
 
 
-def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None) -> list:
+def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None, deep_hints: bool = False) -> list:
     """``corr_mode``: None (no correction), "W" or "K"."""
     model = model if model is not None else pl.default_model()
     cam = cam if cam is not None else CAM
@@ -128,7 +128,9 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
                 mask = m2
     if stage12:
         base = s12.Base(mask0, mask, list(out), list(b10))
-        out = s12.Stage12(G1, model, cam, dcfg).run(later, base).boxes
+        st12 = s12.Stage12(G1, model, cam, dcfg)
+        st12.hints = tuple(hints) if deep_hints else ()   # deep hints (2026-12-04): stage 12's guard is not asked inside a shown box
+        out = st12.run(later, base).boxes
     return out
 
 

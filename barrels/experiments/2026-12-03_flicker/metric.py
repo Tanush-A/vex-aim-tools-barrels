@@ -200,7 +200,11 @@ def main() -> int:
         rows.append(s)
     if a.rec_only:
         for r in rows:
-            print(r["arm"], [(x["seq"][-12:], round(x["lag"], 3), round(x["lag_over_10"], 3), x["shown_jumps"]) for x in r["rec"]])
+            R_ = r["rec"]
+            (OUT / f"rec_{r['arm']}.json").write_text(json.dumps(R_, default=float))
+            print(f"{r['arm']:10s} gaps {sum(x['gaps'] for x in R_):3d}  blips {sum(x['blips'] for x in R_):3d}  big moves {sum(x['moves'] for x in R_):3d}  "
+                  f"shown on/off {sum(x['shown_onoff'] for x in R_):3d}  shown jumps {sum(x['shown_jumps'] for x in R_):3d}  | per recording "
+                  f"(gaps, blips, on/off, jumps, lag over 10 %): {[(x['seq'][-12:], x['gaps'], x['blips'], x['shown_onoff'], x['shown_jumps'], round(x['lag_over_10'], 2)) for x in R_]}")
         return 0
     print(table(rows))
     return 0

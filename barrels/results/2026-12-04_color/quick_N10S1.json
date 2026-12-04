@@ -1,0 +1,39 @@
+{
+ "verdict": "PASS",
+ "found": 189.1666666666667,
+ "d": 21.08888888888893,
+ "gained": 57,
+ "lost": 6,
+ "extra": 2.7222222222222223,
+ "groups": {
+  "normal": [
+   120,
+   127,
+   1
+  ],
+  "dim1": [
+   1,
+   63,
+   0
+  ],
+  "harsh": [
+   292,
+   347,
+   12
+  ]
+ },
+ "ms": 437.0837806067447,
+ "reason": "found is up by more than the noise, and nothing is worse by more than the noise.",
+ "places": {
+  "home_white": 0.0,
+  "campus_study": 0.0,
+  "abp_gray": 0.0,
+  "home_wooddesk": 2.89,
+  "home_bathtile": 0.75,
+  "home_glass": 0.2,
+  "home_ottoman": 1.25,
+  "uc_palewood": 0.0,
+  "abp_white": 0.0,
+  "home_black": 16.0
+ }
+}

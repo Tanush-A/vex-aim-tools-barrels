@@ -422,6 +422,9 @@ class Stage12:
             if r is None or int(newp[r[1]:r[3], r[0]:r[2]].sum()) < cfg.min_new_px:
                 continue
             why = guard(nb, frame, mask, cfg, self.cam, info)
+            if why and any(hb[0] <= (nb.bbox[0] + nb.bbox[2]) / 2 < hb[2] and hb[1] <= (nb.bbox[1] + nb.bbox[3]) / 2 < hb[3]
+                           for hb in getattr(self, "hints", ())):
+                why = ""                              # EXPERIMENT (flicker, 2026-12-04), live only: a barrel the view showed last frame
             if why:
                 info.setdefault("refused", []).append((nb.bbox, why))
                 continue

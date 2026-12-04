@@ -91,6 +91,8 @@ ARMS["N10HT"] = {**ARMS["N10H"], "track": {"hold": 3}}
 ARMS["N10HT2"] = {**ARMS["N10H"], "track": {"hold": 3, "ema": 0.5}}
 ARMS["N10HT3"] = {**ARMS["N10H"], "track": {"hold": 3, "ema": 0.5, "match_on": 0.5}}
 ARMS["N10HT4"] = {**ARMS["N10H"], "track": {"hold": 3, "match_on": 0.5}}
+ARMS["N10H2"] = {**ARMS["N10"], "hints": 2}             # hints also in the color patches and stage 12
+ARMS["N10H2T"] = {**ARMS["N10H2"], "track": {"hold": 3}}
 ARMS["N10JHT"] = {**ARMS["N10JH"], "track": {"hold": 3}}
 ARMS["JC"] = {"det": {"x_join_cut": True}}
 for k, v in {"S1": 0.1, "S2": 0.2}.items():
@@ -99,6 +101,8 @@ for k, v in {"S1": 0.1, "S2": 0.2}.items():
     ARMS[f"N10{k}"] = {**ARMS["N10"], "det": {**ARMS["N10"]["det"], "x_side_mix": v}}
     ARMS[f"N10{k}H"] = {**ARMS[f"N10{k}"], "hints": True}
     ARMS[f"N10{k}HT"] = {**ARMS[f"N10{k}"], "hints": True, "track": {"hold": 3}}
+    ARMS[f"N10{k}H2"] = {**ARMS[f"N10{k}"], "hints": 2}                              # hints also in the color patches and stage 12
+    ARMS[f"N10{k}H2T"] = {**ARMS[f"N10{k}"], "hints": 2, "track": {"hold": 3}}
 for k, bl in {"M3": ("median", 3), "M5": ("median", 5), "G3": ("gauss", 3), "G5": ("gauss", 5)}.items():
     ARMS[f"base{k}"] = {"blur": bl}
     ARMS[f"N10{k}"] = {**ARMS["N10"], "blur": bl}
@@ -158,12 +162,12 @@ def make(arm: str | dict):
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
             kw = {k: v for k, v in spec["sized"].items() if k != "win"}
-            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, **kw)
+            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), **kw)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
         if spec.get("stack"):
             return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
-                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"))
+                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)
         return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     return detect
 

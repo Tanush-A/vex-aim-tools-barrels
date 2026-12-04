@@ -1,0 +1,1465 @@
+[
+{
+"stem": "4A8B_both_abpgray_core_01",
+"gt": [
+233,
+165,
+353,
+299
+],
+"found": 7,
+"gone": 0,
+"srcs": {
+"contrast": 2,
+"det2": 9
+},
+"range": [
+0.1,
+0.01,
+0.17,
+0.13
+],
+"states": "FFOFFFOFOFO"
+},
+{
+"stem": "4A8B_lampcool1_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"stage12": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMMMMFMMMMM"
+},
+{
+"stem": "4A8B_lampcool1_wood_cluster_01",
+"gt": [
+270,
+125,
+322,
+183
+],
+"found": 4,
+"gone": 4,
+"srcs": {
+"det2": 7
+},
+"range": [
+0.29,
+0.09,
+0.02,
+0.26
+],
+"states": "MFMFOOMMFOF"
+},
+{
+"stem": "4A8B_lampcool1_wood_touch_02",
+"gt": [
+230,
+129,
+289,
+194
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMFMMMMMMMM"
+},
+{
+"stem": "4A8B_lampcool3_wood_clutter_01",
+"gt": [
+35,
+154,
+144,
+259
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"contrast": 1,
+"det2": 10
+},
+"range": [
+0.01,
+0.1,
+0.02,
+0.1
+],
+"states": "FFFFFFFOFFF"
+},
+{
+"stem": "4A8B_lampcool3_wood_clutter_01",
+"gt": [
+377,
+111,
+410,
+146
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"contrast": 4,
+"det2": 2,
+"stage12": 4
+},
+"range": [
+0.17,
+0.14,
+0.14,
+0.09
+],
+"states": "MFFFFFFFFFF"
+},
+{
+"stem": "4A8B_lampcool3_wood_core_01",
+"gt": [
+180,
+130,
+239,
+195
+],
+"found": 5,
+"gone": 0,
+"srcs": {
+"det2": 8,
+"contrast": 3
+},
+"range": [
+0.05,
+0.12,
+0.14,
+0.11
+],
+"states": "FOOOOFFOFOF"
+},
+{
+"stem": "4A8B_lampcool3_wood_core_01",
+"gt": [
+334,
+109,
+368,
+144
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.11,
+0.03,
+0.23,
+0.11
+],
+"states": "OFFFFFFFFFF"
+},
+{
+"stem": "4A8B_lampcool3_wood_occl_01",
+"gt": [
+212,
+121,
+256,
+166
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "FMMMMMMMMMM"
+},
+{
+"stem": "4A8B_lampcool3_wood_touch_02",
+"gt": [
+230,
+129,
+289,
+194
+],
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.17,
+0.03,
+0.32,
+0.08
+],
+"states": "FFFFFFFFFOO"
+},
+{
+"stem": "4A8B_lampcool6_glass_edge_01",
+"gt": [
+0,
+145,
+40,
+237
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.0,
+0.01,
+0.03,
+0.04
+],
+"states": "FFFFFFOFFFF"
+},
+{
+"stem": "4A8B_lampcool6_ottoman_clutter_01",
+"gt": [
+541,
+129,
+613,
+202
+],
+"found": 6,
+"gone": 0,
+"srcs": {
+"contrast": 1,
+"det2": 10
+},
+"range": [
+0.36,
+0.05,
+0.47,
+0.04
+],
+"states": "FFOOOFOFFOF"
+},
+{
+"stem": "4A8B_lampcool6_ottoman_occl_02",
+"gt": [
+225,
+125,
+286,
+192
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"contrast": 4,
+"det2": 1
+},
+"range": [
+0.18,
+0.01,
+0.16,
+0.01
+],
+"states": "MFMFFFFMMMM"
+},
+{
+"stem": "4A8B_lampcool6_wood_clutter_01",
+"gt": [
+236,
+118,
+280,
+166
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"det2": 6,
+"stage12": 4
+},
+"range": [
+0.17,
+0.0,
+0.06,
+0.02
+],
+"states": "FFFFFFFMFFF"
+},
+{
+"stem": "4A8B_lampmid1_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"found": 1,
+"gone": 8,
+"srcs": {
+"det2": 3
+},
+"range": [
+0.02,
+0.02,
+0.02,
+0.02
+],
+"states": "MMMOMMOMMFM"
+},
+{
+"stem": "4A8B_lampmid1_wood_touch_02",
+"gt": [
+230,
+129,
+289,
+194
+],
+"found": 2,
+"gone": 9,
+"srcs": {
+"det2": 2
+},
+"range": [
+0.0,
+0.02,
+0.02,
+0.02
+],
+"states": "MMMMFMMMFMM"
+},
+{
+"stem": "4A8B_lampmid3_bathtile_clutter_01",
+"gt": [
+73,
+133,
+152,
+209
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.05,
+0.01,
+0.07,
+0.12
+],
+"states": "OFFFFFFFFFF"
+},
+{
+"stem": "4A8B_lampmid3_bathtile_clutter_01",
+"gt": [
+495,
+128,
+565,
+191
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.16,
+0.03,
+0.4,
+0.1
+],
+"states": "FFFFFFFFOFF"
+},
+{
+"stem": "4A8B_lampmid3_bathtile_occl_02",
+"gt": [
+346,
+107,
+376,
+137
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MFMMMMMMMMM"
+},
+{
+"stem": "4A8B_lampmid3_ottoman_clutter_01",
+"gt": [
+79,
+146,
+177,
+241
+],
+"found": 9,
+"gone": 2,
+"srcs": {
+"stage12": 7,
+"det2": 2
+},
+"range": [
+0.15,
+0.02,
+0.05,
+0.07
+],
+"states": "FFFFMFFMFFF"
+},
+{
+"stem": "4A8B_lampmid3_ottoman_clutter_01",
+"gt": [
+313,
+141,
+401,
+236
+],
+"found": 7,
+"gone": 2,
+"srcs": {
+"det2": 9
+},
+"range": [
+0.16,
+0.01,
+0.0,
+0.03
+],
+"states": "OFFFMFFMFFO"
+},
+{
+"stem": "4A8B_lampmid3_ottoman_core_01",
+"gt": [
+413,
+126,
+479,
+190
+],
+"found": 4,
+"gone": 7,
+"srcs": {
+"det2": 4
+},
+"range": [
+0.03,
+0.02,
+0.02,
+0.0
+],
+"states": "MMMMMFFFMMF"
+},
+{
+"stem": "4A8B_lampmid3_ottoman_touch_01",
+"gt": [
+324,
+128,
+389,
+199
+],
+"found": 3,
+"gone": 8,
+"srcs": {
+"det2": 3
+},
+"range": [
+0.03,
+0.03,
+0.15,
+0.0
+],
+"states": "MMMFMMMFMFM"
+},
+{
+"stem": "4A8B_lampmid3_wood_cluster_01",
+"gt": [
+270,
+125,
+322,
+183
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.02,
+0.03,
+0.19,
+0.05
+],
+"states": "FFFFFFFOFFF"
+},
+{
+"stem": "4A8B_lampmid3_wood_clutter_01",
+"gt": [
+529,
+123,
+594,
+184
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"det2": 5,
+"stage12": 5
+},
+"range": [
+0.08,
+0.05,
+0.07,
+0.05
+],
+"states": "MFFFFFFFFFF"
+},
+{
+"stem": "4A8B_lampmid3_wood_core_01",
+"gt": [
+0,
+168,
+78,
+309
+],
+"found": 6,
+"gone": 0,
+"srcs": {
+"contrast_edge": 11
+},
+"range": [
+0.0,
+0.01,
+0.0,
+0.04
+],
+"states": "FFFOOOFFFOO"
+},
+{
+"stem": "4A8B_lampmid3_wood_occl_02",
+"gt": [
+175,
+117,
+218,
+162
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"stage12": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMMMFMMMMMM"
+},
+{
+"stem": "4A8B_lampmid3_wood_touch_02",
+"gt": [
+170,
+129,
+232,
+196
+],
+"found": 6,
+"gone": 1,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.07,
+0.09,
+0.45,
+0.18
+],
+"states": "FFOMFOFOFFO"
+},
+{
+"stem": "4A8B_lampmid6_ottoman_close_01",
+"gt": [
+218,
+232,
+470,
+480
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"det1": 5
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MFFMFMMFMMF"
+},
+{
+"stem": "4A8B_lampmid6_ottoman_clutter_01",
+"gt": [
+79,
+146,
+177,
+241
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 10,
+"contrast": 1
+},
+"range": [
+0.01,
+0.03,
+0.02,
+0.13
+],
+"states": "FFFFFFFOFFF"
+},
+{
+"stem": "4A8B_lampmid6_ottoman_clutter_01",
+"gt": [
+288,
+116,
+333,
+163
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"contrast": 5
+},
+"range": [
+0.02,
+0.02,
+0.28,
+0.06
+],
+"states": "FMMFFMMFMMF"
+},
+{
+"stem": "4A8B_lampmid6_ottoman_touch_01",
+"gt": [
+198,
+129,
+262,
+198
+],
+"found": 5,
+"gone": 5,
+"srcs": {
+"det2": 3,
+"contrast": 3
+},
+"range": [
+0.33,
+0.03,
+0.55,
+0.1
+],
+"states": "MFMMFMMFMFF"
+},
+{
+"stem": "4A8B_lampmid6_ottoman_touch_01",
+"gt": [
+262,
+129,
+325,
+198
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.46,
+0.03,
+0.28,
+0.07
+],
+"states": "FFOFFFFFFFF"
+},
+{
+"stem": "4A8B_lampmid6_wood_occl_01",
+"gt": [
+212,
+121,
+256,
+166
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"det2": 5
+},
+"range": [
+0.22,
+0.02,
+0.04,
+0.07
+],
+"states": "FMFMFFMMMFM"
+},
+{
+"stem": "4A8B_lampwarm1_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMMMMMMMFMM"
+},
+{
+"stem": "4A8B_lampwarm1_wood_core_01",
+"gt": [
+237,
+130,
+295,
+192
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMMMMMFMMMM"
+},
+{
+"stem": "4A8B_lampwarm3_wood_cluster_01",
+"gt": [
+93,
+125,
+145,
+176
+],
+"found": 8,
+"gone": 2,
+"srcs": {
+"det2": 6,
+"contrast": 3
+},
+"range": [
+0.37,
+0.1,
+0.27,
+0.12
+],
+"states": "FFFFFMFFOFM"
+},
+{
+"stem": "4A8B_lampwarm3_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"found": 6,
+"gone": 3,
+"srcs": {
+"det2": 7,
+"stage12": 1
+},
+"range": [
+0.43,
+0.08,
+0.45,
+0.14
+],
+"states": "MOMFMOFFFFF"
+},
+{
+"stem": "4A8B_lampwarm3_wood_clutter_01",
+"gt": [
+35,
+154,
+144,
+259
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.02,
+0.1,
+0.12,
+0.17
+],
+"states": "FFFFOFFFFFF"
+},
+{
+"stem": "4A8B_lampwarm3_wood_clutter_01",
+"gt": [
+377,
+111,
+410,
+146
+],
+"found": 8,
+"gone": 3,
+"srcs": {
+"stage12": 5,
+"det2": 3
+},
+"range": [
+0.17,
+0.0,
+0.14,
+0.06
+],
+"states": "MFMFFMFFFFF"
+},
+{
+"stem": "4A8B_lampwarm3_wood_core_01",
+"gt": [
+0,
+168,
+78,
+309
+],
+"found": 1,
+"gone": 0,
+"srcs": {
+"contrast_edge": 9,
+"det2": 2
+},
+"range": [
+0.0,
+0.05,
+0.27,
+0.11
+],
+"states": "OFOOOOOOOOO"
+},
+{
+"stem": "4A8B_lampwarm3_wood_occl_02",
+"gt": [
+175,
+117,
+218,
+162
+],
+"found": 1,
+"gone": 10,
+"srcs": {
+"stage12": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "MMMMMMMFMMM"
+},
+{
+"stem": "4A8B_lampwarm3_wood_touch_02",
+"gt": [
+230,
+129,
+289,
+194
+],
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.31,
+0.08,
+0.18,
+0.12
+],
+"states": "FFOFFFOFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_ottoman_clutter_01",
+"gt": [
+79,
+146,
+177,
+241
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"contrast": 10,
+"det2": 1
+},
+"range": [
+0.02,
+0.07,
+0.2,
+0.17
+],
+"states": "FFFFOFFFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_ottoman_clutter_01",
+"gt": [
+541,
+129,
+613,
+202
+],
+"found": 9,
+"gone": 0,
+"srcs": {
+"contrast": 11
+},
+"range": [
+0.07,
+0.0,
+0.1,
+0.04
+],
+"states": "FFFOFFOFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_ottoman_core_01",
+"gt": [
+155,
+166,
+280,
+311
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"contrast": 9,
+"det2": 2
+},
+"range": [
+0.05,
+0.03,
+0.01,
+0.08
+],
+"states": "FFFFOFFFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_wood_cluster_01",
+"gt": [
+93,
+125,
+145,
+176
+],
+"found": 9,
+"gone": 0,
+"srcs": {
+"contrast": 1,
+"det2": 8,
+"det3": 2
+},
+"range": [
+0.06,
+0.12,
+0.37,
+0.37
+],
+"states": "FFOFFFFFFFO"
+},
+{
+"stem": "4A8B_lampwarm6_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 8,
+"contrast": 3
+},
+"range": [
+0.54,
+0.03,
+0.57,
+0.02
+],
+"states": "FFOFFFFFFFO"
+},
+{
+"stem": "4A8B_lampwarm6_wood_cluster_01",
+"gt": [
+218,
+125,
+271,
+182
+],
+"found": 9,
+"gone": 2,
+"srcs": {
+"contrast": 9
+},
+"range": [
+0.04,
+0.04,
+0.0,
+0.02
+],
+"states": "FFFMMFFFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_wood_cluster_01",
+"gt": [
+270,
+125,
+322,
+183
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"det2": 8,
+"contrast": 2
+},
+"range": [
+0.22,
+0.09,
+0.12,
+0.1
+],
+"states": "MFFFFFFFFFF"
+},
+{
+"stem": "4A8B_lampwarm6_wood_clutter_01",
+"gt": [
+35,
+154,
+144,
+259
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 9,
+"contrast": 2
+},
+"range": [
+0.05,
+0.07,
+0.01,
+0.1
+],
+"states": "FFFFFFFOFFF"
+},
+{
+"stem": "4A8B_lampwarm6_wood_clutter_01",
+"gt": [
+236,
+118,
+280,
+166
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"stage12": 5,
+"det2": 5
+},
+"range": [
+0.12,
+0.02,
+0.02,
+0.04
+],
+"states": "FFMFFFFFFFF"
+},
+{
+"stem": "4A8B_overheaddim_palewood_edge_01",
+"gt": [
+0,
+131,
+35,
+199
+],
+"found": 2,
+"gone": 6,
+"srcs": {
+"stage12": 5
+},
+"range": [
+0.0,
+0.03,
+0.0,
+0.04
+],
+"states": "MFFMMOOMMOM"
+},
+{
+"stem": "4A8B_window_abpwhite_occlx_06",
+"gt": [
+133,
+115,
+181,
+160
+],
+"found": 2,
+"gone": 0,
+"srcs": {
+"contrast": 9,
+"det2": 2
+},
+"range": [
+0.09,
+0.02,
+0.16,
+0.09
+],
+"states": "OFOOOOOFOOO"
+},
+{
+"stem": "4A8B_window_black_close_02",
+"gt": [
+0,
+132,
+51,
+207
+],
+"found": 7,
+"gone": 0,
+"srcs": {
+"stage12": 11
+},
+"range": [
+0.0,
+0.03,
+0.0,
+0.03
+],
+"states": "FOFOFFFFOOF"
+},
+{
+"stem": "4A8B_window_black_cluster_01",
+"gt": [
+206,
+122,
+263,
+182
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"det2": 5
+},
+"range": [
+0.02,
+0.0,
+0.0,
+0.0
+],
+"states": "FFMMMMMMFFF"
+},
+{
+"stem": "4A8B_window_black_cluster_01",
+"gt": [
+256,
+119,
+305,
+173
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"stage12": 5
+},
+"range": [
+0.0,
+0.02,
+0.02,
+0.0
+],
+"states": "FFMMMMMMFFF"
+},
+{
+"stem": "4A8B_window_black_cluster_01",
+"gt": [
+350,
+128,
+418,
+199
+],
+"found": 5,
+"gone": 6,
+"srcs": {
+"stage12": 4,
+"contrast": 1
+},
+"range": [
+0.0,
+0.0,
+0.13,
+0.0
+],
+"states": "FFMMMMMMFFF"
+},
+{
+"stem": "4A8B_window_black_clutter_02",
+"gt": [
+476,
+126,
+547,
+188
+],
+"found": 10,
+"gone": 1,
+"srcs": {
+"contrast": 4,
+"stage12": 6
+},
+"range": [
+0.02,
+0.03,
+0.1,
+0.05
+],
+"states": "FFFMFFFFFFF"
+},
+{
+"stem": "4A8B_window_black_clutter_02",
+"gt": [
+530,
+144,
+640,
+247
+],
+"found": 10,
+"gone": 0,
+"srcs": {
+"contrast": 10,
+"det2": 1
+},
+"range": [
+0.28,
+0.05,
+0.42,
+0.04
+],
+"states": "FFFOFFFFFFF"
+},
+{
+"stem": "4A8B_window_black_far_01",
+"gt": [
+194,
+115,
+239,
+160
+],
+"found": 9,
+"gone": 2,
+"srcs": {
+"det2": 5,
+"stage12": 4
+},
+"range": [
+0.02,
+0.02,
+0.0,
+0.09
+],
+"states": "FFMFFMFFFFF"
+},
+{
+"stem": "4A8B_window_black_far_01",
+"gt": [
+279,
+112,
+323,
+157
+],
+"found": 9,
+"gone": 1,
+"srcs": {
+"stage12": 6,
+"det2": 4
+},
+"range": [
+0.02,
+0.0,
+0.02,
+0.09
+],
+"states": "FFMFFFFFFOF"
+},
+{
+"stem": "4A8B_window_black_far_01",
+"gt": [
+366,
+114,
+412,
+158
+],
+"found": 9,
+"gone": 1,
+"srcs": {
+"contrast": 9,
+"det2": 1
+},
+"range": [
+0.05,
+0.11,
+0.02,
+0.16
+],
+"states": "FFMFFOFFFFF"
+},
+{
+"stem": "4A8B_window_black_held_01",
+"gt": [
+3,
+127,
+73,
+189
+],
+"found": 8,
+"gone": 0,
+"srcs": {
+"stage12": 11
+},
+"range": [
+0.19,
+0.11,
+0.08,
+0.29
+],
+"states": "FFOOFFFFFFO"
+},
+{
+"stem": "4A8B_window_black_occl_02",
+"gt": [
+271,
+122,
+327,
+178
+],
+"found": 6,
+"gone": 0,
+"srcs": {
+"stage12": 11
+},
+"range": [
+0.02,
+0.0,
+0.0,
+0.11
+],
+"states": "OFOOOFFFFOF"
+},
+{
+"stem": "4A8B_window_black_occl_03",
+"gt": [
+270,
+157,
+376,
+275
+],
+"found": 1,
+"gone": 0,
+"srcs": {
+"det2": 11
+},
+"range": [
+0.02,
+0.02,
+0.06,
+0.05
+],
+"states": "OOOOOOOOFOO"
+},
+{
+"stem": "4A8B_window_black_touch_02",
+"gt": [
+237,
+135,
+307,
+213
+],
+"found": 6,
+"gone": 1,
+"srcs": {
+"det2": 6,
+"contrast": 3,
+"stage12": 1
+},
+"range": [
+0.54,
+0.05,
+0.72,
+0.08
+],
+"states": "FFOFFMOFMFM"
+},
+{
+"stem": "4A8B_window_black_touch_02",
+"gt": [
+304,
+136,
+384,
+219
+],
+"found": 6,
+"gone": 3,
+"srcs": {
+"stage12": 5,
+"det2": 1,
+"contrast": 2
+},
+"range": [
+0.71,
+0.05,
+0.57,
+0.06
+],
+"states": "FFFFFOMMOFM"
+}
+]
