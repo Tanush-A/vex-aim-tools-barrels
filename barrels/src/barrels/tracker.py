@@ -32,6 +32,12 @@ class TrackConfig:
     iou_min: float = 0.3     # a detection continues a track when the boxes overlap at least this much (same color)
     max_misses: int = 4      # a track unseen this many frames in a row is forgotten
     smooth: int = 3          # the shown box is the per-edge median of the last k matched boxes
+    hold: int = 0            # EXPERIMENT (flicker, 2026-12-04): > 0: a barrel once shown stays shown until it has been missed this
+                             # many frames in a row (0 = only the min_hits-of-window rule, today)
+    ema: float = 0.0         # EXPERIMENT: > 0: the shown box moves this share of the way to the median box each frame (1 = the
+                             # median itself, today): two boxes taking turns no longer make the shown box jump the whole way
+    match_on: float = 0.0    # EXPERIMENT: > 0: a detection also continues a track when this share of the smaller of the two boxes
+                             # lies inside the other (a box that changed shape keeps its track)
 
 
 @dataclass
@@ -43,6 +49,8 @@ class Track:
     seen: deque                              # the last `window` frames: True where matched
     confidence: float = 1.0                  # of the last matched detection
     misses: int = 0                          # frames in a row without a match
+    shown: bool = False                      # it was shown on the last frame (read only when TrackConfig.hold > 0)
+    ema_box: tuple | None = None             # the smoothed box (only when TrackConfig.ema > 0)
 
     @property
     def hits(self) -> int:
@@ -53,6 +61,14 @@ class Track:
         med = np.median(np.array(self.boxes, dtype=float), axis=0)
         x0, y0, x1, y1 = (int(round(v)) for v in med)
         return x0, y0, max(x1, x0 + 1), max(y1, y0 + 1)
+
+
+def _inside_share(a, b) -> float:
+    """The share of the smaller of two boxes that lies inside the other."""
+    iw, ih = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+    if iw <= 0 or ih <= 0:
+        return 0.0
+    return iw * ih / max(1, min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
 
 
 class Tracker:
@@ -73,7 +89,7 @@ class Tracker:
                 if d.color != t.color:
                     continue
                 iou = box_iou(t.last_box, d.bbox)
-                if iou >= cfg.iou_min:
+                if iou >= cfg.iou_min or (cfg.match_on > 0 and _inside_share(t.last_box, d.bbox) >= cfg.match_on):
                     pairs.append((iou, ti, di))
         pairs.sort(reverse=True)                                    # best overlap first
         used_t: set[int] = set()
@@ -99,12 +115,26 @@ class Tracker:
                                          seen=deque([True], maxlen=cfg.window), confidence=d.confidence))
                 self._next_id += 1
         self.tracks = [t for t in self.tracks if t.misses < cfg.max_misses]
+        if cfg.ema > 0:
+            for t in self.tracks:
+                med = np.median(np.array(t.boxes, dtype=float), axis=0)
+                t.ema_box = tuple(med) if t.ema_box is None else tuple(e + cfg.ema * (m - e) for e, m in zip(t.ema_box, med))
         return self.visible()
 
     def visible(self) -> list[Barrel]:
         """The tracks that pass the min_hits-of-window rule, as barrels (confidence = hits / window)."""
-        out = [Barrel(color=t.color, bbox=t.bbox, confidence=t.hits / self.cfg.window, source="track")
-               for t in self.tracks if t.hits >= self.cfg.min_hits]
+        out = []
+        for t in self.tracks:
+            ok = t.hits >= self.cfg.min_hits
+            if self.cfg.hold > 0:
+                ok = ok or (t.shown and t.misses < self.cfg.hold)
+            t.shown = ok
+            if ok:
+                box = t.bbox
+                if self.cfg.ema > 0 and t.ema_box is not None:
+                    x0, y0, x1, y1 = (int(round(v)) for v in t.ema_box)
+                    box = (x0, y0, max(x1, x0 + 1), max(y1, y0 + 1))
+                out.append(Barrel(color=t.color, bbox=box, confidence=t.hits / self.cfg.window, source="track"))
         return sorted(out, key=lambda b: b.bbox[0])
 
     def reset(self) -> None:

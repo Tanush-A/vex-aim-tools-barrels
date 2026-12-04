@@ -34,21 +34,25 @@ def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5
         for i in np.nonzero(has_ext)[0]:
             if i == 0:
                 continue
-            x, y, w, h = (int(v) for v in st[i][:4])
-            W = det.expected_width_px((x, y, x + w, y + h), cam, H)
-            ok = bool(np.isfinite(W)) and w <= k_w * W and h <= k_h * W     # a patch reaching above the horizon has no width: refused
-            if log is not None:
-                log.append({"cls": c, "box": (x, y, x + w, y + h), "W": round(W, 1), "ok": ok})
             sel = (lab == i)
-            if ok and fill:                           # a barrel is a solid patch: its pixels fill its box
-                ok = sel.sum() >= fill * w * h
-            if ok and mode == "weak":                 # only a barrel the core paints poorly: under ``weak`` of the patch
-                ok = (sel & (core == c)).sum() < weak * sel.sum()
-            if ok:
+            ys, xs = np.nonzero(sel)                  # the patch's own pixels (not the grown ones)
+            x, y, w, h = int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)
+            W = det.expected_width_px((x, y, x + w, y + h), cam, H)
+            why = "ok"
+            if not (np.isfinite(W) and w <= k_w * W and h <= k_h * W):
+                why = "size"                          # bigger than a barrel, or reaching above the horizon (no width there)
+            elif fill and len(ys) < fill * w * h:
+                why = "fill"                          # a barrel is a solid patch: its pixels fill its box
+            elif mode == "weak" and (sel & (core == c)).sum() >= weak * len(ys):
+                why = "weak"
+            if log is not None:
+                log.append({"cls": c, "box": (x, y, x + w, y + h), "W": round(float(W), 1), "why": why, "ext": int((sel & ext).sum()),
+                            "fill": round(len(ys) / (w * h), 2)})
+            if why == "ok":
                 add = sel & ext
                 if mode == "nodown":                  # no extension pixel below the lowest core pixel of the patch
-                    ys = np.nonzero((sel & (core == c)).any(1))[0]   # (shadows and reflections lie under a barrel)
-                    if ys.size:
-                        add[ys.max() + 1:] = False
+                    cy = np.nonzero((sel & (core == c)).any(1))[0]   # (shadows and reflections lie under a barrel)
+                    if cy.size:
+                        add[cy.max() + 1:] = False
                 out[add] = c
     return out

@@ -54,17 +54,43 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
     mask0 = seg(fc) if seg is not None else pl.segment(fc, model)[0]   # seg: a color step of an experiment (2026-12-04)
     b10 = det.detect(mask0, dcfg, cam)
     CFG = ccfg if ccfg is not None else globals()["CFG"]
-    # yield_closeups (2026-12-04): a close-up box (stage 4, source det1) does not stop stage 11; a stripe of the other
-    # color that stage 11 paints inside it replaces it
-    skip = [b for b in b10 if not (yield_closeups and b.source == "det1")]
+    # yield_closeups (2026-12-04), which boxes of stages 1-10 give way to stage 11: False none (today); True / "closeup" a
+    # close-up box (stage 4, source det1) when stage 11 paints a stripe of the OTHER color inside it; "occl" also a box of
+    # a partly seen stripe (flag "occluded") when stage 11 paints any stripe inside it; "all" every box, when the stripe
+    # stage 11 paints inside it is of the other color or its predicted box overlaps the box by under 0.6; "all2" = "occl"
+    # and "all". A box that gave way comes back when stages 1-10 on the painted mask draw nothing on its place.
+    ymode = {True: "closeup", False: None}.get(yield_closeups, yield_closeups)
+
+    def yields(b):
+        return ymode is not None and (b.source == "det1" or ymode in ("all", "all2") or (ymode == "occl" and "occluded" in b.flags))
+
+    def loses(b):
+        for c in cands:
+            if not c.info.get("painted") or not cn._inside(b.bbox, c.x, c.row):
+                continue
+            if c.color != b.color:
+                return True
+            if b.source == "det1":
+                continue
+            if ymode in ("occl", "all2") and "occluded" in b.flags:
+                return True
+            if ymode in ("all", "all2") and det.box_iou(b.bbox, tuple(c.box)) < 0.6:
+                return True
+        return False
+
+    skip = [b for b in b10 if not yields(b)]
     painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints))   # hints: live only (2026-12-03)
-    if yield_closeups:
-        gone = [b for b in b10 if b.source == "det1" and any(c.info.get("painted") and c.color != b.color and cn._inside(b.bbox, c.x, c.row) for c in cands)]
-        b10 = [b for b in b10 if b not in gone]
-    out = list(b10)
+    gone = [b for b in b10 if yields(b) and loses(b)]
+    kept10 = [b for b in b10 if b not in gone]
+    out = list(kept10)
     if any(c.info.get("painted") for c in cands):
         run2 = det.detect(painted, dcfg, cam)
-        out += [replace(b, source=cn.SOURCE) for b in run2 if not any(ct.is_on(b, o) for o in b10)]
+        new = [replace(b, source=cn.SOURCE) for b in run2 if not any(ct.is_on(b, o) for o in kept10)]
+        out += new
+        out += [g for g in gone if not any(ct.is_on(n, g) or ct.is_on(g, n) for n in new)]     # nothing took its place: it stays
+    else:
+        out = list(b10)
+    b10 = [b for b in b10 if b in out]
     out = sorted(out, key=lambda b: b.bbox[0])
     mask = painted
     if edge:

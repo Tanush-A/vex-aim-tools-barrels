@@ -33,7 +33,29 @@ _MODEL = None
 _DETECT = pl.detect_frame          # kept: gate_check.py replaces pl.detect_frame with an arm
 
 
+ARMS["baseT"] = {"track": {"hold": 3}}
+ARMS["F1b2T"] = {**ARMS["F1b2"], "track": {"hold": 3}}
+ARMS["F1b2T3"] = {**ARMS["F1b2"], "track": {"hold": 3, "ema": 0.5, "match_on": 0.5}}
+
+
 def make(arm: str):
+    if arm not in ARMS:                     # an arm of the color + logic block (experiments/2026-12-04_color/arms.py)
+        import importlib.util
+        import sys
+        from pathlib import Path
+        if "arms_color" not in sys.modules:
+            sp = importlib.util.spec_from_file_location("arms_color", Path(__file__).resolve().parents[1] / "2026-12-04_color" / "arms.py")
+            mod = importlib.util.module_from_spec(sp)
+            sys.modules["arms_color"] = mod
+            sp.loader.exec_module(mod)
+        mod = sys.modules["arms_color"]
+        d = mod.make(arm)
+
+        def detect_color(frame, hints=()):
+            return d(frame, hints)
+        detect_color.uses_hints = bool(mod.ARMS[arm].get("hints"))
+        detect_color.track = mod.ARMS[arm].get("track", {})
+        return detect_color
     spec = ARMS[arm]
     dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
     ccfg = dataclasses.replace(cn.ContrastConfig(), **spec.get("contrast", {}))

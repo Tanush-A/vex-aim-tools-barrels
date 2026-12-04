@@ -10,6 +10,9 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+
+import cv2
+import numpy as np
 import sys
 from pathlib import Path
 
@@ -50,7 +53,11 @@ for L in (3, 6):
     for fl in (0.0, 0.4):
         for w in ("ALL", "O20", "B95", "BS60"):
             ARMS[f"Z{w}_L{L}f{int(fl*10)}"] = {"sized": {"win": WIN[w], "mode": "nodown", "link": L, "fill": fl}}
-for k in ("ALL_L3f0", "ALL_L3f4", "ALL_L6f4"):
+for L in (3, 6, 10):
+    for fl in (0.3, 0.5):
+        ARMS[f"ZALL_L{L}f{int(fl*10)}"] = {"sized": {"win": WIN["ALL"], "mode": "nodown", "link": L, "fill": fl}}
+ARMS["ZALL_L10f4"] = {"sized": {"win": WIN["ALL"], "mode": "nodown", "link": 10, "fill": 0.4}}
+for k in ("ALL_L3f0", "ALL_L3f4", "ALL_L6f4", "ALL_L6f3", "ALL_L6f5", "ALL_L10f4", "ALL_L10f3", "ALL_L3f5"):
     ARMS[f"S3F_Z{k}"] = {**ARMS[f"Z{k}"], "stack": S3, "det": F}
 C1 = ARMS["ZALL_L6f4"]["sized"]
 LOGIC = {"H": {"x_horizon_clip": True}, "C2": {"x_closeup_two": 0.5}, "J10": {"x_join_span": 1.0}, "J09": {"x_join_span": 0.9}}
@@ -70,6 +77,37 @@ ARMS["NEW"] = {"stack": S3, "det": {**F, "x_horizon_clip": True, "x_closeup_two"
 for v in (0.2, 0.3, 0.4):
     ARMS[f"SF{int(v*10)}"] = {"det": {"x_stripe_fill": v}}
     ARMS[f"NEW_SF{int(v*10)}"] = {**ARMS["NEW"], "det": {**ARMS["NEW"]["det"], "x_stripe_fill": v}}
+C10 = {"win": WIN["ALL"], "mode": "nodown", "link": 10, "fill": 0.4}
+for nm, kw in {"": {}, "k24": {"k_w": 2.4}, "k24h12": {"k_w": 2.4, "k_h": 1.2}, "L15": {"link": 15}}.items():
+    ARMS[f"S3F_C10{nm}"] = {"stack": S3, "det": F, "sized": {**C10, **kw}}
+XL = {"x_horizon_clip": True, "x_closeup_two": 0.4}
+ARMS["N10"] = {"stack": S3, "det": {**F, **XL}, "sized": C10, "yield": True}
+ARMS["N10J"] = {**ARMS["N10"], "det": {**F, **XL, "x_join_cut": True}}
+ARMS["N10P"] = {**ARMS["N10"], "contrast": {"x_pass_mean": True}}
+ARMS["N10H"] = {**ARMS["N10"], "hints": True}
+ARMS["N10JH"] = {**ARMS["N10J"], "hints": True}
+ARMS["S3FH"] = {"stack": S3, "det": F, "hints": True}
+ARMS["N10HT"] = {**ARMS["N10H"], "track": {"hold": 3}}
+ARMS["N10HT2"] = {**ARMS["N10H"], "track": {"hold": 3, "ema": 0.5}}
+ARMS["N10HT3"] = {**ARMS["N10H"], "track": {"hold": 3, "ema": 0.5, "match_on": 0.5}}
+ARMS["N10HT4"] = {**ARMS["N10H"], "track": {"hold": 3, "match_on": 0.5}}
+ARMS["N10JHT"] = {**ARMS["N10JH"], "track": {"hold": 3}}
+ARMS["JC"] = {"det": {"x_join_cut": True}}
+for k, v in {"S1": 0.1, "S2": 0.2}.items():
+    ARMS[k] = {"det": {"x_side_mix": v}}
+    ARMS[f"F1b{k}"] = {"det": {**F, "x_side_mix": v}}
+    ARMS[f"N10{k}"] = {**ARMS["N10"], "det": {**ARMS["N10"]["det"], "x_side_mix": v}}
+    ARMS[f"N10{k}H"] = {**ARMS[f"N10{k}"], "hints": True}
+    ARMS[f"N10{k}HT"] = {**ARMS[f"N10{k}"], "hints": True, "track": {"hold": 3}}
+for k, bl in {"M3": ("median", 3), "M5": ("median", 5), "G3": ("gauss", 3), "G5": ("gauss", 5)}.items():
+    ARMS[f"base{k}"] = {"blur": bl}
+    ARMS[f"N10{k}"] = {**ARMS["N10"], "blur": bl}
+    ARMS[f"N10{k}H"] = {**ARMS["N10"], "blur": bl, "hints": True}
+    ARMS[f"N10{k}HT"] = {**ARMS["N10"], "blur": bl, "hints": True, "track": {"hold": 3}}
+for k, v in {"Y2": "occl", "Y3": "all", "Y4": "all2"}.items():
+    ARMS[f"N10{k}"] = {**ARMS["N10"], "yield": v}
+    ARMS[f"N10{k}H"] = {**ARMS["N10"], "yield": v, "hints": True}
+    ARMS[f"N10{k}HT"] = {**ARMS["N10"], "yield": v, "hints": True, "track": {"hold": 3}}
 ARMS["S3FC_Y"] = {"stack": S3, "det": F, "sized": C1, "yield": True}
 ARMS["ZALLk2"] = {"sized": {"win": WIN["ALL"], "k_w": 2.2, "k_h": 1.6}}
 
@@ -94,6 +132,16 @@ def model_for(color: dict):
     return m
 
 
+def _blur(frame, blur):
+    """The picture the color step reads, smoothed (``blur`` = ("median" | "gauss", k) or None): camera noise flips the
+    pixels that sit at a color threshold; a k x k smoothing takes most of it out. Nothing else reads this picture."""
+    if not blur:
+        return frame
+    kind, k = blur
+    img = np.ascontiguousarray(frame.bgr)
+    return pl.Frame.from_image(cv2.medianBlur(img, k) if kind == "median" else cv2.GaussianBlur(img, (k, k), 0))
+
+
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
     dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
@@ -104,16 +152,19 @@ def make(arm: str | dict):
         if "model" not in state:
             state["model"] = model_for(spec.get("color", {}))
         m = state["model"]
+        hints = tuple(hints) if spec.get("hints") else ()      # the live hysteresis (F2) only in an arm that asks for it
         seg = None
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
             kw = {k: v for k, v in spec["sized"].items() if k != "win"}
-            seg = lambda fr: colorx.sized(fr, m, state["wide"], CAM, **kw)
+            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, **kw)
+        elif spec.get("blur"):
+            seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
         if spec.get("stack"):
-            return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=tuple(hints), seg=seg, ccfg=ccfg,
-                             yield_closeups=bool(spec.get("yield")), gray=spec.get("gray"))
-        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg)
+            return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
+                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"))
+        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     return detect
 
 
@@ -125,6 +176,7 @@ def color_mask(arm, frame):
     fc = frame
     if spec.get("stack") and spec["stack"][0]:
         fc = pl.Frame.from_image(stack.corr.exposure_then_half_gray(np.asarray(frame.bgr)))
+    fc = _blur(fc, spec.get("blur"))
     if "sized" in spec:
         kw = {k: v for k, v in spec["sized"].items() if k != "win"}
         return colorx.sized(fc, m, model_for(spec["sized"]["win"]), CAM, **kw)

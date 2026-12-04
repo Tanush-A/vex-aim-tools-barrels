@@ -63,12 +63,17 @@ class DetConfig:
                                  # > 0: drawn as predicted + w x (seen - predicted), w = 1 - edge_mix while the two are within half the
                                  # tolerance, falling to 0 at the tolerance (no jump where seen gives way to predicted)
     # EXPERIMENTS (color + logic block, 2026-12-04); every default is today's behaviour
-    x_horizon_clip: bool = False # True: pixels at or above the horizon are cleared before anything is read (a piece that reaches
+    x_horizon_clip: float = 0.0  # > 0: pixels at or above the horizon are cleared before anything is read (a piece that reaches
                                  # past the horizon, a hand joined to a barrel, is judged by its part on the table, not refused)
     x_closeup_two: float = 0.0   # > 0: a piece whose body ends inside the frame is still a close-up when the OTHER color runs
                                  # from its bottom to the frame bottom under at least this share of its columns (body + stripe,
                                  # the stripe cut by the frame); its box is drawn to the frame bottom
     x_join_span: float = 0.0     # > 0: stripe pieces join only when together at most this x W (body_width otherwise)
+    x_join_cut: float = 0.0      # > 0: two stripe pieces on either side of the column where stage 1 cuts a blob two or more barrels
+                                 # wide (the waist between touching barrels) are not joined into one stripe
+    x_side_mix: float = 0.0      # > 0: no jump at the two side switches at stripe_full x W (the stripe's width: "seen whole" or
+                                 # "partly seen"; the seen span: "the body shows the width" or a W-wide box): within this x W of
+                                 # the switch both answers are computed and mixed, 0 % to 100 % across the band
     x_stripe_fill: float = 0.0   # > 0: a stripe whose painted pixels fill under this share of its box draws no box (a few specks
                                  # of stripe color joined across two touching barrels); stage 11 reads such barrels by contrast
 
@@ -347,7 +352,8 @@ def detect(mask: np.ndarray, cfg: DetConfig = DetConfig(), cam: geo.CameraModel 
         mask[:_horizon_rows(cam)] = 0
     layers = sandwiches(mask, cam, cfg)                                        #    per body color: where the other color has it right above / below
     pieces = find_pieces(mask, cam, cfg, log)                                  # 1  blobs of barrel color, barrel-shaped. No box yet
-    stripes, leftover = find_stripes(mask, cam, cfg, log, layers)              # 2  stripes: one color with the other right above and below
+    cuts = _blob_cuts(mask, cam, cfg) if cfg.x_join_cut else ()
+    stripes, leftover = find_stripes(mask, cam, cfg, log, layers, cuts=cuts)   # 2  stripes: one color with the other right above and below
     if cfg.x_stripe_fill > 0:
         thin = [st for st in stripes if st.n_other < cfg.x_stripe_fill * (st.bbox[2] - st.bbox[0]) * (st.bbox[3] - st.bbox[1])]
         for st in thin:
@@ -365,6 +371,16 @@ def detect(mask: np.ndarray, cfg: DetConfig = DetConfig(), cam: geo.CameraModel 
 
 
 # ================================================================ stage 1: pieces
+
+def _blob_cuts(mask: np.ndarray, cam: geo.CameraModel, cfg: "DetConfig") -> tuple:
+    """EXPERIMENT x_join_cut: where stage 1 cuts a blob that is two or more barrels wide (``split_blob``: the waist between
+    touching barrels), as (column, the blob's top row, the blob's bottom row)."""
+    out = []
+    for blob in find_blobs(mask, cfg):
+        parts = sorted(split_blob(blob, mask, cam, cfg), key=lambda p: p.bbox[0])
+        for a, b in zip(parts[:-1], parts[1:]):
+            out.append(((a.bbox[2] + b.bbox[0]) / 2, blob.bbox[1], blob.bbox[3]))
+    return tuple(out)
 
 def find_blobs(mask: np.ndarray, cfg: DetConfig = DetConfig()) -> list[Blob]:
     """Connected blobs of barrel-colored pixels (orange and blue together, so a body and its stripe are one
@@ -555,7 +571,7 @@ def sandwiches(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig) -> dict[i
     return out
 
 
-def _join_pieces(st: np.ndarray, cam: geo.CameraModel, cfg: DetConfig, lab: np.ndarray, sand: np.ndarray) -> list[list[int]]:
+def _join_pieces(st: np.ndarray, cam: geo.CameraModel, cfg: DetConfig, lab: np.ndarray, sand: np.ndarray, cuts: tuple = ()) -> list[list[int]]:
     """Which connected pieces of sandwiched stripe color are one stripe (a highlight or a shadow line cut it). ``st`` is the
     stats table of the pieces (row 0 = background), ``lab`` their label image, ``sand`` the finder's sandwich. Returns the
     groups as lists of piece numbers.
@@ -588,6 +604,8 @@ def _join_pieces(st: np.ndarray, cam: geo.CameraModel, cfg: DetConfig, lab: np.n
             ids, gx0, gx1, gy0, gy1, gsh, gco = grp
             if not same_rows(y, y + bh, gy0, gy1) or max(gx1, x + bw) - min(gx0, x) > span:
                 continue
+            if cuts and any((gx0 + gx1) / 2 < c < x + bw / 2 and y < cb + hs and y + bh > ct_ - hs for c, ct_, cb in cuts):
+                continue                                         # EXPERIMENT x_join_cut: a waist between two barrels lies between them
             joined = max(gx1, x + bw) - min(gx0, x)
             ok = shaped and gsh
             if not ok and core_ok and gco:
@@ -690,7 +708,7 @@ def rest_of_barrel_agrees(body: int, x: int, bw: int, sy0: int, sy1: int, at: Ba
 
 
 def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetConfig(), log: list | None = None,
-                 layers: dict | None = None) -> tuple[list[Stripe], list[Stripe]]:
+                 layers: dict | None = None, cuts: tuple = ()) -> tuple[list[Stripe], list[Stripe]]:
     """Stage 2. In: the class mask (and ``layers``, its ``sandwiches``, when the caller has them). Out: (the stripes, left to
     right, one per barrel; the left-over pieces).
 
@@ -738,7 +756,7 @@ def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetCon
         other = sw.other
         sandwich = sw.above & sw.below
         n, lab, st, _ = cv2.connectedComponentsWithStats((sw.stripe & sandwich).astype(np.uint8), connectivity=8)
-        for ids in _join_pieces(st, cam, cfg, lab, sandwich):       # one candidate per group of pieces
+        for ids in _join_pieces(st, cam, cfg, lab, sandwich, cuts):       # one candidate per group of pieces
             x, y = int(min(st[i][0] for i in ids)), int(min(st[i][1] for i in ids))
             bw, bh = int(max(st[i][0] + st[i][2] for i in ids)) - x, int(max(st[i][1] + st[i][3] for i in ids)) - y
             area = int(sum(st[i][4] for i in ids))
@@ -1191,19 +1209,30 @@ def partly_seen(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraMode
        with ``use_outline=False``;
     4. a stripe at least stripe_w_min x W wide: W wide, centred on what is seen (``centred``);
     else None: nothing says where the rest of the barrel is."""
+    def rest():                                               # rules 2 to 4
+        Wi = int(round(W))
+        side = hidden_side(s, seen, mask.shape[1], pred_bottom, found, cfg)
+        if side == "left":
+            return seen.x1 - Wi, seen.x1, "hidden_side"
+        if side == "right":
+            return seen.x0, seen.x0 + Wi, "hidden_side"
+        if use_outline:
+            placed = own_end_by_outline(s, mask, cam, cfg, seen.x0, seen.x1)
+            if placed is not None:
+                return (*placed, "outline")
+        return centred(s, seen, W, cfg)
+
+    m, span, full = cfg.x_side_mix * W, seen.x1 - seen.x0, cfg.stripe_full * W
+    if m > 0 and abs(span - full) < m:                        # EXPERIMENT x_side_mix: near the switch, both answers, mixed
+        alt = rest()
+        if alt is not None:
+            t = min(1.0, max(0.0, (span - (full - m)) / (2 * m)))
+            a, b = int(round(alt[0] + t * (seen.x0 - alt[0]))), int(round(alt[1] + t * (seen.x1 - alt[1])))
+            if b > a:
+                return a, b, ("body_span" if seen.shows_width else alt[2])
     if seen.shows_width:
         return seen.x0, seen.x1, "body_span"
-    Wi = int(round(W))
-    side = hidden_side(s, seen, mask.shape[1], pred_bottom, found, cfg)
-    if side == "left":
-        return seen.x1 - Wi, seen.x1, "hidden_side"
-    if side == "right":
-        return seen.x0, seen.x0 + Wi, "hidden_side"
-    if use_outline:
-        placed = own_end_by_outline(s, mask, cam, cfg, seen.x0, seen.x1)
-        if placed is not None:
-            return (*placed, "outline")
-    return centred(s, seen, W, cfg)
+    return rest()
 
 
 def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top: int, bottom: int, pred_bottom: float,
@@ -1217,6 +1246,16 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
       body_width x W.
     - A narrower stripe is partly seen: ``thin_slice`` for a thin piece, ``partly_seen`` for the others."""
     x0, y0, x1, y1 = s.bbox
+    m = cfg.x_side_mix * W
+    if m > 0 and not s.thin and abs((x1 - x0) - cfg.stripe_full * W) < m:        # EXPERIMENT x_side_mix: near the switch, both answers, mixed
+        pb = partly_seen(s, seen_span(s, mask, W, top, bottom, cfg, others), mask, cam, W, pred_bottom, cfg, found, use_outline)
+        if pb is not None:
+            wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others)
+                  if bottom - top >= 2 else (x0, x1))
+            t = ((x1 - x0) - (cfg.stripe_full * W - m)) / (2 * m)
+            a, b = int(round(pb[0] + t * (wb[0] - pb[0]))), int(round(pb[1] + t * (wb[1] - pb[1])))
+            if b > a:
+                return a, b, ("whole_stripe" if (x1 - x0) >= cfg.stripe_full * W else pb[2])
     if (x1 - x0) >= cfg.stripe_full * W:
         if bottom - top >= 2:
             return (*_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others), "whole_stripe")
