@@ -1,6 +1,6 @@
 # TODO.md — what is next
 
-**Updated:** 2026-12-03 (flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+**Updated:** 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
 
 ## Now: from the meeting with Dave, 2026-11-27
 
@@ -37,7 +37,7 @@
 
 | # | what | note |
 |---|---|---|
-| **F1** | Boxes flicker live under very small changes (Tanush 2026-12-02, black table outdoors) | **Display half done 2026-12-02** (3-of-4). **Logic half done 2026-12-03** (`wip/exp-flicker`): the box edges switched between seen and predicted at the tolerance; the edge blend F1 and live hysteresis F2 fix most of it (flickering 60 → 39 barrels, black-table recording gaps 7 → 0). **Waiting for Tanush:** walkthrough and "understood" before merging |
+| **F1** | Boxes flicker live under very small changes (Tanush 2026-12-02, black table outdoors) | **Display half done 2026-12-02** (3-of-4). **Logic half done 2026-12-03** (`wip/exp-flicker`): the box edges switched between seen and predicted at the tolerance; the edge blend F1 and live hysteresis F2 fix most of it (flickering 60 → 39 barrels, black-table recording gaps 7 → 0). **2026-12-04** (`wip/exp-color`): on the new candidate N10S1 with the side blend, hints in stage 11, the color patches and stage 12, and a tracker hold of 3 frames: flickering share 15.3 → 13.5 %, shown jumps under noise 89 → 29, recordings gaps 12 → 3, shown on/off 38 → 23. A flicker gate exists as an experiment (`flick_gate.py`), not yet in `report.py --gate`. **Waiting for Tanush:** pick, walkthrough and "understood" before merging |
 | **F2** | Strong backlight: barrels in shadow, bright background, black table outdoors; the vendor finds them fairly well (Tanush 2026-12-02) | a good new place: shoot it with `tm save` (vendor files) and `tm rec` |
 | **N9** | Dave's office: contrast adds 7 boxes | looked at 2026-11-27: mostly correct single barrels inside his grouped labels; one real wrong-color duplicate on snap 07 |
 | **N6** | A photo-based check for near-barrel traps | the mask cannot tell a printed label from a barrel; the safe shape checks caught 2 of 24 |

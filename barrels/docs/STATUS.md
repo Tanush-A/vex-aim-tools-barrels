@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-03. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-04. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -29,6 +29,7 @@
 - **Dave:** approve the viewer's `b` key; the questions in `TODO.md`, "Ask Dave".
 - **Logic, done 2026-12-02 (the experiment block, `reports/OVERNIGHT-2026-12-02.md`):** the stack S4 on `wip/exp-stack` (image correction + frame edge + stage 12) finds 180.4 of 219 against 168.1, above the noise on every re-shot photo, gate PASS, no box on a clean empty frame; 3.5× slower, a few new wrong boxes. **Waiting for Tanush:** adopt S4, the cautious S3, or neither; a test look first. Later: F1 part two, P4.
 - **Logic, done 2026-12-03 (overnight; report in chat):** flicker part (b) on `wip/exp-flicker` (edge blend + live hysteresis; flickering barrels 60 → 39, black-table recording gaps 7 → 0, gate PASS). The stack with the edge blend, S3F on `wip/exp-stack-flicker`: 182.9 of 219, worst noise seed +8.17, stray boxes 2.53 (today 3.02), gate PASS, 191 ms a frame. **Waiting for Tanush:** pick (S3F recommended), a planned test look, then a walkthrough.
+- **Logic, done 2026-12-04 (report in chat; `experiments/2026-12-04_color/ENTRY.md` on `wip/exp-color`):** the color windows widened only in barrel-sized patches, on top of S3F, with the side blend: candidate N10S1 finds 189.2 of 219 (S3F 182.9, today 168.1), six noise seeds PASS (worst +9.14), stray boxes 2.72, gate PASS, black table 21 of 26, normal light unchanged. Flicker with the live setup (hints in three stages, tracker hold 3): shown jumps under noise 89 → 29, recordings gaps 12 → 3, shown on/off 38 → 23; a flicker gate exists as an experiment. About 3.5 × slower. **Waiting for Tanush:** look at the gallery, pick, a planned test look, then a walkthrough.
 - **The venv** broke when Homebrew upgraded Python (3.13.9 → 3.13.15); re-pointed 2026-12-02 to Homebrew's stable path, tests pass.
 
 ## Measuring
