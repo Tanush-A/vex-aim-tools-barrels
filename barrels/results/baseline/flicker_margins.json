@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "made": "2026-12-09",
+ "git": "07c61a3",
+ "source": "python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan reduced --write (results/2026-12-09_flicker_gate/summary.md)",
+ "rule": "each margin = the largest change in the bad direction that a change which means nothing produced on the gated frames, never less than one barrel. The changes: today's detector on other seeds (3 sets of 10) and 8 joint moves of the color and contrast numbers (check01..08 of 2026-12-01), and the 6 check neighbours, included because more than 1 of them failed under the margins.",
+ "units": "steady: barrels. strays_blinking: boxes. The shares: a fraction (0.01 = one point).",
+ "not_gated": [
+  "lampcool1_wood",
+  "lampmid1_wood",
+  "lampwarm1_wood"
+ ],
+ "widened_with_check_set": true,
+ "margins": {
+  "steady": 6.0,
+  "share": 0.0259,
+  "edge_share": 0.0225,
+  "strays_blinking": 6.0,
+  "shown_onoff_share": 0.0225,
+  "shown_jump_share": 0.0026
+ },
+ "today_gated": {
+  "steady": 331,
+  "share": 0.1534526854219949,
+  "edge_share": 0.2681704260651629,
+  "strays_blinking": 22,
+  "shown_onoff_share": 0.028205128205128206,
+  "shown_jump_share": 0.11597938144329897
+ }
+}
