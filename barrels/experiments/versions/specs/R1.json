@@ -1,0 +1,16 @@
+{
+ "note": "the liked package, no image correction: frame-edge rule + stage 12 + edge blend + side blend + horizon clip (2026-12-09)",
+ "from": "2026-12-09_r1_liked",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  }
+ }
+}

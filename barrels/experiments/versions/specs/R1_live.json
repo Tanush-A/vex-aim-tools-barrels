@@ -1,0 +1,20 @@
+{
+ "note": "R1 with the live pieces: hints in stage 11 and stage 12; tracker hold 3",
+ "from": "2026-12-09_r1_liked",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "hints": 2,
+  "track": {
+   "hold": 3
+  }
+ }
+}
