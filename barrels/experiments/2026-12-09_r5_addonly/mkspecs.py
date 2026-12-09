@@ -53,6 +53,8 @@ for bn, base in (("today", TODAY), ("R1", R1)):
                         add(base, {"tag": "P", "set": P}, {"tag": "corrP", "set": {**K, **P}}))
     OUT[f"{bn}AP_b0"] = (f"{bn} + add-only pass 1: corrected picture (K), no patches; + add-only pass 2: the color patches on the original picture",
                          add(base, {"tag": "corr", "set": K}, {"tag": "P", "set": P}))
+    OUT[f"{bn}AP"] = (f"{bn} + add-only correction (mode K) + add-only color patches (C10) on the original picture: {bn}'s boxes kept, each pass only adds; "
+                      f"the safest patch form of R5 (= {bn}AP_b0)", add(base, {"tag": "corr", "set": K}, {"tag": "P", "set": P}))
     OUT[f"{bn}AP_c"] = (f"{bn} with the color patches in the BASE pass (not add-only) + add-only pass: corrected picture (K) with the patches",
                         add({**base, **P}, {"tag": "corrP", "set": K}))
 

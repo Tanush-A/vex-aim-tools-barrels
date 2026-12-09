@@ -218,8 +218,10 @@ def memo(spec: dict, fn):
     if not note.exists():
         note.write_text(json.dumps(_public(spec), sort_keys=True))
 
+    uses_hints = bool(spec.get("hints"))              # arms.make drops hints for a spec without "hints": same boxes
+
     def detect(frame, hints=()):
-        if hints:
+        if hints and uses_hints:
             return fn(frame, hints)
         p = d / (hashlib.sha1(np.ascontiguousarray(frame.bgr)).hexdigest() + ".pkl")
         try:
