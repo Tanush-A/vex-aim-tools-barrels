@@ -28,7 +28,7 @@ def main() -> int:
     m = pl.default_model()
     wide = A.model_for(V.spec("N10S1")["sized"]["win"])
     stems = sorted(jg.train_frames()[cnd.ORDINARY])[::20]
-    pairs = [(n, n.rsplit("_", 1)[0]) for n in V.names() if n.rsplit("_", 1)[-1] in ("med3", "avg3", "med5", "avg5")]
+    pairs = [(n, n.rsplit("_", 1)[0]) for n in V.names() if n.rsplit("_", 1)[-1] in ("med3", "avg3", "med5", "avg5", "stick", "med3stick")]
     dets = {n: V.make(n) for pair in pairs for n in pair}
     grow = []
     for stem in stems:

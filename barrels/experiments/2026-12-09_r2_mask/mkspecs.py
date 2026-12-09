@@ -19,6 +19,10 @@ MASK = {"hystA": ({"kind": "hyst", "lo": -2.0, "hi": 0.0}, "pixel hysteresis: to
         "hystB": ({"kind": "hyst", "lo": -1.0, "hi": 1.0}, "pixel hysteresis, centred: seeds 1 noise unit inside the limits; up to 1 unit outside counts when joined to a seed")}
 
 
+STICK = {"kind": "sticky", "z0": 2.0}
+STICK_WORDS = "a painted pixel stays painted until its reading is 2 noise units outside a limit (hysteresis in time; the first frame is today's mask)"
+
+
 def main() -> int:
     for b in BASES:
         base = json.loads((SPECS / f"{b}.json").read_text())
@@ -27,6 +31,10 @@ def main() -> int:
                 out = {"note": f"{b} + {words} (R2 mask, 2026-12-09)", "from": "2026-12-09_r2_mask", "spec": {**base["spec"], key: cfg}}
                 (SPECS / f"{b}_{name}.json").write_text(json.dumps(out, indent=1) + "\n")
                 print(f"{b}_{name}")
+        for name, extra, words in (("stick", {}, STICK_WORDS), ("med3stick", {"avg": AVG["med3"][0]}, AVG["med3"][1] + "; and " + STICK_WORDS)):
+            out = {"note": f"{b} + {words} (R2 mask, 2026-12-09)", "from": "2026-12-09_r2_mask", "spec": {**base["spec"], **extra, "x_mask": STICK}}
+            (SPECS / f"{b}_{name}.json").write_text(json.dumps(out, indent=1) + "\n")
+            print(f"{b}_{name}")
     return 0
 
 

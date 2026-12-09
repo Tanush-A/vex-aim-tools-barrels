@@ -31,7 +31,8 @@ from barrels.io import BLUE, ORANGE, OTHER
 
 SIGMA = 2.0
 FIXES = {"hystA": {"kind": "hyst", "lo": -2.0, "hi": 0.0},      # seeds: today's mask; kept: up to 2 noise units outside, joined to a seed
-         "hystB": {"kind": "hyst", "lo": -1.0, "hi": 1.0}}      # seeds: 1 unit inside; kept: up to 1 unit outside, joined to a seed
+         "hystB": {"kind": "hyst", "lo": -1.0, "hi": 1.0},      # seeds: 1 unit inside; kept: up to 1 unit outside, joined to a seed
+         "stick": {"kind": "sticky", "z0": 2.0}}                # (c): a painted pixel stays painted until it is 2 noise units outside
 
 
 def margins(frame: pl.Frame, model: pl.Model, sigma: float = SIGMA) -> dict[int, np.ndarray]:
@@ -74,10 +75,25 @@ def decide(z: np.ndarray, cfg: dict) -> np.ndarray:
     raise ValueError(f"unknown x_mask kind {kind!r}")
 
 
-def segment(frame: pl.Frame, model: pl.Model, cfg: dict) -> np.ndarray:
-    """The class mask (as ``pipeline.segment(frame, model)[0]``) with the decision of ``cfg``."""
+def segment(frame: pl.Frame, model: pl.Model, cfg: dict, memory: dict | None = None) -> np.ndarray:
+    """The class mask (as ``pipeline.segment(frame, model)[0]``) with the decision of ``cfg``.
+
+    ``kind: "sticky"`` (fix (c), hysteresis in TIME): a pixel is painted when it passes today's test (``z >= 0``), or
+    when it was painted on the frame before and is still within ``z0`` noise units of the limit (``z >= -z0``). The
+    first frame of a still scene has no frame before: it is today's mask exactly. ``memory`` holds the last frame's
+    answer per color model; the caller empties it when the scene is new (the robot moved)."""
     z = margins(frame, model, float(cfg.get("sigma", SIGMA)))
-    cand = {c: decide(z[c], cfg) for c in pl.CLASSES}
+    if cfg["kind"] == "sticky":
+        mem = memory if memory is not None else {}
+        prev = mem.get(id(model))
+        cand = {}
+        for c in pl.CLASSES:
+            cand[c] = z[c] >= 0
+            if prev is not None and prev[c].shape == z[c].shape:
+                cand[c] |= prev[c] & (z[c] >= -float(cfg["z0"]))
+        mem[id(model)] = {c: cand[c].copy() for c in pl.CLASSES}
+    else:
+        cand = {c: decide(z[c], cfg) for c in pl.CLASSES}
     both = cand[ORANGE] & cand[BLUE]
     if both.any():                                        # as pipeline.segment: redder than blue = orange
         ow = frame.rgb[..., 0] > frame.rgb[..., 2]
@@ -103,13 +119,17 @@ def cause_step(name: str):
     import tavg
     import versions as V
     base, fix = name.split("+")
-    xm = FIXES.get(fix)
-    still = None if xm else {"k": int(fix[3:]), "how": {"med": "median", "avg": "mean"}[fix[:3]]}
+    still = None
+    if fix[:3] in ("med", "avg") and fix[3:4].isdigit():        # "med3", "avg5", "med3stick"
+        still = {"k": int(fix[3]), "how": {"med": "median", "avg": "mean"}[fix[:3]]}
+        fix = fix[4:]
+    xm = FIXES[fix] if fix else None
     A = V._arms()
     m = pl.default_model()
-    segfn = (lambda fr, mdl: segment(fr, mdl, xm)) if xm else (lambda fr, mdl: pl.segment(fr, mdl)[0])
 
     def run(frames):
+        memory: dict = {}
+        segfn = (lambda fr, mdl: segment(fr, mdl, xm, memory)) if xm else (lambda fr, mdl: pl.segment(fr, mdl)[0])
         if still:
             st = tavg.Still(**still)
             frames = [st.push(f) for f in frames]

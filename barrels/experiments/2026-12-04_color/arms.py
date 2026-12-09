@@ -168,7 +168,7 @@ def make(arm: str | dict):
         hints = tuple(hints) if spec.get("hints") else ()      # the live hysteresis (F2) only in an arm that asks for it
         seg = None
         xm = spec.get("x_mask")                 # R2 (2026-12-09): a steadier color step (experiments/2026-12-09_r2_mask/maskx.py)
-        segfn = (lambda fr, mdl: _r2_maskx().segment(fr, mdl, xm)) if xm else None
+        segfn = (lambda fr, mdl: _r2_maskx().segment(fr, mdl, xm, state.setdefault("x_mem", {}))) if xm else None
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
@@ -182,6 +182,7 @@ def make(arm: str | dict):
             return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)
         return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
+    detect.state = state                        # what the arm remembers between frames (x_mem: the sticky color step, R2)
     return detect
 
 

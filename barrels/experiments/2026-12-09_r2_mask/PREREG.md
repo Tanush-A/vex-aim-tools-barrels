@@ -102,3 +102,38 @@ lose paint. If the two arms differ, picking one is a choice made on the train fr
 ## Fix (c): what the measurements of part 2 point to
 
 Added below, before its first judged run.
+
+### (c) Sticky pixels: hysteresis in time, not in space (added 2026-12-09, after parts 1 and 2, before any judged run of it)
+
+**What was measured first** (`results/2026-12-09_r2_mask/`: `noise.json`, `cause_today.md`, `cause_n10s1.md`):
+- Of the barrel pixels today's color step ever paints (brightness 1 left out), 22 % flicker over the 11 runs: 5 to 9 %
+  on white tables in daylight, 42 % on the wood desk under the lamp, 58 to 63 % on the black table and the ottoman.
+- 72 % of those flips happen at two limits: orange hue too high (over 13) and blue hue too low (under 103), the two
+  limits the lamp pushes the barrel's colors across. 26 % of the painted pixels sit within 2 noise units of a limit
+  (7 % at home in daylight, 48 to 69 % on the wood desk, the black table and the ottoman).
+- The real camera's noise is nearly independent from one frame to the next, but NOT from one pixel to the next: a
+  pixel and its neighbour are 0.85 alike, blotches the size of a JPEG block. Spatial fixes (a blur, a vote among
+  neighbours, pixel hysteresis in space) lean on neighbours having different noise; on the real camera they do not.
+
+**So the hysteresis belongs in time.** A pixel is painted when it passes today's test (`z >= 0`), or when it was
+painted on the frame before and its reading is still within 2 noise units of the limit (`z >= -2`). A pixel is decided
+by a clear reading, not by which side of a line the noise put it this frame. The first frame of a still scene has no
+frame before, so it is today's mask exactly: **the clean judge and the gate are the base's by construction** (asserted,
+as for fix (a)). The memory is emptied when the robot moves.
+
+**Numbers, none fitted:** the same sigma = 2.0 and the same 2 noise units as fix (b).
+
+| arm | what |
+|---|---|
+| `stick` | the sticky rule alone |
+| `med3stick` | the middle of the last 3 frames (fix (a), main arm), then the sticky rule |
+
+**Expected, and the doubt.** A pixel at the limit flips about every second frame today; with the sticky rule it turns
+off only on a reading 2 units out (2 % of frames). The mask can only grow while the scene is still: it settles on
+about what `hystA` paints, but pixel by pixel from the pixel's own readings, with no joining to neighbours. Doubt: the
+grown mask may merge a barrel with table paint next to it (as `hystA` may), and a wrongly painted speck stays too.
+
+**Judged as fix (a):** a noise seed is 3 re-shot copies played in order (5 for none of these arms), every copy
+detected, the boxes of the last one judged; flicker is the 11 runs in order; the real recordings through `rec.py`.
+Where it would go live: the hook keeps the last frame's two candidate masks next to the frame buffer of fix (a)
+(`worldmap_bridge.BarrelDetectorHook.on_image`), and forgets them when the robot starts to move.
