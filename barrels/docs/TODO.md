@@ -1,8 +1,25 @@
 # TODO.md — what is next
 
-**Updated:** 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+**Updated:** 2026-12-09 (navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
 
-## Now: from the meeting with Dave, 2026-11-27
+## Now: the plan after the meeting with Dave, 2026-12-04 (agreed with Tanush 2026-12-09)
+
+**How we work from here:** exploration. Get as many **normal** places working as possible (a living room like Dave's, ordinary light, some dim). Extreme places are out (a very orange, brightly lit table; "make your room brighter" is not an answer). **No new data for now** (Tanush has no time; a new place comes later). **Detector versions side by side:** every version we judge stays runnable by name (today, S3F, N10S1, the liked package, ...), with a gallery tab each, and a new idea is tried on more than one earlier version, not only the newest. The logic chat gets one message and triages, runs its own subagents and decides when to move on; it records results in `EXPERIMENTS.md` and reports in `STATUS.md`.
+
+| # | what | state |
+|---|---|---|
+| **R1** | **The liked package without correction:** frame-edge rule, stage 12, edge blend, side blend, horizon clip. Judge it together; if it passes, it is the first candidate for a test look and walkthrough. Close-up yield and the two-color close-up: Tanush decides later | open |
+| **R2** | **Flicker, structurally,** on still frames only (Dave: the detector is off while the robot moves). Why noise changes the mask (pixels near a threshold), why a small mask change moves a box a lot (hard switches: seen vs predicted edge, side rules, the close-up row). Turn hard switches into gradual ones. **Flicker becomes part of `--gate`** for every future detector | open |
+| **R3** | **Cut a barrel out of a bigger blob by its stripe** (stripe position and width → the barrel's outline → check it fits). Meant to fix touching same-color pairs and the patch rule refusing barrels that touch their own color | open |
+| **R4** | **Stage 11 on half-hidden barrels, made safe:** keep the 24 barrels, drop the tins and the cluttered-empty boxes with the geometry and stripe checks after painting. The jar is accepted | open |
+| **R5** | **Image correction, add-only:** today's colors keep every box; the corrected picture only adds boxes where none was found. The wider windows in patches are judged on top of it. Find the light where correction helps and use it only there | open |
+| **R6** | **Research (separate chat):** color constancy, adaptive thresholding beyond what we tried, classic non-neural color methods. Output: a short list of untried methods, each with why it might work here; the best become logic experiments. Prefer a general lighting method over case patches (worry: too fitted to the train frames) | open |
+| **R7** | Before any merge: a pre-registered test look, then a walkthrough, then Tanush's "understood" | per candidate |
+| **R8** | Speed (candidate 311 ms against 89; stage 12 is 40 %) | last |
+
+**Scope of light (Tanush 2026-12-09):** brightness 1 and brightness 3 are **out for now** (3 to be confirmed later). Dave's two frames (`robot_snap0`, `robot_snap2`) are a private test: diagnose there, never tune there.
+
+## Earlier: from the meeting with Dave, 2026-11-27
 
 | # | what | who | state |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-04. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-09. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -23,6 +23,8 @@
 `BarrelViewer` and `BarrelTracker` in their own windows; the `b` key in Dave's camera viewer (checked on the robot 2026-12-02; it now hides the vendor's boxes, not yet seen live). Seen live: boxes flicker under very small changes (TODO F1); `camview.measure_rate(robot)` for the live rate (**not yet run**). Commands: `RUNBOOK.md`.
 
 ## Open
+
+- **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 and 3 out for now. Every detector version stays runnable side by side.
 
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.
