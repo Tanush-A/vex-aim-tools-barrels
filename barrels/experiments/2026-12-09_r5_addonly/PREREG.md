@@ -130,6 +130,49 @@ picture (the exposure gain; the size of the color cast the half gray world remov
 the stray boxes added by the add pass. Then the rule, its one number, how the number is chosen and the
 leave-one-place-out judge are written in the section "Part 2, the rule" below and committed before that judge runs.
 
+### Part 2, the rule (added 2026-12-09, after the diagnosis and before any judged run of the rule)
+
+**What the diagnosis showed** (`where_R1A.md`, `where_todayA.md`; clean run and six seeds; per frame counts; seen
+before this section was written, so the rule below is shaped on the train frames and says so):
+
+- The exposure gain is under 1.05 on 194 of the 231 frames in scope. Where it is 1.05 or more (the ottoman, part of
+  the lamp-3 wood desk) the add pass gains 3 barrels of its 16 on the clean run.
+- The gain sits where the light has a color: the lamp-lit wood desk (cast 1.3 to 2.0) carries 11 of the 17 barrels
+  gained on the clean run and 15.5 of 20 as the mean of the seeds.
+- The stray boxes the add pass adds are at the glass table (cast 1.03 to 1.12; the jar, the blue tube), the
+  bathroom (cast 1.2 to 2.1; the tile floor, the jar) and the pink book at the wood desk (cast 1.8, 2.0).
+- So no number of the light separates the wood desk (helps) from the bathroom (stray boxes only): both have a
+  strong cast. A cast rule can only switch the pass off where the light has no color: the glass table, the black
+  table in daylight, the white tables.
+
+**The rule.** The add pass runs only when `cast >= C`. `cast` is what the half gray world would do to this picture:
+the largest of its three channel gains over the smallest, read after the exposure gain (1 = the mean color is gray).
+It is computed from the picture alone, by the correction's own arithmetic (`addonly.light`). One number, C.
+
+**The physical reason.** The fixed color windows were fit in daylight. A colored light moves hue and saturation out
+of them, and the half gray world moves them part of the way back. Where the light has no color the correction
+changes no pixel by more than a few percent, and a second pass on such a picture is only a second look.
+
+**A second candidate, reported only:** the same with the exposure gain (`gain >= G`, "the picture is dark"). The
+diagnosis says it cannot carry the gain in scope.
+
+**How C is chosen** (`lit_fit.py`): from the grid 1.0 (always), 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.4, 1.5, never; the
+C with the most (found minus stray boxes), in the judge's units, as the mean of the clean run and the six seeds, on
+the frames it is fitted on; ties go to the larger C. Expected in-sample: 1.15 or 1.2 (the knee of the table: 15.3 of
+17.7 barrels kept, stray boxes added 7.5 to 3.7, noise means in scope).
+
+**Judged leave one place out:** `tools/judge.py --cand-fit lit_fit.py:fit__X__XA__cast`, against X
+(`--base-callable fns.py:X`) and against today, for X = `R1` and X = `today`. C is fitted on the other nine places
+and applied to the held-out place. The in-sample C is reported separately and registered as `XA_lit` (then
+`check.py`: six seeds, gate, flicker); its number is in-sample and the table says so. `lit_fit.py` also prints the
+held-out composition on each of the six seeds (not a verdict; the same counting).
+
+**The rule passes when, held out:** it is not FAIL against X and against today, there is no box on a clean empty
+frame, and it is worth having over "always": it keeps at least 80 % of the found gain of X + A over X (clean run and
+mean of the seeds) and its stray boxes are at least 1.0 lower than X + A's (clean run or mean of the seeds). If most
+folds pick 1.0 (always) or the stray boxes do not drop, the finding is "there is no light rule on these frames",
+said plainly.
+
 ## Part 4. Cost
 
 `timing.py`: every version on the same frames in the same process, one frame after the other, the memo off; reported
