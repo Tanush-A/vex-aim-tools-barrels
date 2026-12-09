@@ -140,7 +140,7 @@ def test_shown_on_off_and_jumps_are_read_after_the_warm_up():
     s = fk.summarize([steady, blink, jump, warm_up_only])
     assert (s["shown_barrels"], s["shown_unsteady"], s["shown_changes"]) == (3, 1, 3) and s["shown_onoff_share"] == pytest.approx(1 / 3)
     assert (s["shown_twice"], s["shown_jumpy"], s["shown_jumps"]) == (3, 1, 2) and s["shown_jump_share"] == pytest.approx(1 / 3)
-    stray = rec([H] * N, shown=[[]] * 3 + [[HIT[0], STRAY]] * 2 + [H] * 6) if False else rec([H] * N, shown=[[]] * 3 + [[HIT, STRAY]] * 2 + [H] * 6)
+    stray = rec([H] * N, shown=[[]] * 3 + [[HIT, STRAY]] * 2 + [H] * 6)           # a stray box the tracker shows in two runs
     assert stray["shown_strays"] == [2] and fk.summarize([stray])["shown_strays_blinking"] == 1
 
 

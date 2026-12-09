@@ -550,11 +550,11 @@ def format_flicker(res: FlickerResult, title: str = "FLICKER ON STILL FRAMES, ba
     cur, base = res.current, res.baseline
     took = f"; {cur['seconds']:.0f} s" if cur.get("seconds") else ""
     left = ", ".join(res.margins.not_gated) or "none"
+    seeds = f" (seeds {min(cur['seeds'])}..{max(cur['seeds'])})" if cur.get("seeds") else ""
     out = [title,
            f"this run : {cur.get('arm', '?')}; git {cur.get('git', '?')}; {ac['frames']} frames x {cur.get('runs', '?')} runs{took}",
            f"baseline : saved {base.get('made', '?')} from git {base.get('git', '?')} ({base.get('arm', '?')})",
-           f"Each train frame is played as {cur.get('runs', '?')} frames: the photo, then the photo re-shot with camera-like noise (seeds "
-           f"{min(cur['seeds'])}..{max(cur['seeds'])}). The scene" if cur.get("seeds") else "Each train frame is played several times. The scene",
+           f"Each train frame is played as {cur.get('runs', '?')} frames: the photo, then the photo re-shot with camera-like noise{seeds}. The scene",
            "never changes, so every difference between the runs is flicker. raw = the detector's own boxes in all runs; shown = what the live",
            f"tracker (3 of the last 4 frames) shows from run {WARMUP + 1} on. A measure fails when it is worse than the baseline by more than its margin.",
            f"Margins: {res.margins.source}. Decides on {c['frames']} frames; not gated: {left} ({ac['frames'] - c['frames']} frames, counted only in the",
