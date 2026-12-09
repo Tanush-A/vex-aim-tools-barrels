@@ -30,6 +30,9 @@ In the order the data flows:
 4. ``GateResult.passed``, and ``GateResult.lower``: anything lower at all, which is what ``--save-baseline`` looks
    at, so the stored reference never drifts down unnoticed.
 5. ``format_gate``   plain text, ending in RESULT: PASS or RESULT: FAIL.
+6. The flicker clause (2026-12-09). Flicker on still frames is measured and compared in ``flicker.py``; its answer
+   comes here as a ``FlickerClause``. ``format_gate`` prints it under the sets, and ``all_passed`` is the whole
+   answer: the counts above pass and the flicker clause does not fail. Nothing above this line changed for it.
 
 The command is ``python barrels/tools/report.py --gate`` (and ``--save-baseline``).
 """
@@ -328,9 +331,26 @@ def compare(baseline: dict, current: dict, protected=DEFAULT_PROTECTED, margins:
     return res
 
 
-# ---------------------------------------------------------------- 5. plain text
+# ---------------------------------------------------------------- 5. plain text, and the flicker clause
 
-def format_gate(res: GateResult, title: str = "NEVER-REGRESS CHECK") -> str:
+@dataclass
+class FlickerClause:
+    """The flicker clause's part of the answer, made by ``flicker.py`` (``FlickerResult.clause``, ``skipped``)."""
+    text: str                       # its block of the output
+    passed: bool | None             # True / False; None = not checked (the run was made with --no-flicker)
+    why: str = ""                   # when it fails: which measures; when not checked: why
+    within: list = field(default_factory=list)      # measures that are worse than the baseline inside their margin
+
+
+def all_passed(res: GateResult, flicker: FlickerClause | None = None) -> bool:
+    """The whole check: the counts pass and the flicker clause does not fail. A clause that was not checked (None, or
+    skipped) does not fail it; the result line then says that it was not checked."""
+    return res.passed and (flicker is None or flicker.passed is not False)
+
+
+def format_gate(res: GateResult, title: str = "NEVER-REGRESS CHECK", flicker: FlickerClause | None = None) -> str:
+    """The check as plain text. ``flicker``: the flicker clause of this run; None prints the counts alone, exactly as
+    before the clause existed."""
     names = ", ".join(g.name for g in res.groups)
     out = [title,
            f"this run : {res.current.get('arm', '?')}; git {res.current.get('git', '?')}",
@@ -365,11 +385,18 @@ def format_gate(res: GateResult, title: str = "NEVER-REGRESS CHECK") -> str:
         out.append(f"  unchanged: {len(same)} set(s) ({', '.join(g.name for g in same)})")
     for g in new:
         block(g, "information only, new")
+    if flicker is not None:
+        out += ["", flicker.text]
     out += [""] + [f"Note: {n}" for n in res.notes]
-    if res.passed:
+    if all_passed(res, flicker):
         low = res.lower
-        out.append("RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box."
-                   + (f" Lower inside the margin: {', '.join(low)}; read the lists above." if low else ""))
+        text = "RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box."
+        if flicker is not None and flicker.passed:
+            text += " Flicker on still frames is not worse than the baseline by more than its margins."
+        elif flicker is not None:
+            text += f" The flicker clause was NOT checked ({flicker.why}): this is not the full check."
+        out.append(text + (f" Lower inside the margin: {', '.join(low)}; read the lists above." if low else "")
+                   + (f" Flicker worse inside its margin: {', '.join(flicker.within)}." if flicker is not None and flicker.within else ""))
     else:
         why = []
         worse = [g.name for g in res.failures if g.status == WORSE]
@@ -382,5 +409,7 @@ def format_gate(res: GateResult, title: str = "NEVER-REGRESS CHECK") -> str:
             why.append("boxes on empty frames with clutter up by more than the margin")
         if cannot:
             why.append(f"{len(cannot)} protected set(s) cannot be compared ({', '.join(cannot)})")
+        if flicker is not None and flicker.passed is False:
+            why.append(flicker.why)
         out.append("RESULT: FAIL. " + "; ".join(why) + ". This change must not become the default as it is.")
     return "\n".join(out)

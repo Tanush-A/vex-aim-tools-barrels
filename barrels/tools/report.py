@@ -51,6 +51,16 @@ usable baseline. ``--save-baseline`` stores the candidate's run (normally today'
 refuses to replace a baseline with a run that is lower anywhere, even inside a margin, unless ``--force`` is given.
 Code: src/barrels/gate.py.
 
+The flicker clause of the check (2026-12-09): after the counts, the candidate is run on every train frame played as 11
+frames (the photo, then the photo re-shot 10 times with camera-like noise) and six flicker numbers are compared with
+the stored flicker run (results/baseline/flicker.json): steady barrels, the share of barrels that flicker, the share
+whose box edges move, stray boxes that come and go, and what the live tracker would show (boxes going on or off,
+boxes jumping). A number that is worse than the baseline by more than its margin (results/baseline/flicker_margins.json,
+measured by experiments/2026-12-09_flicker_gate/margins.py) fails the check. It takes one to five minutes
+(``--jobs N`` worker processes, default 4). ``--no-flicker`` skips it for a quick run; the output then says NOT
+CHECKED. ``--save-baseline`` also stores the flicker run. Code: src/barrels/flicker.py.
+    python barrels/tools/report.py --gate --no-flicker               # the counts alone: quick, not the full check
+
 Data sets are found by themselves: every ``{robot}_{light}_{surface}`` group that has box labels
 (data/labels/*_boxes.json) is a block of rows — HOME (4A8B_window_light), CAMPUS (4A8B_campus_light), DAVE*
 (indicative), and any new session. Train frames only: test frames are refused unless ``--split test`` is given
@@ -65,7 +75,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from barrels import cv, gate as gt, io, report as rp, worldmap_bridge as wb  # noqa: E402
+from barrels import cv, flicker as fk, gate as gt, io, report as rp, worldmap_bridge as wb  # noqa: E402
 
 PREVIOUS_WORD = "previous"     # the default model without the contrast stage (the default until 2026-11-27)
 MODEL_WORDS = {"default": wb.DEFAULT_MODEL, "v1": wb.V1_MODEL}
@@ -95,16 +105,30 @@ def make_arm(name: str, model: str, det_items: list[str], contrast: bool = True)
     return rp.Arm(name, model_path(model), rp.parse_det_overrides(det_items), contrast=contrast)
 
 
+def flicker_run(args, cand: rp.Arm, git: str) -> dict:
+    """The candidate arm on every train frame played as 11 frames (``flicker.measure_snapshot``), in ``--jobs`` worker
+    processes. When ``pipeline.detect_frame`` was replaced in this process (an experiment trying a detector that is not
+    an arm), the workers would not see that and would run today's detector: the replay then runs here, on one core."""
+    here = fk.detect_frame_replaced()
+    print(f"flicker: every train frame played as {1 + len(fk.SEEDS)} frames, "
+          + ("in this process (pipeline.detect_frame was replaced here; worker processes would not see that)" if here else f"{args.jobs} processes")
+          + " ...", file=sys.stderr, flush=True)
+    return fk.measure_snapshot(fk.ArmDetect(cand), arm=cand.describe(), git=git, made=dt.date.today().isoformat(), jobs=1 if here else args.jobs)
+
+
 def run_gate(args, cand: rp.Arm) -> int:
-    """--gate and --save-baseline: the candidate arm alone, on every data set, against the stored baseline."""
+    """--gate and --save-baseline: the candidate arm alone, on every data set, against the stored baseline; then the
+    flicker clause against the stored flicker run, unless --no-flicker."""
     if args.gate and args.save_baseline:
         raise SystemExit("--gate checks against the stored baseline, --save-baseline replaces it: give one of the two")
     if args.sets or args.split != "train" or args.home_protocol != "loso" or cand.is_vendor:
         raise SystemExit("--gate and --save-baseline always use every data set, the train frames, the leave-one-scene-out home "
                          "protocol and a detector arm: drop --sets / --split / --home-protocol / the vendor arm")
     path = Path(args.baseline) if args.baseline else gt.BASELINE_PATH
+    fpath = path.parent / fk.FLICKER_PATH.name          # the stored flicker run and its margins live next to the baseline
     protected = gt.load_protected(path.parent / gt.PROTECTED_PATH.name)
     margins = gt.load_margins(path.parent / gt.MARGINS_PATH.name)
+    fmargins = fk.load_margins(path.parent / fk.MARGINS_PATH.name)
     old = None
     if path.exists():
         try:
@@ -117,6 +141,19 @@ def run_gate(args, cand: rp.Arm) -> int:
     if args.gate and old is None:
         print(f"no stored baseline at {path}: save one first with  python barrels/tools/report.py --save-baseline")
         return 2
+    fold = None                                 # the stored flicker run
+    if not args.no_flicker and fpath.exists():
+        try:
+            fold = fk.load_baseline(fpath)
+        except ValueError as e:
+            if args.gate:
+                print(f"the stored flicker baseline at {fpath} cannot be used: {e}")
+                return 2
+            print(f"note: the stored flicker baseline cannot be compared with ({e}); it is replaced.\n")
+    if args.gate and not args.no_flicker and fold is None:
+        print(f"no stored flicker baseline at {fpath}: save one first with  python barrels/tools/report.py --save-baseline  "
+              "(or pass --no-flicker for the counts alone: a quick run, not the full check)")
+        return 2
     rep = rp.make_report(cand, cand)            # the same arm twice = it runs once
     if not rep.rows:
         print("no labeled frames to check"); return 2
@@ -124,21 +161,39 @@ def run_gate(args, cand: rp.Arm) -> int:
         now = gt.snapshot(rep, made=dt.date.today().isoformat())
     except ValueError as e:
         print(f"cannot check: {e}"); return 2
+    fnow, fres = None, None                     # this run's flicker, and it against the stored one
+    clause = fk.skipped("--no-flicker") if args.no_flicker else None
+    if not args.no_flicker:
+        fnow = flicker_run(args, cand, now["git"])
+        if fold is not None:
+            fres = fk.compare(fold, fnow, fmargins)
+            clause = fres.clause()
     if args.gate:
         res = gt.compare(old, now, protected, margins)
-        print(gt.format_gate(res))
-        return 0 if res.passed else 1
-    if old is not None:
-        res = gt.compare(old, now, protected, margins)
-        print(gt.format_gate(res, title="NEW BASELINE against the one it replaces"))
-        if (not res.passed or res.lower) and not args.force:
-            print(f"\nNOT SAVED: the new run is lower than the stored baseline in: {', '.join(res.lower) or 'see RESULT'}. {path} is unchanged. "
-                  "A run that is lower inside its margin passes the check, but storing it would move the reference down. "
-                  "If this is intended (frames or labels changed, or the loss is accepted, and the lists above were read), repeat with --force.")
-            return 1
+        print(gt.format_gate(res, flicker=clause))
+        return 0 if gt.all_passed(res, clause) else 1
+    res = gt.compare(old, now, protected, margins) if old is not None else None
+    if res is not None:
+        print(gt.format_gate(res, title="NEW BASELINE against the one it replaces", flicker=clause))
+    elif fres is not None:
+        print(clause.text)
+    lower = (res.lower if res is not None else []) + (fres.lower if fres is not None else [])
+    failed = (res is not None and not res.passed) or (fres is not None and not fres.passed)
+    if (failed or lower) and not args.force:
+        print(f"\nNOT SAVED: the new run is lower than the stored baseline in: {', '.join(lower) or 'see RESULT'}. {path} "
+              + (f"and {fpath.name} are" if fres is not None else "is") + " unchanged. "
+              "A run that is lower inside its margin passes the check, but storing it would move the reference down. "
+              "If this is intended (frames or labels changed, or the loss is accepted, and the lists above were read), repeat with --force.")
+        return 1
+    if res is not None or fres is not None:
         print()
     gt.save_baseline(now, path)
     print(f"baseline saved to {path} (git {now['git']}, {now['made']}; {len(now['frames'])} frames). Commit it.")
+    if fnow is not None:
+        fk.save_baseline(fnow, fpath)
+        print(f"flicker baseline saved to {fpath} ({len(fnow['frames'])} frames x {fnow['runs']} runs). Commit it.")
+    else:
+        print(f"the flicker baseline was NOT saved (--no-flicker): {fpath} is {'unchanged' if fpath.exists() else 'still missing'}.")
     return 0
 
 
@@ -169,6 +224,10 @@ def main(argv=None) -> int:
     ap.add_argument("--base-no-contrast", action="store_true", help="the baseline without the contrast stage (the default until 2026-11-27)")
     ap.add_argument("--force", action="store_true", help="with --save-baseline: replace the stored baseline even when the new run is lower somewhere")
     ap.add_argument("--baseline", default=None, metavar="PATH", help=f"the baseline file for --gate / --save-baseline (default: {gt.BASELINE_PATH})")
+    ap.add_argument("--no-flicker", action="store_true",
+                    help="with --gate / --save-baseline: skip the flicker clause (every train frame played as 11 frames; one to five minutes). "
+                         "A quick run: the output says NOT CHECKED, and --save-baseline leaves the stored flicker run as it is")
+    ap.add_argument("--jobs", type=int, default=4, help="worker processes for the flicker clause (default 4)")
     args = ap.parse_args(argv)
     try:
         cand = make_arm("candidate", args.cand_model, args.cand_det, contrast=not args.cand_no_contrast)

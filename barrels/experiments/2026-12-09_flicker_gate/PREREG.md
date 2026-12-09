@@ -87,6 +87,32 @@ The margins are measured on today's detector only. No margin is changed after a 
 noise floor script, and `gate.load_margins` keeps reading old files unchanged). Today's flicker run is stored in
 `results/baseline/flicker.json`, one frame per line, by `report.py --save-baseline`.
 
+### Amendment 1 (2026-12-09, before any margin was measured): fewer neighbours, for time
+
+Measured first, and only this: what a replay costs, in CPU seconds (the laptop is shared with other jobs today, so wall
+time says little). Today's detector: 1.2 CPU s a frame (11 runs), 308 CPU s for the 261 frames, 1.3 minutes on 4 free
+cores. R1 (about 260 ms a frame): 3.2 CPU s a frame, 831 CPU s, 3.5 minutes on 4 free cores. Under 5 minutes, so **11
+runs are kept**.
+
+The plan above is 53 replays, about 16 000 CPU s: over an hour on 4 free cores, about four hours on the shared laptop
+today. So today's margins come from a **reduced plan**, fixed now:
+
+| set | what | how many |
+|---|---|---|
+| S | today's detector, other seeds: 11..20, 21..30, 31..40 (as above) | 3 |
+| J | the joint moves `check01..08` of 2026-12-01: each moves several of the 24 color and contrast numbers one step at once | 8 |
+| C, check only | the joint moves `check09..12`, and seeds 41..50, 51..60 | 6 |
+
+Why joint moves stand in for A and D: on 2026-12-01 they moved the counts more than any one-step neighbour (found
+-4.75 / +5.69 against -1.33 / +2.11) and were taken into the margins of the gate. Margins from them should be at least
+as wide as margins from single steps. That errs on the side of passing, and it is a judgment.
+
+- **Rule 1** as above, over S and J. **Rule 2:** if more than 1 of the 6 check neighbours fails under those margins,
+  the margins are taken from S, J and C together. **Rule 3** as above; the rebuilt default is compared with
+  `pipeline.detect_frame` on every fourth frame (66 frames).
+- The first plan stays runnable: `margins.py --plan full`. If it is run later and gives a wider margin for a number,
+  the wider margin is taken.
+
 ## 3. The clause
 
 `report.py --gate` **fails** when, on the gated frames, any of the six numbers is worse than the stored baseline by
