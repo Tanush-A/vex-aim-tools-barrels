@@ -103,6 +103,17 @@ class ContrastConfig:
     #                                 hidden by something in front is not diluted by its hidden half); the share still has to pass
     x_low_keep: float = 0.5         # the frame may cut the LOWER body band to this share of its rows (0.5 today; a close-up's lower
     #                                 body runs out of the frame)
+    # EXPERIMENT R4 (2026-12-09), the half pass (``half_pass``, section 9); every default is off = today's behaviour
+    x_half: bool = False            # True: after stage 11, the candidates that pass on their passing columns only (a stripe seen
+    #                                 in part) are painted and stages 1-10 run once more; a box is only added
+    x_half_run: float = 0.0         # > 0: the longest unbroken run of passing columns holds at least this share of the window's
+    #                                 passing columns (one stripe, not scattered columns)
+    x_half_wmax: float = 0.0        # > 0: that run, followed to its two ends, is at most this x W wide (a stripe is not wider than
+    #                                 its barrel)
+    x_half_body: float = 0.0        # > 0: in the run's columns, the body band above or the one below holds at least this share of
+    #                                 the color step's OWN body color (the half pass adds a stripe to a body that is seen)
+    x_half_reason: float = 0.0      # > 0: a run narrower than this x W needs a reason for its hidden part at one end: the frame
+    #                                 edge, a found box, or unreadable (dark, glare) columns
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -580,7 +591,163 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)
     if not any(c.info.get("painted") for c in cands):
-        return list(boxes)
+        return list(boxes) if not cfg.x_half else half_pass(rgb, mask, painted, list(boxes), cands, cam, det_cfg, cfg, log)
     new = det.detect(painted, det_cfg if det_cfg is not None else det.DetConfig(), cam)
     out = list(boxes) + [replace(b, source=SOURCE) for b in new if not any(ct.is_on(b, o) for o in boxes)]
+    out = sorted(out, key=lambda b: b.bbox[0])
+    return out if not cfg.x_half else half_pass(rgb, mask, painted, out, cands, cam, det_cfg, cfg, log)
+
+
+# ---------------------------------------------------------------- 9. EXPERIMENT R4 (2026-12-09): the half pass
+#
+# Off by default (``ContrastConfig.x_half``). Stage 11 asks half of a window 0.8 W wide to agree AND the mean over the
+# WHOLE window to reach strength_min, so a stripe seen in part (cut by the frame, hidden at one side, half in the dark)
+# fails on its mean. The half pass takes the candidates that reach strength_min over their passing columns only, which
+# stage 11 did not take, checks their structure (``half_checks``), paints them as stage 11 does, runs stages 1-10 once
+# more, and adds at most ONE box per candidate: a box of the candidate's color that holds its stripe point, lies on no
+# box found so far, and agrees best with the candidate's predicted box. Stage 11 itself is not changed: no candidate of
+# it is re-ranked, no box of it is moved or lost. experiments/2026-12-09_r4_half/ENTRY.md.
+
+HALF_SOURCE = "contrast_half"       # Barrel.source of a box the half pass added
+
+
+def pass_response(resp: Response, cfg: ContrastConfig = ContrastConfig()) -> Response:
+    """``resp`` with the strength taken over the passing columns of the window only (the share is unchanged)."""
+    strength = {}
+    for color, sgn in ((ORANGE, 1.0), (BLUE, -1.0)):
+        s = np.maximum(sgn * resp.score, 0.0)
+        strength[color] = _hmean(np.where(s > cfg.margin, s, 0.0), resp.rb.half) / np.maximum(resp.share[color], 1e-9)
+    return replace(resp, strength=strength)
+
+
+def stripe_run(c: Candidate, resp: Response, cfg: ContrastConfig = ContrastConfig()) -> dict:
+    """The stripe a candidate stands on, as columns of its row: ``n`` passing columns in its window; ``a``, ``b``: the
+    longest unbroken run of them, followed beyond the window to its two ends (half-open); ``main``: the share of the
+    window's passing columns that lie in that run (1 = one stripe, lower = scattered columns)."""
+    y, x = c.row, c.x
+    w = resp.score.shape[1]
+    sgn = 1.0 if c.color == ORANGE else -1.0
+    p = sgn * resp.score[y] > cfg.margin
+    half = int(resp.rb.half[y])
+    lo, hi = max(0, x - half), min(w, x + half + 1)
+    seg = p[lo:hi]
+    n = int(seg.sum())
+    if n == 0:
+        return {"n": 0, "a": x, "b": x, "main": 0.0}
+    edges = np.flatnonzero(np.diff(np.concatenate(([0], seg.astype(np.int8), [0]))))
+    starts, ends = edges[::2], edges[1::2]
+    k = int(np.argmax(ends - starts))
+    a, b = lo + int(starts[k]), lo + int(ends[k])
+    main = (b - a) / n
+    while a > 0 and p[a - 1]:
+        a -= 1
+    while b < w and p[b]:
+        b += 1
+    return {"n": n, "a": a, "b": b, "main": float(main)}
+
+
+def _unreadable(resp: Response, cfg: ContrastConfig, y: int, cols) -> float:
+    """The share of the columns ``cols`` where one of row ``y``'s three bands has under ``band_valid`` of its pixels
+    usable (too dark or glare): nothing can be read there, for or against a stripe."""
+    rb = resp.rb
+    cols = [x for x in cols if 0 <= x < resp.good.shape[1]]
+    if not cols:
+        return 0.0
+    bad = np.zeros(len(cols), bool)
+    for r0, r1 in ((rb.s0[y], rb.s1[y]), (rb.u0[y], rb.u1[y]), (rb.l0[y], rb.l1[y])):
+        bad |= resp.good[r0:r1, cols].sum(0) < cfg.band_valid * max(1, int(r1 - r0))
+    return float(bad.mean())
+
+
+def half_checks(c: Candidate, resp: Response, base: np.ndarray, boxes: list, cfg: ContrastConfig = ContrastConfig()) -> list[str]:
+    """The structure checks of a half-pass candidate; returns what refuses it (empty = it goes on to ``measure`` and
+    ``paint``). ``base``: the color step's own mask. Each check is on only when its number is above 0; fills
+    ``c.info["run"]`` with what was read.
+
+    - ``half_scattered`` (x_half_run): under that share of the window's passing columns lie in one unbroken run.
+    - ``half_wide`` (x_half_wmax): the run is wider than that x W: a stripe is not wider than its barrel.
+    - ``half_no_body`` (x_half_body): in the run's columns neither body band holds that share of the color step's own
+      body color: the half pass adds a stripe to a body that is seen, it does not make up both colors.
+    - ``half_no_reason`` (x_half_reason): the run is narrower than that x W and neither end has a reason for a hidden
+      part: the frame edge within the edge tolerance (0.15 W, at least 4 px), a found box holding one of the 3 pixels
+      beside the end on the stripe's row, or at least half of the 0.15 W columns beside the end unreadable."""
+    rb, y, W = resp.rb, c.row, c.width
+    w = base.shape[1]
+    run = stripe_run(c, resp, cfg)
+    a, b = run["a"], run["b"]
+    up = float((base[rb.u0[y]:rb.u1[y], a:b] == c.color).mean()) if b > a and rb.u1[y] > rb.u0[y] else 0.0
+    low = float((base[rb.l0[y]:rb.l1[y], a:b] == c.color).mean()) if b > a and rb.l1[y] > rb.l0[y] else 0.0
+    tol = max(4, int(round(0.15 * W)))
+    left = a <= tol or any(_inside(o.bbox, x, y) for o in boxes for x in range(a - 3, a)) \
+        or _unreadable(resp, cfg, y, range(a - tol, a)) >= 0.5
+    right = b >= w - tol or any(_inside(o.bbox, x, y) for o in boxes for x in range(b, b + 3)) \
+        or _unreadable(resp, cfg, y, range(b, b + tol)) >= 0.5
+    run.update(width=(b - a) / W, body_up=up, body_low=low, left=bool(left), right=bool(right))
+    why = []
+    if cfg.x_half_run > 0 and run["main"] < cfg.x_half_run:
+        why.append("half_scattered")
+    if cfg.x_half_wmax > 0 and b - a > cfg.x_half_wmax * W:
+        why.append("half_wide")
+    if cfg.x_half_body > 0 and max(up, low) < cfg.x_half_body:
+        why.append("half_no_body")
+    if cfg.x_half_reason > 0 and b - a < cfg.x_half_reason * W and not (left or right):
+        why.append("half_no_reason")
+    c.info["run"] = run
+    return why
+
+
+def half_candidates(rgb: np.ndarray, resp: Response, boxes: list, cands: list, cam: geo.CameraModel,
+                    cfg: ContrastConfig = ContrastConfig()) -> list[Candidate]:
+    """The candidates of the half pass: found with the strength over the passing columns (``pass_response``), and
+    left alone by stage 11: the strength over the whole window at its stripe point is under strength_min, its stripe
+    point is in no box found so far, in no stage 11 candidate's predicted box (painted or refused), and in no earlier
+    half candidate's predicted box."""
+    out: list[Candidate] = []
+    for c in find(rgb, cam, cfg, resp=pass_response(resp, cfg)):
+        if resp.strength[c.color][c.row, c.x] >= cfg.strength_min:
+            continue                                    # stage 11's own candidate (or one it dropped for a stronger one)
+        if any(_inside(b.bbox, c.x, c.row) for b in boxes) or any(_inside(k.box, c.x, c.row) for k in cands) \
+                or any(_inside(k.box, c.x, c.row) for k in out):
+            continue
+        out.append(c)
+    return out
+
+
+def half_pass(rgb: np.ndarray, base: np.ndarray, painted: np.ndarray, boxes: list, cands: list,
+              cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, det_cfg=None, cfg: ContrastConfig = ContrastConfig(),
+              log: list | None = None) -> list:
+    """``boxes`` plus the boxes of the half pass (see the note above). ``base``: the color step's own mask (for
+    ``half_checks``); ``painted``: the mask after stage 11 (a copy of it is painted); ``cands``: stage 11's candidates.
+    Never moves or drops a box of ``boxes``. ``log``: one dict per half candidate, diagnostics only."""
+    from . import counting as ct, detector as det
+    resp = respond(rgb, cam, replace(cfg, x_pass_mean=False))
+    halves = half_candidates(rgb, resp, boxes, cands, cam, cfg)
+    mask, free, feat = None, None, None
+    for c in halves:
+        c.info = {}
+        why = half_checks(c, resp, base, boxes, cfg)
+        if why:
+            c.info.update(reasons=why, painted=0)
+            continue
+        if mask is None:
+            mask = np.asarray(painted).copy()
+            free = mask == OTHER
+            feat = features(rgb, cfg.feat_offset, cfg.bright)
+        run = c.info["run"]
+        measure(c, resp, feat, cfg)
+        c.info["run"] = run
+        c.info["painted"] = paint(c, feat, resp.good, mask, cfg, free)
+    if log is not None:
+        log.extend({"stage": "contrast_half", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
+                    "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0)),
+                    "run": dict(c.info.get("run", {}))} for c in halves)
+    kept = [c for c in halves if c.info.get("painted")]
+    if not kept:
+        return list(boxes)
+    new = det.detect(mask, det_cfg if det_cfg is not None else det.DetConfig(), cam)
+    out = list(boxes)
+    for c in kept:
+        mine = [b for b in new if b.color == c.color and _inside(b.bbox, c.x, c.row) and not any(ct.is_on(b, o) for o in out)]
+        if mine:
+            out.append(replace(max(mine, key=lambda b: det.box_iou(b.bbox, c.box)), source=HALF_SOURCE))
     return sorted(out, key=lambda b: b.bbox[0])

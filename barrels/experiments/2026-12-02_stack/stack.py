@@ -131,6 +131,8 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
         st12 = s12.Stage12(G1, model, cam, dcfg)
         st12.hints = tuple(hints) if deep_hints else ()   # deep hints (2026-12-04): stage 12's guard is not asked inside a shown box
         out = st12.run(later, base).boxes
+    if getattr(CFG, "x_half", False):    # EXPERIMENT R4 (2026-12-09): the half pass, LAST (stage 12 never learns from its boxes); adds only
+        out = cn.half_pass(rgb, mask0, mask, list(out), cands, cam, dcfg, CFG)
     return out
 
 

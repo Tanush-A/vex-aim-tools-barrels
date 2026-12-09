@@ -1,0 +1,9 @@
+{
+ "note": "today + the half pass (stage 11b) with NO structure check: the reference the checks are measured against",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "contrast": {
+   "x_half": true
+  }
+ }
+}
