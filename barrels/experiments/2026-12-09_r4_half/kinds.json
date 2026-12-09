@@ -1,0 +1,11 @@
+{
+ "note": "What each false box of the half pass is on, named by eye from the pictures (results/2026-12-09_r4_half/look_*). [part of the frame name, box centre column from, to, kind]. The jar is accepted (Tanush 2026-12-09).",
+ "kinds": [
+  ["_glass_neg_02", 480, 640, "jar"],
+  ["_glass_occl_02", 480, 640, "jar"],
+  ["both_abpgray_neg_02", 400, 520, "lozenges"],
+  ["window_glass_occlx_16", 300, 460, "tin"],
+  ["window_abpwhite_occlx_15", 380, 500, "tin"],
+  ["campus_light_clutter_02", 380, 450, "pin_by_barrel"]
+ ]
+}

@@ -114,6 +114,8 @@ class ContrastConfig:
     #                                 the color step's OWN body color (the half pass adds a stripe to a body that is seen)
     x_half_reason: float = 0.0      # > 0: a run narrower than this x W needs a reason for its hidden part at one end: the frame
     #                                 edge, a found box, or unreadable (dark, glare) columns
+    x_half_part: float = 0.0        # > 0: the run is NARROWER than this x W: the half pass is for a stripe seen in part; a stripe
+    #                                 seen whole (0.76 to 0.88 W on whole barrels) has to pass stage 11's own strength floor
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -666,6 +668,8 @@ def half_checks(c: Candidate, resp: Response, base: np.ndarray, boxes: list, cfg
 
     - ``half_scattered`` (x_half_run): under that share of the window's passing columns lie in one unbroken run.
     - ``half_wide`` (x_half_wmax): the run is wider than that x W: a stripe is not wider than its barrel.
+    - ``half_whole`` (x_half_part): the run is at least that x W wide: a stripe seen whole is stage 11's own case
+      (its strength over the whole window decides), not the half pass's.
     - ``half_no_body`` (x_half_body): in the run's columns neither body band holds that share of the color step's own
       body color: the half pass adds a stripe to a body that is seen, it does not make up both colors.
     - ``half_no_reason`` (x_half_reason): the run is narrower than that x W and neither end has a reason for a hidden
@@ -688,6 +692,8 @@ def half_checks(c: Candidate, resp: Response, base: np.ndarray, boxes: list, cfg
         why.append("half_scattered")
     if cfg.x_half_wmax > 0 and b - a > cfg.x_half_wmax * W:
         why.append("half_wide")
+    if cfg.x_half_part > 0 and b - a >= cfg.x_half_part * W:
+        why.append("half_whole")
     if cfg.x_half_body > 0 and max(up, low) < cfg.x_half_body:
         why.append("half_no_body")
     if cfg.x_half_reason > 0 and b - a < cfg.x_half_reason * W and not (left or right):

@@ -1,0 +1,21 @@
+{
+ "note": "R1 + the half pass; a stripe seen in part, and the color step itself sees the body above or below it",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "contrast": {
+   "x_half": true,
+   "x_half_part": 0.7,
+   "x_half_body": 0.1
+  }
+ }
+}

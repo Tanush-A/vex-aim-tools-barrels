@@ -1,3 +1,7 @@
 {
- "H0": [{"x_half": true}, "the half pass (stage 11b) with NO structure check: the reference the checks are measured against"]
+ "H0": [{"x_half": true}, "the half pass (stage 11b) with NO structure check: the reference the checks are measured against"],
+ "HW": [{"x_half": true, "x_half_wmax": 1.0}, "the half pass; the stripe run is at most one barrel wide"],
+ "HP": [{"x_half": true, "x_half_part": 0.7}, "the half pass; only a stripe seen in part (its run under 0.7 W): the R4 candidate"],
+ "HPR": [{"x_half": true, "x_half_part": 0.7, "x_half_run": 1.0}, "the half pass; a stripe seen in part, and its passing columns are one unbroken run"],
+ "HPB": [{"x_half": true, "x_half_part": 0.7, "x_half_body": 0.1}, "the half pass; a stripe seen in part, and the color step itself sees the body above or below it"]
 }
