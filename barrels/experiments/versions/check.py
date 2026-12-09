@@ -108,7 +108,14 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
 def gate(name: str) -> tuple[int, str]:
     d = V.make(name)
     keep = pl.detect_frame
-    pl.detect_frame = lambda frame, *a, **k: d(frame)
+
+    def patched(frame, *a, **k):
+        pl.detect_frame = keep                 # a version without a stack calls pipeline.detect_frame itself: give it the real one
+        try:
+            return d(frame)
+        finally:
+            pl.detect_frame = patched
+    pl.detect_frame = patched
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
         mod = importlib.util.module_from_spec(spec)
