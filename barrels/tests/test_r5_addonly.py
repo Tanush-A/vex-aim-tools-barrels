@@ -95,6 +95,17 @@ def test_every_base_box_is_kept_unchanged(base, added, monkeypatch):
         assert not any(ct.is_on(o, b) for o in rest for b in bx), stem      # an added box is on no kept box
 
 
+def test_sharing_the_photo_only_work_changes_no_box(monkeypatch):
+    monkeypatch.delenv("R5_MEMO", raising=False)
+    from barrels import contrast as cn
+    plain, shared = V.make("R1A"), V.make("R1As")
+    before = cn.respond
+    for stem in _stems():
+        f = jg.load_frame(stem)
+        assert shared(f) == plain(f), stem
+    assert cn.respond is before                                            # the patch is taken off again after every frame
+
+
 def test_a_version_without_addonly_is_untouched_and_the_memo_changes_no_box(monkeypatch, tmp_path):
     monkeypatch.delenv("R5_MEMO", raising=False)
     stem = _stems()[0]

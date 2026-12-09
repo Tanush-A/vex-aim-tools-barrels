@@ -34,6 +34,9 @@ for bn, base in (("today", TODAY), ("R1", R1)):
                      add(base, {"tag": "corr", "set": K}))
     OUT[f"{bn}AW"] = (f"{bn} + add-only correction, mode W (the added pass reads the corrected picture everywhere)",
                       add(base, {"tag": "corr", "set": W}))
+    # part 4: the same boxes as XA, stage 11's photo-only work computed once for both passes (a speed note)
+    OUT[f"{bn}As"] = (f"{bn}A with stage 11's photo-only work (the contrast response) shared between the two passes: the same boxes, less time",
+                      {**base, "addonly": {"passes": [{"tag": "corr", "set": K}], "share": True}})
     # part 1b: the control (a second look with no correction) and the two halves of the correction alone
     OUT[f"{bn}A0"] = (f"CONTROL: {bn} + add-only pass of {bn} itself on the same picture shot again with camera-like noise. No correction",
                       add(base, {"tag": "shot2", "picture": "second_shot"}))
@@ -56,7 +59,9 @@ for bn, base in (("today", TODAY), ("R1", R1)):
 
 def main() -> None:
     for name, (note, spec) in OUT.items():
-        (SPECS / f"{name}.json").write_text(json.dumps({"note": note, "from": FROM, "spec": spec}, indent=1) + "\n")
+        p, text = SPECS / f"{name}.json", json.dumps({"note": note, "from": FROM, "spec": spec}, indent=1) + "\n"
+        if not p.exists() or p.read_text() != text:          # an unchanged file is not rewritten (other runs may be reading it)
+            p.write_text(text)
     print(" ".join(OUT))
 
 

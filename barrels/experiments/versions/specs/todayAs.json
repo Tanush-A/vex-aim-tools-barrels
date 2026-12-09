@@ -1,0 +1,21 @@
+{
+ "note": "todayA with stage 11's photo-only work (the contrast response) shared between the two passes: the same boxes, less time",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "corr",
+     "set": {
+      "stack": [
+       "K",
+       false,
+       false
+      ]
+     }
+    }
+   ],
+   "share": true
+  }
+ }
+}

@@ -147,6 +147,51 @@ def on_picture(name: str, fn):
     return detect
 
 
+# ---------------------------------------------------------------- photo-only work shared between the passes (speed, same boxes)
+
+import contextlib  # noqa: E402
+
+
+@contextlib.contextmanager
+def shared_photo_work():
+    """Inside this block, stage 11's work that reads ONLY the photo is computed once per picture and handed to every
+    caller: ``contrast.respond`` (today called twice in every pass that has the frame-edge rule, so four times in an
+    add-only frame of mode K, always on the same original picture) and ``gaps.edge_response``. Nothing else is
+    touched, so no box can change (checked in tests/test_r5_addonly.py and by ``timing.py --same``). Asked for with
+    ``"addonly": {"share": true, ...}``; a note for the later speed task, not an optimisation of the detector."""
+    from barrels import contrast as cn
+    gaps = sys.modules.get("gaps")
+    keep: dict = {}
+
+    def key(tag, first, rest, kw):
+        return (tag, id(first)) + tuple(rest) + tuple(sorted(kw.items()))
+
+    orig_respond = cn.respond
+    orig_edge = gaps.edge_response if gaps is not None else None
+
+    def respond(rgb, *a, **k):
+        kk = key("respond", rgb, a, k)
+        if kk not in keep:
+            keep[kk] = (rgb, orig_respond(rgb, *a, **k))          # the picture is held too, so its id stays its own
+        return keep[kk][1]
+
+    def edge_response(resp, *a, **k):
+        kk = key("edge", resp, a, k)
+        if kk not in keep:
+            keep[kk] = (resp, orig_edge(resp, *a, **k))
+        return keep[kk][1]
+
+    cn.respond = respond
+    if gaps is not None:
+        gaps.edge_response = edge_response
+    try:
+        yield
+    finally:
+        cn.respond = orig_respond
+        if gaps is not None:
+            gaps.edge_response = orig_edge
+
+
 # ---------------------------------------------------------------- the disk memo (off unless R5_MEMO is set)
 
 def _memo_dir() -> Path | None:
@@ -216,4 +261,10 @@ def hook(spec: dict, make):
                 continue
             out = merge(out, d(frame, hints), p["tag"])
         return out
-    return detect
+    if not spec["addonly"].get("share"):
+        return detect
+
+    def detect_shared(frame, hints=()):
+        with shared_photo_work():
+            return detect(frame, hints)
+    return detect_shared
