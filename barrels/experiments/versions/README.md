@@ -71,8 +71,9 @@ frames only: `judge.load_frame` refuses a test frame. Each row has three picture
    exists (124 of the 261 train frames); otherwise the cell says there is no file.
 
 **Comparing.** "Compare with" adds the other version's boxes as a fourth picture and marks every row where the two
-versions' boxes differ (green: more found or fewer wrong; red: the opposite). Two checkboxes: only frames that are not
-perfect, only frames where the two differ. The table at the top and the line beside each section give found per
+versions' boxes differ. The mark says how: the counts differ (green: more found or fewer wrong; red: the opposite), or
+the counts are the same and a box edge moved by so many pixels. Three checkboxes: only frames that are not perfect,
+only frames where the two differ, only frames where their counts differ. The table at the top and the line beside each section give found per
 frame, wrong boxes and perfect frames for the tab (and for the compared version). A click enlarges a picture; the
 arrow keys then move between the pictures of a row and between rows; keys 1 to 9 change the tab. The address keeps the
 choice, e.g. `index.html#v=R1&c=today&chg`.
