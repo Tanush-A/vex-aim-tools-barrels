@@ -1,0 +1,11 @@
+{
+ "note": "REFERENCE: today with the corrected picture REPLACING the picture for the color step (mode K)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   "K",
+   false,
+   false
+  ]
+ }
+}
