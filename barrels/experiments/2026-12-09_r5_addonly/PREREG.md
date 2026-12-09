@@ -70,6 +70,33 @@ clean run and the six seeds). If they are within 0.25 of each other, the one wit
 replace version minus found of X, on the clean frames and as the mean of the six seeds; and the same for stray
 boxes (added by the add pass against added or removed by replacing).
 
+## Part 1b. A control and two ablations (added 2026-12-09, before any judged run)
+
+Added after the first diagnosis on the clean frames only (`where.py R1 R1A --seeds 0-0`, no verdict; the memo was
+filled for the clean frames, no check.py run yet). What it showed: the add pass gains 4 barrels on the black table in
+daylight, where the correction changes almost nothing (gain 1.00, color cast 1.02 to 1.05). The noise floor of
+2026-12-01 already says that re-shooting a photo with camera noise finds 0.2 to 5.7 barrels MORE. An add-only pass is
+a second look, and two looks find more than one whatever the second look is. So part of the add-only gain may not be
+the correction at all.
+
+| name | what |
+|---|---|
+| `todayA0`, `R1A0` | THE CONTROL: X + an add-only pass of X itself on the same picture shot again (one gain from 0.97 to 1.03, Gaussian noise sigma 2: the judge's photo noise, seeded by the picture). No correction |
+| `todayAex`, `R1Aex` | X + an add-only pass on the picture with the exposure gain only |
+| `todayAgw`, `R1Agw` | X + an add-only pass on the picture with the half gray world only |
+
+The two ablations run the whole pass on the altered picture, so they compare with mode W (`XAW`), not with mode K.
+
+**Hypotheses.** H4: the control gains something (1 to 5 placements) and adds few stray boxes. H5: in the light that
+is in scope, the half gray world carries the gain (the exposure gain is 1.00 on most frames in scope); the exposure
+gain matters at brightness 1 and on the dark ottoman only.
+
+**How it is used.** The gain of the correction that counts is the gain of X + A above the control X + A0, not above
+X. An add-only correction "is worth its second pass" only when, against the control as the base
+(`check.py XA --base XA0`), it is not FAIL and its found is higher on the clean run and on the mean of the six
+seeds. If the control is as good as the correction, that is the finding, said plainly: what helps is a second look,
+not the correction, and the cheaper and more general fix lies in the thresholds, not in the light.
+
 ## Part 3. The barrel-sized color patches on top (the C10 setting of 2026-12-04, unchanged)
 
 Wider windows (orange hue up to 20, blue hue down to 95, blue S down to 60) accepted only inside a solid patch the

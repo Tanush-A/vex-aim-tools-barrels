@@ -34,6 +34,13 @@ for bn, base in (("today", TODAY), ("R1", R1)):
                      add(base, {"tag": "corr", "set": K}))
     OUT[f"{bn}AW"] = (f"{bn} + add-only correction, mode W (the added pass reads the corrected picture everywhere)",
                       add(base, {"tag": "corr", "set": W}))
+    # part 1b: the control (a second look with no correction) and the two halves of the correction alone
+    OUT[f"{bn}A0"] = (f"CONTROL: {bn} + add-only pass of {bn} itself on the same picture shot again with camera-like noise. No correction",
+                      add(base, {"tag": "shot2", "picture": "second_shot"}))
+    OUT[f"{bn}Aex"] = (f"{bn} + add-only pass of {bn} on the picture with the exposure gain only (first half of the correction; whole pass, as mode W)",
+                       add(base, {"tag": "exposure", "picture": "exposure"}))
+    OUT[f"{bn}Agw"] = (f"{bn} + add-only pass of {bn} on the picture with half of a gray-world white balance only (second half of the correction; whole pass, as mode W)",
+                       add(base, {"tag": "halfgray", "picture": "halfgray"}))
     # part 3: the wider color windows in barrel-sized patches (C10) on top
     OUT[f"{bn}P"] = (f"REFERENCE: {bn} with the color patches (C10) in its color step, no correction", {**base, **P})
     OUT[f"{bn}KP"] = (f"REFERENCE: {bn} with correction (mode K) and the color patches both replacing the color step", {**base, **K, **P})

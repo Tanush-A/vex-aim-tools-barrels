@@ -1,0 +1,14 @@
+{
+ "note": "today + add-only pass of today on the picture with half of a gray-world white balance only (second half of the correction; whole pass, as mode W)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "halfgray",
+     "picture": "halfgray"
+    }
+   ]
+  }
+ }
+}

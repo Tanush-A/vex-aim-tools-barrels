@@ -64,12 +64,25 @@ def test_light_numbers_and_when():
         ao.passes_when({"gain": 2}, dark)
 
 
+def test_second_shot_is_the_same_every_time_and_changes_little():
+    rng = np.random.default_rng(0)
+    img = rng.integers(0, 256, (480, 640, 3), dtype=np.uint8)
+    a, b = ao.second_shot(img), ao.second_shot(img.copy())
+    assert a.dtype == np.uint8 and a.shape == img.shape and np.array_equal(a, b) and not np.array_equal(a, img)
+    mid = (img > 20) & (img < 230)                                          # away from clipping: gain within 3 %, noise sigma 2
+    assert np.abs(a.astype(int) - img.astype(int))[mid].mean() < 6
+    _, passes = ao.split({"addonly": {"passes": [{"picture": "second_shot"}]}})
+    assert passes[0]["picture"] == "second_shot" and passes[0]["spec"] == {}
+    with pytest.raises(ValueError):
+        ao.split({"addonly": {"passes": [{"picture": "nope"}]}})
+
+
 def _stems():
     frames = jg.train_frames()[cnd.ORDINARY]
     return [next(s for s in sorted(frames) if c in s) for c in ("lampwarm6_wood", "window_black", "window_light", "lampmid3_ottoman")]
 
 
-@pytest.mark.parametrize("base,added", [("today", "todayA"), ("R1", "R1A"), ("today", "todayAW"), ("R1", "R1AP_b")])
+@pytest.mark.parametrize("base,added", [("today", "todayA"), ("R1", "R1A"), ("today", "todayAW"), ("R1", "R1AP_b"), ("today", "todayA0"), ("today", "todayAgw")])
 def test_every_base_box_is_kept_unchanged(base, added, monkeypatch):
     monkeypatch.delenv("R5_MEMO", raising=False)
     dx, da = V.make(base), V.make(added)

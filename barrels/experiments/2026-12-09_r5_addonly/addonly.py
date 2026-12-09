@@ -13,6 +13,9 @@ A version with ``"addonly"`` in its spec (``experiments/versions/specs``) is run
    runs at all on this frame: ``gain_min`` / ``gain_max`` (the exposure gain the correction would apply: 1 = the
    picture is bright enough, 4 = the cap) and ``cast_min`` / ``cast_max`` (the size of the color cast the half gray
    world would remove: 1 = none). Every bound given must hold.
+4. A pass may carry ``"picture"``: the whole pass then runs on another picture made from the frame (``PICTURES``):
+   ``second_shot`` (THE CONTROL: the same picture with camera-like noise, no correction), ``exposure`` or
+   ``halfgray`` (one half of the correction alone), ``corr`` (the whole correction, the same as mode W).
 
     {"stack": [null, true, true], "det": {...},
      "addonly": {"passes": [{"tag": "corr", "set": {"stack": ["K", true, true]}, "when": {"gain_min": 1.5}}]}}
@@ -98,12 +101,50 @@ def merge(kept: list, more: list, tag: str = "add") -> list:
 
 
 def split(spec: dict) -> tuple[dict, list[dict]]:
-    """(the base spec, the add passes: each ``{"tag", "spec", "when"}``)."""
+    """(the base spec, the add passes: each ``{"tag", "spec", "when"}``, plus ``"picture"`` when the pass has one)."""
     base = {k: v for k, v in spec.items() if k != "addonly"}
     out = []
     for i, p in enumerate(spec["addonly"]["passes"]):
-        out.append({"tag": p.get("tag", f"p{i + 1}"), "spec": {**base, **p.get("set", {})}, "when": p.get("when")})
+        d = {"tag": p.get("tag", f"p{i + 1}"), "spec": {**base, **p.get("set", {})}, "when": p.get("when")}
+        if p.get("picture"):
+            if p["picture"] not in PICTURES:
+                raise ValueError(f"unknown picture {p['picture']!r}: one of {sorted(PICTURES)}")
+            d["picture"] = p["picture"]
+        out.append(d)
     return base, out
+
+
+# ---------------------------------------------------------------- a pass on another picture (controls and ablations)
+
+NOISE_GAIN, NOISE_SIGMA, NOISE_SEED = 0.03, 2.0, 7001      # as the judge's photo noise (2026-12-01): gain 0.97-1.03, sigma 2
+
+
+def second_shot(bgr: np.ndarray) -> np.ndarray:
+    """THE CONTROL: the same picture "shot again": one gain from 0.97 to 1.03 and Gaussian noise of sigma 2 per
+    channel, the generator seeded by the picture itself (the same picture always gives the same second shot). No
+    correction of anything. An add pass on this picture shows what a second look adds by itself."""
+    bgr = np.ascontiguousarray(bgr)
+    rng = np.random.default_rng([NOISE_SEED, int(hashlib.sha1(bgr).hexdigest()[:12], 16)])
+    x = bgr.astype(np.float32) * rng.uniform(1 - NOISE_GAIN, 1 + NOISE_GAIN) + rng.normal(0, NOISE_SIGMA, bgr.shape)
+    return np.clip(np.rint(x), 0, 255).astype(np.uint8)
+
+
+PICTURES = {
+    "second_shot": second_shot,                              # the control: no correction, a second look
+    "corr": corr.exposure_then_half_gray,                    # the whole correction on the whole pass (= mode W)
+    "exposure": corr.exposure_gain,                          # its first half only: the exposure gain
+    "halfgray": lambda b: corr.gray_world(b, 0.5),           # its second half only: half of a gray-world white balance
+}
+
+
+def on_picture(name: str, fn):
+    """``fn`` run on the picture ``PICTURES[name]`` makes of the frame (a new picture; the frame is not written to)."""
+    from barrels import pipeline as pl
+    alter = PICTURES[name]
+
+    def detect(frame, hints=()):
+        return fn(pl.Frame.from_image(alter(np.asarray(frame.bgr))), hints)
+    return detect
 
 
 # ---------------------------------------------------------------- the disk memo (off unless R5_MEMO is set)
@@ -166,7 +207,7 @@ def hook(spec: dict, make):
     def plain(sp):
         return memo(sp, make({**sp, "_plain": True}))
     base = plain(base_spec)
-    runs = [(p, plain(p["spec"])) for p in passes]
+    runs = [(p, on_picture(p["picture"], plain(p["spec"])) if p.get("picture") else plain(p["spec"])) for p in passes]
 
     def detect(frame, hints=()):
         out = list(base(frame, hints))
