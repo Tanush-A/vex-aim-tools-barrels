@@ -81,6 +81,8 @@ class DetConfig:
                                  # color that the barrel's typical (median) row or column holds. Today one pixel makes a row and two
                                  # make a column, so a few stray pixels beside a barrel move its box. Used for the body walked from a
                                  # stripe (rows and columns), a stage-1 piece's box and a cap piece's box (``_robust_box``)
+    x_robust_cols: float = 0.0   # > 0: the same, for the COLUMNS of the body joined to a stripe only (``_col_share``); rows,
+                                 # pieces and caps as today. Ignored when x_robust is set (that one covers the columns too)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -706,7 +708,7 @@ def rest_of_barrel_agrees(body: int, x: int, bw: int, sy0: int, sy1: int, at: Ba
     other = (_other(body),)
     if ends_against(mask, other, top - 4, top, x, x1) or ends_against(mask, other, bottom, bottom + 4, x, x1):
         return False                                                 # 2.
-    span = _body_span(mask, body, x, x1, max(0, top), min(h, bottom), sy0, sy1, share=cfg.x_robust) if bottom - top >= 2 else None
+    span = _body_span(mask, body, x, x1, max(0, top), min(h, bottom), sy0, sy1, share=_col_share(cfg)) if bottom - top >= 2 else None
     if span is None:
         return False
     tol_w = edge_tol(cfg, at.W)
@@ -869,6 +871,11 @@ def _body_extent_robust(mask: np.ndarray, body: int, x0: int, x1: int, y0: int, 
     if (dn > 0).any():
         ok[y1:] = cnt[y1:] >= max(1.0, share * float(np.median(dn[dn > 0])))
     return _walk_rows(ok, y0, y1, max_gap)
+
+
+def _col_share(cfg: "DetConfig") -> float:
+    """EXPERIMENT: the share a body column needs of the typical column (``_body_cols``): x_robust, else x_robust_cols."""
+    return cfg.x_robust or cfg.x_robust_cols
 
 
 def _robust_box(pixels: np.ndarray, bbox, share: float) -> tuple[int, int, int, int]:
@@ -1187,7 +1194,7 @@ def seen_span(s: Stripe, mask: np.ndarray, W: float, top: int, bottom: int, cfg:
     an untrusted body too: its far end is not this barrel's, but where it runs past the stripe the stripe is cut, and
     where it ends with the stripe that is this barrel's edge. A part cut from a wider stripe is cut on its cut side."""
     x0, y0, x1, y1 = s.bbox
-    span = _body_span(mask, s.body, x0, x1, top, bottom, y0, y1, others, share=cfg.x_robust) if bottom - top >= 2 else None
+    span = _body_span(mask, s.body, x0, x1, top, bottom, y0, y1, others, share=_col_share(cfg)) if bottom - top >= 2 else None
     trusted = span is not None and max(span[1], x1) - min(span[0], x0) <= cfg.body_width * W
     sx0, sx1 = (min(span[0], x0), max(span[1], x1)) if trusted else (x0, x1)
     shows_width = sx1 - sx0 >= cfg.stripe_full * W
@@ -1303,7 +1310,7 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
     if m > 0 and not s.thin and abs((x1 - x0) - cfg.stripe_full * W) < m:        # EXPERIMENT x_side_mix: near the switch, both answers, mixed
         pb = partly_seen(s, seen_span(s, mask, W, top, bottom, cfg, others), mask, cam, W, pred_bottom, cfg, found, use_outline)
         if pb is not None:
-            wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=cfg.x_robust)
+            wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=_col_share(cfg))
                   if bottom - top >= 2 else (x0, x1))
             t = ((x1 - x0) - (cfg.stripe_full * W - m)) / (2 * m)
             a, b = int(round(pb[0] + t * (wb[0] - pb[0]))), int(round(pb[1] + t * (wb[1] - pb[1])))
@@ -1311,7 +1318,7 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
                 return a, b, ("whole_stripe" if (x1 - x0) >= cfg.stripe_full * W else pb[2])
     if (x1 - x0) >= cfg.stripe_full * W:
         if bottom - top >= 2:
-            return (*_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=cfg.x_robust), "whole_stripe")
+            return (*_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=_col_share(cfg)), "whole_stripe")
         return x0, x1, "whole_stripe"
     seen = seen_span(s, mask, W, top, bottom, cfg, others)
     if s.thin:
@@ -1683,7 +1690,7 @@ def drop_single_reading(found: list[Found], mask: np.ndarray, cam: geo.CameraMod
             at = BarrelAt.from_stripe_row(cam, (ey0 + ey1) / 2)      # the row: the middle of the stripe's box, not its centre row
             if at is not None:
                 W = at.W
-                span = _body_span(mask, b.color, ex0, ex1, b.bbox[1], b.bbox[3], ey0, ey1, share=cfg.x_robust) if b.bbox[3] - b.bbox[1] >= 2 else None
+                span = _body_span(mask, b.color, ex0, ex1, b.bbox[1], b.bbox[3], ey0, ey1, share=_col_share(cfg)) if b.bbox[3] - b.bbox[1] >= 2 else None
                 trusted = span is not None and max(span[1], ex1) - min(span[0], ex0) <= cfg.body_width * W
                 seen = (max(span[1], ex1) - min(span[0], ex0)) if trusted else (ex1 - ex0)
                 if seen < cfg.stripe_full * W:
@@ -1869,7 +1876,7 @@ def _full_slice(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfi
     other = (_other(s.body),)
     if ends_against(mask, other, top - 4, top, x0, x1) or ends_against(mask, other, bottom, bottom + 4, x0, x1):
         return None
-    span = _body_span(mask, s.body, x0, x1, max(0, top), min(mask.shape[0], bottom), y0, y1, share=cfg.x_robust) if bottom - top >= 2 else None
+    span = _body_span(mask, s.body, x0, x1, max(0, top), min(mask.shape[0], bottom), y0, y1, share=_col_share(cfg)) if bottom - top >= 2 else None
     sx0, sx1 = (min(span[0], x0), max(span[1], x1)) if span else (x0, x1)
     return at.W, top, bottom, sx0, sx1
 
@@ -2014,7 +2021,7 @@ def half_stripes(found: list[Found], mask: np.ndarray, cam: geo.CameraModel, cfg
             if core_h >= ((bottom_s - seam) if top_hidden else (seam - top_s)):
                 _note(log, "half", "thicker_than_body", sb, body=body, core_h=core_h)
                 continue                                                                   # 6.
-            span = _body_span(mask, body, x, x + bw, r0, r1, y, y + bh, share=cfg.x_robust) if r1 - r0 >= 2 else None
+            span = _body_span(mask, body, x, x + bw, r0, r1, y, y + bh, share=_col_share(cfg)) if r1 - r0 >= 2 else None
             sx0, sx1 = (min(span[0], x), max(span[1], x + bw)) if span else (x, x + bw)
             if span is None or not (cfg.stripe_full * W <= sx1 - sx0 <= cfg.body_width * W):
                 _note(log, "half", "body_width", sb, body=body, expected_w=W)

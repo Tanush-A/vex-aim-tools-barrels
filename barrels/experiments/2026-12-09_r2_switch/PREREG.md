@@ -118,3 +118,24 @@ today's stored baseline (`check.py NAME --skip judge,flicker`).
 in-sample.** Then it is also judged leaving one place out: for each place the q with the higher found count on the
 other places' clean frames is taken (tie: fewer boxes off a barrel, then 0.25) and run on the held-out place
 (`tools/judge.py --cand-fit`).
+
+## Result of idea A, and addendum 2 (2026-12-09, before any judged run of A2): columns only (`x_robust_cols`)
+
+**Idea A failed its pass condition on both bases it was judged on** (`results/versions/<name>/`). `today_rb25`: clean
+NO CLEAR DIFFERENCE (-3.53, 6 gained / 7 lost, boxes off a barrel 3.02 to 5.11), all six noise seeds FAIL; gate PASS.
+`R1_rb25`: clean FAIL (-2.78, home_black 12 to 10), five of six seeds FAIL. q = 0.5 is worse on both (-9.3, -5.6).
+Flicker did fall (today 60 to 43 flickering barrels, R1 45 to 40; shown jumps 89 to 58, 51 to 38), and the
+no-noise cliffs fell (R1: one- or two-pixel edits that change the box 16.1 % to 1.5 %). N10S1 was not run: idea A
+already failed on the two simpler bases. Since no q passed, the leave-one-place-out run is not needed.
+
+**The ablation** (`ablate.py today 0.25`, clean frames, a diagnosis): the four measures one at a time. The rows
+measure alone trades 4 found barrels for 4 others and adds 2 boxes off a barrel; the columns measure alone trades 1
+for 1 and adds none; the piece box 1 for 1; the cap box loses 1.
+
+**A2, hypothesis.** The top cause of a moving box in step 1 is the side measure (one rule, another extent: R1 26 of
+70 boxes with an edge over 10 %; today 24 of 103; N10S1 24 of 98), and the columns' 2-pixel rule is its mechanism.
+The columns measure alone keeps most of idea A's stability on that cause without the rows' trades.
+
+**Arm, one number.** `x_robust_cols` = 0.25 (the same q as idea A; no other value). Versions `today_rc25`, `R1_rc25`,
+`N10S1_rc25`, each against its base, plus the gate. **In-sample:** "columns only" was chosen after seeing idea A's
+ablation on the clean train frames. Pass condition as before, (a) to (e).
