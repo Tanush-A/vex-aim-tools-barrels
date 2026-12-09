@@ -1,0 +1,7 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampmid3_bathtile_occl_02,1,orange,346 107 376 137,missed,found,gained,home_bathtile,lampmid3_bathtile,1
+4A8B_lampmid6_ottoman_occl_02,1,orange,225 125 286 192,missed,found,gained,home_ottoman,lampmid6_ottoman,1
+4A8B_lampmid6_wood_core_01,1,orange,0 168 78 309,missed,off,other,home_wooddesk,lampmid6_wood,1
+4A8B_lampwarm6_bathtile_occl_02,1,orange,346 107 376 137,missed,found,gained,home_bathtile,lampwarm6_bathtile,1
+4A8B_lampwarm6_ottoman_occl_02,1,orange,225 125 286 192,missed,found,gained,home_ottoman,lampwarm6_ottoman,1
+4A8B_lampwarm6_ottoman_touch_01,1,blue,198 129 262 198,missed,found,gained,home_ottoman,lampwarm6_ottoman,1
