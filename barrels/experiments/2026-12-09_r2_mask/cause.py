@@ -48,8 +48,10 @@ KEYS = tuple(f"{c}_{L}" for c in ("orange", "blue") for L in LIMITS[:3]) + ("dar
 WORDS = {"orange_hue_low": "orange: hue too low (red side)", "orange_hue_high": "orange: hue too high (yellow side)",
          "orange_s_floor": "orange: saturation too low", "blue_hue_low": "blue: hue too low (green side)",
          "blue_hue_high": "blue: hue too high (purple side)", "blue_s_floor": "blue: saturation too low",
-         "dark": "brightness under 40", "two": "two limits at once", "patch": "the patch rule (size, fill, below the core)",
-         "other": "the other color took it"}
+         "dark": "brightness under 40", "two": "two limits at once", "patch_size": "patch rule: the patch is bigger than a barrel",
+         "patch_fill": "patch rule: the patch fills under 0.4 of its box", "patch_below": "patch rule: below the patch's lowest core pixel",
+         "patch": "patch rule (not told apart)", "other": "the other color took it"}
+WHY = {"size": 1, "fill": 2, "ok": 3}
 
 
 def key(c: int, L: str) -> str:
@@ -101,7 +103,13 @@ def step_n10s1(frames):
     out = []
     for f in frames:
         fc = pl.Frame.from_image(A.stack.corr.exposure_then_half_gray(np.asarray(f.bgr)))
-        out.append({"mask": A.colorx.sized(fc, m, wide, A.CAM, **kw), "frame": fc, "model": wide, "wide": pl.segment(fc, wide)[0]})
+        log: list = []
+        mask = A.colorx.sized(fc, m, wide, A.CAM, log=log, **kw)
+        why = {c: np.zeros(mask.shape, np.uint8) for c in (ORANGE, BLUE)}      # per class: what the patch rule said where
+        for e in sorted(log, key=lambda e: -(e["box"][2] - e["box"][0]) * (e["box"][3] - e["box"][1])):   # small patches on top
+            x0, y0, x1, y1 = e["box"]
+            why[e["cls"]][y0:y1, x0:x1] = WHY.get(e["why"], 0)
+        out.append({"mask": mask, "frame": fc, "model": wide, "wide": pl.segment(fc, wide)[0], "why": why})
     return out
 
 
@@ -175,6 +183,10 @@ def one(args):
             if "wide" in R[0]:
                 inwide = np.stack([r["wide"][sel][fl] for r in R]) == c
                 cat[(nf == 0) & inwide] = "patch"
+                if "why" in R[0]:                                                  # which part of the patch rule
+                    code = np.stack([r["why"][c][sel][fl] for r in R])
+                    for word, k in (("patch_size", 1), ("patch_fill", 2), ("patch_below", 3)):
+                        cat[(nf == 0) & inwide & (code == k)] = word
             cat[(cat == "") & off] = "other"
             names = list(WORDS)
             cnt = np.stack([((cat == k) & off).sum(0) for k in names])            # categories x pixels
