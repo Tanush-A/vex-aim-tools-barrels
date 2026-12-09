@@ -146,6 +146,15 @@ def _blur(frame, blur):
     return pl.Frame.from_image(cv2.medianBlur(img, k) if kind == "median" else cv2.GaussianBlur(img, (k, k), 0))
 
 
+def _r2_maskx():
+    if "r2_maskx" not in sys.modules:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("r2_maskx", HERE.parent / "2026-12-09_r2_mask" / "maskx.py")
+        sys.modules["r2_maskx"] = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(sys.modules["r2_maskx"])
+    return sys.modules["r2_maskx"]
+
+
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
     dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
@@ -158,13 +167,17 @@ def make(arm: str | dict):
         m = state["model"]
         hints = tuple(hints) if spec.get("hints") else ()      # the live hysteresis (F2) only in an arm that asks for it
         seg = None
+        xm = spec.get("x_mask")                 # R2 (2026-12-09): a steadier color step (experiments/2026-12-09_r2_mask/maskx.py)
+        segfn = (lambda fr, mdl: _r2_maskx().segment(fr, mdl, xm)) if xm else None
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
             kw = {k: v for k, v in spec["sized"].items() if k != "win"}
-            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), **kw)
+            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), segment=segfn, **kw)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
+        elif xm:
+            seg = lambda fr: segfn(fr, m)
         if spec.get("stack"):
             return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)

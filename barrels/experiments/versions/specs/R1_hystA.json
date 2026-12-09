@@ -1,0 +1,21 @@
+{
+ "note": "R1 + pixel hysteresis: today's pixels are seeds; a pixel up to 2 noise units outside a limit counts when joined to a seed (R2 mask, 2026-12-09)",
+ "from": "2026-12-09_r2_mask",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "x_mask": {
+   "kind": "hyst",
+   "lo": -2.0,
+   "hi": 0.0
+  }
+ }
+}

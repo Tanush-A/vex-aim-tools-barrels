@@ -47,9 +47,17 @@ def make(name: str):
     """``detect(frame, hints=()) -> list[Barrel]`` for a version name (or a spec dict, for a quick try)."""
     sp = spec(name) if isinstance(name, str) else name
     d = _arms().make(sp)
+    if sp.get("avg"):                           # R2 (2026-12-09): the last k frames of a still camera read as one picture
+        if "r2_tavg" not in sys.modules:        # (experiments/2026-12-09_r2_mask/tavg.py); one still photo is read unchanged
+            s2 = importlib.util.spec_from_file_location("r2_tavg", HERE.parent / "2026-12-09_r2_mask" / "tavg.py")
+            sys.modules["r2_tavg"] = importlib.util.module_from_spec(s2)
+            s2.loader.exec_module(sys.modules["r2_tavg"])
+        d = sys.modules["r2_tavg"].wrap(d, sp["avg"])
 
     def detect(frame, hints=()):
         return d(frame, hints)
+    if sp.get("avg"):
+        detect.still, detect.reset, detect.k = d.still, d.reset, d.k
     detect.track = sp.get("track", {})
     detect.uses_hints = bool(sp.get("hints"))
     detect.name = name if isinstance(name, str) else "spec"

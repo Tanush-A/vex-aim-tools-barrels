@@ -57,7 +57,12 @@ def _one(stem):
     for s in (0,) + SEEDS:
         f = f0 if s == 0 else M.noisy(f0, s, stem)
         for n, d in _D.items():
-            out[(s, n)] = list(d(f))
+            if getattr(d, "still", None):           # a version that reads the last k frames of a still camera as one picture
+                # (R2, 2026-12-09): the clean photo is one frame, read unchanged; a noise seed is k re-shot copies of the
+                # photo, the newest of them the same copy the base reads
+                out[(s, n)] = list(d.still([f0] if s == 0 else [M.noisy(f0, 1000 * j + s, stem) for j in range(d.k - 1, 0, -1)] + [f]))
+            else:
+                out[(s, n)] = list(d(f))
     return stem, out
 
 
@@ -108,7 +113,7 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
 def gate(name: str) -> tuple[int, str]:
     d = V.make(name)
     keep = pl.detect_frame
-    pl.detect_frame = lambda frame, *a, **k: d(frame)
+    pl.detect_frame = lambda frame, *a, **k: d.still([frame]) if getattr(d, "still", None) else d(frame)   # still: one photo, no memory
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
         mod = importlib.util.module_from_spec(spec)
