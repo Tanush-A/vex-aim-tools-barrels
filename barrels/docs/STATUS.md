@@ -28,6 +28,7 @@
 
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 
+- **Research, done 2026-12-09 (R6; `reports/RESEARCH-2026-12-09.md`, reading only, nothing run on frames):** color constancy, local thresholding, robot-vision pipelines and light-proof color features, with sources. Shortlist, none changes a pixel: (1) the stripe test as a matched three-channel ratio, (2) the body against the table beside it, (3) the light's line measured from the lamp ladder, (4) weighted evidence in place of the hard brightness and saturation gates, (5) a contrast that glare cannot fake. **Waiting for Tanush and the navigator:** which become logic experiments.
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.
 - **Dave:** approve the viewer's `b` key; the questions in `TODO.md`, "Ask Dave".
