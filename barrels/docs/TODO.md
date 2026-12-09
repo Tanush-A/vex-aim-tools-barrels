@@ -17,7 +17,7 @@
 | **R7** | Before any merge: a pre-registered test look, then a walkthrough, then Tanush's "understood" | per candidate |
 | **R8** | Speed (candidate 311 ms against 89; stage 12 is 40 %) | last |
 
-**Scope of light (Tanush 2026-12-09):** brightness 1 and brightness 3 are **out for now** (3 to be confirmed later). Dave's two frames (`robot_snap0`, `robot_snap2`) are a private test: diagnose there, never tune there.
+**Scope of light (Tanush 2026-12-09):** brightness 1 is **out for now**; brightness 3 is **in** (the dim end of normal). Dave's two frames (`robot_snap0`, `robot_snap2`) are a private test: diagnose there, never tune there.
 
 ## Earlier: from the meeting with Dave, 2026-11-27
 

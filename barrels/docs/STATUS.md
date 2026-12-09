@@ -24,7 +24,7 @@
 
 ## Open
 
-- **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 and 3 out for now. Every detector version stays runnable side by side.
+- **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
 - **Shoot:** the gray wood table under a warm lamp; side cuts, close-ups, touching pairs at every place.

@@ -25,7 +25,7 @@ Dated entries below, newest first.
 - **Image correction is add-only:** today's colors keep their boxes; the corrected picture only adds where nothing was found (Tanush is skeptical of correction: it adds false barrels). Replaces "correction for the color step" (S3F's mode K) as the way correction may be adopted.
 - **Versions side by side:** every judged detector version stays runnable by name with its own gallery tab; new ideas are tried on more than one version.
 - **Flicker** is judged on still frames only (Dave: the detector is off while the robot moves) and becomes part of the gate.
-- **Light in scope:** brightness 1 and 3 out for now (3 to be confirmed). Updates 2026-11-29, which had put dim light in scope.
+- **Light in scope:** brightness 1 out for now; brightness 3 in (corrected by Tanush the same day). Updates 2026-11-29, which had put dim light in scope.
 - **No new data for now** (Tanush's time). The logic chat triages its own work from one message.
 - **Who:** Tanush with Dave; logged by the navigator. **Alternatives:** adopt N10S1 as it is (rejected: its main gain rests on correction replacing the colors).
 
