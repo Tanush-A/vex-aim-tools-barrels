@@ -1,0 +1,17 @@
+{
+ "note": "R1 + the cutout: wider colors inside a stripe's outline + no stripe join across two outlines (R3, 2026-12-09)",
+ "from": "2026-12-09_r3_cutout",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "cutout": true
+ }
+}

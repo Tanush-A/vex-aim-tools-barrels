@@ -1,0 +1,9 @@
+{
+ "note": "today + the cutout, part b only: no stripe join across two outlines (R3, 2026-12-09)",
+ "from": "2026-12-09_r3_cutout",
+ "spec": {
+  "cutout": {
+   "colors": false
+  }
+ }
+}

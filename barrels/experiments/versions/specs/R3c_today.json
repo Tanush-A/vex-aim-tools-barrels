@@ -1,0 +1,9 @@
+{
+ "note": "today + the cutout, part a only: wider colors inside a stripe's outline (R3, 2026-12-09)",
+ "from": "2026-12-09_r3_cutout",
+ "spec": {
+  "cutout": {
+   "cuts": false
+  }
+ }
+}
