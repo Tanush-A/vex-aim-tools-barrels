@@ -76,6 +76,11 @@ class DetConfig:
                                  # the switch both answers are computed and mixed, 0 % to 100 % across the band
     x_stripe_fill: float = 0.0   # > 0: a stripe whose painted pixels fill under this share of its box draws no box (a few specks
                                  # of stripe color joined across two touching barrels); stage 11 reads such barrels by contrast
+    # EXPERIMENT (R2 "switches", 2026-12-09); 0 = today's behaviour
+    x_robust: float = 0.0        # > 0: a row or a column counts as part of a barrel only when it holds at least this share of the
+                                 # color that the barrel's typical (median) row or column holds. Today one pixel makes a row and two
+                                 # make a column, so a few stray pixels beside a barrel move its box. Used for the body walked from a
+                                 # stripe (rows and columns), a stage-1 piece's box and a cap piece's box (``_robust_box``)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -502,8 +507,9 @@ def find_pieces(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetConf
     out = []
     for blob in find_blobs(mask, cfg):
         for piece in split_blob(blob, mask, cam, cfg):
-            x0, y0, x1, y1 = piece.bbox
-            y1, flags = resolve_bottom(piece.bbox, cam, h, cfg)
+            pb = _robust_box(piece.pixels, piece.bbox, cfg.x_robust) if cfg.x_robust > 0 else piece.bbox      # EXPERIMENT x_robust
+            x0, y0, x1, y1 = pb
+            y1, flags = resolve_bottom(pb, cam, h, cfg)
             W = cam.expected_barrel_width_px(bottom_row=y1) if y1 < h else expected_width_px((x0, y0, x1, h), cam, h)
             if not math.isfinite(W) or W < cfg.min_width_px:
                 _note(log, "piece", "too_far", (x0, y0, x1, y1), expected_w=W)
@@ -524,7 +530,7 @@ def find_pieces(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetConf
             n_o, n_b = piece.n_orange, piece.n_blue
             color = ORANGE if n_o >= n_b else BLUE
             out.append(Piece(Barrel(color=color, bbox=(x0, y0, x1, y1), confidence=max(n_o, n_b) / (n_o + n_b),
-                                    flags=frozenset(flags), area=int(piece.pixels.sum()), source="det1"), piece.bbox[3]))
+                                    flags=frozenset(flags), area=int(piece.pixels.sum()), source="det1"), pb[3]))
     return sorted(out, key=lambda p: p.barrel.bbox[0])
 
 
@@ -691,7 +697,7 @@ def rest_of_barrel_agrees(body: int, x: int, bw: int, sy0: int, sy1: int, at: Ba
     top and the bottom of the barrel are a second witness that does not lean on the stripe's own pixels."""
     h = mask.shape[0]
     x1 = x + bw
-    top, bottom = _body_extent(mask, body, x, x1, sy0, sy1)
+    top, bottom = _body_extent(mask, body, x, x1, sy0, sy1, share=cfg.x_robust)
     if top >= sy0 or bottom <= sy1:
         return False                                                 # no body joined above, or none below
     tol = at.tol(cfg)
@@ -700,7 +706,7 @@ def rest_of_barrel_agrees(body: int, x: int, bw: int, sy0: int, sy1: int, at: Ba
     other = (_other(body),)
     if ends_against(mask, other, top - 4, top, x, x1) or ends_against(mask, other, bottom, bottom + 4, x, x1):
         return False                                                 # 2.
-    span = _body_span(mask, body, x, x1, max(0, top), min(h, bottom), sy0, sy1) if bottom - top >= 2 else None
+    span = _body_span(mask, body, x, x1, max(0, top), min(h, bottom), sy0, sy1, share=cfg.x_robust) if bottom - top >= 2 else None
     if span is None:
         return False
     tol_w = edge_tol(cfg, at.W)
@@ -806,7 +812,7 @@ def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetCon
             # can be 1.26 x the width its row gives
             ry0, ry1 = band if band is not None else (y, y + bh)                           # the stripe's rows (read at the seams: body to body)
             W_two = None
-            top_s, bot_s = _body_extent(mask, body, x, x + bw, ry0, ry1)
+            top_s, bot_s = _body_extent(mask, body, x, x + bw, ry0, ry1, share=cfg.x_robust)
             if top_s < ry0 and bot_s > ry1:
                 W_two = max(W, (bot_s - top_s) * W / at.H)
             parts = _one_stripe_per_barrel(sel, mask, other, body, x, bw, W, cam, cfg, W_two)
@@ -822,10 +828,16 @@ def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetCon
 
 # ================================================================ stage 3: one box per stripe
 
-def _body_extent(mask: np.ndarray, body: int, x0: int, x1: int, y0: int, y1: int, max_gap: int = 3) -> tuple[int, int]:
+def _body_extent(mask: np.ndarray, body: int, x0: int, x1: int, y0: int, y1: int, max_gap: int = 3, share: float = 0.0) -> tuple[int, int]:
     """Seen top and bottom of the body color in columns x0..x1, walking up from row y0 and down from row y1
     while body pixels keep appearing (gaps of up to max_gap rows allowed): the barrel this stripe belongs to."""
-    col = (mask[:, x0:x1] == body).any(axis=1)
+    if share > 0:                                                    # EXPERIMENT x_robust
+        return _body_extent_robust(mask, body, x0, x1, y0, y1, max_gap, share)
+    return _walk_rows((mask[:, x0:x1] == body).any(axis=1), y0, y1, max_gap)
+
+
+def _walk_rows(col: np.ndarray, y0: int, y1: int, max_gap: int) -> tuple[int, int]:
+    """The walk of ``_body_extent``: ``col`` says for every image row whether it counts as body."""
     top, gap, r = y0, 0, y0 - 1
     while r >= 0 and gap <= max_gap:
         if col[r]:
@@ -843,24 +855,65 @@ def _body_extent(mask: np.ndarray, body: int, x0: int, x1: int, y0: int, y1: int
     return top, bottom
 
 
-def _body_cols(mask: np.ndarray, body: int, top: int, bottom: int, y0: int, y1: int, others: tuple, min_px: int) -> np.ndarray:
+def _body_extent_robust(mask: np.ndarray, body: int, x0: int, x1: int, y0: int, y1: int, max_gap: int, share: float) -> tuple[int, int]:
+    """EXPERIMENT x_robust: ``_body_extent`` where one stray pixel does not make a row. Two passes. First today's walk (a
+    row counts with one body pixel): it says which rows are this body's at all. The typical row = the median body-pixel
+    count of those rows, above the stripe and below it apart. Then the walk again: a row counts only when it holds at
+    least ``share`` of the typical row."""
+    cnt = (mask[:, x0:x1] == body).sum(axis=1)
+    top, bottom = _walk_rows(cnt > 0, y0, y1, max_gap)
+    ok = np.zeros(len(cnt), bool)
+    up, dn = cnt[top:y0], cnt[y1:bottom]
+    if (up > 0).any():
+        ok[:y0] = cnt[:y0] >= max(1.0, share * float(np.median(up[up > 0])))
+    if (dn > 0).any():
+        ok[y1:] = cnt[y1:] >= max(1.0, share * float(np.median(dn[dn > 0])))
+    return _walk_rows(ok, y0, y1, max_gap)
+
+
+def _robust_box(pixels: np.ndarray, bbox, share: float) -> tuple[int, int, int, int]:
+    """EXPERIMENT x_robust: the box of a piece (``pixels``: bool, the whole image; ``bbox``: its min/max box) without its
+    stray ends: from the first to the last column that holds at least ``share`` of the piece's typical (median) column,
+    and the same for rows. One pixel sticking out of a blob no longer moves its box."""
+    x0, y0, x1, y1 = (int(v) for v in bbox)
+    crop = pixels[y0:y1, x0:x1]
+
+    def span(c: np.ndarray) -> tuple[int, int]:
+        pos = c[c > 0]
+        if pos.size == 0:
+            return 0, len(c)
+        keep = np.flatnonzero(c >= share * float(np.median(pos)))
+        return int(keep[0]), int(keep[-1]) + 1
+    ca, cb = span(crop.sum(axis=0))
+    ra, rb = span(crop.sum(axis=1))
+    return x0 + ca, y0 + ra, x0 + cb, y0 + rb
+
+
+def _body_cols(mask: np.ndarray, body: int, top: int, bottom: int, y0: int, y1: int, others: tuple, min_px: int,
+               share: float = 0.0, ref: tuple | None = None) -> np.ndarray:
     """Per image column: does it hold at least min_px body pixels in rows top..bottom, the stripe's rows y0..y1 left out?
     Columns under another stripe (``others``, their x-ranges) never do: they are a touching same-colored neighbour's."""
     rows = np.ones(bottom - top, bool); rows[max(0, y0 - top):max(0, y1 - top)] = False
-    cols = ((mask[top:bottom] == body) & rows[:, None]).sum(axis=0) >= min_px
+    cnt = ((mask[top:bottom] == body) & rows[:, None]).sum(axis=0)
+    need = float(min_px)
+    if share > 0 and ref is not None:                                # EXPERIMENT x_robust: a column counts when it holds at least
+        mid = cnt[max(0, ref[0]):max(0, ref[1])]                     # ``share`` of the typical (median) column of the stripe's own columns
+        if mid.size:
+            need = max(need, share * float(np.median(mid)))
+    cols = cnt >= need
     for ox0, ox1 in others:
         cols[max(0, ox0):max(0, ox1)] = False
     return cols
 
 
 def _body_columns(mask: np.ndarray, body: int, x0: int, x1: int, top: int, bottom: int, y0: int, y1: int,
-                  cap_px: float, others: tuple = (), min_px: int = 2, max_gap: int = 2) -> tuple[int, int]:
+                  cap_px: float, others: tuple = (), min_px: int = 2, max_gap: int = 2, share: float = 0.0) -> tuple[int, int]:
     """Left and right edge of the body color joined to the stripe: starting from the stripe's columns x0..x1, walk
     outward while columns in rows top..bottom (the stripe rows y0..y1 excluded) hold at least min_px body pixels,
     allowing gaps of max_gap columns. Columns under another found stripe (`others`, their x-ranges) are never
     added: they are a touching same-color neighbour's. The result is at most cap_px wide (trimmed evenly around the
     stripe)."""
-    cols = _body_cols(mask, body, top, bottom, y0, y1, others, min_px)
+    cols = _body_cols(mask, body, top, bottom, y0, y1, others, min_px, share, (x0, x1))
     w = len(cols)
     bx0, gap, c = x0, 0, x0 - 1
     while c >= 0 and gap <= max_gap:
@@ -883,12 +936,12 @@ def _body_columns(mask: np.ndarray, body: int, x0: int, x1: int, top: int, botto
 
 
 def _body_span(mask: np.ndarray, body: int, x0: int, x1: int, top: int, bottom: int, y0: int, y1: int,
-               others: tuple = (), min_px: int = 2, max_gap: int = 2) -> tuple[int, int] | None:
+               others: tuple = (), min_px: int = 2, max_gap: int = 2, share: float = 0.0) -> tuple[int, int] | None:
     """Left and right end of the body color joined to the stripe, where the body may also stop short of the stripe's
     end (``_body_columns`` only walks outward). Columns in rows top..bottom (the stripe rows y0..y1 excluded) that hold
     at least min_px body pixels form runs (gaps of max_gap columns allowed); the runs that reach the stripe's columns
     x0..x1 are the body joined to it. Columns under another found stripe (`others`) never count. None = no such column."""
-    cols = _body_cols(mask, body, top, bottom, y0, y1, others, min_px)
+    cols = _body_cols(mask, body, top, bottom, y0, y1, others, min_px, share, (x0, x1))
     idx = np.flatnonzero(cols)
     if len(idx) == 0:
         return None
@@ -1093,7 +1146,7 @@ def read_edges(s: Stripe, at: BarrelAt, mask: np.ndarray, cfg: DetConfig) -> Edg
     h = mask.shape[0]
     x0, y0, x1, y1 = s.bbox
     inferred: set[str] = set()
-    top_seen, bottom_seen = _body_extent(mask, s.body, x0, x1, y0, y1)
+    top_seen, bottom_seen = _body_extent(mask, s.body, x0, x1, y0, y1, share=cfg.x_robust)
     tol = at.tol(cfg)
     top = _mixed(top_seen, at.top, tol, cfg)
     if abs(top_seen - at.top) > tol:
@@ -1134,7 +1187,7 @@ def seen_span(s: Stripe, mask: np.ndarray, W: float, top: int, bottom: int, cfg:
     an untrusted body too: its far end is not this barrel's, but where it runs past the stripe the stripe is cut, and
     where it ends with the stripe that is this barrel's edge. A part cut from a wider stripe is cut on its cut side."""
     x0, y0, x1, y1 = s.bbox
-    span = _body_span(mask, s.body, x0, x1, top, bottom, y0, y1, others) if bottom - top >= 2 else None
+    span = _body_span(mask, s.body, x0, x1, top, bottom, y0, y1, others, share=cfg.x_robust) if bottom - top >= 2 else None
     trusted = span is not None and max(span[1], x1) - min(span[0], x0) <= cfg.body_width * W
     sx0, sx1 = (min(span[0], x0), max(span[1], x1)) if trusted else (x0, x1)
     shows_width = sx1 - sx0 >= cfg.stripe_full * W
@@ -1250,7 +1303,7 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
     if m > 0 and not s.thin and abs((x1 - x0) - cfg.stripe_full * W) < m:        # EXPERIMENT x_side_mix: near the switch, both answers, mixed
         pb = partly_seen(s, seen_span(s, mask, W, top, bottom, cfg, others), mask, cam, W, pred_bottom, cfg, found, use_outline)
         if pb is not None:
-            wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others)
+            wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=cfg.x_robust)
                   if bottom - top >= 2 else (x0, x1))
             t = ((x1 - x0) - (cfg.stripe_full * W - m)) / (2 * m)
             a, b = int(round(pb[0] + t * (wb[0] - pb[0]))), int(round(pb[1] + t * (wb[1] - pb[1])))
@@ -1258,7 +1311,7 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
                 return a, b, ("whole_stripe" if (x1 - x0) >= cfg.stripe_full * W else pb[2])
     if (x1 - x0) >= cfg.stripe_full * W:
         if bottom - top >= 2:
-            return (*_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others), "whole_stripe")
+            return (*_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=cfg.x_robust), "whole_stripe")
         return x0, x1, "whole_stripe"
     seen = seen_span(s, mask, W, top, bottom, cfg, others)
     if s.thin:
@@ -1601,7 +1654,7 @@ def drop_seen_through(found: list[Found], mask: np.ndarray, cam: geo.CameraModel
             _note(log, "verify", "front", b.bbox, body=b.color, evidence=(ex0, ey0, ex1, ey1), explained=round(share, 3), own_px=own)
             continue
         if ex1 > ex0 and ey1 > ey0:
-            t, bt = _body_extent(mask, b.color, ex0, ex1, ey0, ey1)
+            t, bt = _body_extent(mask, b.color, ex0, ex1, ey0, ey1, share=cfg.x_robust)
             seen_rows[id(f)] = (max(b.bbox[1], t), min(b.bbox[3], bt))
         else:
             seen_rows[id(f)] = (b.bbox[1], b.bbox[3])
@@ -1630,7 +1683,7 @@ def drop_single_reading(found: list[Found], mask: np.ndarray, cam: geo.CameraMod
             at = BarrelAt.from_stripe_row(cam, (ey0 + ey1) / 2)      # the row: the middle of the stripe's box, not its centre row
             if at is not None:
                 W = at.W
-                span = _body_span(mask, b.color, ex0, ex1, b.bbox[1], b.bbox[3], ey0, ey1) if b.bbox[3] - b.bbox[1] >= 2 else None
+                span = _body_span(mask, b.color, ex0, ex1, b.bbox[1], b.bbox[3], ey0, ey1, share=cfg.x_robust) if b.bbox[3] - b.bbox[1] >= 2 else None
                 trusted = span is not None and max(span[1], ex1) - min(span[0], ex0) <= cfg.body_width * W
                 seen = (max(span[1], ex1) - min(span[0], ex0)) if trusted else (ex1 - ex0)
                 if seen < cfg.stripe_full * W:
@@ -1665,11 +1718,21 @@ def _cap_pieces(mask: np.ndarray, c: int, boxes: list[Barrel], spent: list[Strip
         if int(st[i][4]) < cfg.min_area_px:
             continue
         if 2 * int((own & (lab == i)).sum()) < int(st[i][4]):
-            cands.append(tuple(int(v) for v in st[i]))
+            cands.append(_cap_stat(lab == i, st[i], cfg))
         else:
-            n2, _, st2, _ = cv2.connectedComponentsWithStats(((lab == i) & ~own).astype(np.uint8), connectivity=8)
-            cands += [tuple(int(v) for v in st2[j]) for j in range(1, n2)]
+            n2, lab2, st2, _ = cv2.connectedComponentsWithStats(((lab == i) & ~own).astype(np.uint8), connectivity=8)
+            cands += [_cap_stat(lab2 == j, st2[j], cfg) for j in range(1, n2)]
     return cands
+
+
+def _cap_stat(sel: np.ndarray, stat, cfg: DetConfig) -> tuple:
+    """(x, y, width, height, area) of a cap piece: its min/max box (today), or its box without stray ends (EXPERIMENT
+    x_robust, ``_robust_box``)."""
+    x, y, bw, bh, area = (int(v) for v in stat)
+    if cfg.x_robust > 0:
+        rx0, ry0, rx1, ry1 = _robust_box(sel, (x, y, x + bw, y + bh), cfg.x_robust)
+        return rx0, ry0, rx1 - rx0, ry1 - ry0, area
+    return x, y, bw, bh, area
 
 
 def _cap_box(piece: tuple, c: int, mask: np.ndarray, boxes: list[Barrel], caps: list[Barrel], cam: geo.CameraModel, cfg: DetConfig,
@@ -1799,14 +1862,14 @@ def _full_slice(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfi
     if at is None:
         return None
     x0, y0, x1, y1 = s.bbox
-    top, bottom = _body_extent(mask, s.body, x0, x1, y0, y1)
+    top, bottom = _body_extent(mask, s.body, x0, x1, y0, y1, share=cfg.x_robust)
     tol = at.tol(cfg)
     if abs(top - at.top) > tol or abs(bottom - at.bottom) > tol:
         return None
     other = (_other(s.body),)
     if ends_against(mask, other, top - 4, top, x0, x1) or ends_against(mask, other, bottom, bottom + 4, x0, x1):
         return None
-    span = _body_span(mask, s.body, x0, x1, max(0, top), min(mask.shape[0], bottom), y0, y1) if bottom - top >= 2 else None
+    span = _body_span(mask, s.body, x0, x1, max(0, top), min(mask.shape[0], bottom), y0, y1, share=cfg.x_robust) if bottom - top >= 2 else None
     sx0, sx1 = (min(span[0], x0), max(span[1], x1)) if span else (x0, x1)
     return at.W, top, bottom, sx0, sx1
 
@@ -1940,7 +2003,7 @@ def half_stripes(found: list[Found], mask: np.ndarray, cam: geo.CameraModel, cfg
                 _note(log, "half", "width", sb, body=body, expected_w=W)
                 continue                                                                   # 4.
             tol = edge_tol(cfg, H)
-            top_s, bottom_s = _body_extent(mask, body, x, x + bw, y, y + bh)
+            top_s, bottom_s = _body_extent(mask, body, x, x + bw, y, y + bh, share=cfg.x_robust)
             if top_hidden:
                 agrees, r0, r1 = abs(bottom_s - at.bottom) <= tol and bottom_s < h, y, bottom_s
             else:
@@ -1951,7 +2014,7 @@ def half_stripes(found: list[Found], mask: np.ndarray, cam: geo.CameraModel, cfg
             if core_h >= ((bottom_s - seam) if top_hidden else (seam - top_s)):
                 _note(log, "half", "thicker_than_body", sb, body=body, core_h=core_h)
                 continue                                                                   # 6.
-            span = _body_span(mask, body, x, x + bw, r0, r1, y, y + bh) if r1 - r0 >= 2 else None
+            span = _body_span(mask, body, x, x + bw, r0, r1, y, y + bh, share=cfg.x_robust) if r1 - r0 >= 2 else None
             sx0, sx1 = (min(span[0], x), max(span[1], x + bw)) if span else (x, x + bw)
             if span is None or not (cfg.stripe_full * W <= sx1 - sx0 <= cfg.body_width * W):
                 _note(log, "half", "body_width", sb, body=body, expected_w=W)

@@ -1,0 +1,9 @@
+{
+ "note": "today + robust extents: a row or column counts with at least 0.25 of the typical one (x_robust; R2 switches, 2026-12-09)",
+ "from": "2026-12-09_r2_switch",
+ "spec": {
+  "det": {
+   "x_robust": 0.25
+  }
+ }
+}

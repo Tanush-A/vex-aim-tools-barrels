@@ -72,3 +72,49 @@ number and where it comes from, and the pass condition. The frame for every idea
   tolerance, the 0.8 W, the two blends' widths) are not re-chosen.
 - No tuning until something passes. At most three values of any new number are tried, listed in the addendum
   before the run. A stuck idea is stopped and reported.
+
+## Addendum 1 (2026-12-09, after parts 1 and 2, before any judged run): idea A, robust extents (`x_robust`)
+
+**What parts 1 and 2 showed** (`results/2026-12-09_r2_switch/trace_*.md`, `perturb_*.md`). With the two blends on
+(R1), the seen-or-predicted switch no longer moves boxes (today 16 + 9 boxes with an edge over 10 %, R1 0 + 0). What
+is left when a box moves: one side rule measuring another extent (`whole_stripe` 19 and `body_span` 7 of R1's 70
+boxes with an edge over 10 %), the join of stripe pieces (10), side-rule switches (8). The column profiles of those
+pairs show the cause: a column counts as body with 2 pixels (of 35 to 45 rows), so a run of 2- and 3-pixel columns
+beside a barrel carries the walk 5 to 12 px on, until the 1.2 W cap. Rows count with 1 pixel. A stage-1 piece and a
+cap piece are measured by the min and max of their blob. Without noise: 2 stray pixels beside the body change the
+box in 44 % of the edits, 1 stray pixel above or below it in 54 to 62 %.
+
+**Hypothesis.** If a row or column only counts when it holds a real share of what the barrel's typical row or
+column holds, stray pixels and thin leaks stop moving edges and flipping side rules: fewer boxes with an edge over
+10 %, fewer flickering barrels, no loss of found barrels (a barrel's own side columns are full: the outline's side
+curve puts the quarter-full column 0.9 % of W inside the edge, the half-full column 3.7 %).
+
+**The mechanism, one number** (`DetConfig.x_robust` = the share q; 0 = today), applied the same way at four
+measures:
+
+1. Rows of the body walked from a stripe (`_body_extent`): today's walk first; the typical row = the median pixel
+   count of the walked rows (above and below the stripe apart); then the walk again, a row counting only with at
+   least q of the typical row. Gap rule unchanged (3 rows).
+2. Columns of the body joined to a stripe (`_body_cols`, so `_body_columns` and `_body_span`): a column counts with
+   at least q of the median count over the stripe's own columns (and at least 2 pixels, as today). Gap rule and the
+   1.2 W cap unchanged.
+3. A stage-1 piece's box (`find_pieces`): from the first to the last column holding at least q of the piece's
+   median column, the same for rows (`_robust_box`), in place of the blob's min and max.
+4. A cap piece's box (`_cap_pieces`): the same.
+
+Not touched: the stripe's own box (its height is already a 10th-to-90th percentile span), the join of stripe pieces,
+every threshold. No other number is added.
+
+**Arms.** q = 0.25 (a quarter: the value at which the outline's own curve costs under 1 px) and q = 0.5 (half
+maximum, the usual robust width). Both fixed now, both judged in full, no third value. Versions: `today_rb25`,
+`today_rb50` (against `today`); `R1_rb25`, `R1_rb50` (against `R1`); `N10S1_rb25`, `N10S1_rb50` (against `N10S1`).
+Each is its base with `x_robust` added to the detector numbers; stages 11, the frame-edge rule and stage 12 run
+stages 1 to 10 with the same numbers, so they get it too.
+
+**Measured.** `perturb.py` for each (no noise); `check.py NAME NAME --base BASE --jobs 4`; the gate for each against
+today's stored baseline (`check.py NAME --skip judge,flicker`).
+
+**Pass condition.** As fixed above, (a) to (e), per base. **If one q is recommended over the other, that choice is
+in-sample.** Then it is also judged leaving one place out: for each place the q with the higher found count on the
+other places' clean frames is taken (tie: fewer boxes off a barrel, then 0.25) and run on the held-out place
+(`tools/judge.py --cand-fit`).
