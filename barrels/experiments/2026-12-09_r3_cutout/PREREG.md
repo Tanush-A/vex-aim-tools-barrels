@@ -123,6 +123,13 @@ On each base, the cutout is **kept as a candidate** when all of these hold:
 - touching frames (scene `touch`, brightness 1 left out): found up, and no touching frame loses a barrel;
 - flicker, brightness 1 left out: the share of flickering barrels, shown on/off and shown jumps not above its base.
 
+**Addendum, 2026-12-09, written after the three `R3_` results on the clean frames and seeds were seen, and before any
+result of the part-only arms was seen.** The three `R3_` versions do not hold the lines above (found is a little under
+the base on the clean frames on all three). Six frames that lost a barrel were looked at with each part alone
+(`look4_losses`): on all six the loss comes with part a, and part b alone leaves the boxes as they were. So the gate
+and the flicker yardstick are run for the three part-b-only versions `R3j_` as well, and the same lines decide whether
+part b alone is kept as a candidate on a base. Nothing in the mechanism is changed.
+
 A PASS by the standard rule would be a strong result. NO CLEAR DIFFERENCE with every line above holding is "a
 structural fix that does no harm"; I will say it in those words. Any line failing is a negative result on that base,
 and I will not change the mechanism to make it pass. If I try a second idea after seeing these results, it gets its

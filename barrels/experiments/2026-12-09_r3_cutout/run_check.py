@@ -103,8 +103,12 @@ def main() -> int:
             G[n] = C.gate(n)
             print("gate", n, G[n], flush=True)
     F = {}
-    if "flicker" not in skip:
-        F = C.flicker(list(dict.fromkeys([b for n in a.names for b in plan[n]] + a.names)), a.jobs, False)
+    if "flicker" not in skip:                       # a version measured before (its flicker.json is there) is read, not run again
+        want = list(dict.fromkeys([b for n in a.names for b in plan[n]] + a.names))
+        F = {n: json.loads((C.OUT / n / "flicker.json").read_text())["summary"] for n in want if (C.OUT / n / "flicker.json").exists()}
+        todo = [n for n in want if n not in F]
+        if todo:
+            F |= C.flicker(todo, a.jobs, True)
     for n in list(a.names) + more:
         for base in plan[n]:
             jr = J.get((n, base))
