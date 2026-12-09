@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""One command that checks a detector version the same way every time (ground rules of 2026-12-09):
+
+1. the pass rule (``judge.compare``, the standard margins) against a base version on the clean train frames;
+2. the same on six photo-noise seeds (both sides on the same re-shot photo);
+3. the never-regress gate (``tools/report.py --gate`` with ``pipeline.detect_frame`` replaced in-process);
+4. flicker on STILL frames (Dave: the detector is off while the robot moves): every train frame played as 11 frames
+   (clean + noise seeds 1..10, ``experiments/2026-12-03_flicker/metric.py``) through the version and the live tracker.
+   Raw: barrels found in some runs and not in others, of the barrels ever found; boxes whose edges move over 10 % of the
+   barrel's height. Shown (the tracker): on/off changes and jumps.
+
+    python check.py R1 [MORE ...] [--base today] [--jobs 8] [--skip judge,gate,flicker]
+
+Writes results/versions/<name>/ (judge.json, judge_vs_<base>/, gate.md, flicker.json, summary.md) and prints the summary.
+A version is compared with ``today`` unless ``--base`` names another version (then the gate is skipped: it is always
+against the stored baseline of today). Measuring only: nothing in the repo is changed.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import importlib.util
+import io as sio
+import json
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "2026-12-03_flicker"))
+import versions as V  # noqa: E402
+import metric as M  # noqa: E402
+
+M.A = V                                   # the yardstick's "arm" is a version name here
+
+from barrels import conditions as cnd, counting as ct, judge as jg, pipeline as pl  # noqa: E402
+
+OUT = ROOT / "results" / "versions"
+SEEDS = (1, 2, 3, 4, 5, 6)
+DIM1 = ("lampcool1_wood", "lampmid1_wood", "lampwarm1_wood")     # brightness 1: out of scope for now (2026-12-09)
+_D: dict = {}
+
+
+def _init(names):
+    global _D
+    _D = {n: V.make(n) for n in names}
+
+
+def _one(stem):
+    f0 = jg.load_frame(stem)
+    out = {}
+    for s in (0,) + SEEDS:
+        f = f0 if s == 0 else M.noisy(f0, s, stem)
+        for n, d in _D.items():
+            out[(s, n)] = list(d(f))
+    return stem, out
+
+
+def row(j) -> dict:
+    b, c = j.total
+    g = [x for x in j.changes if x.judged and x.kind == "gained"]
+    lo = [x for x in j.changes if x.judged and x.kind == "lost"]
+    return {"verdict": j.result, "found": round(c.found_w, 2), "base_found": round(b.found_w, 2), "d_found": round(c.found_w - b.found_w, 2),
+            "per_frame": c.found, "base_per_frame": b.found, "gained": len(g), "lost": len(lo), "extra": round(c.extra_w, 2),
+            "base_extra": round(b.extra_w, 2), "clean_empty": c.clean_empty, "cluttered_empty": round(c.cluttered_empty_w, 2),
+            "base_cluttered_empty": round(b.cluttered_empty_w, 2),
+            "places": {p: [round(bb.found_w, 2), round(cc.found_w, 2)] for p, (bb, cc) in j.places.items()},
+            "reason": j.verdict.reason}
+
+
+def judge_all(names: list[str], base: str, jobs: int) -> dict:
+    frames = jg.train_frames()
+    stems = frames[cnd.ORDINARY]
+    truth = jg.load_truth(stems)
+    runs: dict = {}
+    todo = list(dict.fromkeys([base] + names))
+    with Pool(jobs, initializer=_init, initargs=(todo,)) as pool:
+        for stem, out in pool.imap_unordered(_one, stems, chunksize=2):
+            for k, preds in out.items():
+                r = runs.setdefault(k, jg.Run(k[1] + (f" seed {k[0]}" if k[0] else "")))
+                r.boxes[stem] = preds
+                r.counts[stem] = ct.classify_frame(stem, preds, truth.gts[stem], truth.clean[stem])
+    if "today" in todo:
+        same = all([b.bbox for b in runs[(0, "today")].boxes[s]] == [b.bbox for b in jg.fixed_detector()(s, jg.load_frame(s))] for s in stems[:40])
+        print("today identical to pipeline.detect_frame (first 40 frames):", same)
+        assert same, "the version 'today' is no longer pipeline.detect_frame: a default changed"
+    res = {}
+    for n in names:
+        j = jg.compare(runs[(0, base)], runs[(0, n)], frames, truth)
+        (OUT / n).mkdir(parents=True, exist_ok=True)
+        jg.write(j, OUT / n / f"judge_vs_{base}")
+        res[n] = {"base": base, "clean": row(j), "noise": [{"seed": s} | row(jg.compare(runs[(s, base)], runs[(s, n)], frames, truth)) for s in SEEDS]}
+        # per frame, by scope: normal light / harsh light without brightness 1 / brightness 1
+        box = {s: [(b.color, list(b.bbox), b.source) for b in runs[(0, n)].boxes[s]] for s in stems}
+        (OUT / n / "boxes.json").write_text(json.dumps(box))
+        (OUT / n / f"judge_vs_{base}.json").write_text(json.dumps(res[n], indent=1))
+    return res
+
+
+def gate(name: str) -> tuple[int, str]:
+    d = V.make(name)
+    keep = pl.detect_frame
+    pl.detect_frame = lambda frame, *a, **k: d(frame)
+    try:
+        spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        buf = sio.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main(["--gate"])
+    finally:
+        pl.detect_frame = keep
+    (OUT / name).mkdir(parents=True, exist_ok=True)
+    (OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process)\n\n{buf.getvalue()}")
+    line = "; ".join(l for l in buf.getvalue().splitlines() if l.startswith("RESULT"))
+    return rc, line
+
+
+def flick_row(noise: list) -> dict:
+    def part(rows):
+        B = [b for r in rows for b in r["barrels"]]
+        ever = sum(1 for b in B if b["n_found"] > 0)
+        fl = sum(1 for b in B if 0 < b["n_found"] < 11)
+        many = [b for b in B if b["n_found"] > 1]
+        found = np.array([r["found"] for r in rows]).sum(0)
+        extra = np.array([r["extra"] for r in rows]).sum(0)
+        return {"frames": len(rows), "ever_found": ever, "flickering": fl, "share": round(fl / max(1, ever), 4),
+                "flips": sum(min(b["n_found"], 11 - b["n_found"]) for b in B),
+                "edge_moves_over_10": sum(1 for b in many if b["jitter"] > 0.1), "boxes_compared": len(many),
+                "shown_onoff": sum(b["shown_flips"] for b in B), "shown_jumps": sum(b["shown_jumps"] for b in B),
+                "found_mean": round(float(found.mean()), 2), "found_min": int(found.min()), "stray_mean": round(float(extra.mean()), 2),
+                "stray_blinking": sum(r["blink"] for r in rows), "clean_empty": int(sum(r["clean_empty"] for r in rows))}
+    scope = [r for r in noise if not any(d in r["stem"] for d in DIM1)]
+    return {"all": part(noise), "in_scope": part(scope)}
+
+
+def flicker(names: list[str], jobs: int, fresh: bool) -> dict:
+    res = {}
+    todo = []
+    for n in names:
+        p = OUT / n / "flicker.json"
+        if p.exists() and not fresh and n == "today":
+            res[n] = json.loads(p.read_text())["summary"]
+        else:
+            todo.append(n)
+    got = {n: [] for n in todo}
+    stems = sorted(jg.train_frames()[cnd.ORDINARY])
+    with Pool(jobs) as pool:
+        for n, _kind, out in pool.imap_unordered(M.noise_task, [(n, s) for n in todo for s in stems], chunksize=2):
+            got[n].append(out)
+    for n in todo:
+        res[n] = flick_row(got[n])
+        (OUT / n).mkdir(parents=True, exist_ok=True)
+        (OUT / n / "flicker.json").write_text(json.dumps({"summary": res[n], "noise": got[n]}, default=float))
+    return res
+
+
+FL = [("flickering", "flickering barrels"), ("ever_found", "ever found"), ("share", "share"), ("edge_moves_over_10", "boxes with an edge moving over 10 %"),
+      ("shown_onoff", "shown on/off"), ("shown_jumps", "shown jumps"), ("found_mean", "found, mean of 11 runs"), ("stray_mean", "boxes off a barrel, mean"),
+      ("clean_empty", "boxes on clean empty frames, 11 runs")]
+
+
+def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
+    L = [f"# {name} against {base}", "", V.load()[name].get("note", ""), ""]
+    if J:
+        c = J["clean"]
+        L += ["## The pass rule", "", "| run | verdict | found | change | gained / lost | boxes off a barrel | clean-empty | cluttered-empty |", "|---|---|---|---|---|---|---|---|"]
+        for tag, r in [("clean", c)] + [(f"noise seed {r['seed']}", r) for r in J["noise"]]:
+            L.append(f"| {tag} | {r['verdict']} | {r['base_found']} -> {r['found']} | {r['d_found']:+.2f} | {r['gained']} / {r['lost']} | {r['base_extra']} -> {r['extra']} | {r['clean_empty']} | {r['base_cluttered_empty']} -> {r['cluttered_empty']} |")
+        d = [r["d_found"] for r in J["noise"]]
+        L += ["", f"Noise seeds: change {min(d):+.2f} to {max(d):+.2f}, mean {np.mean(d):+.2f}; verdicts {[r['verdict'] for r in J['noise']]}.", "",
+              "| place | " + base + " | " + name + " |", "|---|---|---|"]
+        L += [f"| {p} | {b} | {v} |" for p, (b, v) in c["places"].items()]
+        L += ["", f"Reason: {c['reason']}", ""]
+    if G:
+        L += ["## The never-regress gate", "", f"exit code {G[0]}: {G[1]}", ""]
+    if F:
+        for sc, title in (("in_scope", "Flicker on still frames (brightness 1 left out)"), ("all", "Flicker on still frames (every train frame)")):
+            L += [f"## {title}", "", "| | " + " | ".join(t for _, t in FL) + " |", "|" + "---|" * (len(FL) + 1)]
+            for n in dict.fromkeys([base, name]):
+                if n in F:
+                    L.append(f"| {n} | " + " | ".join(str(F[n][sc][k]) for k, _ in FL) + " |")
+            L.append("")
+    return "\n".join(L)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("names", nargs="+")
+    ap.add_argument("--base", default="today")
+    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--skip", default="", help="comma list of judge, gate, flicker")
+    ap.add_argument("--fresh", action="store_true", help="measure today's flicker again instead of reading results/versions/today/flicker.json")
+    a = ap.parse_args()
+    skip = set(filter(None, a.skip.split(",")))
+    OUT.mkdir(parents=True, exist_ok=True)
+    J = judge_all(a.names, a.base, a.jobs) if "judge" not in skip else {}
+    G = {n: gate(n) for n in a.names} if "gate" not in skip and a.base == "today" else {}
+    F = flicker(list(dict.fromkeys([a.base] + a.names)), a.jobs, a.fresh) if "flicker" not in skip else {}
+    for n in a.names:
+        text = summary(n, a.base, J.get(n), G.get(n), F or None)
+        (OUT / n).mkdir(parents=True, exist_ok=True)
+        (OUT / n / (f"summary_vs_{a.base}.md")).write_text(text)
+        print(text)
+        print()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

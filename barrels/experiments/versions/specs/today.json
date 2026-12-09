@@ -1,0 +1,5 @@
+{
+ "note": "pipeline.detect_frame: the fixed colors, stages 1-10, stage 11 (the default since 2026-11-27)",
+ "from": "main",
+ "spec": {}
+}

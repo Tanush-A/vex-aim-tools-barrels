@@ -1,0 +1,14 @@
+{
+ "note": "image correction for the color step + frame-edge rule + stage 12 + edge blend (2026-12-03)",
+ "from": "2026-12-03_flicker",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25
+  }
+ }
+}
