@@ -24,6 +24,8 @@
 
 ## Open
 
+- **Logic block running since 2026-12-09 (this line is replaced when it ends):** branch `wip/versions` holds every judged version by name (`experiments/versions/specs/`) and one check command (`experiments/versions/check.py`: the pass rule, six noise seeds, the gate, flicker on still frames). Running in parallel, each on its own `wip/exp-…` branch: R1 the liked package (`wip/exp-r1-liked`), R2 why noise changes the mask (`wip/exp-r2-mask`), R2 hard switches made gradual (`wip/exp-r2-switch`), flicker into `--gate` (`wip/exp-flicker-gate`), R3 the stripe cut-out (`wip/exp-r3-cutout`), R4 stage 11 on half-hidden barrels (`wip/exp-r4-half`), R5 correction add-only (`wip/exp-r5-addonly`), the gallery with a tab per version (`wip/exp-gallery`). Nothing is merged into `barrels`.
+
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 
 - **Tanush, at the robot:** the live rate (`camview.measure_rate(robot)`); a glance that `b` hides the vendor's boxes; frames of the backlit black table (TODO F2).
