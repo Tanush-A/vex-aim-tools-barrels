@@ -1,0 +1,902 @@
+{
+ "in_scope": {
+  "today": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 54,
+    "nothing": 0,
+    "second": 1,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 7,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 3,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 34,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 60,
+    "barrels": 126,
+    "true": 89,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 5,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 231,
+    "barrels": 474,
+    "true": 379,
+    "nothing": 6,
+    "second": 1,
+    "wrong": 6,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   }
+  },
+  "today_H0": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 60,
+    "nothing": 0,
+    "second": 1,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 9,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 8,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 3,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 40,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 60,
+    "barrels": 126,
+    "true": 97,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 5,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 231,
+    "barrels": 474,
+    "true": 401,
+    "nothing": 12,
+    "second": 1,
+    "wrong": 6,
+    "on_empty": 4,
+    "on_clean_empty": 0
+   }
+  },
+  "N10S1": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 58,
+    "nothing": 4,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 23,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 5,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 38,
+    "nothing": 0,
+    "second": 2,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 60,
+    "barrels": 126,
+    "true": 108,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 231,
+    "barrels": 474,
+    "true": 422,
+    "nothing": 10,
+    "second": 2,
+    "wrong": 1,
+    "on_empty": 2,
+    "on_clean_empty": 0
+   }
+  },
+  "N10S1_H0": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 60,
+    "nothing": 4,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 23,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 10,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 4,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 42,
+    "nothing": 0,
+    "second": 2,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 60,
+    "barrels": 126,
+    "true": 111,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 231,
+    "barrels": 474,
+    "true": 431,
+    "nothing": 16,
+    "second": 2,
+    "wrong": 1,
+    "on_empty": 6,
+    "on_clean_empty": 0
+   }
+  }
+ },
+ "all": {
+  "today": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 54,
+    "nothing": 0,
+    "second": 1,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 7,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 3,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 34,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 90,
+    "barrels": 189,
+    "true": 89,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 5,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 261,
+    "barrels": 537,
+    "true": 379,
+    "nothing": 6,
+    "second": 1,
+    "wrong": 6,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   }
+  },
+  "today_H0": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 60,
+    "nothing": 0,
+    "second": 1,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 9,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 8,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 3,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 40,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 90,
+    "barrels": 189,
+    "true": 97,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 5,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 261,
+    "barrels": 537,
+    "true": 401,
+    "nothing": 12,
+    "second": 1,
+    "wrong": 6,
+    "on_empty": 4,
+    "on_clean_empty": 0
+   }
+  },
+  "N10S1": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 58,
+    "nothing": 4,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 23,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 5,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 38,
+    "nothing": 0,
+    "second": 2,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 90,
+    "barrels": 189,
+    "true": 109,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 261,
+    "barrels": 537,
+    "true": 423,
+    "nothing": 10,
+    "second": 2,
+    "wrong": 1,
+    "on_empty": 2,
+    "on_clean_empty": 0
+   }
+  },
+  "N10S1_H0": {
+   "abp_gray": {
+    "frames": 8,
+    "barrels": 16,
+    "true": 16,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "abp_white": {
+    "frames": 17,
+    "barrels": 32,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "campus_study": {
+    "frames": 21,
+    "barrels": 35,
+    "true": 35,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_bathtile": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 60,
+    "nothing": 4,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 1,
+    "on_clean_empty": 0
+   },
+   "home_black": {
+    "frames": 10,
+    "barrels": 26,
+    "true": 23,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_glass": {
+    "frames": 36,
+    "barrels": 75,
+    "true": 75,
+    "nothing": 10,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 4,
+    "on_clean_empty": 0
+   },
+   "home_ottoman": {
+    "frames": 28,
+    "barrels": 60,
+    "true": 42,
+    "nothing": 0,
+    "second": 2,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_white": {
+    "frames": 16,
+    "barrels": 29,
+    "true": 28,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "home_wooddesk": {
+    "frames": 90,
+    "barrels": 189,
+    "true": 112,
+    "nothing": 1,
+    "second": 0,
+    "wrong": 1,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "uc_palewood": {
+    "frames": 7,
+    "barrels": 15,
+    "true": 13,
+    "nothing": 0,
+    "second": 0,
+    "wrong": 0,
+    "on_empty": 0,
+    "on_clean_empty": 0
+   },
+   "ALL": {
+    "frames": 261,
+    "barrels": 537,
+    "true": 432,
+    "nothing": 16,
+    "second": 2,
+    "wrong": 1,
+    "on_empty": 6,
+    "on_clean_empty": 0
+   }
+  }
+ }
+}

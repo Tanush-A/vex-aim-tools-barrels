@@ -43,7 +43,7 @@ the most a shape verifier can remove (a second box or a wrong-color box sits on 
 
 - **Crop:** the box widened by 20 % of its width on the left and on the right and by 20 % of its height at the top
   and the bottom (the patch is 1.4 w by 1.4 h); parts outside the frame are filled by repeating the edge pixel.
-- **Gray:** OpenCV RGB to gray, as floats 0 to 1, no gamma.
+- **Gray:** OpenCV BGR to gray (the same weights), as floats 0 to 1, no gamma.
 - **Resize:** to 40 x 40 pixels (INTER_AREA when shrinking, INTER_LINEAR when growing).
 - **Gradient:** the filter [-1, 0, 1] in x and y, no smoothing; unsigned direction, 0 to 180 degrees.
 - **Cells:** 4 x 4 pixels, so 10 x 10 cells. **Orientation bins:** 9 of 20 degrees, each pixel votes its gradient
