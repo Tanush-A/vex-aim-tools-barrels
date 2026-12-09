@@ -43,6 +43,7 @@ OUT = ROOT / "results" / "versions"
 SEEDS = (1, 2, 3, 4, 5, 6)
 DIM1 = ("lampcool1_wood", "lampmid1_wood", "lampwarm1_wood")     # brightness 1: out of scope for now (2026-12-09)
 _D: dict = {}
+LIMIT = 0
 
 
 def _init(names):
@@ -75,6 +76,9 @@ def row(j) -> dict:
 def judge_all(names: list[str], base: str, jobs: int) -> dict:
     frames = jg.train_frames()
     stems = frames[cnd.ORDINARY]
+    if LIMIT:                                   # a smoke test of the harness only: its verdicts mean nothing
+        frames = {k: (v[::max(1, len(v) // LIMIT)] if k == cnd.ORDINARY else []) for k, v in frames.items()}
+        stems = frames[cnd.ORDINARY]
     truth = jg.load_truth(stems)
     runs: dict = {}
     todo = list(dict.fromkeys([base] + names))
@@ -143,12 +147,14 @@ def flicker(names: list[str], jobs: int, fresh: bool) -> dict:
     todo = []
     for n in names:
         p = OUT / n / "flicker.json"
-        if p.exists() and not fresh and n == "today":
+        if p.exists() and not fresh and n == "today" and not LIMIT:
             res[n] = json.loads(p.read_text())["summary"]
         else:
             todo.append(n)
     got = {n: [] for n in todo}
     stems = sorted(jg.train_frames()[cnd.ORDINARY])
+    if LIMIT:
+        stems = stems[::max(1, len(stems) // LIMIT)]
     with Pool(jobs) as pool:
         for n, _kind, out in pool.imap_unordered(M.noise_task, [(n, s) for n in todo for s in stems], chunksize=2):
             got[n].append(out)
@@ -195,8 +201,14 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--skip", default="", help="comma list of judge, gate, flicker")
     ap.add_argument("--fresh", action="store_true", help="measure today's flicker again instead of reading results/versions/today/flicker.json")
+    ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY: about this many frames, no gate, results under results/versions/_smoke")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
+    global LIMIT, OUT
+    LIMIT = a.limit
+    if LIMIT:
+        skip.add("gate")
+        OUT = OUT / "_smoke"
     OUT.mkdir(parents=True, exist_ok=True)
     J = judge_all(a.names, a.base, a.jobs) if "judge" not in skip else {}
     G = {n: gate(n) for n in a.names} if "gate" not in skip and a.base == "today" else {}
