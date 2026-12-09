@@ -108,7 +108,17 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
 def gate(name: str) -> tuple[int, str]:
     d = V.make(name)
     keep = pl.detect_frame
-    pl.detect_frame = lambda frame, *a, **k: d(frame)
+    busy = [False]
+
+    def patched(frame, *a, **k):
+        if busy[0]:                             # a version without a stack calls pipeline.detect_frame itself: the real one
+            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever; same fix as 5666e94)
+        busy[0] = True
+        try:
+            return d(frame)
+        finally:
+            busy[0] = False
+    pl.detect_frame = patched
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
         mod = importlib.util.module_from_spec(spec)

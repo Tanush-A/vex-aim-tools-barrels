@@ -32,6 +32,8 @@ STEPS = {
     "check_today": [CHECK, *names("today"), "--base", "today", "--jobs", "4"],
     "judge_R1": [CHECK, *names("R1"), "--base", "R1", "--jobs", "4", "--skip", "flicker"],
     "judge_N10S1": [CHECK, *names("N10S1"), "--base", "N10S1", "--jobs", "4", "--skip", "flicker"],
+    "gate_today": [CHECK, *names("today", ("HP", "H0", "HPR", "HPB", "HW")), "--base", "today", "--skip", "judge,flicker"],
+    "flicker_today": [CHECK, "today_HP", "--base", "today", "--jobs", "4", "--skip", "judge,gate"],
     "kinds_HP": [str(HERE / "collect_half.py"), "--suffix", "HP", "--seeds", ALL7, "--jobs", "4"],
     "flicker_R1": [CHECK, "R1_HP", "--base", "R1", "--jobs", "4", "--skip", "judge"],
     "flicker_N10S1": [CHECK, "N10S1_HP", "--base", "N10S1", "--jobs", "4", "--skip", "judge"],
@@ -48,6 +50,8 @@ STEPS = {
                    "--no-extreme", "--out", str(ROOT / "results" / "2026-12-09_r4_half" / "lopo_N10S1")],
 }
 GROUPS = {"main": ["check_today", "judge_R1", "judge_N10S1", "kinds_HP", "flicker_R1", "flicker_N10S1", "kinds_HPR", "kinds_HPB", "kinds_HW"],
+          "resume": ["kinds_HP", "flicker_today", "flicker_R1", "flicker_N10S1", "kinds_HPR", "kinds_HPB", "kinds_HW"],
+          "resume_side": ["gate_today"],
           "side": ["lopo_today", "gate_R1", "lopo_R1", "gate_N10S1", "lopo_N10S1"]}
 
 
@@ -64,7 +68,7 @@ def main():
         with log.open("w") as f:
             rc = subprocess.run([PY, *STEPS[step]], cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT).returncode
         with log.open("a") as f:
-            f.write(f"\nexit code {rc}, {time.time() - t:.0f} s\n" + ("DONE\n" if rc in (0, 1, 3) else "FAILED\n"))
+            f.write(f"\nexit code {rc}, {time.time() - t:.0f} s\n" + ("DONE\n" if rc == 0 or (step.startswith("lopo") and rc in (1, 3)) else "FAILED\n"))
         print(f"{step}: exit code {rc}, {time.time() - t:.0f} s", flush=True)
 
 
