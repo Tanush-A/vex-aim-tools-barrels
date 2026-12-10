@@ -212,31 +212,49 @@ def gate_stems() -> list[str]:
     return sorted(jg.train_frames()[cnd.ORDINARY])
 
 
-def frame_record(detect, stem: str, seeds=SEEDS, track: trk.TrackConfig | None = None, hints: bool = False, labels_dir=None) -> dict:
+def reshot(frame, seed: int, stem: str, noise: str = "old"):
+    """``noisy`` (noise "old", the default) or another photo noise model of ``camnoise`` ("cal": the calibrated one of
+    experiments/2026-12-09_noise_calib, an option only)."""
+    if noise == "old":
+        return noisy(frame, seed, stem)
+    from . import camnoise
+    return camnoise.noisy(frame, seed, stem, noise)
+
+
+def noise_description(noise: str = "old") -> dict:
+    """What a stored run records as its noise; the old model's is what it always was."""
+    if noise == "old":
+        return {"gain": GAIN, "sigma": SIGMA}
+    from . import camnoise
+    return camnoise.describe(noise)
+
+
+def frame_record(detect, stem: str, seeds=SEEDS, track: trk.TrackConfig | None = None, hints: bool = False, labels_dir=None,
+                 noise: str = "old") -> dict:
     """One TRAIN frame end to end: read it (``judge.load_frame`` refuses any other frame), play it as 1 + len(seeds)
     frames, measure (``frame_flicker``)."""
     from . import judge as jg
     frame = jg.load_frame(stem)
     gts, clean = ct.load_gts([stem], labels_dir)
-    raw, shown = replay(detect, [frame] + [noisy(frame, s, stem) for s in seeds], track, hints)
+    raw, shown = replay(detect, [frame] + [reshot(frame, s, stem, noise) for s in seeds], track, hints)
     return frame_flicker(stem, raw, shown, gts[stem], clean[stem])
 
 
 _W: dict = {}       # a worker process's detector and settings (set once by _init)
 
 
-def _init(make_detect, seeds, track, hints, labels_dir) -> None:
+def _init(make_detect, seeds, track, hints, labels_dir, noise="old") -> None:
     import cv2
     cv2.setNumThreads(1)            # one core per worker: the workers are the parallelism
-    _W.update(detect=make_detect(), seeds=seeds, track=track, hints=hints, labels_dir=labels_dir)
+    _W.update(detect=make_detect(), seeds=seeds, track=track, hints=hints, labels_dir=labels_dir, noise=noise)
 
 
 def _one(stem: str) -> dict:
-    return frame_record(_W["detect"], stem, _W["seeds"], _W["track"], _W["hints"], _W["labels_dir"])
+    return frame_record(_W["detect"], stem, _W["seeds"], _W["track"], _W["hints"], _W["labels_dir"], _W["noise"])
 
 
 def measure(make_detect, stems, seeds=SEEDS, jobs: int = 4, track: trk.TrackConfig | None = None, hints: bool = False,
-            labels_dir=None) -> dict[str, dict]:
+            labels_dir=None, noise: str = "old") -> dict[str, dict]:
     """stem -> its record (``frame_flicker``), for every frame of ``stems``. Train frames only: anything else is
     refused before an image is opened.
 
@@ -244,16 +262,17 @@ def measure(make_detect, stems, seeds=SEEDS, jobs: int = 4, track: trk.TrackConf
     for an arm; ``functools.partial(make, name)`` for an experiment's detector). With ``jobs`` > 1 it is sent to
     worker processes, so it must be something pickle can send (a module-level function, a partial of one, a
     dataclass); the workers import the code afresh and do not see anything swapped in this process. ``jobs`` <= 1
-    runs here, in this process. ``track``, ``hints``: see ``replay``."""
+    runs here, in this process. ``track``, ``hints``: see ``replay``. ``noise``: "old" (the default, ``noisy``) or
+    "cal" (``camnoise``, an option for experiments/2026-12-09_noise_calib)."""
     from multiprocessing import Pool
     from . import judge as jg
     stems, seeds = list(stems), tuple(seeds)
     jg.require_train(stems)
     if jobs <= 1 or len(stems) < 2:
         detect = make_detect()
-        return {s: frame_record(detect, s, seeds, track, hints, labels_dir) for s in stems}
+        return {s: frame_record(detect, s, seeds, track, hints, labels_dir, noise) for s in stems}
     out: dict[str, dict] = {}
-    with Pool(jobs, initializer=_init, initargs=(make_detect, seeds, track, hints, labels_dir)) as pool:
+    with Pool(jobs, initializer=_init, initargs=(make_detect, seeds, track, hints, labels_dir, noise)) as pool:
         for rec in pool.imap_unordered(_one, stems, chunksize=2):
             out[rec["stem"]] = rec
     return {s: out[s] for s in stems}
@@ -343,11 +362,11 @@ def floor(m: Measure, base: dict) -> float:
 # ---------------------------------------------------------------- 6. the stored run and the margins
 
 def snapshot(records: dict[str, dict] | list[dict], made: str = "", git: str = "", arm: str = "", seeds=SEEDS,
-             track: trk.TrackConfig | None = None, hints: bool = False, seconds: float | None = None) -> dict:
+             track: trk.TrackConfig | None = None, hints: bool = False, seconds: float | None = None, noise: str = "old") -> dict:
     """A measured run as plain data: how it was made (the runs, the noise, the tracker) and one record per frame."""
     frames = list(records.values()) if isinstance(records, dict) else list(records)
     return {"version": VERSION, "made": made, "git": git, "arm": arm, "runs": 1 + len(seeds), "seeds": list(seeds),
-            "noise": {"gain": GAIN, "sigma": SIGMA}, "edge_move": EDGE_MOVE, "warmup": WARMUP,
+            "noise": noise_description(noise), "edge_move": EDGE_MOVE, "warmup": WARMUP,
             "tracker": dataclasses.asdict(track or trk.TrackConfig()), "hints": bool(hints),
             "seconds": None if seconds is None else round(float(seconds), 1),
             "frames": sorted(frames, key=lambda r: r["stem"])}
@@ -591,9 +610,10 @@ def format_flicker(res: FlickerResult, title: str = "FLICKER ON STILL FRAMES, ba
 
 
 def measure_snapshot(make_detect, arm: str = "", git: str = "", made: str = "", jobs: int = 4, seeds=SEEDS,
-                     track: trk.TrackConfig | None = None, hints: bool = False, stems=None) -> dict:
+                     track: trk.TrackConfig | None = None, hints: bool = False, stems=None, noise: str = "old") -> dict:
     """``measure`` on the gate's frames (``gate_stems``), timed, as a ``snapshot``: what ``report.py --gate`` compares
     with the stored run and ``--save-baseline`` stores."""
     t0 = time.time()
-    records = measure(make_detect, gate_stems() if stems is None else stems, seeds, jobs, track, hints)
-    return snapshot(records, made, git, arm, seeds, track, hints, seconds=time.time() - t0)
+    records = measure(make_detect, gate_stems() if stems is None else stems, seeds, jobs, track, hints,
+                      **({} if noise == "old" else {"noise": noise}))      # the default call is exactly what it was
+    return snapshot(records, made, git, arm, seeds, track, hints, seconds=time.time() - t0, noise=noise)

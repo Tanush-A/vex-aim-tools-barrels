@@ -6,6 +6,11 @@ nothing: the contrast stage's numbers moved one step (set D) and the photo re-sh
     python barrels/experiments/2026-12-01_noise_contrast/run.py [--jobs 8] [--write]
 
 --write stores the margins in results/baseline/margins.json. Train frames only.
+
+Option (2026-12-09, experiments/2026-12-09_noise_calib): ``--noise cal`` re-shoots the photo with the calibrated camera
+noise (``barrels.camnoise``) instead of the old one, in sets E and C; ``--out DIR`` writes summary.md and noise.json there;
+``--margins-out PATH`` writes the margins file there. With ``--noise cal`` the stored results/baseline/margins.json and
+the results of 2026-12-01 are never written. Without the options everything is as it was.
 """
 from __future__ import annotations
 
@@ -49,6 +54,7 @@ CSTEP = {"margin": 0.05, "width_share": 0.05, "window": 0.05, "strength_min": 0.
 ALL = tuple(f"color:{n}" for n in COLOR) + tuple(f"contrast:{n}" for n in CSTEP)
 SEEDS_E, SEEDS_CHECK, SEED_JOINT, N_JOINT = (1, 2, 3, 4, 5, 6), (7, 8, 9, 10), 20261201, 12
 GAIN, SIGMA = 0.03, 2.0
+NOISE = "old"                                           # "cal": barrels.camnoise (option, 2026-12-09); set in each worker by _set_noise
 
 
 def neighbours() -> dict[str, dict]:
@@ -79,6 +85,9 @@ def neighbours() -> dict[str, dict]:
 
 
 def noisy(frame, seed: int, stem: str):
+    if NOISE != "old":
+        from barrels import camnoise
+        return camnoise.noisy(frame, seed, stem, NOISE)
     rng = np.random.default_rng([seed, zlib.crc32(stem.encode())])
     x = frame.bgr.astype(np.float32) * rng.uniform(1 - GAIN, 1 + GAIN) + rng.normal(0, SIGMA, frame.bgr.shape)
     return pl.Frame.from_image(np.clip(np.rint(x), 0, 255).astype(np.uint8))
@@ -103,6 +112,11 @@ def detector_for(nb: dict, name: str):
 _D = None
 
 
+def _set_noise(noise: str) -> None:
+    global NOISE
+    NOISE = noise
+
+
 def work(chunk: list[str]) -> dict:
     import cv2
     cv2.setNumThreads(1)
@@ -119,7 +133,17 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--noise", choices=("old", "cal"), default="old", help="the photo noise of sets E and C (default old: the judge's)")
+    ap.add_argument("--out", default=None, help="folder for summary.md and noise.json (default results/2026-12-01_noise_contrast)")
+    ap.add_argument("--margins-out", default=None, help="with --write: the margins file (default results/baseline/margins.json; required with --noise cal)")
     a = ap.parse_args()
+    global OUT
+    if a.noise != "old" and (a.out is None or (a.write and a.margins_out is None)):
+        raise SystemExit("--noise cal needs --out (and --margins-out with --write): the stored margins and the 2026-12-01 results are never overwritten")
+    _set_noise(a.noise)
+    if a.out:
+        OUT = Path(a.out)
+    margins_path = Path(a.margins_out) if a.margins_out else gt.MARGINS_PATH
     frames = jg.train_frames()
     ordinary = frames[cnd.ORDINARY]
     stems = sorted(s for v in frames.values() for s in v)
@@ -128,7 +152,7 @@ def main() -> int:
     sets = {k: [n for n, v in NB.items() if v["set"] == k] for k in "ADEC"}
     print(f"{len(stems)} train frames ({len(ordinary)} ordinary); " + ", ".join(f"{k}: {len(v)}" for k, v in sets.items()), flush=True)
     counts: dict = {}
-    with Pool(a.jobs) as pool:
+    with Pool(a.jobs, initializer=_set_noise, initargs=(a.noise,)) as pool:
         for i, part in enumerate(pool.imap_unordered(work, [stems[i:i + 4] for i in range(0, len(stems), 4)])):
             for n, c in part.items():
                 counts.setdefault(n, {}).update(c)
@@ -166,7 +190,7 @@ def main() -> int:
         xs = [D[n][lv][u][m] for n in names]
         return (min(xs), max(xs)) if xs else (0, 0)
     o = base["overall"]["ordinary"]
-    L = [f"# Noise floor with the stripe by contrast ({dt.date.today()}, git {bcv.git_hash()})", "",
+    L = [f"# Noise floor with the stripe by contrast ({dt.date.today()}, git {bcv.git_hash()}, photo noise {a.noise})", "",
          f"`python barrels/experiments/2026-12-01_noise_contrast/run.py` (plan: `PREREG.md`). {len(stems)} train frames, all ordinary since 2026-12-01: "
          f"{o.placements} placements at {len(levels['place'])} places. Today's default: found {o.found_w:.1f}, boxes not on their barrel {o.extra_w:.1f}.", "",
          "## How far found (over the ordinary conditions) moves, per set: largest fall / largest rise", "",
@@ -196,9 +220,12 @@ def main() -> int:
                                                  "margins": {"judge": jm, "gate": gm}, "margins_ade": {"judge": jm1, "gate": gm1},
                                                  "check": chk, "widened_with_c": widened}, indent=1, default=str) + "\n")
     if a.write:
-        gt.MARGINS_PATH.write_text(json.dumps({
+        margins_path.parent.mkdir(parents=True, exist_ok=True)
+        margins_path.write_text(json.dumps({
             "version": 1, "made": dt.date.today().isoformat(), "git": bcv.git_hash(), "model_config_hash": hl.adopted_model().cfg.short_hash(),
-            "source": "python barrels/experiments/2026-12-01_noise_contrast/run.py --write (results/2026-12-01_noise_contrast/summary.md)",
+            "source": ("python barrels/experiments/2026-12-01_noise_contrast/run.py --write (results/2026-12-01_noise_contrast/summary.md)" if a.noise == "old"
+                       else f"python barrels/experiments/2026-12-01_noise_contrast/run.py --noise {a.noise} --write ({OUT}/summary.md)"),
+            **({"noise": a.noise} if a.noise != "old" else {}),
             "rule": "each margin = the largest change, in that direction, that a change which means nothing produced at that level, never less than one whole unit. "
                     "The changes: the fixed color model one step (14), the contrast stage's ten deciding numbers one step (20), the photo re-shot with camera-like "
                     "noise (6 seeds)" + (", and 16 check neighbours (joint moves, more seeds), included because more than 2 of them broke the margins" if widened else "") + ".",

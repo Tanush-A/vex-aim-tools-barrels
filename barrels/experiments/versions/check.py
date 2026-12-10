@@ -17,6 +17,12 @@
 Writes results/versions/<name>/ (judge.json, judge_vs_<base>/, gate.md, flicker.json, summary.md) and prints the summary.
 A version is compared with ``today`` unless ``--base`` names another version (then the gate is skipped: it is always
 against the stored baseline of today). Measuring only: nothing in the repo is changed.
+
+Options (2026-12-09, experiments/2026-12-09_noise_calib), off by default: ``--noise cal`` re-shoots the photo with the
+calibrated camera noise (``barrels.camnoise``) in steps 2 and 3 and judges with the margins measured under it, read from
+``--cal-dir`` (margins.json, flicker_margins.json, today's flicker run flicker.json, and copies of the stored
+baseline.json and protected.json: the counts of the gate are on the photo itself and do not change with the noise);
+``--out DIR`` writes the results there instead of results/versions.
 """
 from __future__ import annotations
 
@@ -45,23 +51,34 @@ OUT = ROOT / "results" / "versions"
 SEEDS = (1, 2, 3, 4, 5, 6)
 _D: dict = {}
 LIMIT = 0
+NOISE = "old"                       # "cal": the calibrated photo noise (option)
+CAL_DIR = ROOT / "results" / "2026-12-09_noise_calib" / "baseline_cal"
 
 
-def _init(names):
-    global _D
+def _paths() -> dict:
+    """The stored files the judge, the gate and the flicker clause read: the defaults, or those of --cal-dir."""
+    if NOISE == "old":
+        return {"margins": jg.MARGINS_PATH, "flicker": fk.FLICKER_PATH, "fmargins": fk.MARGINS_PATH, "baseline": None}
+    return {"margins": CAL_DIR / "margins.json", "flicker": CAL_DIR / "flicker.json", "fmargins": CAL_DIR / "flicker_margins.json",
+            "baseline": CAL_DIR / "baseline.json"}
+
+
+def _init(names, noise="old"):
+    global _D, NOISE
     _D = {n: V.make(n) for n in names}
+    NOISE = noise
 
 
 def _one(stem):
     f0 = jg.load_frame(stem)
     out = {}
     for s in (0,) + SEEDS:
-        f = f0 if s == 0 else fk.noisy(f0, s, stem)
+        f = f0 if s == 0 else fk.reshot(f0, s, stem, NOISE)
         for n, d in _D.items():
             if getattr(d, "still", None):           # a version that reads the last k frames of a still camera as one picture
                 # (R2, 2026-12-09): the clean photo is one frame, read unchanged; a noise seed is k re-shot copies of the
                 # photo, the newest of them the same copy the base reads
-                out[(s, n)] = list(d.still([f0] if s == 0 else [fk.noisy(f0, 1000 * j + s, stem) for j in range(d.k - 1, 0, -1)] + [f]))
+                out[(s, n)] = list(d.still([f0] if s == 0 else [fk.reshot(f0, 1000 * j + s, stem, NOISE) for j in range(d.k - 1, 0, -1)] + [f]))
             else:
                 if hasattr(d, "reset"):    # R2 favg: every still photo is its own scene (an empty buffer)
                     d.reset()
@@ -90,7 +107,7 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
     truth = jg.load_truth(stems)
     runs: dict = {}
     todo = list(dict.fromkeys([base] + names))
-    with Pool(jobs, initializer=_init, initargs=(todo,)) as pool:
+    with Pool(jobs, initializer=_init, initargs=(todo, NOISE)) as pool:
         for stem, out in pool.imap_unordered(_one, stems, chunksize=2):
             for k, preds in out.items():
                 r = runs.setdefault(k, jg.Run(k[1] + (f" seed {k[0]}" if k[0] else "")))
@@ -101,11 +118,13 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
         print("today identical to pipeline.detect_frame (first 40 frames):", same)
         assert same, "the version 'today' is no longer pipeline.detect_frame: a default changed"
     res = {}
+    M = jg.load_margins(_paths()["margins"])
     for n in names:
-        j = jg.compare(runs[(0, base)], runs[(0, n)], frames, truth)
+        j = jg.compare(runs[(0, base)], runs[(0, n)], frames, truth, margins=M)
         (OUT / n).mkdir(parents=True, exist_ok=True)
         jg.write(j, OUT / n / f"judge_vs_{base}")
-        res[n] = {"base": base, "clean": row(j), "noise": [{"seed": s} | row(jg.compare(runs[(s, base)], runs[(s, n)], frames, truth)) for s in SEEDS]}
+        res[n] = {"base": base, "photo_noise": NOISE, "margins": str(_paths()["margins"]), "clean": row(j),
+                  "noise": [{"seed": s} | row(jg.compare(runs[(s, base)], runs[(s, n)], frames, truth, margins=M)) for s in SEEDS]}
         # per frame, by scope: normal light / harsh light without brightness 1 / brightness 1
         box = {s: [(b.color, list(b.bbox), b.source) for b in runs[(0, n)].boxes[s]] for s in stems}
         (OUT / n / "boxes.json").write_text(json.dumps(box))
@@ -141,27 +160,28 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
         spec.loader.exec_module(mod)
         buf = sio.StringIO()
         with contextlib.redirect_stdout(buf):
-            rc = mod.main(["--gate", "--no-flicker"])
+            rc = mod.main(["--gate", "--no-flicker"] + (["--baseline", str(_paths()["baseline"])] if _paths()["baseline"] else []))
     finally:
         pl.detect_frame = keep
     text = buf.getvalue()
     line = "; ".join(l for l in text.splitlines() if l.startswith("RESULT"))
-    if snap is not None and fk.FLICKER_PATH.exists():      # the counts ran with --no-flicker; the clause is added here, so say so
+    P = _paths()
+    if snap is not None and P["flicker"].exists():      # the counts ran with --no-flicker; the clause is added here, so say so
         skipped = " The flicker clause was NOT checked (--no-flicker): this is not the full check."
         line = line.replace(skipped, " (the counts; the flicker clause follows)")
         text = text.replace(skipped, " (the counts; the flicker clause follows)").replace(
             "FLICKER ON STILL FRAMES: NOT CHECKED (--no-flicker). A quick run: it does not show that this detector passes the flicker clause.",
             "FLICKER ON STILL FRAMES: from this version's own flicker run, at the end of this file.")
-    if snap is None or not fk.FLICKER_PATH.exists():
-        why = "flicker was skipped" if snap is None else f"no stored flicker run at {fk.FLICKER_PATH}"
+    if snap is None or not P["flicker"].exists():
+        why = "flicker was skipped" if snap is None else f"no stored flicker run at {P['flicker']}"
         line += f" | FLICKER: not checked ({why})"
     else:
-        res = fk.compare(fk.load_baseline(), snap, fk.load_margins())
+        res = fk.compare(fk.load_baseline(P["flicker"]), snap, fk.load_margins(P["fmargins"]))
         text += "\n" + fk.format_flicker(res) + "\n"
         line += " | " + fk.format_flicker(res).splitlines()[-1].strip()
         rc = rc or (0 if res.passed else 1)
     (OUT / name).mkdir(parents=True, exist_ok=True)
-    (OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process; the flicker clause from this version's flicker run)\n\n{text}")
+    (OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process; the flicker clause from this version's flicker run; photo noise {NOISE})\n\n{text}")
     return rc, line
 
 
@@ -200,16 +220,16 @@ def flicker(names: list[str], jobs: int, fresh: bool) -> tuple[dict, dict]:
     if LIMIT:
         stems = stems[::max(1, len(stems) // LIMIT)]
     for n in names:
-        if n == "today" and fk.FLICKER_PATH.exists() and not fresh and not LIMIT:
-            snaps[n] = fk.load_baseline()
+        if n == "today" and _paths()["flicker"].exists() and not fresh and not LIMIT:
+            snaps[n] = fk.load_baseline(_paths()["flicker"])
         else:
             sp = V.spec(n)
             track, hints = trk.TrackConfig(**sp.get("track", {})), bool(sp.get("hints"))
             t0 = time.time()
             mk = functools.partial(_fresh_per_photo, n) if (sp.get("avg") or sp.get("x_mask") or sp.get("favg")) else functools.partial(V.make, n)
-            records = fk.measure(mk, stems, jobs=jobs, track=track, hints=hints)
+            records = fk.measure(mk, stems, jobs=jobs, track=track, hints=hints, noise=NOISE)
             snaps[n] = fk.snapshot(records, made=dt.date.today().isoformat(), git=bcv.git_hash(), arm=f"version {n}", track=track, hints=hints,
-                                   seconds=time.time() - t0)
+                                   seconds=time.time() - t0, noise=NOISE)
         res[n] = flick_row(snaps[n]["frames"])
         (OUT / n).mkdir(parents=True, exist_ok=True)
         (OUT / n / "flicker.json").write_text(json.dumps({"summary": res[n], "snapshot": snaps[n]}))
@@ -247,6 +267,7 @@ def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
 
 
 def main() -> int:
+    global LIMIT, OUT, NOISE, CAL_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
     ap.add_argument("--base", default="today")
@@ -254,10 +275,21 @@ def main() -> int:
     ap.add_argument("--skip", default="", help="comma list of judge, gate, flicker")
     ap.add_argument("--fresh", action="store_true", help="measure today's flicker again instead of reading results/versions/today/flicker.json")
     ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY: about this many frames, no gate, results under results/versions/_smoke")
+    ap.add_argument("--noise", choices=("old", "cal"), default="old", help="the photo noise of the seeds and the flicker run (default old: the judge's)")
+    ap.add_argument("--cal-dir", default=None, help=f"with --noise cal: the stored files measured under it (default {CAL_DIR})")
+    ap.add_argument("--out", default=None, help="results folder (default results/versions)")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
-    global LIMIT, OUT
     LIMIT = a.limit
+    NOISE = a.noise
+    if a.cal_dir:
+        CAL_DIR = Path(a.cal_dir)
+    if a.out:
+        OUT = Path(a.out)
+    if NOISE != "old":
+        missing = [str(p) for p in _paths().values() if p is not None and not p.exists()]
+        if missing:
+            raise SystemExit(f"--noise cal: missing {missing}")
     if LIMIT:
         skip.add("gate")
         OUT = OUT / "_smoke"

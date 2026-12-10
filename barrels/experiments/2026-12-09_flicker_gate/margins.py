@@ -25,6 +25,11 @@ Writes results/2026-12-09_flicker_gate/summary.md and noise.json (``_full`` adde
 results/baseline/flicker_margins.json. Each frame's records are cached in results/2026-12-09_flicker_gate/cache/ (not
 committed), so a stopped run goes on where it was. --limit N: a smoke test on about N frames (results under _smoke,
 nothing stored). Train frames only.
+
+Option (2026-12-09, experiments/2026-12-09_noise_calib): ``--noise cal`` re-shoots with the calibrated camera noise
+(``barrels.camnoise``) on every seed set; it needs ``--out DIR`` (results, cache) and, with ``--write``,
+``--margins-out PATH``; ``--today-out PATH`` stores today's run under that noise as a flicker baseline file. Rule 3's
+check against the old yardstick (60 of 391) is made only with the old noise. Without the options everything is as it was.
 """
 from __future__ import annotations
 
@@ -96,7 +101,7 @@ def work(task: tuple) -> tuple[str, dict]:
     import cv2
     cv2.setNumThreads(1)
     global _D
-    stem, plan, with_fixed, cache = task
+    stem, plan, with_fixed, cache, noise = task
     V = {n: v for n, v in variants(plan).items() if n != "fixed" or with_fixed}
     path = Path(cache) / f"{stem}.json"
     if path.exists():
@@ -109,7 +114,7 @@ def work(task: tuple) -> tuple[str, dict]:
         _D = {n: (today if v["nb"] is None else nc.detector_for(v["nb"], n)) for n, v in variants(plan).items()}
     frame = jg.load_frame(stem)                     # refuses anything but a train frame
     gts, clean = ct.load_gts([stem])
-    shots = {fk.SEEDS: [frame] + [fk.noisy(frame, s, stem) for s in fk.SEEDS]}
+    shots = {fk.SEEDS: [frame] + [fk.reshot(frame, s, stem, noise) for s in fk.SEEDS]}
     on_photo: dict = {}
 
     def today_once(f):
@@ -121,7 +126,7 @@ def work(task: tuple) -> tuple[str, dict]:
     out = {}
     for n, v in V.items():
         if v["seeds"] not in shots:
-            shots[v["seeds"]] = [frame] + [fk.noisy(frame, s, stem) for s in v["seeds"]]
+            shots[v["seeds"]] = [frame] + [fk.reshot(frame, s, stem, noise) for s in v["seeds"]]
         d = _D[n]
         detect = today_once if v["nb"] is None else (lambda f, d=d: d(stem, f))      # a 2026-12-01 neighbour is detect_frame(stem, frame)
         raw, shown = fk.replay(detect, shots[v["seeds"]])
@@ -160,10 +165,17 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--write", action="store_true", help="store the margins in results/baseline/flicker_margins.json")
     ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY: about this many frames; results under _smoke; nothing is stored")
+    ap.add_argument("--noise", choices=("old", "cal"), default="old", help="the photo noise of every re-shot run (default old: the gate's)")
+    ap.add_argument("--out", default=None, help="results folder (default results/2026-12-09_flicker_gate; required with --noise cal)")
+    ap.add_argument("--margins-out", default=None, help="with --write: the margins file (default results/baseline/flicker_margins.json; required with --noise cal)")
+    ap.add_argument("--today-out", default=None, help="store today's run (seeds 1..10, this noise) as a flicker baseline file here")
     a = ap.parse_args()
+    if a.noise != "old" and (a.out is None or (a.write and a.margins_out is None)):
+        raise SystemExit("--noise cal needs --out (and --margins-out with --write): the stored flicker margins are never overwritten")
+    margins_path = Path(a.margins_out) if a.margins_out else fk.MARGINS_PATH
     margin_sets, max_broken, fixed_every = PLANS[a.plan]
     tag = "" if a.plan == "reduced" else f"_{a.plan}"
-    out_dir = OUT / "_smoke" if a.limit else OUT
+    out_dir = (Path(a.out) if a.out else OUT) / ("_smoke" if a.limit else "")
     cache = out_dir / "cache" / a.plan
     cache.mkdir(parents=True, exist_ok=True)
     stems = fk.gate_stems()
@@ -173,11 +185,11 @@ def main() -> int:
     sets = {k: [n for n, v in V.items() if v["set"] == k] for k in SETS}
     with_fixed = {s for i, s in enumerate(stems) if i % fixed_every == 0}
     print(f"plan {a.plan}: {len(stems)} train frames x {len(V) - 1} detectors x {1 + len(fk.SEEDS)} runs; "
-          + ", ".join(f"{k}: {len(v)}" for k, v in sets.items() if v) + f"; {a.jobs} processes", flush=True)
+          + ", ".join(f"{k}: {len(v)}" for k, v in sets.items() if v) + f"; {a.jobs} processes; photo noise {a.noise}", flush=True)
     R: dict[str, dict] = {n: {} for n in V}
     t0 = time.time()
     with Pool(a.jobs) as pool:
-        for i, (stem, part) in enumerate(pool.imap_unordered(work, [(s, a.plan, s in with_fixed, str(cache)) for s in stems])):
+        for i, (stem, part) in enumerate(pool.imap_unordered(work, [(s, a.plan, s in with_fixed, str(cache), a.noise) for s in stems])):
             for n, rec in part.items():
                 R[n][stem] = rec
             if (i + 1) % 10 == 0:
@@ -189,7 +201,7 @@ def main() -> int:
     names = [n for n in V if V[n]["set"] != "-"]
     S = {n: {sc: fk.summarize(R[n][s] for s in ss) for sc, ss in scopes.items()} for n in ["today"] + names}
     today = S["today"]
-    if not a.limit:
+    if not a.limit and a.noise == "old":
         assert (today["all"]["flickering"], today["all"]["ever_found"]) == (60, 391), \
             f"rule 3: today is {today['all']['flickering']} flickering of {today['all']['ever_found']} ever found, the old yardstick said 60 of 391"
     CH = {sc: {n: {m.key: bad(m, today[sc], S[n][sc]) for m in fk.MEASURES} for n in names} for sc in scopes}
@@ -204,7 +216,7 @@ def main() -> int:
 
     g = today["gated"]
     from_sets = "+".join(margin_sets)
-    L = [f"# The margins of the flicker clause ({dt.date.today()}, git {bcv.git_hash()}, plan {a.plan})", "",
+    L = [f"# The margins of the flicker clause ({dt.date.today()}, git {bcv.git_hash()}, plan {a.plan}, photo noise {a.noise})", "",
          f"`python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan {a.plan}` (plan: `PREREG.md`). {len(stems)} train frames, each played as "
          f"{1 + len(fk.SEEDS)} frames. The clause decides on {len(scopes['gated'])} frames (not gated: {', '.join(not_gated)}). Rule 3 held: the rebuilt "
          f"default gave `pipeline.detect_frame`'s records on {len(R['fixed'])} frames.", "",
@@ -241,16 +253,24 @@ def main() -> int:
     if a.write and not a.limit:
         what = ("today's detector on other seeds (3 sets of 10) and 8 joint moves of the color and contrast numbers (check01..08 of 2026-12-01)" if a.plan == "reduced"
                 else "today's detector on other seeds (3 sets of 10), the fixed color model one step (14), the contrast stage's ten deciding numbers one step (20)")
-        fk.MARGINS_PATH.write_text(json.dumps({
+        margins_path.parent.mkdir(parents=True, exist_ok=True)
+        margins_path.write_text(json.dumps({
             "version": 1, "made": dt.date.today().isoformat(), "git": bcv.git_hash(),
-            "source": f"python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan {a.plan} --write (results/2026-12-09_flicker_gate/summary{tag}.md)",
+            "source": (f"python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan {a.plan} --write (results/2026-12-09_flicker_gate/summary{tag}.md)"
+                       if a.noise == "old" else f"python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan {a.plan} --noise {a.noise} --write ({out_dir}/summary{tag}.md)"),
+            **({"noise": fk.noise_description(a.noise)} if a.noise != "old" else {}),
             "rule": "each margin = the largest change in the bad direction that a change which means nothing produced on the gated frames, never less than one "
                     f"barrel. The changes: {what}" + (f", and the {len(sets['C'])} check neighbours, included because more than {max_broken} of them failed under "
                                                      "the margins" if widened else "") + ".",
             "units": "steady: barrels. strays_blinking: boxes. The shares: a fraction (0.01 = one point).",
             "not_gated": list(not_gated), "widened_with_check_set": widened, "margins": margins,
             "today_gated": {m.key: g[m.key] for m in fk.MEASURES}}, indent=1) + "\n")
-        print(f"margins written to {fk.MARGINS_PATH}")
+        print(f"margins written to {margins_path}")
+    if a.today_out and not a.limit:
+        from barrels import report as rp_
+        snap = fk.snapshot(R["today"], made=dt.date.today().isoformat(), git=bcv.git_hash(), arm=rp_.default_arms()[0].describe(), noise=a.noise)
+        fk.save_baseline(snap, a.today_out)
+        print(f"today's flicker run ({a.noise} noise) written to {a.today_out}")
     print("\n".join(L))
     return 0
 

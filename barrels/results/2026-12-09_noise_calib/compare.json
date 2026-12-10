@@ -1,0 +1,629 @@
+{
+ "identity": [
+  true,
+  "46 noise-free neighbours (A, D, the 12 joint moves): every change equal to the stored 2026-12-01 run"
+ ],
+ "merge_check": "the same boxes on every photo for all 9",
+ "counts_held": false,
+ "flicker_held": false,
+ "verdicts": {
+  "C1": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 16.73,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     7.4,
+     9.89,
+     13.01,
+     9.89,
+     10.96,
+     9.92
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 38 (+16)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 16.73,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     10.98,
+     10.57,
+     11.96,
+     10.91,
+     13.87,
+     9.13
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 82 (+46)"
+    ]
+   }
+  },
+  "C1s": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 16.73,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     12.93,
+     11.56,
+     14.12,
+     13.42,
+     15.93,
+     11.89
+    ],
+    "gate_counts": "PASS",
+    "flicker": "PASS",
+    "flicker_worse": []
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 16.73,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "FAIL",
+     "FAIL",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 4,
+    "seed_majority": "PASS",
+    "seed_d": [
+     22.07,
+     14.91,
+     15.73,
+     18.99,
+     17.53,
+     20.49
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 54 (+18)"
+    ]
+   }
+  },
+  "R1": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 9.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "NO CLEAR DIFFERENCE",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     6.09,
+     5.76,
+     10.59,
+     7.26,
+     5.07,
+     6.62
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 38 (+16)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 9.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     6.57,
+     6.68,
+     10.54,
+     8.38,
+     9.82,
+     6.22
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 79 (+43)"
+    ]
+   }
+  },
+  "R1_live": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 9.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "NO CLEAR DIFFERENCE",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     6.09,
+     5.76,
+     10.59,
+     7.26,
+     5.07,
+     6.62
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 42 (+20)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 9.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     6.57,
+     6.68,
+     10.54,
+     8.38,
+     9.82,
+     6.22
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 81 (+45)"
+    ]
+   }
+  },
+  "S3F": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 14.81,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     14.23,
+     8.17,
+     11.18,
+     12.28,
+     14.18,
+     8.98
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 32 (+10)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 14.81,
+    "seeds": [
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     14.1,
+     11.24,
+     14.71,
+     16.46,
+     14.01,
+     12.58
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 76 (+40)"
+    ]
+   }
+  },
+  "N10S1": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 21.09,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     20.07,
+     9.14,
+     10.34,
+     14.12,
+     15.79,
+     11.25
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 32 (+10)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 21.09,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     18.82,
+     13.74,
+     20.29,
+     24.18,
+     23.28,
+     18.74
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 75 (+39)"
+    ]
+   }
+  },
+  "N10S1_live": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 21.09,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     20.07,
+     9.14,
+     10.34,
+     14.12,
+     15.79,
+     11.25
+    ],
+    "gate_counts": "PASS",
+    "flicker": "PASS",
+    "flicker_worse": []
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 21.09,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     18.82,
+     13.74,
+     20.29,
+     24.18,
+     23.28,
+     18.74
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 84 (+48)"
+    ]
+   }
+  },
+  "R1A": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 15.31,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     12.15,
+     8.45,
+     13.68,
+     11.42,
+     12.48,
+     10.78
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 54 (+32)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 15.31,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     12.98,
+     10.32,
+     14.27,
+     15.63,
+     14.73,
+     9.49
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 117 (+81)"
+    ]
+   }
+  },
+  "R1AP": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 18.56,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     17.15,
+     10.45,
+     14.68,
+     17.42,
+     15.48,
+     13.78
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 56 (+34)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 18.56,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     18.23,
+     14.32,
+     19.27,
+     19.63,
+     21.84,
+     14.74
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 117 (+81)"
+    ]
+   }
+  },
+  "R1_HP": {
+   "old": {
+    "clean": "PASS",
+    "d_found": 13.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 6,
+    "seed_majority": "PASS",
+    "seed_d": [
+     11.09,
+     9.76,
+     13.34,
+     8.76,
+     9.07,
+     9.37
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 22 -> 43 (+21)"
+    ]
+   },
+   "cal": {
+    "clean": "PASS",
+    "d_found": 13.59,
+    "seeds": [
+     "PASS",
+     "PASS",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "seeds_pass": 5,
+    "seed_majority": "PASS",
+    "seed_d": [
+     10.07,
+     10.54,
+     13.79,
+     11.13,
+     12.82,
+     8.47
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "boxes on no barrel that come and go 36 -> 93 (+57)"
+    ]
+   }
+  },
+  "today_HP": {
+   "old": {
+    "clean": "NO CLEAR DIFFERENCE",
+    "d_found": 5.08,
+    "seeds": [
+     "PASS",
+     "NO CLEAR DIFFERENCE",
+     "NO CLEAR DIFFERENCE",
+     "NO CLEAR DIFFERENCE",
+     "PASS",
+     "NO CLEAR DIFFERENCE"
+    ],
+    "seeds_pass": 2,
+    "seed_majority": "NO CLEAR DIFFERENCE",
+    "seed_d": [
+     5.97,
+     5.22,
+     3.97,
+     2.72,
+     5.72,
+     4.72
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "11.6 % -> 12.4 % (+0.8) [45 of 388 -> 50 of 404]"
+    ]
+   },
+   "cal": {
+    "clean": "NO CLEAR DIFFERENCE",
+    "d_found": 5.08,
+    "seeds": [
+     "NO CLEAR DIFFERENCE",
+     "NO CLEAR DIFFERENCE",
+     "PASS",
+     "NO CLEAR DIFFERENCE",
+     "NO CLEAR DIFFERENCE",
+     "NO CLEAR DIFFERENCE"
+    ],
+    "seeds_pass": 1,
+    "seed_majority": "NO CLEAR DIFFERENCE",
+    "seed_d": [
+     4.61,
+     4.94,
+     5.47,
+     3.83,
+     4.47,
+     4.47
+    ],
+    "gate_counts": "PASS",
+    "flicker": "FAIL",
+    "flicker_worse": [
+     "barrels whose box edges move over 10 % of the height, of those with a box in 2+ runs 43.3 % -> 45.8 % (+2.4)",
+     "boxes on no barrel that come and go 36 -> 50 (+14)"
+    ]
+   }
+  }
+ },
+ "changed": [
+  "C1s: flicker",
+  "N10S1_live: flicker"
+ ],
+ "margins_hold": false
+}

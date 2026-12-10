@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "made": "2026-12-09",
+ "git": "fddb412",
+ "source": "python barrels/experiments/2026-12-09_flicker_gate/margins.py --plan reduced --noise cal --write (/Users/tanush/Desktop/Celeste/vex-aim-tools/.claude/worktrees/agent-a07ef7bd7bd392b9f/barrels/results/2026-12-09_noise_calib/flicker_cal/summary.md)",
+ "noise": {
+  "model": "cal",
+  "gain_sd": 0.00685,
+  "bright": {
+   "B": [
+    2.9,
+    3.4,
+    4.6,
+    3.94,
+    2.05,
+    1.21,
+    1.21,
+    1.21
+   ],
+   "G": [
+    2.64,
+    2.69,
+    4.6,
+    4.9,
+    2.5,
+    1.09,
+    1.09,
+    1.09
+   ],
+   "R": [
+    2.82,
+    3.66,
+    4.6,
+    3.69,
+    2.4,
+    1.4,
+    1.4,
+    1.4
+   ]
+  },
+  "dim": {
+   "B": 6.06,
+   "G": 3.59,
+   "R": 3.74
+  },
+  "split": 1.43,
+  "dark_luma": 50.0,
+  "parts": [
+   [
+    0.3254,
+    0.659,
+    0.544
+   ],
+   [
+    0.4458,
+    2.766,
+    1.856
+   ],
+   [
+    0.2288,
+    16.866,
+    9.449
+   ]
+  ],
+  "channel_shared": 0.513
+ },
+ "rule": "each margin = the largest change in the bad direction that a change which means nothing produced on the gated frames, never less than one barrel. The changes: today's detector on other seeds (3 sets of 10) and 8 joint moves of the color and contrast numbers (check01..08 of 2026-12-01), and the 6 check neighbours, included because more than 1 of them failed under the margins.",
+ "units": "steady: barrels. strays_blinking: boxes. The shares: a fraction (0.01 = one point).",
+ "not_gated": [
+  "lampcool1_wood",
+  "lampmid1_wood",
+  "lampwarm1_wood"
+ ],
+ "widened_with_check_set": true,
+ "margins": {
+  "steady": 6.0,
+  "share": 0.0114,
+  "edge_share": 0.016,
+  "strays_blinking": 11.0,
+  "shown_onoff_share": 0.0085,
+  "shown_jump_share": 0.0223
+ },
+ "today_gated": {
+  "steady": 297,
+  "share": 0.2684729064039409,
+  "edge_share": 0.43316831683168316,
+  "strays_blinking": 36,
+  "shown_onoff_share": 0.08060453400503778,
+  "shown_jump_share": 0.15601023017902813
+ }
+}
