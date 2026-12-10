@@ -13,6 +13,7 @@ Half-pass boxes by what they are on (clean frames; then the sum over noise seeds
 | version | on a barrel, found | on a barrel, box off | jar | tin | lozenges | pin_by_barrel | other |
 |---|---|---|---|---|---|---|---|
 | `today_H0` | 20; 106 | 2; 17 | 4; 13 | 1; 8 | 1; 6 | 0; 2 | 0; 0 |
+| `today_HW` | 20; 106 | 2; 17 | 4; 13 | 1; 8 | 0; 0 | 0; 2 | 0; 0 |
 | `today_HP` | 16; 87 | 2; 17 | 4; 13 | 0; 0 | 0; 0 | 0; 2 | 0; 0 |
 | `today_HPR` | 14; 75 | 2; 16 | 0; 3 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
 | `today_HPB` | 10; 53 | 2; 17 | 0; 3 | 0; 0 | 0; 0 | 0; 2 | 0; 0 |
@@ -39,6 +40,7 @@ Half-pass boxes by what they are on (clean frames; then the sum over noise seeds
 | version | on a barrel, found | on a barrel, box off | jar | tin | lozenges | pin_by_barrel | other |
 |---|---|---|---|---|---|---|---|
 | `R1_H0` | 14; 72 | 2; 6 | 3; 11 | 1; 8 | 1; 6 | 0; 2 | 0; 0 |
+| `R1_HW` | 14; 72 | 2; 6 | 3; 11 | 1; 8 | 0; 0 | 0; 2 | 0; 0 |
 | `R1_HP` | 10; 53 | 2; 6 | 3; 11 | 0; 0 | 0; 0 | 0; 2 | 0; 0 |
 | `R1_HPR` | 8; 44 | 2; 6 | 0; 3 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
 | `R1_HPB` | 7; 37 | 2; 6 | 0; 2 | 0; 0 | 0; 0 | 0; 2 | 0; 0 |
@@ -65,6 +67,7 @@ Half-pass boxes by what they are on (clean frames; then the sum over noise seeds
 | version | on a barrel, found | on a barrel, box off | jar | tin | lozenges | pin_by_barrel | other |
 |---|---|---|---|---|---|---|---|
 | `N10S1_H0` | 8; 43 | 1; 5 | 4; 16 | 1; 8 | 1; 6 | 0; 2 | 0; 0 |
+| `N10S1_HW` | 8; 43 | 1; 5 | 4; 16 | 1; 8 | 0; 0 | 0; 2 | 0; 0 |
 | `N10S1_HP` | 6; 41 | 1; 5 | 4; 16 | 0; 1 | 0; 0 | 0; 2 | 0; 0 |
 | `N10S1_HPR` | 6; 36 | 1; 4 | 0; 3 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
 | `N10S1_HPB` | 5; 35 | 1; 5 | 1; 2 | 0; 1 | 0; 0 | 0; 2 | 0; 0 |
