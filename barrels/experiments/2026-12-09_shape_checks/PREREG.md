@@ -140,3 +140,14 @@ target. A remover cannot raise found, so a clean PASS by found is not expected a
 
 **Thin evidence, said now.** The logged traps are 24 boxes, 12 of them one jar at one place; the R4 traps are one
 blister pack, two tins and a pin. Any statement about "removes the tins" rests on a handful of boxes.
+
+## Outcome of section 2 (added 2026-12-09 after the census, before any judged run; the plan itself is unchanged)
+
+The census ran once (`census.py`, 1421 measured boxes; `results/2026-12-09_shape_checks/census.md`, `stops.json`).
+**S2c fired** (s2 would remove 12 of 90 half-hidden barrels, 13 %, limit 5 %) and **S3a fired** (s3 would remove 19 of
+175 barrels in a row, 11 %; s23 14, 8 %; limit 2 %). S2a, S2b and S3b did not fire (S2b has no barrel under 20 px wide
+in the train frames to test it). So, as written in section 2, both ranks stop, the combined score is not built as a
+candidate, and no version is judged. **No round 2:** the census shows that a different threshold cannot help, not only
+that this one is wrong: the lozenges sit at m2 0.00 to 0.06, inside the spread of the half pass's real barrels
+(several at -0.25 to 0.02), and the tins score 0.91 on the layout, as high as whole barrels (median 0.89). A round 2 would
+only be tuning, which the rules forbid. The version specs written by `mkspecs.py` were deleted unjudged.

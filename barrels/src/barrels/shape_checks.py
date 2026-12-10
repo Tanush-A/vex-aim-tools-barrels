@@ -25,6 +25,7 @@ looser proposer added, or all). No pixel is changed: every number compares one p
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass, replace
 
 import cv2
@@ -370,7 +371,8 @@ def measure(mp: Maps, box, color: int, cam: geo.CameraModel, cfg: ShapeConfig = 
     xa, xb = max(0, int(round(cx0))), min(w, int(round(cx1)))
     if ya >= 0 and yb <= h and xb - xa >= 2:
         blk = np.where(mp.good[ya:yb, xa:xb], mp.chan[ya:yb, xa:xb], np.nan)
-        with np.errstate(all="ignore"):
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
             prof = np.nanmean(blk, axis=1)
         if np.isfinite(prof).sum() >= 4:
             prof = np.where(np.isfinite(prof), prof, np.nanmean(prof))
