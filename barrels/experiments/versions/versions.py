@@ -48,8 +48,8 @@ def make(name: str):
     sp = spec(name) if isinstance(name, str) else name
     d = _arms().make(sp)
 
-    def detect(frame, hints=()):
-        return d(frame, hints)
+    def detect(frame, hints=(), trace=None):     # trace: a dict that gets the mask after each step (stack.run), for gallery.py
+        return d(frame, hints) if trace is None else d(frame, hints, trace=trace)
     detect.track = sp.get("track", {})
     detect.uses_hints = bool(sp.get("hints"))
     detect.name = name if isinstance(name, str) else "spec"

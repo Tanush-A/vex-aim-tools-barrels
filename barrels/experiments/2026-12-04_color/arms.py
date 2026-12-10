@@ -152,7 +152,7 @@ def make(arm: str | dict):
     ccfg = dataclasses.replace(cn.ContrastConfig(), **spec.get("contrast", {}))
     state = {}
 
-    def detect(frame, hints=()):
+    def detect(frame, hints=(), trace=None):     # trace: a dict that gets the mask after each step (stack.run); None changes nothing
         if "model" not in state:
             state["model"] = model_for(spec.get("color", {}))
         m = state["model"]
@@ -165,9 +165,11 @@ def make(arm: str | dict):
             seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), **kw)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
-        if spec.get("stack"):
-            return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
-                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)
+        if trace is not None and seg is not None:
+            trace["seg_step"] = "sized" if "sized" in spec else "blur"
+        if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
+            return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
+                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace)
         return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     return detect
 

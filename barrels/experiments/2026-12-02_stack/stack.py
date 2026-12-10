@@ -38,8 +38,14 @@ EDGE = 0.6                              # every leave-one-place-out fold of the 
 G1 = s12.Stage12Config(g_extent=True)
 
 
-def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None, deep_hints: bool = False) -> list:
-    """``corr_mode``: None (no correction), "W" or "K"."""
+def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None, deep_hints: bool = False, trace: dict | None = None) -> list:
+    """``corr_mode``: None (no correction), "W" or "K".
+
+    ``trace`` (2026-12-09, for ``experiments/versions/gallery.py``): pass a dict to get ``trace["masks"]``, the class mask
+    after each step as ``(step name, mask)`` in the order the steps ran: ``fixed`` (the fixed colors on the original
+    picture), ``corrected`` (the fixed colors on the corrected picture), the experiment's color step (``trace["seg_step"]``,
+    else ``color``), ``contrast`` (stage 11), ``edge``, ``gray``, ``stage12``. For looking only: None (the default) does
+    nothing, and a dict never changes the boxes."""
     model = model if model is not None else pl.default_model()
     cam = cam if cam is not None else CAM
     dcfg = det_cfg if det_cfg is not None else det.DetConfig()
@@ -52,6 +58,13 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
     rgb = later.rgb
     h, w = rgb.shape[:2]
     mask0 = seg(fc) if seg is not None else pl.segment(fc, model)[0]   # seg: a color step of an experiment (2026-12-04)
+    steps = trace.setdefault("masks", []) if trace is not None else None    # trace: see the docstring; never read below
+    if steps is not None:
+        if corr_mode is not None or seg is not None:
+            steps.append(("fixed", pl.segment(frame, model)[0]))
+        if corr_mode is not None and seg is not None:
+            steps.append(("corrected", pl.segment(fc, model)[0]))
+        steps.append((trace.get("seg_step", "color") if seg is not None else "corrected" if corr_mode is not None else "fixed", mask0))
     b10 = det.detect(mask0, dcfg, cam)
     CFG = ccfg if ccfg is not None else globals()["CFG"]
     # yield_closeups (2026-12-04), which boxes of stages 1-10 give way to stage 11: False none (today); True / "closeup" a
@@ -93,6 +106,8 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
     b10 = [b for b in b10 if b in out]
     out = sorted(out, key=lambda b: b.bbox[0])
     mask = painted
+    if steps is not None:
+        steps.append(("contrast", painted))
     if edge:
         resp = cn.respond(rgb, cam, CFG)
         er = gaps.edge_response(resp, EDGE)
@@ -115,6 +130,8 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
                 final = det.detect(painted2, dcfg, cam)
                 out += [replace(b, source="contrast_edge") for b in final if not any(ct.is_on(b, o) for o in out)]
                 mask = painted2
+                if steps is not None:
+                    steps.append(("edge", painted2))
         out = sorted(out, key=lambda b: b.bbox[0])
     if gray is not None:                 # stage 11b, the stripe by structure (2026-12-04, experiments/2026-12-04_color/gray.py)
         import gray as g11
@@ -126,11 +143,16 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
             if new:
                 out = sorted(out + new, key=lambda b: b.bbox[0])
                 mask = m2
+                if steps is not None:
+                    steps.append(("gray", m2))
     if stage12:
         base = s12.Base(mask0, mask, list(out), list(b10))
         st12 = s12.Stage12(G1, model, cam, dcfg)
         st12.hints = tuple(hints) if deep_hints else ()   # deep hints (2026-12-04): stage 12's guard is not asked inside a shown box
-        out = st12.run(later, base).boxes
+        res12 = st12.run(later, base)
+        out = res12.boxes
+        if steps is not None and res12.mask is not None:
+            steps.append(("stage12", res12.mask))
     return out
 
 
