@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-09. One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-09 (logic block: R1, R3, R4, R5 done; the noise warning). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -24,7 +24,14 @@
 
 ## Open
 
-- **Logic block running since 2026-12-09 (this line is replaced when it ends):** branch `wip/versions` holds every judged version by name (`experiments/versions/specs/`) and one check command (`experiments/versions/check.py`: the pass rule, six noise seeds, the gate, flicker on still frames). Running in parallel, each on its own `wip/exp-…` branch: R1 the liked package (`wip/exp-r1-liked`), R2 why noise changes the mask (`wip/exp-r2-mask`), R2 hard switches made gradual (`wip/exp-r2-switch`), flicker into `--gate` (`wip/exp-flicker-gate`), R3 the stripe cut-out (`wip/exp-r3-cutout`), R4 stage 11 on half-hidden barrels (`wip/exp-r4-half`), R5 correction add-only (`wip/exp-r5-addonly`), the gallery with a tab per version (`wip/exp-gallery`). Nothing is merged into `barrels`.
+- **Logic block running since 2026-12-09 (this line is replaced when it ends). State by R-number:** every branch below is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`. Log: `EXPERIMENTS.md`, entry of 2026-12-09.
+  - **Warning first (R6 shape 1, burst audit):** the simulated photo noise behind every margin has the right size but the wrong structure (real noise is blocky and brightness-dependent; its whole-frame jitter is smaller). Verdicts below are on the old margins. A calibrated model and re-measured margins are running (`wip/exp-noise-calib`).
+  - **R1 done:** 177.7 of 219 (+9.6), weak noise PASS (5 of 6), gate PASS; R1_live meets every clause of its plan. The new flicker gate fails it on stray boxes that come and go.
+  - **R2:** flicker gate built (`report.py --gate`; today PASS; R1, S3F, N10S1 fail on blinking stray boxes only). Switches traced: the blends in R1 already made them gradual; nothing new adopted. Running: why noise flips mask pixels (`wip/exp-r2-mask`), frame averaging with the guarded mean of four (`wip/exp-r2-average`).
+  - **R3 done:** part b (a stripe marks where a barrel ends) keeps every barrel and helps touching frames a little; no clear difference. Part a dropped.
+  - **R4 done:** the half pass with a stripe-width rule drops tins and lozenges; no clear difference on any base; not recommended now. Shape checks on its added boxes: running (`wip/exp-shape-checks`).
+  - **R5 done:** add-only correction R1A finds 183.4 (+5.7 over R1, PASS), keeps every R1 barrel, more stray boxes; no light rule.
+  - **R6 color:** ranks 1, 3, 4 and 5 stopped at their measuring steps; rank 2 (body against the table) running.
 
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 

@@ -8,6 +8,16 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-09 | **R3: cut a barrel out of a bigger blob by its stripe** (`wip/exp-r3-cutout`) | **Part b kept as a small piece, part a dropped.** A stripe seen in the photo marks where one barrel ends, and stage 2 stops joining two neighbours' stripe pieces (R3k): only touching frames change, nothing lost (touching found 51 → 55 of 64 on today, 56 → 59 on R1), flicker a little lower, NO CLEAR DIFFERENCE on every base. Part a (wider colors inside a fitting outline) loses as many barrels as it gains |
+| 2026-12-09 | **R6 shape 1: burst audit of the real camera** (interim; `wip/exp-r2-average`, b0995a6; `results/2026-12-09_r2_average/audit/`) | **The simulated photo noise has the right size and the wrong structure.** Real pixel noise 2.14 levels against 2.02, but 1.3 to 1.7 on bright surfaces and 3 to 6 in dark tones; neighbouring pixels move together (0.82, JPEG blocks), the simulator's do not; its whole-frame gain jitter is 2.5 times too large. Every margin rests on the simulator; a calibrated re-measure is running (`wip/exp-noise-calib`) |
+| 2026-12-09 | **R6 color 5: a contrast glare cannot fake** (`wip/exp-r6-glare`) | **Stopped at the measuring step.** Separates worse than today's ratio (−8), brings back no missed barrel. At the black table glare is not the competitor; the fixed "orange reads reddish" check refuses 10 of the 17 readable misses |
+| 2026-12-09 | **R6 color 4: weighted evidence for dim light** (`wip/exp-r6-weighted`) | **Stopped at the measuring step.** Sums before the log read 11 of 13 dark ottoman stripes, but the +8 offset keeps them under the floor; 69 clear against 71. Real color edges, not noise, compete with dim stripes |
+| 2026-12-09 | **R6 color 1 and 3: the three-channel stripe ratio and the light's line** (`wip/exp-r6-ratio`) | **Both stopped at the measuring step.** Lamp-lit barrels spread 12.2° from the daylight direction, traps sit 9.9° away (the jar 4.8°). Orange paint moves only 39 % along one light line between places (blue 98 %): no single lamp model |
+| 2026-12-09 | **R5: image correction, add-only** (`wip/exp-r5-addonly`) | **R1A PASS** against R1 (+5.72, 17 / 0) and against today (183.39, six seeds PASS, gate PASS); no barrel of R1 lost or moved. Costs: boxes off a barrel 3.72 → 5.09, about twice R1's time. Half the gain comes from a second look with no correction. No light rule found ("always" wins). Replacing (S3F) loses 11 of R1's barrels but has fewer stray boxes |
+| 2026-12-09 | **R4: stage 11 on half-hidden barrels, made safe** (`wip/exp-r4-half`) | **NO CLEAR DIFFERENCE on every base** (today +5.08, R1 +4.00, N10S1 +1.50), held out the same. A general stripe rule (a stripe seen in part is narrower than 0.7 of a barrel) removes the tins and the lozenges; the jar stays. New boxes jump under noise. Not recommended |
+| 2026-12-09 | **R2: hard switches made gradual** (`wip/exp-r2-switch`) | **Cause found, no new rule adopted.** The edge and side blends already in R1 cut switch flicker from 12 / 48 to 4 / 21. What remains is paint coming and going in specks (about 200 px between two runs); robust extents shrink boxes and FAIL the noise seeds |
+| 2026-12-09 | **Flicker in the gate** (`wip/exp-flicker-gate`) | **Built.** `report.py --gate` now checks six flicker numbers on still frames against stored margins. Today PASS; R1, S3F, N10S1 FAIL on one number, stray boxes that come and go (38, 32, 32 against 22, margin 6); every barrel number is better. Main eval code: walkthrough needed |
+| 2026-12-09 | **R1: the liked package without correction** (`wip/exp-r1-liked`; `experiments/2026-12-09_r1_liked/ENTRY.md`) | **PASS, weak:** 168.1 → 177.7 (+9.59, 23 / 1), five seeds PASS and one NO CLEAR DIFFERENCE, gate PASS, no clean-empty box. Fewest flickering barrels of any version (11.1 % against 15.3 %). R1 alone misses the shown on/off clause of its plan (23 against 17); R1_live meets all |
 | 2026-12-04 | **Color + logic, then flicker (candidate N10S1)** (branch `wip/exp-color` = `wip/exp-stack-flicker` + this block; `experiments/2026-12-04_color/ENTRY.md`) | **PASS, the best so far:** 168.1 → 189.2 of 219 (+21.1; S3F 182.9), worst of 6 noise seeds +9.14 (margin +5.70), stray boxes 3.02 → 2.72, no clean-empty box, gate PASS. Black table 5 → 21 of 26, lamp-lit wood desk 79 → 104 of 126, normal light unchanged (120 of 127 per frame). What did it: wider color windows (orange hue to 20, blue hue from 95, blue S from 60) accepted only in a patch the size of a barrel (patches within 10 px linked, fill at least 0.4). Flicker with the live setup (side blend, hints in stage 11, the color patches and stage 12, tracker hold of 3 frames): flickering share 15.3 → 13.5 %, shown jumps under noise 89 → 29, recordings: gaps 12 → 3, shown on/off 38 → 23. Not kept: the waist rule for touching pairs, stage 11 overruling, stage 11 for half-hidden barrels (boxes on the jar), a gray-stripe stage, smoothing, a smoothed tracker (lag). Dave's two frames (a test, not tuned on): the two-barrel frame now gets the blue barrel, still misses the orange one. About 3.5 × slower than today. Nothing merged |
 | 2026-12-03 | **The stack with the edge blend (S3F)** (branch `wip/exp-stack-flicker` = `wip/exp-stack` + `wip/exp-flicker`; `experiments/2026-12-03_flicker/ENTRY-stack.md`) | **PASS, the best so far:** 168.1 → 182.9 of 219 (+14.8), worst of 6 noise seeds +8.17 (margin +5.70), stray boxes 3.02 → 2.53, no clean-empty box, gate PASS, black table 5 → 16 of 26. The edge blend adds +3 to S3 and +4 to S4 (S4F 184.5 but 4.64 stray). Flickers about as today per barrel ever found (16 % against 15 %), finds 363 barrels on every re-shot photo against 331. 191 ms a frame against 62. Tried and not picked: stage 11 on the corrected picture for dark frames (S5F 184.0, 7 wrong-color boxes on the brightness-1 desk; capped S6F +0.5, cap chosen in-sample). Nothing merged |
 | 2026-12-03 | **Flicker, part (b): which checks flip a barrel, and two fixes** (branch `wip/exp-flicker`; diagnosis and `PROPOSALS.md` on `barrels` before building; `ENTRY.md`) | 60 of 537 barrels flicker under photo noise; 36 are the box moving: top and bottom switch between the seen and the predicted edge at the 15 % tolerance (`read_edges`), sides switch between side rules. Black-table recording: the blue barrel's orange stripe reads 0.58–0.79 against `orange_min` 0.8. **F1, edge blend** (`edge_mix` 0.25: three quarters seen, tapering to predicted at the tolerance): flickering 60 → 39, shown jumps 89 → 56, NO CLEAR DIFFERENCE +3.3 (11 gained, 1 lost), fewer stray boxes, gate PASS. **F2, live hysteresis** (inside a shown box stage 11 needs strength 0.9, orange part 0.5; stills unchanged by construction): black-table recording gaps 7 → 0, shown on/off 9 → 1. Rejected: close-up fill check (no number separates lids from wood grain), side-rule order (no effect), tracker median of 5 (jumps halve but lags the barrel). Nothing merged |
@@ -88,6 +98,64 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-12-09 — The logic block after the meeting with Dave (R1 to R6), each entry as it finished
+
+Every experiment: its own branch from `wip/versions`, a plan committed before the first run, judged with `experiments/versions/check.py` (the pass rule, six noise seeds, the gate, flicker on still frames). Train frames only; brightness 1 out of every fitted number. Every branch is merged into `wip/versions`, where each judged version runs by name (`experiments/versions/specs/`). Nothing is merged into `barrels`. Full write-ups: each branch's `experiments/2026-12-09_*/ENTRY.md`.
+
+### R1, the liked package without correction (frame-edge rule, stage 12, edge blend, side blend, horizon clip)
+| run | verdict | found | gained / lost | boxes off a barrel |
+|---|---|---|---|---|
+| clean | PASS | 168.08 → 177.67 (+9.59) | 23 / 1 | 3.02 → 3.72 |
+| seeds 1–6 | 5 PASS, 1 NO CLEAR DIFFERENCE | +5.07 to +10.59, mean +6.90 | | |
+
+Gate PASS. Gains: black table 7, lamp-lit wood desk 9, bathroom 3, ottoman 3, glass 1, gray clutter 1. Flicker (brightness 1 out): flickering barrels 60/391 → 45/406, shown jumps 89 → 51, shown on/off 17 → 23 (R1_live: 8). The new flicker gate fails R1 on stray boxes that come and go (38 against 22). Harness check: S3F 182.89 and N10S1 189.17 reproduce.
+
+### Flicker in the gate
+`src/barrels/flicker.py`; `report.py --gate` runs it after the counts. Each train frame is played 11 times (photo, then 10 noisy re-shots) through the tracker; six numbers against the stored run of today with measured margins (`results/baseline/flicker_margins.json`): steady barrels 331 (margin 6), flickering share 15.35 % (2.59 points), edge moves 26.8 % (2.25), strays that come and go 22 (6), shown on/off 2.82 % (2.25), shown jumps 11.6 % (0.26). Today PASS; R1, S3F and N10S1 FAIL only on strays that come and go. Whether that number should be a share, or be read through the tracker, is Tanush's call.
+
+### R2, why a small mask change moves a box, and gradual switches
+Tracer on every flickering barrel (brightness 1 out): today 60 flickering / 103 moving edges; switches between two answers 12 / 48, a measured extent moved 17 / 39, a pass/fail check 18 / 16, the paint 13 / 0. R1's two blends take the switch family to 4 / 21 (seen-or-predicted top 25 → 0). Two runs with different outcomes differ by a median 200 px of mask in the barrel's area (3–4 %): lamp-lit paint comes and goes in specks. Without noise, one stray pixel above a body moves today's box in 61–75 % of edits (a row counts with one pixel). Robust extents (a row or column counts only with a share of the barrel's typical row): flicker down (R1 shown jumps 51 → 38) but boxes shrink and every base FAILs the noise seeds. Adopted: nothing new; the blends in R1 are the gradual switches.
+
+### R4, stage 11 on half-hidden barrels
+The half pass runs after stage 11 and stage 12 and only adds. Candidate HP (a stripe seen in part: its passing run narrower than 0.7 W):
+| base | found | gained / lost | boxes off a barrel | verdict |
+|---|---|---|---|---|
+| today | 168.08 → 173.16 | 16 / 0 | 3.02 → 3.82 | NO CLEAR DIFFERENCE |
+| R1 | 177.67 → 181.67 | 10 / 0 | 3.72 → 4.32 | NO CLEAR DIFFERENCE |
+| N10S1 | 189.17 → 190.67 | 6 / 0 | 2.72 → 3.52 | NO CLEAR DIFFERENCE |
+
+Held out (0.7 re-picked per place): the same. The stripe-width rule removes the tins and the lozenges; only jar boxes are left (accepted). New boxes raise shown jumps by 8 to 11. Not recommended now.
+
+### R5, image correction add-only
+Today's colors keep every box; the corrected picture only adds where nothing was found (a box half inside a kept box is not added).
+| version | found | against its base | seeds against today | boxes off a barrel |
+|---|---|---|---|---|
+| R1A (add-only, mode K) | 183.39 | +5.72 PASS | 6 PASS | 3.72 → 5.09 |
+| R1AP (+ patches as their own add pass) | 186.64 | +8.97 PASS against R1 | 6 PASS | 5.09 |
+| todayA | 173.33 | +5.25 NO CLEAR DIFFERENCE | 6 NO CLEAR DIFFERENCE | 3.69 |
+| S3F (replace, for reference) | 182.89 | | 6 PASS | 2.53 |
+
+Gate PASS for R1A and R1AP; no clean-empty box. A control pass with no correction gets half the gain (+2.83). No light rule: the cast threshold picks "always". Add-only has more stray boxes than replacing, because the replace mode also removes some of the base's.
+
+### R3, cut a barrel out of a bigger blob by its stripe
+Each stripe stage 11 sees gives a distance, so an outline (W wide, H tall); the outline must fit the colors (more pixels agree with the layout than clash, body color present, the stripe one barrel wide). Part a: inside a fitting outline, the wider colors are accepted where the layout says that color belongs. Part b: between two adjacent fitting outlines of one color the middle column is a boundary stage 2 does not join across. No new number.
+| version | against its base | gained / lost | touching barrels found, of 64 | seeds |
+|---|---|---|---|---|
+| R3k_today (part b) | +0.72 NO CLEAR DIFFERENCE | 4 / 0 | 51 → 55 | 6 NO CLEAR DIFFERENCE, none below 0 |
+| R3k_R1 | +0.47 NO CLEAR DIFFERENCE | 3 / 0 | 56 → 59 | the same; one stage-12 box under noise |
+| R3k_N10S1 | +0.25 NO CLEAR DIFFERENCE | 1 / 0 | 58 → 59 | the same |
+| R3 (both parts), each base | −0.25 to −0.81 | 10 / 14, 10 / 11, 5 / 4 | | 6 NO CLEAR DIFFERENCE |
+
+Gate PASS, no clean-empty box. Flicker share falls a little with R3k (R1 11.1 → 10.1 %, shown jumps 51 → 45). Most touching misses left (the dark ottoman) have no readable stripe, so cutting cannot reach them. About +40 % time.
+
+### R6 color shortlist (research report of 2026-12-09, section 6)
+- **1 and 3 (one measuring script):** both stop conditions fired. Lamp-lit barrels spread 12.2° (90th percentile) from the daylight stripe direction; the traps' median is 9.9°, the jar 4.8°. Orange paint moves 39 % along one light line between places (blue 98 %); the line is 5.2° from orange-to-blue, not 13°.
+- **4, weighted evidence:** stopped. 71 → 69 true stripes clear on the dim sets. The +8 offset, not the camera's black level (1 to 2), squeezes dark ratios.
+- **5, glare-proof contrast:** stopped. Glare is not what competes at the black table; the fixed "orange reads reddish" check refuses 10 of its 17 readable misses.
+
+### R6 shape 1, burst audit (interim)
+9 still stretches, 154 frames, no repeated frame. Real pixel noise 2.14 levels (simulator 2.02), but brightness-dependent; spatial correlation 0.82 (simulator 0); frame-to-frame +0.20; whole-frame gain jitter 0.69 % (simulator 1.73 %). On the still stretches today's detector has no barrel coming and going. **The judge's margins rest on a noise model with the wrong structure.** A calibrated model and the margins re-measured with it: running (`wip/exp-noise-calib`).
 
 ## 2026-12-02 — The experiment block (Tanush: "go crazy, come back with what works")
 
