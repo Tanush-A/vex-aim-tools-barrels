@@ -29,9 +29,9 @@
   - **R1 done:** 177.7 of 219 (+9.6), weak noise PASS (5 of 6), gate PASS; R1_live meets every clause of its plan. The new flicker gate fails it on stray boxes that come and go.
   - **R2:** flicker gate built (`report.py --gate`; today PASS; R1, S3F, N10S1 fail on blinking stray boxes only). Switches traced: the blends in R1 already made them gradual; nothing new adopted. Running: why noise flips mask pixels (`wip/exp-r2-mask`), frame averaging with the guarded mean of four (`wip/exp-r2-average`).
   - **R3 done:** part b (a stripe marks where a barrel ends) keeps every barrel and helps touching frames a little; no clear difference. Part a dropped.
-  - **R4 done:** the half pass with a stripe-width rule drops tins and lozenges; no clear difference on any base; not recommended now. Shape checks on its added boxes: running (`wip/exp-shape-checks`).
+  - **R4 done:** the half pass with a stripe-width rule drops tins and lozenges; no clear difference on any base; not recommended now. Shape checks (outline from edge directions, surround) on its added boxes stopped at the measuring step: they cost half-hidden barrels.
   - **R5 done:** add-only correction R1A finds 183.4 (+5.7 over R1, PASS), keeps every R1 barrel, more stray boxes; no light rule.
-  - **R6 color:** ranks 1, 3, 4 and 5 stopped at their measuring steps; rank 2 (body against the table) running.
+  - **R6 color:** ranks 1, 3, 4 and 5 stopped at their measuring steps; rank 2 (body against the table) running. Shape 2 and 3 stopped at measuring; shape 1 (frame averaging) running under R2.
 
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 

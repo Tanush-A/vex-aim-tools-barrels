@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-09 | **R6 shape 2 and 3: outline support from edge directions, and what is around and inside the box** (`wip/exp-shape-checks`) | **Both stopped at the measuring step.** Edges agree with 93 % of labelled barrels' outlines, but the outline check would drop 13 % of half-hidden barrels (limit 5 %) and the surround check 8 to 11 % of barrels in a row (limit 2 %). Tins score as high as barrels on stripe layout. R4's stripe-width rule already does what these would. Edges do see 96 % of the barrels the color step misses: better as a proposer than as a veto |
 | 2026-12-09 | **R3: cut a barrel out of a bigger blob by its stripe** (`wip/exp-r3-cutout`) | **Part b kept as a small piece, part a dropped.** A stripe seen in the photo marks where one barrel ends, and stage 2 stops joining two neighbours' stripe pieces (R3k): only touching frames change, nothing lost (touching found 51 → 55 of 64 on today, 56 → 59 on R1), flicker a little lower, NO CLEAR DIFFERENCE on every base. Part a (wider colors inside a fitting outline) loses as many barrels as it gains |
 | 2026-12-09 | **R6 shape 1: burst audit of the real camera** (interim; `wip/exp-r2-average`, b0995a6; `results/2026-12-09_r2_average/audit/`) | **The simulated photo noise has the right size and the wrong structure.** Real pixel noise 2.14 levels against 2.02, but 1.3 to 1.7 on bright surfaces and 3 to 6 in dark tones; neighbouring pixels move together (0.82, JPEG blocks), the simulator's do not; its whole-frame gain jitter is 2.5 times too large. Every margin rests on the simulator; a calibrated re-measure is running (`wip/exp-noise-calib`) |
 | 2026-12-09 | **R6 color 5: a contrast glare cannot fake** (`wip/exp-r6-glare`) | **Stopped at the measuring step.** Separates worse than today's ratio (−8), brings back no missed barrel. At the black table glare is not the competitor; the fixed "orange reads reddish" check refuses 10 of the 17 readable misses |
@@ -137,6 +138,17 @@ Today's colors keep every box; the corrected picture only adds where nothing was
 | S3F (replace, for reference) | 182.89 | | 6 PASS | 2.53 |
 
 Gate PASS for R1A and R1AP; no clean-empty box. A control pass with no correction gets half the gain (+2.83). No light rule: the cast threshold picks "always". Add-only has more stray boxes than replacing, because the replace mode also removes some of the base's.
+
+### R6 shape 2 and 3, checks after the color step
+A box's bottom row gives the distance, the distance gives the outline (sides, top, base arc, stripe borders). Rank 2 reads how well the photo's edge directions follow each part, against four decoy outlines (0.7 and 1.4 times the size, shifted half a width). Rank 3 reads whether the sides run on above the top, the ring around the box, and the stripe layout. Census of 1,421 boxes: 537 labelled barrels, today's boxes, every half-pass box (three bases, clean and six seeds), N10S1's patch boxes, the 24 logged traps.
+| stop condition | measured | limit | fired |
+|---|---|---|---|
+| missed barrels under 0.40 support on every part | 0.8 % | 50 % | no |
+| the outline check removes half-hidden barrels | 13 % (12 of 90) | 5 % | yes |
+| the outline check removes touching barrels | 0 % | 5 % | no |
+| the surround check removes barrels in a row | 8 to 11 % | 2 % | yes |
+
+No judged run. On the half pass's clean boxes the outline check would remove the jar 3 times and a tin once but lose 4 barrels; its keep-or-remove decision flips across noise seeds for 35 of 72 boxes. Applied to all of today's boxes, each check removes 32 to 34 boxes on barrels for 4 to 7 of 13 boxes off a barrel. The trap set (mostly one jar) is thin. Barrels under 20 px wide do not exist in the train frames.
 
 ### R3, cut a barrel out of a bigger blob by its stripe
 Each stripe stage 11 sees gives a distance, so an outline (W wide, H tall); the outline must fit the colors (more pixels agree with the layout than clash, body color present, the stripe one barrel wide). Part a: inside a fitting outline, the wider colors are accepted where the layout says that color belongs. Part b: between two adjacent fitting outlines of one color the middle column is a boundary stage 2 does not join across. No new number.
