@@ -63,6 +63,8 @@ def _one(stem):
                 # photo, the newest of them the same copy the base reads
                 out[(s, n)] = list(d.still([f0] if s == 0 else [fk.noisy(f0, 1000 * j + s, stem) for j in range(d.k - 1, 0, -1)] + [f]))
             else:
+                if hasattr(d, "reset"):    # R2 favg: every still photo is its own scene (an empty buffer)
+                    d.reset()
                 out[(s, n)] = list(d(f))
     return stem, out
 
@@ -125,7 +127,11 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
             return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever)
         busy[0] = True
         try:
-            return d.still([frame]) if getattr(d, "still", None) else d(frame)   # still: one photo, no memory (R2)
+            if getattr(d, "still", None):
+                return d.still([frame])     # still: one photo, no memory (R2 mask)
+            if hasattr(d, "reset"):
+                d.reset()                    # R2 favg: an empty buffer
+            return d(frame)
         finally:
             busy[0] = False
     pl.detect_frame = patched
@@ -200,7 +206,7 @@ def flicker(names: list[str], jobs: int, fresh: bool) -> tuple[dict, dict]:
             sp = V.spec(n)
             track, hints = trk.TrackConfig(**sp.get("track", {})), bool(sp.get("hints"))
             t0 = time.time()
-            mk = functools.partial(_fresh_per_photo, n) if (sp.get("avg") or sp.get("x_mask")) else functools.partial(V.make, n)
+            mk = functools.partial(_fresh_per_photo, n) if (sp.get("avg") or sp.get("x_mask") or sp.get("favg")) else functools.partial(V.make, n)
             records = fk.measure(mk, stems, jobs=jobs, track=track, hints=hints)
             snaps[n] = fk.snapshot(records, made=dt.date.today().isoformat(), git=bcv.git_hash(), arm=f"version {n}", track=track, hints=hints,
                                    seconds=time.time() - t0)

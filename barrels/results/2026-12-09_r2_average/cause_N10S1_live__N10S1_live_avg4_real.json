@@ -1,0 +1,1168 @@
+[
+{
+"stem": "4A8B_both_abpgray_core_01",
+"gt": [
+233,
+165,
+353,
+299
+],
+"group": "left",
+"frag": 0.331,
+"base": {
+"found": 7,
+"gone": 0,
+"srcs": {
+"det2": 7,
+"contrast": 3
+},
+"range": [
+0.007,
+0.022,
+0.201,
+0.127
+],
+"states": "F..FFFFFF."
+},
+"arm": {
+"found": 8,
+"gone": 0,
+"srcs": {
+"det2": 5,
+"contrast": 5
+},
+"range": [
+0.0,
+0.015,
+0.194,
+0.127
+],
+"states": "FFF..FFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampcool1_wood_cluster_01",
+"gt": [
+270,
+125,
+322,
+183
+],
+"group": "left",
+"frag": 0.717,
+"base": {
+"found": 5,
+"gone": 2,
+"srcs": {
+"det2": 8
+},
+"range": [
+0.0,
+0.086,
+0.241,
+0.241
+],
+"states": "FF..FFF..."
+},
+"arm": {
+"found": 3,
+"gone": 6,
+"srcs": {
+"det2": 4
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.034
+],
+"states": "F......F.F"
+},
+"dim1": true
+},
+{
+"stem": "4A8B_lampcool3_wood_core_01",
+"gt": [
+0,
+168,
+78,
+309
+],
+"group": "left",
+"frag": 0.896,
+"base": {
+"found": 5,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.007,
+0.0,
+0.014
+],
+"states": "..F.F.FF.F"
+},
+"arm": {
+"found": 6,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.014
+],
+"states": "F.F.F..FFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampcool3_wood_occl_01",
+"gt": [
+212,
+121,
+256,
+166
+],
+"group": "left",
+"frag": 0.706,
+"base": {
+"found": 2,
+"gone": 8,
+"srcs": {
+"det2": 2
+},
+"range": [
+0.044,
+0.067,
+0.044,
+0.044
+],
+"states": ".F.F......"
+},
+"arm": {
+"found": 6,
+"gone": 4,
+"srcs": {
+"det2": 6
+},
+"range": [
+0.022,
+0.022,
+0.0,
+0.067
+],
+"states": "FF....FFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampcool3_wood_clutter_01",
+"gt": [
+377,
+111,
+410,
+146
+],
+"group": "removed",
+"frag": 0.727,
+"base": {
+"found": 9,
+"gone": 1,
+"srcs": {
+"contrast": 2,
+"det2": 7
+},
+"range": [
+0.086,
+0.143,
+0.171,
+0.029
+],
+"states": "F.FFFFFFFF"
+},
+"arm": {
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "FFFFFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampcool6_glass_edge_01",
+"gt": [
+0,
+145,
+40,
+237
+],
+"group": "removed",
+"frag": 0.088,
+"base": {
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.043,
+0.043
+],
+"states": "F.FFFFFFFF"
+},
+"arm": {
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.022,
+0.0
+],
+"states": "FFFFFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampcool6_ottoman_occl_02",
+"gt": [
+225,
+125,
+286,
+192
+],
+"group": "left",
+"frag": 0.692,
+"base": {
+"found": 7,
+"gone": 3,
+"srcs": {
+"contrast": 3,
+"det2": 4
+},
+"range": [
+0.015,
+0.0,
+0.015,
+0.015
+],
+"states": "...FFFFFFF"
+},
+"arm": {
+"found": 6,
+"gone": 4,
+"srcs": {
+"contrast": 2,
+"det2": 4
+},
+"range": [
+0.179,
+0.03,
+0.194,
+0.0
+],
+"states": "....FFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampmid1_wood_cluster_01",
+"gt": [
+151,
+129,
+213,
+194
+],
+"group": "removed",
+"frag": 0.541,
+"base": {
+"found": 1,
+"gone": 9,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "........F."
+},
+"arm": {
+"found": 0,
+"gone": 10,
+"srcs": {},
+"range": [
+0,
+0,
+0,
+0
+],
+"states": ".........."
+},
+"dim1": true
+},
+{
+"stem": "4A8B_lampmid3_ottoman_core_01",
+"gt": [
+413,
+126,
+479,
+190
+],
+"group": "left",
+"frag": 0.894,
+"base": {
+"found": 2,
+"gone": 8,
+"srcs": {
+"det2": 1,
+"stage12": 1
+},
+"range": [
+0.062,
+0.125,
+0.078,
+0.125
+],
+"states": "....FF...."
+},
+"arm": {
+"found": 2,
+"gone": 8,
+"srcs": {
+"det2": 2
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "F........F"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampmid3_wood_clutter_01",
+"gt": [
+377,
+111,
+410,
+146
+],
+"group": "left",
+"frag": 0.735,
+"base": {
+"found": 3,
+"gone": 7,
+"srcs": {
+"det2": 3
+},
+"range": [
+0.029,
+0.0,
+0.057,
+0.0
+],
+"states": "FF.....F.."
+},
+"arm": {
+"found": 9,
+"gone": 1,
+"srcs": {
+"det2": 9
+},
+"range": [
+0.0,
+0.2,
+0.0,
+0.057
+],
+"states": ".FFFFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampmid3_wood_core_01",
+"gt": [
+0,
+168,
+78,
+309
+],
+"group": "left",
+"frag": 0.895,
+"base": {
+"found": 2,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.007,
+0.0,
+0.028
+],
+"states": ".F.F......"
+},
+"arm": {
+"found": 2,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.007,
+0.0,
+0.021
+],
+"states": "........FF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampmid3_wood_occl_02",
+"gt": [
+175,
+117,
+218,
+162
+],
+"group": "left",
+"frag": 0.865,
+"base": {
+"found": 7,
+"gone": 3,
+"srcs": {
+"det2": 7
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": ".FFFF.FFF."
+},
+"arm": {
+"found": 9,
+"gone": 1,
+"srcs": {
+"det2": 9
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "FF.FFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampmid6_ottoman_clutter_01",
+"gt": [
+288,
+116,
+333,
+163
+],
+"group": "left",
+"frag": 0.647,
+"base": {
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 9,
+"det3": 1
+},
+"range": [
+0.638,
+0.0,
+0.617,
+0.404
+],
+"states": "FFFFFFFFF."
+},
+"arm": {
+"found": 6,
+"gone": 1,
+"srcs": {
+"stage12": 2,
+"det3": 2,
+"det2": 5
+},
+"range": [
+0.574,
+0.255,
+0.574,
+0.702
+],
+"states": ".F...FFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm1_wood_cluster_01",
+"gt": [
+270,
+125,
+322,
+183
+],
+"group": "removed",
+"frag": 0.717,
+"base": {
+"found": 1,
+"gone": 9,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": ".........F"
+},
+"arm": {
+"found": 0,
+"gone": 10,
+"srcs": {},
+"range": [
+0,
+0,
+0,
+0
+],
+"states": ".........."
+},
+"dim1": true
+},
+{
+"stem": "4A8B_lampwarm1_wood_touch_02",
+"gt": [
+170,
+129,
+232,
+196
+],
+"group": "removed",
+"frag": 0.645,
+"base": {
+"found": 1,
+"gone": 9,
+"srcs": {
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "....F....."
+},
+"arm": {
+"found": 0,
+"gone": 10,
+"srcs": {},
+"range": [
+0,
+0,
+0,
+0
+],
+"states": ".........."
+},
+"dim1": true
+},
+{
+"stem": "4A8B_lampwarm3_wood_close_01",
+"gt": [
+109,
+239,
+358,
+480
+],
+"group": "left",
+"frag": 0.571,
+"base": {
+"found": 7,
+"gone": 3,
+"srcs": {
+"det1": 7
+},
+"range": [
+0.004,
+0.041,
+0.166,
+0.0
+],
+"states": "FFFFF..FF."
+},
+"arm": {
+"found": 6,
+"gone": 4,
+"srcs": {
+"det1": 6
+},
+"range": [
+0.0,
+0.037,
+0.1,
+0.0
+],
+"states": "...FFFFFF."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm3_wood_core_01",
+"gt": [
+0,
+168,
+78,
+309
+],
+"group": "left",
+"frag": 0.994,
+"base": {
+"found": 5,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.028
+],
+"states": "F.FF.F...F"
+},
+"arm": {
+"found": 7,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.021
+],
+"states": "..FFFFFF.F"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm6_ottoman_edge_01",
+"gt": [
+0,
+141,
+43,
+229
+],
+"group": "removed",
+"frag": 0.944,
+"base": {
+"found": 8,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.045,
+0.011,
+0.034
+],
+"states": ".FF.FFFFFF"
+},
+"arm": {
+"found": 0,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.011,
+0.0,
+0.0
+],
+"states": ".........."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm6_wood_close_01",
+"gt": [
+109,
+239,
+358,
+480
+],
+"group": "left",
+"frag": 0.56,
+"base": {
+"found": 7,
+"gone": 3,
+"srcs": {
+"det1": 7
+},
+"range": [
+0.046,
+0.1,
+0.237,
+0.0
+],
+"states": "FFFFFF...F"
+},
+"arm": {
+"found": 8,
+"gone": 1,
+"srcs": {
+"det1": 9
+},
+"range": [
+0.012,
+0.108,
+0.851,
+0.0
+],
+"states": "FFFFFF.FF."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm6_wood_core_01",
+"gt": [
+334,
+109,
+368,
+144
+],
+"group": "new",
+"frag": 0.565,
+"base": {
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.029
+],
+"states": "FFFFFFFFFF"
+},
+"arm": {
+"found": 1,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.029,
+0.0,
+0.029,
+0.029
+],
+"states": "F........."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_lampwarm6_wood_clutter_01",
+"gt": [
+236,
+118,
+280,
+166
+],
+"group": "removed",
+"frag": 0.496,
+"base": {
+"found": 2,
+"gone": 8,
+"srcs": {
+"det2": 2
+},
+"range": [
+0.021,
+0.0,
+0.021,
+0.0
+],
+"states": "...FF....."
+},
+"arm": {
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 5,
+"stage12": 5
+},
+"range": [
+0.083,
+0.021,
+0.021,
+0.042
+],
+"states": "FFFFFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_overheaddim_palewood_occl_02",
+"gt": [
+344,
+115,
+388,
+162
+],
+"group": "removed",
+"frag": 0.446,
+"base": {
+"found": 2,
+"gone": 8,
+"srcs": {
+"det2": 2
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"states": "...F.F...."
+},
+"arm": {
+"found": 0,
+"gone": 10,
+"srcs": {},
+"range": [
+0,
+0,
+0,
+0
+],
+"states": ".........."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_abpwhite_occlx_01",
+"gt": [
+103,
+120,
+153,
+172
+],
+"group": "removed",
+"frag": 0.176,
+"base": {
+"found": 9,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.404,
+0.038,
+0.404,
+0.019
+],
+"states": "FFFFF.FFFF"
+},
+"arm": {
+"found": 10,
+"gone": 0,
+"srcs": {
+"det2": 10
+},
+"range": [
+0.192,
+0.019,
+0.192,
+0.019
+],
+"states": "FFFFFFFFFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_abpwhite_occlx_06",
+"gt": [
+133,
+115,
+181,
+160
+],
+"group": "left",
+"frag": 0.161,
+"base": {
+"found": 2,
+"gone": 0,
+"srcs": {
+"contrast": 8,
+"det2": 2
+},
+"range": [
+0.089,
+0.022,
+0.111,
+0.089
+],
+"states": ".F...F...."
+},
+"arm": {
+"found": 4,
+"gone": 0,
+"srcs": {
+"contrast": 6,
+"det2": 4
+},
+"range": [
+0.089,
+0.022,
+0.111,
+0.089
+],
+"states": ".FFF.F...."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_black_close_02",
+"gt": [
+0,
+132,
+51,
+207
+],
+"group": "left",
+"frag": 0.841,
+"base": {
+"found": 9,
+"gone": 1,
+"srcs": {
+"contrast": 9
+},
+"range": [
+0.04,
+0.0,
+0.213,
+0.053
+],
+"states": "FFFF.FFFFF"
+},
+"arm": {
+"found": 6,
+"gone": 4,
+"srcs": {
+"contrast": 6
+},
+"range": [
+0.0,
+0.0,
+0.24,
+0.027
+],
+"states": "FFF....FFF"
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_black_close_02",
+"gt": [
+5,
+127,
+74,
+186
+],
+"group": "left",
+"frag": 0.818,
+"base": {
+"found": 1,
+"gone": 2,
+"srcs": {
+"contrast": 7,
+"det2": 1
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.085
+],
+"states": "....F....."
+},
+"arm": {
+"found": 4,
+"gone": 1,
+"srcs": {
+"contrast": 5,
+"det2": 4
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.085
+],
+"states": "...FFFF..."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_black_occl_02",
+"gt": [
+271,
+122,
+327,
+178
+],
+"group": "removed",
+"frag": 0.879,
+"base": {
+"found": 4,
+"gone": 0,
+"srcs": {
+"stage12": 10
+},
+"range": [
+0.036,
+0.0,
+0.0,
+0.107
+],
+"states": "F.....FF.F"
+},
+"arm": {
+"found": 0,
+"gone": 0,
+"srcs": {
+"stage12": 10
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.018
+],
+"states": ".........."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_black_held_01",
+"gt": [
+0,
+132,
+48,
+208
+],
+"group": "left",
+"frag": 0.874,
+"base": {
+"found": 7,
+"gone": 3,
+"srcs": {
+"contrast": 7
+},
+"range": [
+0.026,
+0.0,
+0.158,
+0.013
+],
+"states": "FFF...FFFF"
+},
+"arm": {
+"found": 6,
+"gone": 4,
+"srcs": {
+"contrast": 6
+},
+"range": [
+0.0,
+0.0,
+0.0,
+0.039
+],
+"states": "FFFFFF...."
+},
+"dim1": false
+},
+{
+"stem": "4A8B_window_black_occl_03",
+"gt": [
+283,
+121,
+338,
+178
+],
+"group": "left",
+"frag": 0.907,
+"base": {
+"found": 6,
+"gone": 3,
+"srcs": {
+"stage12": 7
+},
+"range": [
+0.053,
+0.035,
+0.105,
+0.105
+],
+"states": "F....FFFFF"
+},
+"arm": {
+"found": 9,
+"gone": 1,
+"srcs": {
+"stage12": 9
+},
+"range": [
+0.053,
+0.0,
+0.0,
+0.053
+],
+"states": "FFFF.FFFFF"
+},
+"dim1": false
+}
+]

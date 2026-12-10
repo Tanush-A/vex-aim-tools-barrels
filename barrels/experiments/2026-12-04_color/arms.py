@@ -173,6 +173,10 @@ def _r2_maskx():
 
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
+    if spec.get("favg"):                    # R2 (2026-12-09): frame averaging around any arm (key "favg"; "avg" is R2 mask's median wrapper in versions.py) (experiments/2026-12-09_r2_average)
+        sys.path.insert(0, str(HERE.parent / "2026-12-09_r2_average"))
+        import avgwrap  # noqa: E402
+        return avgwrap.wrap(make({k: v for k, v in spec.items() if k != "favg"}), spec["favg"])
     r5 = _r5(spec)
     if r5 is not None:
         return r5
