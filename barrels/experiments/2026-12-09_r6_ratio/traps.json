@@ -1,0 +1,520 @@
+[
+ {
+  "stem": "4A8B_both_abpgray_neg_02",
+  "cand": 0,
+  "object": "pill blister pack",
+  "color": "blue",
+  "strength": 1.1383
+ },
+ {
+  "stem": "4A8B_both_abpgray_neg_02",
+  "cand": 1,
+  "object": "pill blister pack",
+  "color": "blue",
+  "strength": 0.9319
+ },
+ {
+  "stem": "4A8B_campus_light_neg_04",
+  "cand": 0,
+  "object": "red-and-white package",
+  "color": "blue",
+  "strength": 0.7315
+ },
+ {
+  "stem": "4A8B_campus_light_neg_05",
+  "cand": 1,
+  "object": "red-and-white package",
+  "color": "blue",
+  "strength": 0.7077
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_clutter_01",
+  "cand": 4,
+  "object": "red cube toy",
+  "color": "blue",
+  "strength": 0.7907
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_clutter_01",
+  "cand": 5,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.8354
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_clutter_01",
+  "cand": 6,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7806
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.91
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_neg_02",
+  "cand": 1,
+  "object": "red cube toy",
+  "color": "blue",
+  "strength": 0.7807
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_neg_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.8086
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.8953
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_occl_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7821
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_clutter_01",
+  "cand": 5,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 1.0509
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_clutter_01",
+  "cand": 6,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.6026
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0876
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_neg_02",
+  "cand": 1,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 1.0634
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_neg_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7008
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "blue",
+  "strength": 1.0738
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_occl_02",
+  "cand": 2,
+  "object": "flat blue tin",
+  "color": "orange",
+  "strength": 0.7752
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_clutter_01",
+  "cand": 4,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.1503
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_clutter_01",
+  "cand": 5,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0789
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_clutter_01",
+  "cand": 6,
+  "object": "red cube toy",
+  "color": "blue",
+  "strength": 0.6237
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0914
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_neg_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7787
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_occl_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0007
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_occl_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7375
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_clutter_01",
+  "cand": 5,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.8951
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_clutter_01",
+  "cand": 6,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.6493
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_neg_02",
+  "cand": 0,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.96
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_neg_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.9201
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_neg_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.8371
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0026
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_occl_02",
+  "cand": 2,
+  "object": "flat blue tin",
+  "color": "orange",
+  "strength": 0.9184
+ },
+ {
+  "stem": "4A8B_lampmid6_bathtile_clutter_01",
+  "cand": 4,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7904
+ },
+ {
+  "stem": "4A8B_lampmid6_bathtile_clutter_01",
+  "cand": 5,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.691
+ },
+ {
+  "stem": "4A8B_lampmid6_bathtile_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7832
+ },
+ {
+  "stem": "4A8B_lampmid6_bathtile_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.8053
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_clutter_01",
+  "cand": 5,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.8461
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_clutter_01",
+  "cand": 6,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.6844
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.959
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_neg_02",
+  "cand": 1,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.883
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_neg_02",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7356
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.005
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_occl_02",
+  "cand": 2,
+  "object": "flat blue tin",
+  "color": "orange",
+  "strength": 0.9448
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_occl_02",
+  "cand": 3,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.6425
+ },
+ {
+  "stem": "4A8B_lampwarm3_wood_occl_01",
+  "cand": 1,
+  "object": "cardboard edge (logged box)",
+  "color": "orange",
+  "strength": 0.7473
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_clutter_01",
+  "cand": 4,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.7837
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7255
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_neg_02",
+  "cand": 1,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.6772
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_neg_02",
+  "cand": 2,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.609
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_occl_02",
+  "cand": 1,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.8037
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_occl_02",
+  "cand": 2,
+  "object": "Vaseline tin",
+  "color": "blue",
+  "strength": 0.6866
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_occl_02",
+  "cand": 3,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7089
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_clutter_01",
+  "cand": 5,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.7217
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_clutter_01",
+  "cand": 6,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7256
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_neg_02",
+  "cand": 0,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.9332
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_neg_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "blue",
+  "strength": 0.8589
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_neg_02",
+  "cand": 2,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 0.6977
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "blue",
+  "strength": 0.9665
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_occl_02",
+  "cand": 2,
+  "object": "flat blue tin",
+  "color": "orange",
+  "strength": 0.8507
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_occl_02",
+  "cand": 3,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 0.7447
+ },
+ {
+  "stem": "4A8B_overheaddim_palewood_neg_02",
+  "cand": 0,
+  "object": "cream tin, blue lid",
+  "color": "orange",
+  "strength": 1.6124
+ },
+ {
+  "stem": "4A8B_overheaddim_palewood_neg_02",
+  "cand": 2,
+  "object": "pill blister pack",
+  "color": "blue",
+  "strength": 0.862
+ },
+ {
+  "stem": "4A8B_window_abpwhite_occlx_15",
+  "cand": 0,
+  "object": "cream tin, blue lid",
+  "color": "blue",
+  "strength": 0.9536
+ },
+ {
+  "stem": "4A8B_window_abpwhite_occlx_15",
+  "cand": 1,
+  "object": "cream tin, blue lid",
+  "color": "blue",
+  "strength": 0.9407
+ },
+ {
+  "stem": "4A8B_window_abpwhite_occlx_15",
+  "cand": 2,
+  "object": "cream tin, blue lid",
+  "color": "blue",
+  "strength": 0.625
+ },
+ {
+  "stem": "4A8B_window_glass_clutter_01",
+  "cand": 5,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 1.1254
+ },
+ {
+  "stem": "4A8B_window_glass_neg_02",
+  "cand": 0,
+  "object": "blue tin (barcode)",
+  "color": "orange",
+  "strength": 1.1954
+ },
+ {
+  "stem": "4A8B_window_glass_neg_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.0764
+ },
+ {
+  "stem": "4A8B_window_glass_occl_02",
+  "cand": 1,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.2418
+ },
+ {
+  "stem": "4A8B_window_glass_occl_02",
+  "cand": 2,
+  "object": "flat blue tin",
+  "color": "orange",
+  "strength": 0.5769
+ },
+ {
+  "stem": "4A8B_window_glass_occlx_16",
+  "cand": 0,
+  "object": "flat blue tin",
+  "color": "blue",
+  "strength": 1.3698
+ },
+ {
+  "stem": "4A8B_window_glass_occlx_16",
+  "cand": 1,
+  "object": "blue tube",
+  "color": "blue",
+  "strength": 1.2946
+ },
+ {
+  "stem": "4A8B_window_glass_occlx_16",
+  "cand": 2,
+  "object": "red jar (teal label, gold lid)",
+  "color": "orange",
+  "strength": 1.265
+ }
+]
