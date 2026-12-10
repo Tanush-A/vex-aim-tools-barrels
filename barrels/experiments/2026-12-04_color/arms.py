@@ -29,6 +29,7 @@ CAM = geo.AIM_4A8B6118_BOXFIT
 S3 = ("K", True, True)
 F = {"edge_mix": 0.25}
 
+_DETECT_FRAME = pl.detect_frame   # taken at import: check.py's gate replaces pl.detect_frame by a version, which would call itself (2026-12-09)
 ARMS: dict[str, dict] = {"base": {}, "S3F": {"stack": S3, "det": F}}
 for h in (15, 16, 18, 20, 22):
     ARMS[f"O{h}"] = {"color": {"o_hi": h}}
@@ -168,7 +169,7 @@ def make(arm: str | dict):
         if spec.get("stack"):
             return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)
-        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
+        return _DETECT_FRAME(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     if spec.get("body") is None:
         return detect
     return _with_body(detect, spec, dcfg, ccfg)
