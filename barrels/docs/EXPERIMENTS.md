@@ -8,6 +8,8 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-09 | **R2: why noise changes the mask, and fixes that use the stillness** (`wip/exp-r2-mask`) | **Cause found.** 72 % of the barrel pixels that flip under noise flip at two hue limits (orange hue 13: lamp light pushes orange toward yellow; blue hue 103: toward green). Under lamps 48 to 69 % of painted barrel pixels sit within 2 noise units of a limit (home 7 %). Noise in the color step alone makes 53 of 60 flickering barrels. **Fix: the median of the last 3 frames plus "sticky" pixels (a pixel stays painted until clearly past the limit).** On R1: flickering barrels 45 → 28, no noise seed FAIL; on today and N10S1 one seed fails at the black table |
+| 2026-12-09 | **R6 color 2: the body against the table beside it** (`wip/exp-r6-body`) | **The proposer passes on clean frames, not on the noise seeds.** Add-only: a barrel-sized body clearly more orange or blue than the table on both sides, plus a weaker stripe. R1 177.67 → 184.33 (15 gained, 0 lost, no new box off a barrel), today +6.16 the same way; seeds mostly NO CLEAR DIFFERENCE (all up). The relative guard ("redder than the table") FAILs: warm wood and tile are redder than orange paint |
 | 2026-12-09 | **R6 shape 2 and 3: outline support from edge directions, and what is around and inside the box** (`wip/exp-shape-checks`) | **Both stopped at the measuring step.** Edges agree with 93 % of labelled barrels' outlines, but the outline check would drop 13 % of half-hidden barrels (limit 5 %) and the surround check 8 to 11 % of barrels in a row (limit 2 %). Tins score as high as barrels on stripe layout. R4's stripe-width rule already does what these would. Edges do see 96 % of the barrels the color step misses: better as a proposer than as a veto |
 | 2026-12-09 | **R3: cut a barrel out of a bigger blob by its stripe** (`wip/exp-r3-cutout`) | **Part b kept as a small piece, part a dropped.** A stripe seen in the photo marks where one barrel ends, and stage 2 stops joining two neighbours' stripe pieces (R3k): only touching frames change, nothing lost (touching found 51 → 55 of 64 on today, 56 → 59 on R1), flicker a little lower, NO CLEAR DIFFERENCE on every base. Part a (wider colors inside a fitting outline) loses as many barrels as it gains |
 | 2026-12-09 | **R6 shape 1: burst audit of the real camera** (interim; `wip/exp-r2-average`, b0995a6; `results/2026-12-09_r2_average/audit/`) | **The simulated photo noise has the right size and the wrong structure.** Real pixel noise 2.14 levels against 2.02, but 1.3 to 1.7 on bright surfaces and 3 to 6 in dark tones; neighbouring pixels move together (0.82, JPEG blocks), the simulator's do not; its whole-frame gain jitter is 2.5 times too large. Every margin rests on the simulator; a calibrated re-measure is running (`wip/exp-noise-calib`) |
@@ -138,6 +140,30 @@ Today's colors keep every box; the corrected picture only adds where nothing was
 | S3F (replace, for reference) | 182.89 | | 6 PASS | 2.53 |
 
 Gate PASS for R1A and R1AP; no clean-empty box. A control pass with no correction gets half the gain (+2.83). No light rule: the cast threshold picks "always". Add-only has more stray boxes than replacing, because the replace mode also removes some of the base's.
+
+### R2, why noise changes the mask (judge's simulated noise unless "calibrated")
+22 % of the barrel pixels today's color step paints flicker under noise: 5 to 9 % on white tables in daylight, 42 % on the lamp-lit wood desk, 58 % on the black table, 63 % on the ottoman. 72 % of flips are at two limits: orange hue above 13 (50 %) and blue hue below 103 (22 %); the saturation floor 18 %. Hue moves by about 40 × noise / chroma, so weakly colored pixels (lamps, dark tables) jump the most. With noise in the color step only, 53 barrels flicker; with noise everywhere but the color step, 10. N10S1's patches add a new hard switch: noise links a patch to table speckle, the patch becomes "bigger than a barrel" and drops all at once (56 % of its flips).
+
+Fixes that use the stillness (clean frames unchanged by construction; no clean-empty box in any run):
+| version | seeds: worst / mean change | flickering barrels | shown on/off | shown jumps | pre-registered rule |
+|---|---|---|---|---|---|
+| R1_med3 (median of last 3 frames) | −1.81 / +0.96 | 45 → 27 | 23 → 15 | 51 → 42 | met |
+| R1_med3stick (+ sticky pixels) | +0.72 / +3.35 | 45 → 28 | 23 → 20 | 51 → 37 | met |
+| N10S1_avg5 | −2.31 / +2.41 | 60 → 35 | 31 → 17 | 57 → 41 | met |
+| today_med3stick | −1.93 / +1.05, one seed FAIL (black table) | 60 → 39 | 17 → 15 | 89 → 50 | missed |
+
+With a noise model calibrated on the recordings, med3stick halves flickering barrels on all three bases (R1 55 → 26). Spatial hysteresis fails (stray boxes double). The only still recordings are white table in daylight; there is no real still recording under a lamp. The black-table and wood-desk recordings move. The noise seeds reward noise itself at the black table (it paints extra stripe pixels there), which penalises any fix that removes noise.
+
+### R6 color 2, the body against the table beside it
+Measure: body box minus the two side boxes on the same rows, in stage 11's channel. Stop (2 or more places where over 5 % of empty-frame boxes score like the median barrel) did not fire; the wood desk is worst at 2 %. Judged, nothing fitted (every number is one stage 11 has):
+| version | clean | found | seeds | gate | flicker share / on-off / jumps | off a barrel |
+|---|---|---|---|---|---|---|
+| today_q2p (proposer) | PASS | 168.08 → 174.24 (16 / 0) | 1 PASS, 5 NO CLEAR DIFFERENCE | PASS | 15.1 / 18 / 90 (base 15.4 / 17 / 89) | 3.02 → 3.02 |
+| R1_q2p | PASS | 177.67 → 184.33 (15 / 0) | 6 NO CLEAR DIFFERENCE, all up | PASS | 11.2 / 22 / 52 (base 11.1 / 23 / 51) | 3.72 → 3.72 |
+| N10S1_q2p | NO CLEAR DIFFERENCE | 189.17 → 190.61 (8 / 0) | 6 NO CLEAR DIFFERENCE | PASS | 12.8 / 28 / 61 | 2.72 → 2.72 |
+| R1_q2g (guard) | FAIL | 177.67 → 174.53 (1 / 26) | 6 FAIL | FAIL | | 3.72 → 4.61 |
+
+Gains: blue barrels on the lamp-lit wood desk, half-hidden orange barrels on the ottoman, close and cut barrels on the black table. All near (56 to 61 px wide); far barrels cannot be tested here.
 
 ### R6 shape 2 and 3, checks after the color step
 A box's bottom row gives the distance, the distance gives the outline (sides, top, base arc, stripe borders). Rank 2 reads how well the photo's edge directions follow each part, against four decoy outlines (0.7 and 1.4 times the size, shifted half a width). Rank 3 reads whether the sides run on above the top, the ring around the box, and the stripe layout. Census of 1,421 boxes: 537 labelled barrels, today's boxes, every half-pass box (three bases, clean and six seeds), N10S1's patch boxes, the 24 logged traps.
