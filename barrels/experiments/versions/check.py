@@ -125,6 +125,12 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
         pl.detect_frame = keep
     text = buf.getvalue()
     line = "; ".join(l for l in text.splitlines() if l.startswith("RESULT"))
+    if snap is not None and fk.FLICKER_PATH.exists():      # the counts ran with --no-flicker; the clause is added here, so say so
+        skipped = " The flicker clause was NOT checked (--no-flicker): this is not the full check."
+        line = line.replace(skipped, " (the counts; the flicker clause follows)")
+        text = text.replace(skipped, " (the counts; the flicker clause follows)").replace(
+            "FLICKER ON STILL FRAMES: NOT CHECKED (--no-flicker). A quick run: it does not show that this detector passes the flicker clause.",
+            "FLICKER ON STILL FRAMES: from this version's own flicker run, at the end of this file.")
     if snap is None or not fk.FLICKER_PATH.exists():
         why = "flicker was skipped" if snap is None else f"no stored flicker run at {fk.FLICKER_PATH}"
         line += f" | FLICKER: not checked ({why})"

@@ -20,7 +20,7 @@ from pathlib import Path
 
 BARRELS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BARRELS / "src"))
-from barrels import flicker as fk  # noqa: E402
+from barrels import counting as ct, flicker as fk  # noqa: E402
 
 OUT = BARRELS / "results" / "2026-12-09_flicker_gate"
 VERSIONS = BARRELS / "results" / "versions"
@@ -72,6 +72,23 @@ def main() -> int:
     for k, nm in (("steady", "steady barrels"), ("flickering", "flickering"), ("ever_found", "ever found"), ("strays_blinking", "stray boxes that come and go"),
                   ("shown_unsteady", "shown box goes on or off"), ("shown_jumpy", "shown box jumps")):
         L.append(f"| {nm} | {today.everything[0][k]} | " + " | ".join(str(results[n].everything[1][k]) for n in names) + " |")
+    # where the stray boxes that come and go are (gated frames): per place, and the frames with the most
+    def strays(snap):
+        out = {}
+        for r in fk.gated(snap["frames"], margins.not_gated):
+            k = sum(1 for x in r["strays"] if x < r["runs"])
+            if k:
+                out[r["stem"]] = k
+        return out
+    snaps = {"today": base} | {n: json.loads((VERSIONS / n / "flicker.json").read_text())["snapshot"] for n in names}
+    S = {n: strays(s) for n, s in snaps.items()}
+    places = sorted({ct.place_of(s) for v in S.values() for s in v})
+    L += ["", "Stray boxes that come and go, by place (gated frames):", "", "| place | today | " + " | ".join(names) + " |", "|---|---|" + "---|" * len(names)]
+    for p in places:
+        L.append(f"| {p} | " + " | ".join(str(sum(k for s, k in S[n].items() if ct.place_of(s) == p)) for n in ["today"] + names) + " |")
+    for n in names:
+        new = sorted(((k - S["today"].get(s, 0), s) for s, k in S[n].items() if k > S["today"].get(s, 0)), reverse=True)
+        L.append(f"- {n}: more than today on {len(new)} frames: " + ", ".join(f"{s} +{d}" for d, s in new[:8]) + (" ..." if len(new) > 8 else ""))
     notes = [f"- {n}: {x}" for n in names for x in results[n].notes]
     if notes:
         L += ["", "Notes:"] + notes
