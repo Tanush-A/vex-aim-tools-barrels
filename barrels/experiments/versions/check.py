@@ -58,7 +58,12 @@ def _one(stem):
     for s in (0,) + SEEDS:
         f = f0 if s == 0 else fk.noisy(f0, s, stem)
         for n, d in _D.items():
-            out[(s, n)] = list(d(f))
+            if getattr(d, "still", None):           # a version that reads the last k frames of a still camera as one picture
+                # (R2, 2026-12-09): the clean photo is one frame, read unchanged; a noise seed is k re-shot copies of the
+                # photo, the newest of them the same copy the base reads
+                out[(s, n)] = list(d.still([f0] if s == 0 else [M.noisy(f0, 1000 * j + s, stem) for j in range(d.k - 1, 0, -1)] + [f]))
+            else:
+                out[(s, n)] = list(d(f))
     return stem, out
 
 
@@ -117,10 +122,10 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
 
     def patched(frame, *a, **k):
         if busy[0]:                             # a version without a stack calls pipeline.detect_frame itself: the real one
-            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever; same fix as 5666e94)
+            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever)
         busy[0] = True
         try:
-            return d(frame)
+            return d.still([frame]) if getattr(d, "still", None) else d(frame)   # still: one photo, no memory (R2)
         finally:
             busy[0] = False
     pl.detect_frame = patched

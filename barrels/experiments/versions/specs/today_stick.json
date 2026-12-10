@@ -1,0 +1,10 @@
+{
+ "note": "today + a painted pixel stays painted until its reading is 2 noise units outside a limit (hysteresis in time; the first frame is today's mask) (R2 mask, 2026-12-09)",
+ "from": "2026-12-09_r2_mask",
+ "spec": {
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  }
+ }
+}
