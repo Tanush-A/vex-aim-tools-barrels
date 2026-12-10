@@ -129,6 +129,10 @@ class ContrastConfig:
     # to an equal amount added to R, G, B) is at least this. 0 = off (today).
     x_glare_min: float = 0.0
     x_glare_c0: float = 20.0        # ... chroma (RGB distance from gray) below this counts as gray in that score
+    # EXPERIMENT (2026-12-09_r6_body, rule (b)): True replaces the check "the orange part reads reddish at all" (orange_min)
+    # by "the orange part is redder than the table beside it" by ``margin`` (bodytable.Read.orange_vs_table; the absolute
+    # check stays when no side of the table can be read, and inside a live hint box). False: today.
+    x_orange_vs_table: bool = False
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -322,6 +326,7 @@ class Response:
     U: np.ndarray
     L: np.ndarray
     glare: dict | None = None       # EXPERIMENT (x_glare_min > 0): per color the glare-proof strength map (glareproof.py)
+    rgb: np.ndarray | None = None   # the picture (read only; for ``x_orange_vs_table``)
 
 
 def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
@@ -349,7 +354,7 @@ def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg
     if cfg.x_glare_min > 0:
         from . import glareproof as gp
         glare = gp.strengths(gp.scores(rgb, good, rb, cfg, cfg.x_glare_c0)[0], rb)
-    return Response(chan, good, score, share, strength, rb, S, U, L, glare)
+    return Response(chan, good, score, share, strength, rb, S, U, L, glare, rgb)
 
 
 def _inside(box, x: float, y: float) -> bool:
@@ -479,7 +484,8 @@ def _cell(feat: np.ndarray, good: np.ndarray, x0: float, y0: float, x1: float, y
     return np.median(feat[ya:yb, xa:xb][g], axis=0)
 
 
-def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig = ContrastConfig(), hints: tuple = ()) -> dict:
+def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig = ContrastConfig(), hints: tuple = (),
+            avoid: tuple = ()) -> dict:
     """Read candidate ``c``'s own colors and what stands around its predicted box, and ask the two checks. Fills and
     returns ``c.info``:
 
@@ -528,7 +534,16 @@ def measure(c: Candidate, resp: Response, feat: np.ndarray, cfg: ContrastConfig 
     rs = info["reasons"]
     if d <= 0:
         rs.append("unreadable")
-    if info["orange_part"] < (cfg.hint_orange_min if any(_inside(b, c.x, c.row) for b in hints) else cfg.orange_min):
+    in_hint = any(_inside(b, c.x, c.row) for b in hints)
+    rel = None
+    if cfg.x_orange_vs_table and not in_hint and resp.rgb is not None:   # EXPERIMENT 2026-12-09_r6_body; ``avoid``: found boxes
+        from . import bodytable as bt
+        rel = bt.read_box(bt.Pixels(resp.rgb), c.box, c.stripe, others=avoid).orange_vs_table(c.color)
+        info["orange_vs_table"] = rel
+    if rel is not None:
+        if rel < cfg.margin:
+            rs.append("orange_vs_table")
+    elif info["orange_part"] < (cfg.hint_orange_min if in_hint else cfg.orange_min):
         rs.append("orange_min")
     if info["off"]["above"] is not None and info["off"]["above"] < cfg.extent:
         rs.append("extent_top")
@@ -594,7 +609,7 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
             continue
         if feat is None:
             feat = features(rgb, cfg.feat_offset, cfg.bright)
-        measure(c, resp, feat, cfg, hints)
+        measure(c, resp, feat, cfg, hints, avoid=skip_boxes)
         c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
     return out, cands
 

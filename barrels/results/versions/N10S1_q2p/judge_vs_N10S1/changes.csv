@@ -1,0 +1,9 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampcool3_wood_clutter_01,3,blue,377 111 410 146,missed,found,gained,home_wooddesk,lampcool3_wood,1
+4A8B_lampcool6_ottoman_occl_02,1,orange,225 125 286 192,missed,found,gained,home_ottoman,lampcool6_ottoman,1
+4A8B_lampmid3_wood_clutter_01,3,blue,377 111 410 146,missed,found,gained,home_wooddesk,lampmid3_wood,1
+4A8B_lampmid3_wood_clutter_01,4,blue,529 123 594 184,missed,found,gained,home_wooddesk,lampmid3_wood,1
+4A8B_lampmid6_ottoman_occl_02,1,orange,225 125 286 192,missed,found,gained,home_ottoman,lampmid6_ottoman,1
+4A8B_lampwarm3_wood_clutter_01,3,blue,377 111 410 146,missed,found,gained,home_wooddesk,lampwarm3_wood,1
+4A8B_lampwarm6_ottoman_occl_02,1,orange,225 125 286 192,missed,found,gained,home_ottoman,lampwarm6_ottoman,1
+4A8B_lampwarm6_ottoman_touch_01,2,blue,262 129 325 198,missed,found,gained,home_ottoman,lampwarm6_ottoman,1
