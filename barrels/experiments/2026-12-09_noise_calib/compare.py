@@ -16,7 +16,21 @@ import numpy as np
 BARRELS = Path(__file__).resolve().parents[2]
 R = BARRELS / "results" / "2026-12-09_noise_calib"
 BASE = BARRELS / "results" / "baseline"
-CANDS = ("R1", "R1_live", "S3F", "N10S1", "N10S1_live", "R1A", "R1AP", "R1_HP", "today_HP")
+CANDS = ("C1", "C1s", "R1", "R1_live", "S3F", "N10S1", "N10S1_live", "R1A", "R1AP", "R1_HP", "today_HP")
+PRE_MERGE = ("R1", "R1_live", "S3F", "N10S1", "N10S1_live", "R1A", "R1AP", "R1_HP", "today_HP")   # their calibrated run predates the merge of wip/exp-c1
+
+
+def same_boxes() -> str:
+    """The 9 candidates judged under the calibrated noise before wip/exp-c1 was merged: their boxes on the photos
+    (no noise) against those of the old-noise run made after the merge. Equal = the merge did not change them."""
+    diff = []
+    for n in PRE_MERGE:
+        a, b = R / "versions_cal" / n / "boxes.json", R / "versions_old" / n / "boxes.json"
+        if not (a.exists() and b.exists()):
+            diff.append(f"{n}: missing")
+        elif load(a) != load(b):
+            diff.append(n)
+    return "the same boxes on every photo for all 9" if not diff else f"DIFFERENT: {diff}"
 FL = (("steady", "steady barrels", False), ("share", "flickering share", True), ("edge_share", "edge moves share", True),
       ("strays_blinking", "stray boxes that come and go", False), ("shown_onoff_share", "shown on/off share", True),
       ("shown_jump_share", "shown jumps share", True))
@@ -69,6 +83,9 @@ def main() -> int:
     ok, why = identity()
     out["identity"] = [ok, why]
     L += [f"**Identity check (PREREG step 2):** {'held' if ok else 'FAILED'}: {why}.", ""]
+    sb = same_boxes()
+    out["merge_check"] = sb
+    L += [f"**The merge of wip/exp-c1 (after the 9 calibrated runs):** clean-photo boxes before against after: {sb}.", ""]
     mo, mn = load(BASE / "margins.json"), load(R / "baseline_cal" / "margins.json")
     L += ["## The judge's margins (`margins.json`)", "", "| margin | old | calibrated | change | bound | holds |", "|---|---:|---:|---:|---:|---|"]
     held = True

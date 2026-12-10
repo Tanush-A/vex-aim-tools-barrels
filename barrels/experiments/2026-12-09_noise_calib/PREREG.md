@@ -117,3 +117,13 @@ The train frames read as 91 bright, 170 dim (`scenes.md`).
 - The re-shot is the photo plus model noise, so the copy carries the photo's own noise too (as with the old model).
 - A sequence of re-shots is independent; the real camera's consecutive frames are alike +0.20.
 - Bright pixels above 191 are thinly sampled in the recordings (bright kind: they take the 160-191 value).
+
+## Amendment 1 (2026-12-10, 01:10; written while the first C1 run was starting, before any of its numbers were seen)
+
+At the coordinator's request two more versions are judged the same way: **C1** and **C1s** (branch `wip/exp-c1`,
+merged into this branch after the 9 calibrated runs). C1s reads the last 3 frames of a still camera: in `check.py` its
+noise seeds pass k - 1 extra re-shot copies through `d.still([...])`, and its flicker replay forgets at each new photo
+(`_fresh_per_photo`); both paths now take `--noise` (`fk.reshot`). The old-noise run of all 11 versions is made after
+the merge. Check that the merge changed nothing for the 9: their boxes on the clean photos (`boxes.json`) before the
+merge (calibrated run) and after it (old run) must be the same; if not, the 9 are run again under the calibrated noise.
+The hold rules and the verdict list are unchanged; C1 and C1s are added to the verdict list.
