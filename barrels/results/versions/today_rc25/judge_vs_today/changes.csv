@@ -1,0 +1,4 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_window_light_cluster_01,3,orange,361 117 400 163,missed,off,other,home_white,window_light,1
+4A8B_lampmid6_ottoman_touch_01,1,blue,198 129 262 198,missed,found,gained,home_ottoman,lampmid6_ottoman,1
+4A8B_window_black_occl_04,2,blue,269 156 377 273,found,missed,lost,home_black,window_black,1
