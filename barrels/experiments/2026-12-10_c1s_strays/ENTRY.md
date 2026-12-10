@@ -67,7 +67,8 @@ C1s under the calibrated noise, blinking strays by step (`results/2026-12-10_c1s
   the glass table 12, half of them one cluttered frame (`window_glass_occlx_16`, stage 12 boxes around the jar and the
   tin in runs 8 to 10).
 - Under the old noise the picture is the same at half the size: 13 of C1s's 26 are stage 12's (12 of them dim).
-- **What they sit on** (`results/2026-12-10_c1s_strays/look/*.jpg`; left the photo with every run's stray box, right
+- **What they sit on** (`results/2026-12-10_c1s_strays/look/*.jpg`, not committed: `look.py C1s STEM ... --run 5`
+  makes them; left the photo with every run's stray box, right
   stage 12's paint in cream on run 5): at the bathroom tile, the dark brown wood cabinet base along the horizon (rows
   98 to 130), painted in specks; at the wood desk, the dark doorway and closet at the horizon. The large orange boxes
   at the pale wood table (stages 1 to 10, close-up rule) are wood grain under dim overhead light; today has them too.
