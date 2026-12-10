@@ -1,0 +1,10 @@
+{
+ "note": "today + the two gradual switches kept by R2 switches (edge blend 0.25, side blend 0.1), nothing else (R2 average, 2026-12-10: to measure averaging together with the gradual switches)",
+ "from": "2026-12-09_r2_average",
+ "spec": {
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1
+  }
+ }
+}
