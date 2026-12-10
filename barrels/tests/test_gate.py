@@ -288,7 +288,7 @@ def test_command_save_baseline_then_gate(tmp_path, monkeypatch, capsys):
         calls.append((cand, base, kw))
         return current["rep"]
     monkeypatch.setattr(tool.rp, "make_report", fake)
-    args = ["--baseline", str(path)]
+    args = ["--baseline", str(path), "--no-flicker"]                # the counts alone; the flicker clause of the command: test_flicker.py
 
     assert tool.main(["--gate"] + args) == 2 and "no stored baseline" in capsys.readouterr().out      # nothing saved yet
     assert calls == []                                                                              # and nothing was run

@@ -3,11 +3,14 @@
 
 1. the pass rule (``judge.compare``, the standard margins) against a base version on the clean train frames;
 2. the same on six photo-noise seeds (both sides on the same re-shot photo);
-3. the never-regress gate (``tools/report.py --gate`` with ``pipeline.detect_frame`` replaced in-process);
-4. flicker on STILL frames (Dave: the detector is off while the robot moves): every train frame played as 11 frames
-   (clean + noise seeds 1..10, ``experiments/2026-12-03_flicker/metric.py``) through the version and the live tracker.
-   Raw: barrels found in some runs and not in others, of the barrels ever found; boxes whose edges move over 10 % of the
-   barrel's height. Shown (the tracker): on/off changes and jumps.
+3. flicker on STILL frames (Dave: the detector is off while the robot moves): every train frame played as 11 frames
+   (clean + noise seeds 1..10) through the version and the live tracker, measured by ``barrels.flicker``, the code
+   ``report.py --gate`` uses. Raw: steady barrels; barrels found in some runs and not in others, of the barrels ever
+   found; barrels whose box edges move over 10 % of the height; stray boxes that come and go. Shown (the tracker): barrels
+   whose box goes on or off, or jumps. A version with ``hints`` or ``track`` in its spec (a live setup) is played with them;
+4. the never-regress gate: the counts (``tools/report.py --gate --no-flicker`` with ``pipeline.detect_frame`` replaced
+   in-process) and the flicker clause (the records of step 3 against ``results/baseline/flicker.json`` with the stored
+   margins: ``flicker.compare``, exactly what ``--gate`` does for an arm).
 
     python check.py R1 [MORE ...] [--base today] [--jobs 8] [--skip judge,gate,flicker]
 
@@ -19,10 +22,13 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import datetime as dt
+import functools
 import importlib.util
 import io as sio
 import json
 import sys
+import time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -31,17 +37,12 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "2026-12-03_flicker"))
 import versions as V  # noqa: E402
-import metric as M  # noqa: E402
 
-M.A = V                                   # the yardstick's "arm" is a version name here
-
-from barrels import conditions as cnd, counting as ct, judge as jg, pipeline as pl  # noqa: E402
+from barrels import conditions as cnd, counting as ct, cv as bcv, flicker as fk, judge as jg, pipeline as pl, tracker as trk  # noqa: E402
 
 OUT = ROOT / "results" / "versions"
 SEEDS = (1, 2, 3, 4, 5, 6)
-DIM1 = ("lampcool1_wood", "lampmid1_wood", "lampwarm1_wood")     # brightness 1: out of scope for now (2026-12-09)
 _D: dict = {}
 LIMIT = 0
 
@@ -55,7 +56,7 @@ def _one(stem):
     f0 = jg.load_frame(stem)
     out = {}
     for s in (0,) + SEEDS:
-        f = f0 if s == 0 else M.noisy(f0, s, stem)
+        f = f0 if s == 0 else fk.noisy(f0, s, stem)
         for n, d in _D.items():
             out[(s, n)] = list(d(f))
     return stem, out
@@ -105,7 +106,11 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
     return res
 
 
-def gate(name: str) -> tuple[int, str]:
+def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
+    """The never-regress gate for a version. The counts: ``report.py --gate --no-flicker`` with ``pipeline.detect_frame``
+    replaced in this process. The flicker clause: ``snap`` (this version's flicker run, ``flicker()`` below) against the
+    stored flicker run with the stored margins, by ``flicker.compare``, which is what ``--gate`` does for an arm; done
+    here so that the replay can use worker processes (they would not see the replaced ``detect_frame``)."""
     d = V.make(name)
     keep = pl.detect_frame
     pl.detect_frame = lambda frame, *a, **k: d(frame)
@@ -115,59 +120,68 @@ def gate(name: str) -> tuple[int, str]:
         spec.loader.exec_module(mod)
         buf = sio.StringIO()
         with contextlib.redirect_stdout(buf):
-            rc = mod.main(["--gate"])
+            rc = mod.main(["--gate", "--no-flicker"])
     finally:
         pl.detect_frame = keep
+    text = buf.getvalue()
+    line = "; ".join(l for l in text.splitlines() if l.startswith("RESULT"))
+    if snap is not None and fk.FLICKER_PATH.exists():      # the counts ran with --no-flicker; the clause is added here, so say so
+        skipped = " The flicker clause was NOT checked (--no-flicker): this is not the full check."
+        line = line.replace(skipped, " (the counts; the flicker clause follows)")
+        text = text.replace(skipped, " (the counts; the flicker clause follows)").replace(
+            "FLICKER ON STILL FRAMES: NOT CHECKED (--no-flicker). A quick run: it does not show that this detector passes the flicker clause.",
+            "FLICKER ON STILL FRAMES: from this version's own flicker run, at the end of this file.")
+    if snap is None or not fk.FLICKER_PATH.exists():
+        why = "flicker was skipped" if snap is None else f"no stored flicker run at {fk.FLICKER_PATH}"
+        line += f" | FLICKER: not checked ({why})"
+    else:
+        res = fk.compare(fk.load_baseline(), snap, fk.load_margins())
+        text += "\n" + fk.format_flicker(res) + "\n"
+        line += " | " + fk.format_flicker(res).splitlines()[-1].strip()
+        rc = rc or (0 if res.passed else 1)
     (OUT / name).mkdir(parents=True, exist_ok=True)
-    (OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process)\n\n{buf.getvalue()}")
-    line = "; ".join(l for l in buf.getvalue().splitlines() if l.startswith("RESULT"))
+    (OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process; the flicker clause from this version's flicker run)\n\n{text}")
     return rc, line
 
 
-def flick_row(noise: list) -> dict:
+def flick_row(records) -> dict:
+    """The numbers of a flicker run (``flicker.summarize``) on every train frame and on the frames the gate decides on
+    (brightness 1 left out), with the names earlier summaries used for four of them."""
     def part(rows):
-        B = [b for r in rows for b in r["barrels"]]
-        ever = sum(1 for b in B if b["n_found"] > 0)
-        fl = sum(1 for b in B if 0 < b["n_found"] < 11)
-        many = [b for b in B if b["n_found"] > 1]
-        found = np.array([r["found"] for r in rows]).sum(0)
-        extra = np.array([r["extra"] for r in rows]).sum(0)
-        return {"frames": len(rows), "ever_found": ever, "flickering": fl, "share": round(fl / max(1, ever), 4),
-                "flips": sum(min(b["n_found"], 11 - b["n_found"]) for b in B),
-                "edge_moves_over_10": sum(1 for b in many if b["jitter"] > 0.1), "boxes_compared": len(many),
-                "shown_onoff": sum(b["shown_flips"] for b in B), "shown_jumps": sum(b["shown_jumps"] for b in B),
-                "found_mean": round(float(found.mean()), 2), "found_min": int(found.min()), "stray_mean": round(float(extra.mean()), 2),
-                "stray_blinking": sum(r["blink"] for r in rows), "clean_empty": int(sum(r["clean_empty"] for r in rows))}
-    scope = [r for r in noise if not any(d in r["stem"] for d in DIM1)]
-    return {"all": part(noise), "in_scope": part(scope)}
+        s = fk.summarize(rows)
+        s = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items()}
+        return s | {"edge_moves_over_10": s["edge_moves"], "shown_onoff": s["shown_changes"], "stray_mean": s["extra_mean"], "stray_blinking": s["strays_blinking"]}
+    records = list(records)
+    return {"all": part(records), "in_scope": part(fk.gated(records, fk.load_margins().not_gated))}
 
 
-def flicker(names: list[str], jobs: int, fresh: bool) -> dict:
-    res = {}
-    todo = []
-    for n in names:
-        p = OUT / n / "flicker.json"
-        if p.exists() and not fresh and n == "today" and not LIMIT:
-            res[n] = json.loads(p.read_text())["summary"]
-        else:
-            todo.append(n)
-    got = {n: [] for n in todo}
-    stems = sorted(jg.train_frames()[cnd.ORDINARY])
+def flicker(names: list[str], jobs: int, fresh: bool) -> tuple[dict, dict]:
+    """(name -> its numbers, name -> its flicker run as a ``flicker.snapshot``). ``today`` is read from the stored
+    flicker run of the gate (``results/baseline/flicker.json``) unless ``--fresh``; every other version is measured."""
+    res, snaps = {}, {}
+    stems = fk.gate_stems()
     if LIMIT:
         stems = stems[::max(1, len(stems) // LIMIT)]
-    with Pool(jobs) as pool:
-        for n, _kind, out in pool.imap_unordered(M.noise_task, [(n, s) for n in todo for s in stems], chunksize=2):
-            got[n].append(out)
-    for n in todo:
-        res[n] = flick_row(got[n])
+    for n in names:
+        if n == "today" and fk.FLICKER_PATH.exists() and not fresh and not LIMIT:
+            snaps[n] = fk.load_baseline()
+        else:
+            sp = V.spec(n)
+            track, hints = trk.TrackConfig(**sp.get("track", {})), bool(sp.get("hints"))
+            t0 = time.time()
+            records = fk.measure(functools.partial(V.make, n), stems, jobs=jobs, track=track, hints=hints)
+            snaps[n] = fk.snapshot(records, made=dt.date.today().isoformat(), git=bcv.git_hash(), arm=f"version {n}", track=track, hints=hints,
+                                   seconds=time.time() - t0)
+        res[n] = flick_row(snaps[n]["frames"])
         (OUT / n).mkdir(parents=True, exist_ok=True)
-        (OUT / n / "flicker.json").write_text(json.dumps({"summary": res[n], "noise": got[n]}, default=float))
-    return res
+        (OUT / n / "flicker.json").write_text(json.dumps({"summary": res[n], "snapshot": snaps[n]}))
+    return res, snaps
 
 
-FL = [("flickering", "flickering barrels"), ("ever_found", "ever found"), ("share", "share"), ("edge_moves_over_10", "boxes with an edge moving over 10 %"),
-      ("shown_onoff", "shown on/off"), ("shown_jumps", "shown jumps"), ("found_mean", "found, mean of 11 runs"), ("stray_mean", "boxes off a barrel, mean"),
-      ("clean_empty", "boxes on clean empty frames, 11 runs")]
+FL = [("steady", "steady barrels"), ("flickering", "flickering"), ("ever_found", "ever found"), ("share", "share"),
+      ("edge_moves", "barrels with an edge moving over 10 %"), ("boxes_compared", "of"), ("strays_blinking", "stray boxes that come and go"),
+      ("shown_unsteady", "shown box goes on or off"), ("shown_barrels", "of"), ("shown_jumpy", "shown box jumps"), ("shown_twice", "of"),
+      ("found_mean", "found, mean of 11 runs"), ("extra_mean", "boxes off a barrel, mean"), ("clean_empty", "boxes on clean empty frames, 11 runs")]
 
 
 def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
@@ -211,8 +225,8 @@ def main() -> int:
         OUT = OUT / "_smoke"
     OUT.mkdir(parents=True, exist_ok=True)
     J = judge_all(a.names, a.base, a.jobs) if "judge" not in skip else {}
-    G = {n: gate(n) for n in a.names} if "gate" not in skip and a.base == "today" else {}
-    F = flicker(list(dict.fromkeys([a.base] + a.names)), a.jobs, a.fresh) if "flicker" not in skip else {}
+    F, snaps = flicker(list(dict.fromkeys([a.base] + a.names)), a.jobs, a.fresh) if "flicker" not in skip else ({}, {})
+    G = {n: gate(n, snaps.get(n)) for n in a.names} if "gate" not in skip and a.base == "today" else {}
     for n in a.names:
         text = summary(n, a.base, J.get(n), G.get(n), F or None)
         (OUT / n).mkdir(parents=True, exist_ok=True)
