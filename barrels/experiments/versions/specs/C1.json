@@ -1,0 +1,21 @@
+{
+ "note": "R1 + the body-against-table proposer (R6 color 2, add-only) + the stripe boundary between touching barrels (R3k): the single-frame combination (2026-12-10)",
+ "from": "2026-12-10_c1",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  }
+ }
+}
