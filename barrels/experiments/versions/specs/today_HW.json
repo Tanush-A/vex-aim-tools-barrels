@@ -1,0 +1,10 @@
+{
+ "note": "today + the half pass; the stripe run is at most one barrel wide",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "contrast": {
+   "x_half": true,
+   "x_half_wmax": 1.0
+  }
+ }
+}

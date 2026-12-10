@@ -1,0 +1,10 @@
+{
+ "note": "today + the half pass; only a stripe seen in part (its run under 0.7 W): the R4 candidate",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "contrast": {
+   "x_half": true,
+   "x_half_part": 0.7
+  }
+ }
+}

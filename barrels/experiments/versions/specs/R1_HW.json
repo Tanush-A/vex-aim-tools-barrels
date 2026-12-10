@@ -1,0 +1,20 @@
+{
+ "note": "R1 + the half pass; the stripe run is at most one barrel wide",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "contrast": {
+   "x_half": true,
+   "x_half_wmax": 1.0
+  }
+ }
+}

@@ -113,13 +113,16 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
     here so that the replay can use worker processes (they would not see the replaced ``detect_frame``)."""
     d = V.make(name)
     keep = pl.detect_frame
+    busy = [False]
 
     def patched(frame, *a, **k):
-        pl.detect_frame = keep                 # a version without a stack calls pipeline.detect_frame itself: give it the real one
+        if busy[0]:                             # a version without a stack calls pipeline.detect_frame itself: the real one
+            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever; same fix as 5666e94)
+        busy[0] = True
         try:
             return d(frame)
         finally:
-            pl.detect_frame = patched
+            busy[0] = False
     pl.detect_frame = patched
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")

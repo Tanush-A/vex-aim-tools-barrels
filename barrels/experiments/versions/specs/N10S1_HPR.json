@@ -1,0 +1,33 @@
+{
+ "note": "N10S1 + the half pass; a stripe seen in part, and its passing columns are one unbroken run",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "contrast": {
+   "x_half": true,
+   "x_half_part": 0.7,
+   "x_half_run": 1.0
+  }
+ }
+}

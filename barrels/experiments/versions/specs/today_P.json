@@ -1,0 +1,9 @@
+{
+ "note": "today + stage 11 strength over the passing columns only (x_pass_mean, the reference of 2026-12-04: FAILED alone)",
+ "from": "2026-12-09_r4_half",
+ "spec": {
+  "contrast": {
+   "x_pass_mean": true
+  }
+ }
+}
