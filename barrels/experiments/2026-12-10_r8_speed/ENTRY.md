@@ -14,7 +14,7 @@ twice, the third call timed. Profile: C1s on 80 frames (`results/2026-12-10_r8_s
 
 Where C1s's time goes, per frame under the profiler (281 ms): stage 12 about 95 ms (its painting step 76 ms, the
 colour distance alone 50 ms); stage 11's contrast response about 86 ms, because it is computed 4 times on the same
-picture (the stack, the body proposer's second detect, the cutout, the half check); the detector about 52 ms; the cutout
+picture (320 calls on 80 frames; which wrappers repeat it is not yet traced); the detector about 52 ms; the cutout
 36 ms; the body proposer 26 ms; the median of 3 frames 10 ms.
 
 Takeaway: C1s is 3.8 times slower than today. The still camera's window of 3 frames then takes about 1 second to fill
