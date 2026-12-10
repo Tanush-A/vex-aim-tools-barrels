@@ -1,0 +1,80 @@
+{
+ "_frames": 29,
+ "_frames_in_scope": 26,
+ "versions": {
+  "today": {
+   "mean_ms": 268.4,
+   "median_ms": 220.9,
+   "p90_ms": 440.8,
+   "in_scope_mean_ms": 278.4,
+   "x_today": 1.0,
+   "x_today_in_scope": 1.0
+  },
+  "R1": {
+   "mean_ms": 674.1,
+   "median_ms": 512.6,
+   "p90_ms": 1244.9,
+   "in_scope_mean_ms": 721.3,
+   "x_today": 2.51,
+   "x_today_in_scope": 2.59
+  },
+  "R1K": {
+   "mean_ms": 982.0,
+   "median_ms": 769.8,
+   "p90_ms": 1832.8,
+   "in_scope_mean_ms": 1047.1,
+   "x_today": 3.66,
+   "x_today_in_scope": 3.76
+  },
+  "R1A": {
+   "mean_ms": 2066.7,
+   "median_ms": 1324.7,
+   "p90_ms": 4106.2,
+   "in_scope_mean_ms": 2200.6,
+   "x_today": 7.7,
+   "x_today_in_scope": 7.9
+  },
+  "R1As": {
+   "mean_ms": 1567.8,
+   "median_ms": 1098.9,
+   "p90_ms": 3167.5,
+   "in_scope_mean_ms": 1699.5,
+   "x_today": 5.84,
+   "x_today_in_scope": 6.1
+  },
+  "R1AW": {
+   "mean_ms": 1796.9,
+   "median_ms": 1608.8,
+   "p90_ms": 2768.3,
+   "in_scope_mean_ms": 1846.7,
+   "x_today": 6.69,
+   "x_today_in_scope": 6.63
+  },
+  "todayA": {
+   "mean_ms": 865.4,
+   "median_ms": 735.5,
+   "p90_ms": 1209.4,
+   "in_scope_mean_ms": 896.5,
+   "x_today": 3.22,
+   "x_today_in_scope": 3.22
+  },
+  "R1AP": {
+   "mean_ms": 2413.5,
+   "median_ms": 2108.6,
+   "p90_ms": 4175.8,
+   "in_scope_mean_ms": 2547.2,
+   "x_today": 8.99,
+   "x_today_in_scope": 9.15
+  }
+ },
+ "light_numbers": {
+  "mean_ms": 50.1,
+  "median_ms": 39.5,
+  "p90_ms": 101.3
+ },
+ "the_correction_itself": {
+  "mean_ms": 72.0,
+  "median_ms": 61.2,
+  "p90_ms": 144.4
+ }
+}

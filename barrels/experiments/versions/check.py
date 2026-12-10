@@ -108,7 +108,17 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
 def gate(name: str) -> tuple[int, str]:
     d = V.make(name)
     keep = pl.detect_frame
-    pl.detect_frame = lambda frame, *a, **k: d(frame)
+    busy = []
+
+    def patched(frame, *a, **k):          # a version that itself calls pl.detect_frame (today, todayA) gets the original
+        if busy:                          # inside its own run (R5, 2026-12-09: without this, endless recursion)
+            return keep(frame, *a, **k)
+        busy.append(1)
+        try:
+            return d(frame)
+        finally:
+            busy.pop()
+    pl.detect_frame = patched
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
         mod = importlib.util.module_from_spec(spec)
