@@ -8,6 +8,8 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-10 | **R8, measuring step: time per frame** (`wip/exp-r8-speed`, merged into `wip/versions`; `experiments/2026-12-10_r8_speed/ENTRY.md`) | **C1s takes 298 ms a frame against today's 79** (R1 219, C1 293), about 3.4 frames a second. Stage 12 about 95 ms; stage 11's response about 86 ms because it is computed 4 times on the same picture; the detector 52; the cutout 36; the body proposer 26. First speed step when R8 opens: compute stage 11's response once per picture. Also 2026-12-10: the gallery shows C1s (versions that remember frames are read as the clean judge reads them) and paints the cutout, body proposer and add-only steps (`wip/exp-gallery2`, merged) |
+| 2026-12-10 | **C1s's stray boxes in dim scenes** (`wip/exp-c1s-strays`, merged into `wip/versions`; `experiments/2026-12-10_c1s_strays/ENTRY.md`) | **Cause found: stage 12; no fix passes the whole rule.** Under the calibrated noise stage 12 makes 31 of C1s's 54 blinking stray boxes (20 of 27 at the bathroom tile): each noisy run paints different specks on the dark cabinet, and stages 1 to 10 join them into barrel-sized boxes. Keeping a stage-12 box only if its color was there in the 2 frames before (C1s_bx) passes the flicker clause under both noises (strays 54 to 37) with the same clean boxes, but loses 1 to 2 black-table barrels per noisy picture against C1s. The black-table finds and the strays come and go with the noise alike |
 | 2026-12-10 | **R6 shape 1 and R2: camera-matched photo noise, do the margins hold?** (`wip/exp-noise-calib`; `experiments/2026-12-09_noise_calib/ENTRY.md`) | **No. The count verdicts hold; two flicker verdicts change.** A noise model built from the recordings (smaller whole-frame jitter, blotchy in space, noisier in dim scenes) leaves the found and stray-box margins almost unchanged but moves five of six flicker margins. Today flickers more under it (15 % to 27 % of barrels). C1s and N10S1_live pass the flicker clause under the old noise and fail it under the calibrated one, on stray boxes that come and go (C1s 54 against today's 36, margin 11; 42 of the 54 in dim scenes). No pass-rule or count-gate verdict changes. The dim part rests on 13 recorded frames at two places |
 | 2026-12-10 | **C1 and C1s: the surviving pieces combined** (`wip/exp-c1`; `experiments/2026-12-10_c1/ENTRY.md`) | **C1s passes every check, the flicker gate included (judge's simulated noise).** C1 = R1 + the body-against-table proposer + the stripe boundary between touching barrels; C1s adds the still camera (median of 3 frames, sticky pixels). 168.1 → 184.8 of 219 (+16.7; 41 gained, 1 lost, R1's own), six seeds PASS, count gate PASS, no clean-empty box. Against R1 +7.1, 18 / 0. C1s: flickering barrels 60 → 27, steady 331 → 390. C1 alone fails the flicker clause on blinking stray boxes, as R1 does. Camera-matched noise re-check running |
 | 2026-12-09 | **R2 and R6 shape 1: the burst audit, then a guarded mean of four frames** (`wip/exp-r2-average`) | **Averaging removes a quarter to a third of the flickering barrels, but not what the viewer sees switch on and off.** Guarded mean of 4 frames, under a noise model built from the audit: today 60 → 43, R1 45 → 30, N10S1_live 24 → 18; shown on/off unchanged (the remaining misses come in longer runs the tracker cannot bridge). With the two blends already in R1, today goes 60 → 31: they remove different flicker. Averaging stage 11's channel only does nothing. On the real still recordings nothing flickers, with or without averaging (daylight only), so the stop rule fires: the real clips cannot confirm the gain |
@@ -104,6 +106,25 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-12-10 — C1s's stray boxes in dim scenes (branch `wip/exp-c1s-strays`, merged into `wip/versions`)
+
+Plan committed before any judged run (`experiments/2026-12-10_c1s_strays/PREREG.md`). One round; nothing changed after seeing results. Census of every blinking stray box with the step that made it (`results/2026-12-10_c1s_strays/census_cal/C1s.md`); the replay matches the stored flicker runs on 231 of 231 frames.
+
+**Cause:** stage 12, which reads colors from the frame itself, decides pixel by pixel with no account of camera noise. On the dark brown cabinet at the bathroom's horizon and the dark doorway at the wood desk, each noisy run paints a different scatter of specks, and stages 1 to 10 join them into barrel-sized orange boxes. 31 of C1s's 54 calibrated strays (13 of 26 old). Without stage 12 (C1s_no12, a reference, not a candidate): 179.44 found, strays 14 old and 25 calibrated, both flicker clauses PASS.
+
+| version | noise | clean found | seeds PASS vs today | seeds FAIL vs C1s | count gate | flicker clause | strays (bright / dim) | flickering |
+|---|---|---|---|---|---|---|---|---|
+| today | old | 168.08 | | | | | 22 (10 / 12) | 15.3 % |
+| C1s | old | 184.81 | 6 | | PASS | PASS | 26 (6 / 20) | 6.5 % |
+| C1s_bx | old | 184.81 | 6 | 1 | PASS | PASS | 21 (5 / 16) | 6.7 % |
+| C1s_px | old | 184.81 | 6 | 4 | PASS | FAIL (shown on/off) | 22 (5 / 17) | 7.9 % |
+| today | cal | 168.08 | | | | | 36 (12 / 24) | 26.8 % |
+| C1s | cal | 184.81 | 4 | | PASS | FAIL (strays) | 54 (12 / 42) | 12.6 % |
+| C1s_bx | cal | 184.81 | 5 | 4 | PASS | PASS | 37 (9 / 28) | 12.1 % |
+| C1s_px | cal | 184.81 | 5 | 4 | PASS | PASS | 44 (10 / 34) | 13.3 % |
+
+C1s_bx: a box stage 12 adds stays only if a box of its color was there in each of the 2 frames before (the still camera's own window of 3; no new number). C1s_px: stage 12's paint counts only where it painted the same color in each of the last 3 frames. Every seed FAIL against C1s is found at the black table, where stage 12 earns its place: calibrated, clean then six seeds, C1s 17, 21 17 19 18 19 22; C1s_bx 17, 18 16 16 18 17 20. Those extra finds come and go with the noise like the strays, so no persistence rule keeps one and drops the other. **Takeaway:** the strays are stage 12's noise, not a scene object. **Next, Tanush's choice:** keep C1s and its calibrated FAIL; take C1s_bx with clause 2 relaxed; build a stage 12 that measures distance in noise units (a new experiment); or settle it with a still lamp recording at the bathroom tile and the black table. Cautions: C1s_bx passes the old-noise shown on/off by half a barrel; it makes stage-12 strays rarer, it does not tell them from barrels (14 left); the bathroom tile has no recording.
 
 ## 2026-12-10 — R6 shape 1 and R2: camera-matched photo noise, do the margins hold? (branch `wip/exp-noise-calib`, merged into `wip/versions`)
 

@@ -60,3 +60,10 @@ What did not work: the half pass for half-hidden barrels, R4, gave no clear diff
 - **Add-only correction:** add it to C1s later, or drop it? It gains about 6 barrels and adds stray boxes.
 
 Housekeeping: runs were slow because OpenCV gave every worker 11 threads at a load near 300. Future runs should use at most 3 heavy jobs and one OpenCV thread per worker. The gallery has tabs for today, R1, C1, R1A, S3F and N10S1. It cannot show C1s yet, because C1s remembers frames. R8, speed, is untouched.
+
+## Added later on 2026-12-10
+
+- **Why C1s fails the flicker clause:** stage 12 makes 31 of its 54 stray boxes under the camera-matched noise. In each noisy picture it paints different specks on the dark cabinet at the bathroom tile, and the detector joins them into barrel-sized boxes. It is noise, not a scene object.
+- **One fix, C1s_bx:** a stage-12 box stays only if a box of its color was there in the two frames before. It passes the flicker clause under both noises and keeps every clean box. It loses 1 to 2 black-table barrels per noisy picture compared with C1s, because those finds come and go with the noise just like the strays. So it fails the rule that no seed may fail against C1s. New decision: C1s, C1s_bx, or a stage 12 that measures color distance in noise units. The lamp recording at the bathroom tile and the black table would settle it.
+- **Speed, R8 measuring step:** C1s takes 298 ms a frame, today 79. That is about 3 frames a second. The plainest first speed-up is to compute stage 11's response once per picture; today it is computed 4 times.
+- **Gallery:** it now has a C1s tab and paints the body proposer, the touching boundary and the add-only correction.
