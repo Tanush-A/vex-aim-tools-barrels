@@ -25,7 +25,8 @@ channel on its own). The judge's noise was not changed. A second model, calibrat
   On R1 it meets every pre-registered condition: flickering barrels 45 to 28 (synthetic noise) and 55 to 26
   (calibrated noise), shown jumps 51 to 37, found unchanged on clean frames by construction, noise seeds +0.72 to
   +3.35, gate PASS. On today (60 to 39) and N10S1 (60 to 42) it cuts flicker as much but misses the rule by one noise
-  seed each, both at the black table, where noise itself finds barrels for the base.
+  seed each, both at the black table, where noise itself finds barrels for the base. Under the calibrated
+  camera-shaped noise it halves flicker on all three bases (60 to 31, 55 to 26, 64 to 29) and found goes up.
 - **What does not work:** pixel hysteresis in space (Canny-style seeds and a looser limit joined to them): more paint,
   stray boxes up 3.0 to 10.8 (FAIL) or 3.0 to 7.4, flicker barely down.
 
@@ -200,7 +201,25 @@ and the sticky pixels hold paint that has moved), which is when the detector wou
 
 **Under the calibrated camera noise** (`flick_real.md`; every one of the 11 runs a re-shot copy):
 
-FLICK_REAL_TABLE
+| version | flickering barrels | ever found | share | boxes with an edge moving over 10 % | shown on/off | shown jumps | found, mean of 11 runs | boxes off a barrel, mean | boxes on clean empty frames, 11 runs |
+|---|---|---|---|---|---|---|---|---|---|
+| today | 60 | 375 | 0.16 | 91 | 24 | 72 | 349.36 | 19.73 | 0 |
+| today_med3 | 43 | 369 | 0.1165 | 62 | 24 | 48 | 351.27 | 19.0 | 0 |
+| today_med3stick | 31 | 366 | 0.0847 | 45 | 15 | 24 | 352.0 | 21.09 | 0 |
+| R1 | 55 | 391 | 0.1407 | 77 | 21 | 43 | 368.0 | 23.18 | 0 |
+| R1_med3 | 40 | 390 | 0.1026 | 53 | 25 | 31 | 371.36 | 22.45 | 0 |
+| R1_med3stick | 26 | 386 | 0.0674 | 33 | 14 | 14 | 370.64 | 24.91 | 0 |
+| today_avg5 | 32 | 366 | 0.0874 | 48 | 17 | 32 | 352.45 | 17.18 | 0 |
+| R1_avg5 | 29 | 383 | 0.0757 | 40 | 16 | 22 | 370.18 | 19.64 | 0 |
+| N10S1 | 64 | 421 | 0.152 | 93 | 30 | 59 | 393.27 | 14.73 | 0 |
+| N10S1_med3stick | 29 | 414 | 0.07 | 50 | 13 | 43 | 398.45 | 19.18 | 0 |
+| N10S1_avg5 | 33 | 410 | 0.0805 | 53 | 15 | 38 | 394.91 | 12.27 | 0 |
+
+Under the camera-shaped noise every base flickers about as much as under the judge's noise (today 60, R1 55, N10S1 64),
+and `med3stick` roughly halves it on all three (31, 26, 29), with shown jumps 72 to 24, 43 to 14 and 59 to 43, and
+found up, not down (349.4 to 352.0, 368.0 to 370.6, 393.3 to 398.5 per run). The cost: boxes off a barrel go up a
+little (19.7 to 21.1, 23.2 to 24.9, 14.7 to 19.2, summed over all frames per run). `avg5` cuts about as much with
+fewer stray boxes, but waits 5 frames and leaves a ghost of anything that moves.
 
 ## 4. What the numbers say
 
@@ -228,11 +247,11 @@ FLICK_REAL_TABLE
 It is the one general fix that cuts flicker on every base, keeps found on clean frames by construction, and has no
 number fitted on train frames.
 
-| base | flickering barrels (synthetic) | shown on/off | shown jumps | seeds | the pre-registered rule |
-|---|---|---|---|---|---|
-| today | 60 -> 39 | 17 -> 15 | 89 -> 50 | -1.93 / +1.05, one FAIL (seed 2, black table) | missed, by one seed |
-| R1 | 45 -> 28 | 23 -> 20 | 51 -> 37 | +0.72 / +3.35, no FAIL | **meets it** |
-| N10S1 | 60 -> 42 | 31 -> 18 | 57 -> 48 | -7.33 / +2.23, one FAIL (seed 1, black table) | missed, by one seed |
+| base | flickering barrels (synthetic) | shown on/off | shown jumps | seeds | the pre-registered rule | flickering barrels (calibrated noise) |
+|---|---|---|---|---|---|---|
+| today | 60 -> 39 | 17 -> 15 | 89 -> 50 | -1.93 / +1.05, one FAIL (seed 2, black table) | missed, by one seed | 60 -> 31 |
+| R1 | 45 -> 28 | 23 -> 20 | 51 -> 37 | +0.72 / +3.35, no FAIL | **meets it** | 55 -> 26 |
+| N10S1 | 60 -> 42 | 31 -> 18 | 57 -> 48 | -7.33 / +2.23, one FAIL (seed 1, black table) | missed, by one seed | 64 -> 29 |
 
 Plain `med3` also meets the rule on R1, and `avg5` on N10S1. No arm meets it on all three bases. The misses are all
 the same thing: a seed where noise found extra barrels on the black table for the base.
