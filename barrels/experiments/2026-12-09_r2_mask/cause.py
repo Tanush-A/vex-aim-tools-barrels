@@ -15,6 +15,7 @@ picture and the barrel-sized patches of ``colorx.sized``; or a fix of ``maskx.py
 
     python experiments/2026-12-09_r2_mask/cause.py today n10s1 [--jobs 4]
     python experiments/2026-12-09_r2_mask/cause.py --table today n10s1
+    python experiments/2026-12-09_r2_mask/cause.py today@real today+med3@real     (the calibrated camera noise)
     python experiments/2026-12-09_r2_mask/cause.py --maps today 4A8B_lampmid3_wood_core_01 ...
 Writes results/2026-12-09_r2_mask/cause_<step>.json, cause_<step>.md and flipmap_<step>_<stem>.png. Measuring only.
 """
@@ -125,16 +126,21 @@ def step(name: str):
 
 # ---------------------------------------------------------------- one frame
 
-def runs_of(stem: str):
+def runs_of(stem: str, real: bool = False):
+    """The 11 runs: the clean photo and noise seeds 1..10 (the judge's noise). ``real``: the calibrated camera noise of
+    ``realnoise.py`` instead, and the first run is a re-shot copy too (seed 0)."""
     f0 = jg.load_frame(stem)
+    if real:
+        import realnoise as RN
+        return [RN.noisy(f0, s, stem) for s in (0,) + tuple(M.SEEDS)]
     return [f0] + [M.noisy(f0, s, stem) for s in M.SEEDS]
 
 
 def one(args):
     name, stem = args
     gts = jg.load_truth([stem]).gts[stem]
-    frames = runs_of(stem)
-    R = step(name)(frames)
+    frames = runs_of(stem, name.endswith("@real"))         # "<step>@real": under the calibrated camera noise
+    R = step(name.split("@")[0])(frames)
     H, W = R[0]["mask"].shape
     boxid = np.full((H, W), -1, np.int32)
     for i, g in enumerate(gts):

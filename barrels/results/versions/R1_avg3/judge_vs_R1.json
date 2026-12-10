@@ -1,0 +1,417 @@
+{
+ "base": "R1",
+ "clean": {
+  "verdict": "NO CLEAR DIFFERENCE",
+  "found": 177.67,
+  "base_found": 177.67,
+  "d_found": 0.0,
+  "per_frame": 384,
+  "base_per_frame": 384,
+  "gained": 0,
+  "lost": 0,
+  "extra": 3.72,
+  "base_extra": 3.72,
+  "clean_empty": 0,
+  "cluttered_empty": 0.0,
+  "base_cluttered_empty": 0.0,
+  "places": {
+   "home_white": [
+    28.0,
+    28.0
+   ],
+   "campus_study": [
+    35.0,
+    35.0
+   ],
+   "abp_gray": [
+    15.0,
+    15.0
+   ],
+   "home_wooddesk": [
+    9.67,
+    9.67
+   ],
+   "home_bathtile": [
+    14.25,
+    14.25
+   ],
+   "home_glass": [
+    15.0,
+    15.0
+   ],
+   "home_ottoman": [
+    8.75,
+    8.75
+   ],
+   "uc_palewood": [
+    13.0,
+    13.0
+   ],
+   "abp_white": [
+    27.0,
+    27.0
+   ],
+   "home_black": [
+    12.0,
+    12.0
+   ]
+  },
+  "reason": "no count moved by more than a change that means nothing moves it."
+ },
+ "noise": [
+  {
+   "seed": 1,
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found": 179.78,
+   "base_found": 178.89,
+   "d_found": 0.89,
+   "per_frame": 387,
+   "base_per_frame": 387,
+   "gained": 8,
+   "lost": 8,
+   "extra": 4.81,
+   "base_extra": 4.94,
+   "clean_empty": 0,
+   "cluttered_empty": 0.2,
+   "base_cluttered_empty": 0.2,
+   "places": {
+    "home_white": [
+     28.0,
+     27.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.89,
+     9.78
+    ],
+    "home_bathtile": [
+     14.25,
+     14.0
+    ],
+    "home_glass": [
+     15.0,
+     15.0
+    ],
+    "home_ottoman": [
+     8.75,
+     9.0
+    ],
+    "uc_palewood": [
+     13.0,
+     13.0
+    ],
+    "abp_white": [
+     28.0,
+     28.0
+    ],
+    "home_black": [
+     12.0,
+     14.0
+    ]
+   },
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "seed": 2,
+   "verdict": "PASS",
+   "found": 180.58,
+   "base_found": 177.56,
+   "d_found": 3.02,
+   "per_frame": 387,
+   "base_per_frame": 383,
+   "gained": 10,
+   "lost": 6,
+   "extra": 5.11,
+   "base_extra": 7.37,
+   "clean_empty": 0,
+   "cluttered_empty": 0.0,
+   "base_cluttered_empty": 0.4,
+   "places": {
+    "home_white": [
+     27.0,
+     28.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.56,
+     9.78
+    ],
+    "home_bathtile": [
+     14.0,
+     14.25
+    ],
+    "home_glass": [
+     15.0,
+     14.8
+    ],
+    "home_ottoman": [
+     9.0,
+     8.75
+    ],
+    "uc_palewood": [
+     13.0,
+     14.0
+    ],
+    "abp_white": [
+     27.0,
+     27.0
+    ],
+    "home_black": [
+     13.0,
+     14.0
+    ]
+   },
+   "reason": "boxes that are not on their barrel are down by more than the noise, found is not lower, and nothing is worse by more than the noise."
+  },
+  {
+   "seed": 3,
+   "verdict": "FAIL",
+   "found": 180.25,
+   "base_found": 183.03,
+   "d_found": -2.78,
+   "per_frame": 390,
+   "base_per_frame": 391,
+   "gained": 5,
+   "lost": 6,
+   "extra": 5.57,
+   "base_extra": 5.14,
+   "clean_empty": 0,
+   "cluttered_empty": 0.2,
+   "base_cluttered_empty": 0.4,
+   "places": {
+    "home_white": [
+     28.0,
+     28.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.78,
+     10.0
+    ],
+    "home_bathtile": [
+     14.25,
+     14.25
+    ],
+    "home_glass": [
+     15.0,
+     15.0
+    ],
+    "home_ottoman": [
+     9.0,
+     9.0
+    ],
+    "uc_palewood": [
+     13.0,
+     13.0
+    ],
+    "abp_white": [
+     28.0,
+     27.0
+    ],
+    "home_black": [
+     16.0,
+     14.0
+    ]
+   },
+   "reason": "worse than the baseline by more than the noise in: found at home_black."
+  },
+  {
+   "seed": 4,
+   "verdict": "NO CLEAR DIFFERENCE",
+   "found": 178.67,
+   "base_found": 179.53,
+   "d_found": -0.86,
+   "per_frame": 385,
+   "base_per_frame": 389,
+   "gained": 2,
+   "lost": 6,
+   "extra": 5.67,
+   "base_extra": 6.76,
+   "clean_empty": 0,
+   "cluttered_empty": 0.2,
+   "base_cluttered_empty": 0.6,
+   "places": {
+    "home_white": [
+     28.0,
+     28.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.78,
+     9.67
+    ],
+    "home_bathtile": [
+     14.25,
+     14.0
+    ],
+    "home_glass": [
+     15.0,
+     15.0
+    ],
+    "home_ottoman": [
+     9.5,
+     9.0
+    ],
+    "uc_palewood": [
+     13.0,
+     13.0
+    ],
+    "abp_white": [
+     28.0,
+     27.0
+    ],
+    "home_black": [
+     12.0,
+     13.0
+    ]
+   },
+   "reason": "no count moved by more than a change that means nothing moves it."
+  },
+  {
+   "seed": 5,
+   "verdict": "PASS",
+   "found": 181.5,
+   "base_found": 173.31,
+   "d_found": 8.19,
+   "per_frame": 392,
+   "base_per_frame": 378,
+   "gained": 19,
+   "lost": 5,
+   "extra": 5.31,
+   "base_extra": 5.23,
+   "clean_empty": 0,
+   "cluttered_empty": 0.2,
+   "base_cluttered_empty": 0.4,
+   "places": {
+    "home_white": [
+     28.0,
+     28.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.56,
+     10.0
+    ],
+    "home_bathtile": [
+     14.0,
+     14.25
+    ],
+    "home_glass": [
+     15.0,
+     15.0
+    ],
+    "home_ottoman": [
+     8.75,
+     9.25
+    ],
+    "uc_palewood": [
+     12.0,
+     13.0
+    ],
+    "abp_white": [
+     27.0,
+     27.0
+    ],
+    "home_black": [
+     9.0,
+     15.0
+    ]
+   },
+   "reason": "found is up by more than the noise, and nothing is worse by more than the noise."
+  },
+  {
+   "seed": 6,
+   "verdict": "PASS",
+   "found": 183.25,
+   "base_found": 180.03,
+   "d_found": 3.22,
+   "per_frame": 393,
+   "base_per_frame": 388,
+   "gained": 8,
+   "lost": 3,
+   "extra": 4.36,
+   "base_extra": 7.82,
+   "clean_empty": 0,
+   "cluttered_empty": 0.0,
+   "base_cluttered_empty": 2.4,
+   "places": {
+    "home_white": [
+     28.0,
+     28.0
+    ],
+    "campus_study": [
+     35.0,
+     35.0
+    ],
+    "abp_gray": [
+     15.0,
+     15.0
+    ],
+    "home_wooddesk": [
+     9.78,
+     10.0
+    ],
+    "home_bathtile": [
+     14.25,
+     14.0
+    ],
+    "home_glass": [
+     15.0,
+     15.0
+    ],
+    "home_ottoman": [
+     9.0,
+     9.25
+    ],
+    "uc_palewood": [
+     13.0,
+     13.0
+    ],
+    "abp_white": [
+     28.0,
+     28.0
+    ],
+    "home_black": [
+     13.0,
+     16.0
+    ]
+   },
+   "reason": "boxes that are not on their barrel are down by more than the noise, found is not lower, and nothing is worse by more than the noise."
+  }
+ ]
+}
