@@ -397,6 +397,7 @@ class Stage12:
             raise ValueError(f"method must be 'feat' or 'hs', got {cfg.method!r}")
         if paint is None:
             return res
+        paint = self.filter_paint(paint)
         if cfg.region == "near":
             paint[~near_mask(b.boxes, paint.shape, cfg)] = OTHER
         elif cfg.region == "edge":
@@ -431,6 +432,11 @@ class Stage12:
             res.added.append(replace(nb, source=SOURCE))
         res.boxes = sorted(list(b.boxes) + res.added, key=lambda x: x.bbox[0])
         return res
+
+    def filter_paint(self, paint: np.ndarray) -> np.ndarray:
+        """The paint before the region rule (per pixel the color stage 12 paints, OTHER = none). Unchanged here; an
+        experiment's subclass may take paint away (experiments/2026-12-10_c1s_strays/persist.py)."""
+        return paint
 
     def detect_frame(self, stem: str, frame: pl.Frame) -> list:
         return self.run(frame).boxes
