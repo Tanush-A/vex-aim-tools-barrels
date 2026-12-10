@@ -1,0 +1,9 @@
+{
+ "note": "today with stage 11's check 'the orange part reads reddish at all' replaced by 'redder than the table beside it by 0.5' (ContrastConfig.x_orange_vs_table; 2026-12-09_r6_body rule b)",
+ "from": "2026-12-09_r6_body",
+ "spec": {
+  "contrast": {
+   "x_orange_vs_table": true
+  }
+ }
+}
