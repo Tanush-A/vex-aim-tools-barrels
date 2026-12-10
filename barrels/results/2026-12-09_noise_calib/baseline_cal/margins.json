@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "made": "2026-12-09",
+ "git": "fddb412",
+ "model_config_hash": "eb863d84",
+ "source": "python barrels/experiments/2026-12-01_noise_contrast/run.py --noise cal --write (/Users/tanush/Desktop/Celeste/vex-aim-tools/.claude/worktrees/agent-a07ef7bd7bd392b9f/barrels/results/2026-12-09_noise_calib/noise_floor_cal/summary.md)",
+ "noise": "cal",
+ "rule": "each margin = the largest change, in that direction, that a change which means nothing produced at that level, never less than one whole unit. The changes: the fixed color model one step (14), the contrast stage's ten deciding numbers one step (20), the photo re-shot with camera-like noise (6 seeds), and 16 check neighbours (joint moves, more seeds), included because more than 2 of them broke the margins.",
+ "units": "found: placements (each physical barrel once, by the share of its lights). extra / cluttered_empty: boxes, each once per arrangement. clean_empty: boxes.",
+ "widened_with_check_set": true,
+ "judge": {
+  "found_gain": 5.42,
+  "found_loss": 4.75,
+  "extra_rise": 6.17,
+  "extra_fall": 1.6,
+  "cluttered_empty": 3.6,
+  "clean_empty": 0.0,
+  "place": {
+   "home_white": 1.0,
+   "campus_study": 1.0,
+   "abp_gray": 1.0,
+   "home_wooddesk": 1.0,
+   "home_bathtile": 1.0,
+   "home_glass": 1.0,
+   "home_ottoman": 1.0,
+   "uc_palewood": 1.0,
+   "abp_white": 1.0,
+   "home_black": 1.0
+  },
+  "place_default": 1.0
+ },
+ "gate": {
+  "groups": {
+   "HOME": {
+    "found": 1.0,
+    "extra": 2.0
+   },
+   "CAMPUS": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "GLASS": {
+    "found": 1.0,
+    "extra": 1.6
+   },
+   "PALEWOOD": {
+    "found": 1.0,
+    "extra": 4.0
+   },
+   "ABPWHITE": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "BATHROOM": {
+    "found": 1.0,
+    "extra": 1.5
+   },
+   "OTTOMAN": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "ABPGRAY": {
+    "found": 1.0,
+    "extra": 3.0
+   },
+   "BLACK": {
+    "found": 1.0,
+    "extra": 1.0
+   },
+   "WOODDESK": {
+    "found": 1.0,
+    "extra": 1.0
+   }
+  },
+  "cluttered_empty": 3.6,
+  "clean_empty": 0.0
+ },
+ "previous": "2026-11-27: color one-step and joint moves only (found +1.00 / -2.79, boxes +2.10)"
+}
