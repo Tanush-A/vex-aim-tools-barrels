@@ -57,3 +57,20 @@ noise it puts about 27 % more boxes off a barrel than today (21.3 against 16.7 p
 against 3.02, inside the margin of +6.17.
 
 Not judged here, as planned: the close-up yield and the two-color close-up (Tanush decides later).
+
+## Addendum: the same versions through the new flicker gate (merged `wip/versions`, 2026-12-09)
+
+`check.py R1 R1_live R1A R1AP --fresh` after every branch of the block was merged. Found, seeds and the count gate
+reproduce exactly (R1 177.67, R1A 183.39, R1AP 186.64); today is still identical to `pipeline.detect_frame`.
+The flicker clause (margins from `results/baseline/flicker_margins.json`) fails all four on one number only:
+
+| version | steady barrels | flickering share | stray boxes that come and go (raw; margin 6) | the same, as shown through the tracker | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|
+| today | 331 | 15.4 % | 22 | 9 | 11 of 390 | 45 of 388 |
+| R1 | 361 | 11.1 % | **38** | 16 | 13 of 406 | 25 of 405 |
+| R1_live | 361 | 11.1 % | **42** | 13 | 6 of 406 | 29 of 406 |
+| R1A | 377 | 11.1 % | **54** | 20 | 11 of 422 | 30 of 421 |
+| R1AP | 378 | 11.5 % | **56** | 20 | 14 of 428 | 30 of 424 |
+
+The gate counts stray boxes in the detector's raw output. What a viewer sees is the tracker's output, where R1_live
+blinks 13 stray boxes against today's 9. Which of the two the gate should judge is Tanush's decision.

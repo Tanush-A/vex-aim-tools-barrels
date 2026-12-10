@@ -75,7 +75,12 @@ def _one(stem):
     for s in (0,) + SEEDS:
         f = f0 if s == 0 else fk.reshot(f0, s, stem, NOISE)
         for n, d in _D.items():
-            out[(s, n)] = list(d(f))
+            if getattr(d, "still", None):           # a version that reads the last k frames of a still camera as one picture
+                # (R2, 2026-12-09): the clean photo is one frame, read unchanged; a noise seed is k re-shot copies of the
+                # photo, the newest of them the same copy the base reads
+                out[(s, n)] = list(d.still([f0] if s == 0 else [fk.reshot(f0, 1000 * j + s, stem, NOISE) for j in range(d.k - 1, 0, -1)] + [f]))
+            else:
+                out[(s, n)] = list(d(f))
     return stem, out
 
 
@@ -136,10 +141,10 @@ def gate(name: str, snap: dict | None = None) -> tuple[int, str]:
 
     def patched(frame, *a, **k):
         if busy[0]:                             # a version without a stack calls pipeline.detect_frame itself: the real one
-            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever; same fix as 5666e94)
+            return keep(frame, *a, **k)         # (without this the gate of such a version called itself for ever)
         busy[0] = True
         try:
-            return d(frame)
+            return d.still([frame]) if getattr(d, "still", None) else d(frame)   # still: one photo, no memory (R2)
         finally:
             busy[0] = False
     pl.detect_frame = patched
@@ -185,6 +190,22 @@ def flick_row(records) -> dict:
     return {"all": part(records), "in_scope": part(fk.gated(records, fk.load_margins().not_gated))}
 
 
+def _fresh_per_photo(name: str):
+    """A version that remembers frames (``avg``, a sticky ``x_mask``: R2) for the flicker replay. ``flicker.frame_record``
+    plays each photo as exactly 1 + len(flicker.SEEDS) frames in order, one photo after another in a worker, so the
+    version forgets everything every 1 + len(SEEDS) calls: no photo's frames leak into the next photo's runs."""
+    d = V.make(name)
+    per = 1 + len(fk.SEEDS)
+    n = [0]
+
+    def detect(frame, hints=()):
+        if n[0] % per == 0 and getattr(d, "reset", None):
+            d.reset()
+        n[0] += 1
+        return d(frame, hints)
+    return detect
+
+
 def flicker(names: list[str], jobs: int, fresh: bool) -> tuple[dict, dict]:
     """(name -> its numbers, name -> its flicker run as a ``flicker.snapshot``). ``today`` is read from the stored
     flicker run of the gate (``results/baseline/flicker.json``) unless ``--fresh``; every other version is measured."""
@@ -199,7 +220,8 @@ def flicker(names: list[str], jobs: int, fresh: bool) -> tuple[dict, dict]:
             sp = V.spec(n)
             track, hints = trk.TrackConfig(**sp.get("track", {})), bool(sp.get("hints"))
             t0 = time.time()
-            records = fk.measure(functools.partial(V.make, n), stems, jobs=jobs, track=track, hints=hints, noise=NOISE)
+            mk = functools.partial(_fresh_per_photo, n) if (sp.get("avg") or sp.get("x_mask")) else functools.partial(V.make, n)
+            records = fk.measure(mk, stems, jobs=jobs, track=track, hints=hints, noise=NOISE)
             snaps[n] = fk.snapshot(records, made=dt.date.today().isoformat(), git=bcv.git_hash(), arm=f"version {n}", track=track, hints=hints,
                                    seconds=time.time() - t0, noise=NOISE)
         res[n] = flick_row(snaps[n]["frames"])

@@ -46,10 +46,32 @@ def spec(name: str) -> dict:
 def make(name: str):
     """``detect(frame, hints=()) -> list[Barrel]`` for a version name (or a spec dict, for a quick try)."""
     sp = spec(name) if isinstance(name, str) else name
-    d = _arms().make(sp)
+    d = d0 = _arms().make(sp)
+    if sp.get("avg"):                           # R2 (2026-12-09): the last k frames of a still camera read as one picture
+        if "r2_tavg" not in sys.modules:        # (experiments/2026-12-09_r2_mask/tavg.py); one still photo is read unchanged
+            s2 = importlib.util.spec_from_file_location("r2_tavg", HERE.parent / "2026-12-09_r2_mask" / "tavg.py")
+            sys.modules["r2_tavg"] = importlib.util.module_from_spec(s2)
+            s2.loader.exec_module(sys.modules["r2_tavg"])
+        d = sys.modules["r2_tavg"].wrap(d, sp["avg"])
 
     def detect(frame, hints=(), trace=None):     # trace: a dict that gets the mask after each step (stack.run), for gallery.py
         return d(frame, hints) if trace is None else d(frame, hints, trace=trace)
+    if (sp.get("x_mask") or {}).get("kind") == "sticky":   # R2: a color step that remembers the frame before. A fresh still
+        def reset():                                        # scene = the frames in order, every one detected, no memory left
+            d0.state.pop("x_mem", None)
+            if sp.get("avg"):
+                d.reset()
+
+        def still(frames, hints=()):
+            reset()
+            out = []
+            for f in frames:
+                out = d(f, hints)
+            reset()
+            return out
+        detect.still, detect.reset, detect.k = still, reset, max(3, d.k if sp.get("avg") else 0)
+    elif sp.get("avg"):
+        detect.still, detect.reset, detect.k = d.still, d.reset, d.k
     detect.track = sp.get("track", {})
     detect.uses_hints = bool(sp.get("hints"))
     detect.name = name if isinstance(name, str) else "spec"

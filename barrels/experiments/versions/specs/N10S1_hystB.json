@@ -1,0 +1,33 @@
+{
+ "note": "N10S1 + pixel hysteresis, centred: seeds 1 noise unit inside the limits; up to 1 unit outside counts when joined to a seed (R2 mask, 2026-12-09)",
+ "from": "2026-12-09_r2_mask",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "x_mask": {
+   "kind": "hyst",
+   "lo": -1.0,
+   "hi": 1.0
+  }
+ }
+}

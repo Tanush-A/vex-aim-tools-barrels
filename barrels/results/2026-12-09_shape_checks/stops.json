@@ -1,0 +1,45 @@
+{
+ "S2a": {
+  "value": 0.008333333333333333,
+  "n": 240,
+  "limit": ">= 0.50",
+  "fired": false,
+  "reference_found": 0.029914529914529916
+ },
+ "S2b": {
+  "value": null,
+  "n": 0,
+  "limit": "<= 0",
+  "fired": false
+ },
+ "S2c_half": {
+  "value": 0.13333333333333333,
+  "n": 90,
+  "limit": "> 0.05",
+  "fired": true
+ },
+ "S2c_touch": {
+  "value": 0.0,
+  "n": 150,
+  "limit": "> 0.05",
+  "fired": false
+ },
+ "S3a_s3": {
+  "value": 0.10857142857142857,
+  "n": 175,
+  "limit": "> 0.02",
+  "fired": true
+ },
+ "S3a_s23": {
+  "value": 0.08,
+  "n": 175,
+  "limit": "> 0.02",
+  "fired": true
+ },
+ "S3b": {
+  "value": "rank 3 removes 6 of 24; 2 of them the mask checks keep",
+  "n": 24,
+  "limit": "every rank 3 removal also a mask-check removal",
+  "fired": false
+ }
+}

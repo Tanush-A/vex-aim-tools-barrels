@@ -33,18 +33,18 @@ Reason: found is up by more than the noise, and nothing is worse by more than th
 
 ## The never-regress gate
 
-exit code 0: RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box. Lower inside the margin: GLASS, BATHROOM; read the lists above.
+exit code 1: RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box. (the counts; the flicker clause follows) Lower inside the margin: GLASS, BATHROOM; read the lists above. | FLICKER: FAIL. Flicker on still frames worse by more than its margin (stray boxes that come and go).
 
 ## Flicker on still frames (brightness 1 left out)
 
-| | flickering barrels | ever found | share | boxes with an edge moving over 10 % | shown on/off | shown jumps | found, mean of 11 runs | boxes off a barrel, mean | boxes on clean empty frames, 11 runs |
-|---|---|---|---|---|---|---|---|---|---|
-| today | 60 | 391 | 0.1535 | 103 | 17 | 89 | 367.91 | 16.73 | 0 |
-| R1_live | 45 | 406 | 0.1108 | 72 | 8 | 56 | 387.27 | 21.91 | 0 |
+| | steady barrels | flickering | ever found | share | barrels with an edge moving over 10 % | of | stray boxes that come and go | shown box goes on or off | of | shown box jumps | of | found, mean of 11 runs | boxes off a barrel, mean | boxes on clean empty frames, 11 runs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| today | 331 | 60 | 391 | 0.1535 | 107 | 399 | 22 | 11 | 390 | 45 | 388 | 367.9091 | 16.7273 | 0 |
+| R1_live | 361 | 45 | 406 | 0.1108 | 79 | 413 | 42 | 6 | 406 | 29 | 406 | 387.2727 | 21.9091 | 0 |
 
 ## Flicker on still frames (every train frame)
 
-| | flickering barrels | ever found | share | boxes with an edge moving over 10 % | shown on/off | shown jumps | found, mean of 11 runs | boxes off a barrel, mean | boxes on clean empty frames, 11 runs |
-|---|---|---|---|---|---|---|---|---|---|
-| today | 60 | 391 | 0.1535 | 103 | 17 | 89 | 367.91 | 16.73 | 0 |
-| R1_live | 45 | 406 | 0.1108 | 72 | 8 | 56 | 387.27 | 21.91 | 0 |
+| | steady barrels | flickering | ever found | share | barrels with an edge moving over 10 % | of | stray boxes that come and go | shown box goes on or off | of | shown box jumps | of | found, mean of 11 runs | boxes off a barrel, mean | boxes on clean empty frames, 11 runs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| today | 331 | 60 | 391 | 0.1535 | 107 | 399 | 22 | 11 | 390 | 45 | 388 | 367.9091 | 16.7273 | 0 |
+| R1_live | 361 | 45 | 406 | 0.1108 | 79 | 413 | 42 | 6 | 406 | 29 | 406 | 387.2727 | 21.9091 | 0 |

@@ -29,6 +29,7 @@ CAM = geo.AIM_4A8B6118_BOXFIT
 S3 = ("K", True, True)
 F = {"edge_mix": 0.25}
 
+_DETECT_FRAME = pl.detect_frame   # taken at import: check.py's gate replaces pl.detect_frame by a version, which would call itself (2026-12-09)
 ARMS: dict[str, dict] = {"base": {}, "S3F": {"stack": S3, "det": F}}
 for h in (15, 16, 18, 20, 22):
     ARMS[f"O{h}"] = {"color": {"o_hi": h}}
@@ -161,6 +162,15 @@ def _r5(spec: dict):
     return sys.modules["r5_addonly"].hook(spec, make)
 
 
+def _r2_maskx():
+    if "r2_maskx" not in sys.modules:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("r2_maskx", HERE.parent / "2026-12-09_r2_mask" / "maskx.py")
+        sys.modules["r2_maskx"] = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(sys.modules["r2_maskx"])
+    return sys.modules["r2_maskx"]
+
+
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
     r5 = _r5(spec)
@@ -176,20 +186,60 @@ def make(arm: str | dict):
         m = state["model"]
         hints = tuple(hints) if spec.get("hints") else ()      # the live hysteresis (F2) only in an arm that asks for it
         seg = None
+        xm = spec.get("x_mask")                 # R2 (2026-12-09): a steadier color step (experiments/2026-12-09_r2_mask/maskx.py)
+        segfn = (lambda fr, mdl: _r2_maskx().segment(fr, mdl, xm, state.setdefault("x_mem", {}))) if xm else None
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
             kw = {k: v for k, v in spec["sized"].items() if k != "win"}
-            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), **kw)
+            seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), segment=segfn, **kw)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
+        elif xm:
+            seg = lambda fr: segfn(fr, m)
+        d = dcfg
+        if spec.get("cutout"):                                 # R3 (2026-12-09): experiments/2026-12-09_r3_cutout/cutout.py
+            seg, d = _cutout().prepare(frame, spec["cutout"], m, CAM, dcfg, ccfg, seg, corrected=bool(spec.get("stack") and spec["stack"][0]))
         if trace is not None and seg is not None:
             trace["seg_step"] = "sized" if "sized" in spec else "blur"
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
-            return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
+            return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace)
-        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
-    return detect
+        return _DETECT_FRAME(frame, m, CAM, d, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
+    detect.state = state                        # what the arm remembers between frames (x_mem: the sticky color step, R2)
+    if spec.get("shape"):           # EXPERIMENT shape checks (2026-12-09, experiments/2026-12-09_shape_checks): only removes boxes
+        from barrels import shape_checks
+        w = shape_checks.wrap(detect, spec, make, CAM)
+    elif spec.get("body") is not None:
+        w = _with_body(detect, spec, dcfg, ccfg)
+    else:
+        return detect
+    w.state = state
+    return w
+
+
+def _with_body(detect, spec, dcfg, ccfg):
+    """``body`` (2026-12-09_r6_body, rule (a)): the version's boxes, then ``bodytable.propose`` adds a barrel whose body
+    stands out from the table beside it and whose stripe passes a weaker floor; nothing is moved or removed. ``body``
+    is a dict of ``bodytable.ProposeConfig`` fields ({} = its defaults). The paint goes into the version's own color mask."""
+    from barrels import bodytable as bt
+    pcfg = dataclasses.replace(bt.ProposeConfig(), **spec["body"])
+
+    def detect_body(frame, hints=()):
+        boxes = detect(frame, hints)
+        return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
+    return detect_body
+
+
+def _cutout():
+    """The module of experiment R3 (cut a barrel out by its stripe), loaded only by a spec with ``"cutout"``."""
+    import importlib.util
+    if "r3_cutout" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("r3_cutout", HERE.parent / "2026-12-09_r3_cutout" / "cutout.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["r3_cutout"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["r3_cutout"]
 
 
 def color_mask(arm, frame):

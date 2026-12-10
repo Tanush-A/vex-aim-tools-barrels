@@ -14,9 +14,10 @@ from barrels import detector as det, pipeline as pl
 from barrels.io import BLUE, ORANGE, OTHER
 
 
-def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5, log: list | None = None, mode: str = "any", weak: float = 0.5, link: int = 0, fill: float = 0.0, hints: tuple = ()) -> np.ndarray:
-    core = pl.segment(frame, core_model)[0]
-    wide = pl.segment(frame, wide_model)[0]
+def sized(frame, core_model, wide_model, cam, k_w: float = 1.3, k_h: float = 1.5, log: list | None = None, mode: str = "any", weak: float = 0.5, link: int = 0, fill: float = 0.0, hints: tuple = (), segment=None) -> np.ndarray:
+    seg = segment if segment is not None else (lambda f, m: pl.segment(f, m)[0])   # segment: another per-pixel color step (R2, 2026-12-09)
+    core = seg(frame, core_model)
+    wide = seg(frame, wide_model)
     out = core.copy()
     H = core.shape[0]
     for c in (ORANGE, BLUE):
