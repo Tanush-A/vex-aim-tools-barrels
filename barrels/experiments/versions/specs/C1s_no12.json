@@ -1,0 +1,29 @@
+{
+ "note": "REFERENCE ONLY: C1s without stage 12 (what stage 12 is worth to C1s, and its share of the strays) (2026-12-10)",
+ "from": "2026-12-10_c1s_strays",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   false
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  }
+ }
+}

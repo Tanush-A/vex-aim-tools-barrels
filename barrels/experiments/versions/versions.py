@@ -59,6 +59,7 @@ def make(name: str):
     if (sp.get("x_mask") or {}).get("kind") == "sticky":   # R2: a color step that remembers the frame before. A fresh still
         def reset():                                        # scene = the frames in order, every one detected, no memory left
             d0.state.pop("x_mem", None)
+            d0.state.pop("s12_mem", None)                   # stage 12 through the still camera (2026-12-10_c1s_strays)
             if sp.get("avg"):
                 d.reset()
 

@@ -38,7 +38,7 @@ EDGE = 0.6                              # every leave-one-place-out fold of the 
 G1 = s12.Stage12Config(g_extent=True)
 
 
-def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None, deep_hints: bool = False, trace: dict | None = None) -> list:
+def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model=None, cam=None, det_cfg=None, hints: tuple = (), seg=None, ccfg=None, yield_closeups: bool = False, gray: dict | None = None, deep_hints: bool = False, trace: dict | None = None, s12_make=None) -> list:
     """``corr_mode``: None (no correction), "W" or "K".
 
     ``trace`` (2026-12-09, for ``experiments/versions/gallery.py``): pass a dict to get ``trace["masks"]``, the class mask
@@ -147,7 +147,7 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
                     steps.append(("gray", m2))
     if stage12:
         base = s12.Base(mask0, mask, list(out), list(b10))
-        st12 = s12.Stage12(G1, model, cam, dcfg)
+        st12 = (s12_make or s12.Stage12)(G1, model, cam, dcfg)     # s12_make: an experiment's Stage12 (2026-12-10_c1s_strays)
         st12.hints = tuple(hints) if deep_hints else ()   # deep hints (2026-12-04): stage 12's guard is not asked inside a shown box
         res12 = st12.run(later, base)
         out = res12.boxes

@@ -206,9 +206,15 @@ def make(arm: str | dict):
             seg, d = _cutout().prepare(frame, spec["cutout"], m, CAM, dcfg, ccfg, seg, corrected=bool(spec.get("stack") and spec["stack"][0]))
         if trace is not None and seg is not None:
             trace["seg_step"] = "sized" if "sized" in spec else "blur"
+        s12_make = None
+        if spec.get("s12_persist"):                 # 2026-12-10_c1s_strays: stage 12 through the still camera (persist.py)
+            import functools
+            p = spec["s12_persist"]
+            s12_make = functools.partial(_persist().Persist12, mem=state.setdefault("s12_mem", {}), k=int(p["k"]), level=p["level"])
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
-                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace)
+                             yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace,
+                             s12_make=s12_make)
         return _DETECT_FRAME(frame, m, CAM, d, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     detect.state = state                        # what the arm remembers between frames (x_mem: the sticky color step, R2)
     if spec.get("shape"):           # EXPERIMENT shape checks (2026-12-09, experiments/2026-12-09_shape_checks): only removes boxes
@@ -233,6 +239,18 @@ def _with_body(detect, spec, dcfg, ccfg):
         boxes = detect(frame, hints)
         return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
     return detect_body
+
+
+def _persist():
+    """The module of experiment 2026-12-10_c1s_strays (stage 12 through the still camera), loaded only by a spec with
+    ``"s12_persist"``."""
+    import importlib.util
+    if "c1s_persist" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("c1s_persist", HERE.parent / "2026-12-10_c1s_strays" / "persist.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["c1s_persist"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["c1s_persist"]
 
 
 def _cutout():
