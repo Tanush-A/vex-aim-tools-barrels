@@ -6,7 +6,7 @@ JUDGE: R1 against today
 baseline  =
 candidate =
 Frames: 261 ordinary train frames, 28 conditions at 10 places: 219 placements (physical barrels) in 111 arrangements, 537 barrels when every light is
-    counted. Test frames never opened. git 1200a9e, 2026-12-09; 0 s in the detectors.
+    counted. Test frames never opened. git 141ad7c, 2026-12-09; 0 s in the detectors.
 
 BY PLACE (the verdict is computed on these)
                                             |                       TODAY                        |                         R1

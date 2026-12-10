@@ -1,7 +1,7 @@
-# gate, R1_live (pipeline.detect_frame replaced in-process)
+# gate, R1_live (pipeline.detect_frame replaced in-process; the flicker clause from this version's flicker run)
 
 NEVER-REGRESS CHECK
-this run : 2026-11-09_hs_candidate/config.json; DetConfig defaults; git 1200a9e
+this run : 2026-11-09_hs_candidate/config.json; DetConfig defaults; git 141ad7c
 baseline : saved 2026-12-01 from git 30ae402 (2026-11-09_hs_candidate/config.json; DetConfig defaults)
 Protected sets: HOME, CAMPUS, GLASS, PALEWOOD, ABPWHITE, BATHROOM, OTTOMAN, ABPGRAY, BLACK, WOODDESK. A protected set fails when its found (strict rule, each placement once) is lower than the baseline's by
 more than its margin, or its boxes that are not on their barrel are higher by more than its margin. A new box on a clean empty
@@ -60,4 +60,35 @@ OTHER SETS, for information only (they cannot fail the check)
       barrel  DAVE_office_speckle_snap_11 #2: missed -> found
       boxes   DAVE_office_speckle_snap_06: nothing 0 -> 1
 
-RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box. Lower inside the margin: GLASS, BATHROOM; read the lists above.
+FLICKER ON STILL FRAMES: from this version's own flicker run, at the end of this file.
+
+RESULT: PASS. No protected set is worse than the baseline by more than its margin, and no clean empty frame gained a box. (the counts; the flicker clause follows) Lower inside the margin: GLASS, BATHROOM; read the lists above.
+
+FLICKER ON STILL FRAMES, baseline -> this run
+this run : version R1_live; git 141ad7c; 261 frames x 11 runs; 373 s
+baseline : saved 2026-12-09 from git 7266170 (2026-11-09_hs_candidate/config.json; DetConfig defaults)
+Each train frame is played as 11 frames: the photo, then the photo re-shot with camera-like noise (seeds 1..10). The scene
+never changes, so every difference between the runs is flicker. raw = the detector's own boxes in all runs; shown = what the live
+tracker (3 of the last 4 frames) shows from run 4 on. A measure fails when it is worse than the baseline by more than its margin.
+Margins: flicker_margins.json, made 2026-12-09 at git 07c61a3. Decides on 231 frames; not gated: lampcool1_wood, lampmid1_wood, lampwarm1_wood (30 frames, counted only in the
+"every train frame" line below).
+
+  raw   barrels found in every run (steady)                                                   331 -> 361 (+30); margin 6: better
+  raw   barrels that flicker (found in some runs, not all), of those ever found               15.3 % -> 11.1 % (-4.3)  [60 of 391 -> 45 of 406]; margin 2.59 points: better
+  raw   barrels whose box edges move over 10 % of the height, of those with a box in 2+ runs  26.8 % -> 19.1 % (-7.7)  [107 of 399 -> 79 of 413]; margin 2.25 points: better
+  raw   boxes on no barrel that come and go                                                   22 -> 42 (+20); margin 6: WORSE
+  shown barrels whose shown box goes on or off, of those ever shown                           2.8 % -> 1.5 % (-1.3)  [11 of 390 -> 6 of 406]; margin 2.25 points: better
+  shown barrels whose shown box jumps over 10 %, of those shown twice in a row                11.6 % -> 7.1 % (-4.5)  [45 of 388 -> 29 of 406]; margin 0.26 points: better
+
+  for information (cannot fail), the same frames:
+      found per run (per frame, strict): mean 367.9 -> 387.3, worst run 362 -> 383; boxes not on their barrel per run, mean 16.7 -> 21.9
+      of the flickering barrels, those whose box itself comes and goes (the others keep a box that passes the strict rule in some runs only): 34 -> 37
+      shown: on/off changes 17 -> 8, jumps 89 -> 55; stray boxes ever shown 14 -> 22; boxes on clean empty frames, all runs together 0 -> 0
+      every train frame, the not-gated conditions included: steady 331 -> 361; flickering 60 of 391 -> 45 of 406; stray boxes that come and go 22 -> 42
+      by place, flickering of ever found: abp_gray 1 of 15 -> 0 of 15; campus_study 1 of 35 -> 0 of 35; home_wooddesk 30 of 93 -> 17 of 96; home_bathtile 5 of 54 -> 2 of 57; home_glass 2 of 74 -> 1 of 75; home_ottoman 8 of 37 -> 7 of 38; uc_palewood 1 of 13 -> 2 of 14; abp_white 1 of 28 -> 1 of 28; home_black 10 of 14 -> 14 of 20; home_white 1 of 28 -> 1 of 28
+  barrels found in every run in the baseline and not in this run: 2 (the other way: 32)
+      barrel  4A8B_both_abpgray_edge_01 #2: found in 11 -> 0 of 11 runs
+      barrel  4A8B_lampmid3_glass_edge_01 #1: found in 11 -> 10 of 11 runs
+  Note: this run's tracker ({'window': 4, 'min_hits': 3, 'iou_min': 0.3, 'max_misses': 4, 'smooth': 3, 'hold': 3, 'ema': 0.0, 'match_on': 0.0}) is not the baseline's ({'window': 4, 'min_hits': 3, 'iou_min': 0.3, 'max_misses': 4, 'smooth': 3, 'hold': 0, 'ema': 0.0, 'match_on': 0.0}): a live setup against the stored still run.
+  Note: this run's hints (True) is not the baseline's (False): a live setup against the stored still run.
+  FLICKER: FAIL. Flicker on still frames worse by more than its margin (stray boxes that come and go).
