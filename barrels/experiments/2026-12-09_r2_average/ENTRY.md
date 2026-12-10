@@ -10,6 +10,26 @@ removes on its own and together with the gradual switches." Widened the same day
 (`docs/reports/RESEARCH-2026-12-09-shape.md` §6, §7): a burst audit of the real camera first, then a guarded mean of
 four frames, with a decision-only arm (the mean of stage 11's channel).
 
+## 0. In short
+
+- **The real camera's noise**: about the simulator's size (2.1 against 2.0 levels), but in JPEG-block blobs
+  (neighbour correlation 0.82, not 0), a little slow in time (+0.20), and the whole-frame brightness wobbles 2.5 x
+  less than the simulator says (0.69 % against 1.73 %), in a sawtooth. A mean of 4 real frames keeps 0.61 of the
+  noise, not 0.5. No stop condition fired.
+- **On simulated still frames with noise shaped like the camera's**, the guarded mean of 4 frames removes 25-33 % of
+  the flickering barrels on every base (today 60 → 43, R1 45 → 30, R1_live 38 → 26, N10S1_live 24 → 18), with
+  found unchanged except R1_live (-2.6, over the 2.0 limit) and no box on an empty frame. With the two gradual
+  switches (edge blend, side blend) on top of today: 60 → 31 (-48 %); each alone about -28 %.
+- **On the real recordings nothing flickers to begin with** (easy daylight scenes): no barrel comes and goes on a
+  still stretch with any version, before or after. The real clips cannot confirm the gain (S4: a stop by the report's
+  rule).
+- **What it removes**: barrels whose reading sits near a threshold and flips with pixel noise (23 of today's 60).
+  **What it leaves**: hard switches in the box logic (edge and side rules) and stage 11's thresholds (37), and the
+  misses that are left now come in runs, so the tracker's 3-of-4 vote hides them less well: shown on/off does not
+  fall (today 34 → 34; the live versions 12-14 → 19).
+- **The decision-only arm** (stage 11 reads the mean of its channel): no effect (-0 to -4 %).
+- Cost 2 ms a frame; delay 3 frames (about 0.25-0.5 s) after the robot stops.
+
 ## 1. The burst audit: does the judge's simulated noise match the real camera?
 
 `audit.py`, `audit_supp.py` → `results/2026-12-09_r2_average/audit/{audit.md, supp.md}`. Nine still stretches
@@ -77,8 +97,9 @@ measured here. `yard.py`'s "real" noise model (below) is a first calibrated simu
    dark tones, and the sawtooth is not modelled.
 3. **The clean judge and the gate are unchanged by construction**: the first frame of a scene is used alone.
    Checked cheaply instead of a full run (`check_avg.py`): boxes identical to the base on 20 train frames for
-   today, R1 and N10S1_live, both arms, fresh and reused with reset. `today` itself is untouched (the default path
-   has no new code).
+   today, R1 and N10S1_live, both arms, fresh and reused with reset; and on all 261 clean train frames
+   (`clean_found.py`): today 168.08 of 219, today_avg4 and today_lr4 168.08 with boxes identical on every frame.
+   The default path has no new code.
 4. **Cost and delay.** About 2 ms a frame. The averaged answer needs 3 more frames after the stop: at the camera
    rates seen in the clips (6-10 a second) about 0.3-0.5 s; with the laptop pipeline at about 12 a second for today,
    0.25 s. During that time the user sees the one-, two- and three-frame means (warm-up table below).
@@ -124,7 +145,18 @@ shown before frame 3 anyway (the tracker's 3 of 4).
 The R2 switches branch (`wip/exp-r2-switch`, caefc94) recommends adopting nothing new and keeping the two existing
 gradual switches, the edge blend (0.25) and the side blend (0.1). R1 and N10S1 already contain both, so R1_avg4 and
 N10S1_live_avg4 above are averaging together with the gradual switches. The cleanest split, today + the two blends
-only (`today_blends`, `today_blends_avg4`): PENDING.
+only (`today_blends`, `today_blends_avg4`; `yard/real_blends.md`), real noise, brightness 1 left out:
+
+| | flickering / ever found | edge moves > 10 % | shown on/off | shown jumps | found | off a barrel |
+|---|---|---|---|---|---|---|
+| today | 60 / 389 | 110 | 34 | 93 | 367.8 | 15.4 |
+| today + mean of 4 | 43 / 384 (-28 %) | 80 | 34 | 96 | 366.4 | 14.7 |
+| today + the two blends | 44 / 392 (-27 %) | 76 | 40 | 61 | 374.3 | 15.2 |
+| today + the two blends + mean of 4 | **31 / 388 (-48 %)** | **51** | 38 | **57** | 374.7 | 14.8 |
+
+Each removes about a quarter of the flickering barrels and together about half: they mostly remove different
+flicker. The blends take out the box jumps (shown jumps 93 → 61); the mean takes out barrels that come and go
+because of pixel noise; neither takes out shown on/off.
 
 ## 6. The judge's own noise model and half of it
 
@@ -184,6 +216,14 @@ Of the 60 barrels that flicker with today, averaging **removes 23** (17 become a
   frames), and the tracker's 3-of-4 vote can bridge a single miss but not a run. That is why "shown on/off" does
   not fall with averaging (today 34 → 34) and rises in the live versions (R1_live 14 → 19, N10S1_live 12 → 19):
   averaging and the tracker's vote do the same job; together they do not add up.
+- **N10S1_live** (the widest color step, the tracker hold): of 24 flickering barrels averaging removes 7 (4 now
+  always found, 3 never found: `4A8B_window_black_occl_02`, `4A8B_lampwarm6_ottoman_edge_01`,
+  `4A8B_overheaddim_palewood_occl_02`), leaves 17 and makes 1 new. The 17 left are mostly drawn by stages 1-10 on
+  the color patches (10) and under lamp light (`4A8B_lampcool3_wood_core_01`, `4A8B_lampwarm3_wood_core_01`: a box on
+  the barrel in every frame that moves less than 3 % of its height, but sits right on the scoring tolerance, so the
+  score flips while the user would see a steady box: flicker of the yardstick, not of the screen). Their longest run
+  of misses stays 3.2 frames. Such score-only flicker (a box on the barrel in every frame, no edge moving 5 % of
+  the height) is 5 of N10S1_live's 24 flickering barrels (4 of 18 averaged), and none of today's 60.
 - **The color-threshold share does not separate the groups**: the share of a barrel's colored pixels within 2 hue
   or 10 saturation of a threshold is 0.69 for both removed and left (under lamp light most barrel pixels are near a
   threshold), so it cannot predict which barrels averaging fixes.
@@ -202,3 +242,23 @@ Of the 60 barrels that flicker with today, averaging **removes 23** (17 become a
 - N10S1_live_avg4 passes "helps" by exactly the limit (25 %); R1_live_avg4 fails "no harm" by 0.6 frame-barrels.
 - Main code: `frameavg.py` is new main-code-shaped code and would need a walkthrough and Tanush's "understood"
   before any adoption; nothing in the default path changed.
+
+## 10. How to run
+
+From `barrels/` (in the main checkout the editable install finds the package):
+
+    python experiments/2026-12-09_r2_average/audit.py --jobs 3          # the burst audit (+ audit_supp.py)
+    python experiments/2026-12-09_r2_average/check_avg.py               # clean identity, the noise model, cost, the guard
+    python experiments/2026-12-09_r2_average/clean_found.py             # today 168.08; averaging versions identical on clean frames
+    python experiments/2026-12-09_r2_average/yard.py today today_avg4 --noise real --jobs 3   # flicker, fair (also --noise full | half)
+    python experiments/2026-12-09_r2_average/cause.py today today_avg4 --noise real --jobs 3  # removed / left / new
+    python experiments/2026-12-09_r2_average/runs.py today today_avg4 real
+
+**Averaging on top of any other version, one command** (no spec file needed; `+avgK` builds it on the fly):
+
+    python experiments/2026-12-09_r2_average/yard.py VERSION VERSION+avg4 --noise real --jobs 3
+
+To register it as a version for `check.py` and the rest: `python experiments/2026-12-09_r2_average/register.py
+VERSION` (writes `VERSION_avg4` and `VERSION_lr4`), or add `"avg": 4` to any spec. `check.py` judges an averaging
+version correctly on still photos (it resets the buffer), but its flicker part starts with the clean photo and
+flatters an average; use `yard.py` for flicker.

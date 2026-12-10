@@ -71,6 +71,18 @@ def noisy_seq(bgr, seeds, stem, noise) -> list[np.ndarray]:
     return [AU.noisy_bgr(bgr, s, stem, *AU.SIM[noise]) for s in seeds]
 
 
+def make(name: str):
+    """A registered version, or ``BASE+avgK`` = any registered version with the guarded mean of K frames on top,
+    built on the fly (no spec file needed): ``yard.py today_rc25 today_rc25+avg4``."""
+    if "+avg" in name:
+        base, k = name.split("+avg")
+        sp = {**V.spec(base), "avg": int(k)}
+        d = V.make(sp)
+        d.track = sp.get("track", {})
+        return d
+    return V.make(name)
+
+
 def _on(a, b) -> bool:
     return a.color == b.color and ct.is_on(a, b)
 
@@ -89,7 +101,7 @@ def play(detect, frames):
 
 def sim_task(args):
     name, stem, noise, W, C = args
-    detect = V.make(name)
+    detect = make(name)
     f0 = jg.load_frame(stem)
     truth = jg.load_truth([stem])
     gts, clean = truth.gts[stem], truth.clean[stem]
@@ -139,7 +151,7 @@ def sim_task(args):
 
 def rec_task(args):
     name, sname, files, start = args
-    detect = V.make(name)
+    detect = make(name)
     frames = [pl.Frame.from_image(io.load_image(f)) for f in files]
     raw, shown = play(detect, frames)
     av = getattr(detect, "averager", None)

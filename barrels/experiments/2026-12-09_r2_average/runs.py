@@ -19,6 +19,11 @@ def stats(s):
 
 def main(base, arm, noise):
     rows = [r for r in json.loads((R / f"cause_{base}__{arm}_{noise}.json").read_text()) if not r["dim1"]]
+    for side in ("base", "arm"):
+        fl = [r for r in rows if 0 < r[side]["found"] < 10]
+        quiet = [r for r in fl if r[side]["gone"] == 0 and max(r[side]["range"]) < 0.05]
+        print(f"{side}: flickering {len(fl)}, of which a box is on the barrel in every frame and no edge moves 5 % of "
+              f"the height (the score flips, the screen would not): {len(quiet)}")
     for grp in ("removed", "left", "new", "all"):
         G = rows if grp == "all" else [r for r in rows if r["group"] == grp]
         if not G:
