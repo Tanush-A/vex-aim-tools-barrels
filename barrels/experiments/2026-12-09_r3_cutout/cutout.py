@@ -184,19 +184,26 @@ def accept(mask: np.ndarray, wide: np.ndarray, outs: list[Cut]) -> np.ndarray:
     return out
 
 
-def cuts(outs: list[Cut]) -> tuple:
+def cuts(outs: list[Cut], adjacent: bool = False) -> tuple:
     """Step 4 (part b): (column, top row, bottom row) between neighbouring fitting outlines of one body color that share
-    rows (``detector.same_rows``), with no third such outline between them."""
+    rows (``detector.same_rows``), with no third such outline between them.
+
+    ``adjacent=False`` (the first build, versions ``R3j_*`` and ``R3_*``): "no third outline OF THE SAME COLOR between",
+    and the boundary holds for the stripes of both body colors. That is not what the plan says ("neighbouring"): two blue
+    barrels with an orange barrel between them got a boundary through the orange barrel's stripe. ``adjacent=True``
+    (versions ``R3k_*``, the fix): no fitting outline of ANY color between them, and the boundary holds only for
+    stripes on that body color (a fourth entry, the body color, read by ``detector.find_stripes``)."""
     res = []
     good = sorted((o for o in outs if o.fits), key=lambda o: o.x)
     for i, a in enumerate(good):
         for b in good[i + 1:]:
             if a.color != b.color or not det.same_rows(a.box[1], a.box[3], b.box[1], b.box[3]):
                 continue
-            if any(m.color == a.color and a.x < m.x < b.x and det.same_rows(a.box[1], a.box[3], m.box[1], m.box[3])
+            if any((adjacent or m.color == a.color) and a.x < m.x < b.x and det.same_rows(a.box[1], a.box[3], m.box[1], m.box[3])
                    and det.same_rows(b.box[1], b.box[3], m.box[1], m.box[3]) for m in good):
                 continue
-            res.append(((a.x + b.x + 1) / 2, min(a.box[1], b.box[1]), max(a.box[3], b.box[3])))
+            c = ((a.x + b.x + 1) / 2, min(a.box[1], b.box[1]), max(a.box[3], b.box[3]))
+            res.append(c + (a.color,) if adjacent else c)
     return tuple(res)
 
 
@@ -224,7 +231,7 @@ def prepare(frame, opt, model, cam, dcfg, ccfg, seg, corrected: bool = False):
         return seg, dcfg                                  # no stripe seen: the version runs as it is
     base = seg if seg is not None else (lambda fr: pl.segment(fr, model)[0])
     seg2 = (lambda fr: accept(base(fr), wide, outs)) if o.get("colors", True) else seg
-    d2 = dataclasses.replace(dcfg, x_cuts=cuts(outs)) if o.get("cuts", True) else dcfg
+    d2 = dataclasses.replace(dcfg, x_cuts=cuts(outs, o.get("adjacent", False))) if o.get("cuts", True) else dcfg
     return seg2, d2
 
 
@@ -241,5 +248,5 @@ def for_spec(spec: dict, frame):
     base = A.color_mask({k: v for k, v in spec.items() if k != "cutout"}, frame)
     mask = accept(base, wide, outs) if (wide is not None and o.get("colors", True)) else base
     if o.get("cuts", True):
-        dcfg = dataclasses.replace(dcfg, x_cuts=cuts(outs))
+        dcfg = dataclasses.replace(dcfg, x_cuts=cuts(outs, o.get("adjacent", False)))
     return outs, wide, mask, dcfg

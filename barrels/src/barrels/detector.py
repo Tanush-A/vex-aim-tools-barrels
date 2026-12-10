@@ -77,7 +77,7 @@ class DetConfig:
     x_stripe_fill: float = 0.0   # > 0: a stripe whose painted pixels fill under this share of its box draws no box (a few specks
                                  # of stripe color joined across two touching barrels); stage 11 reads such barrels by contrast
     # EXPERIMENT (R3, cut a barrel out by its stripe, 2026-12-09); () = today's behaviour
-    x_cuts: tuple = ()           # boundaries between neighbouring barrels, each (column, top row, bottom row), given per frame by
+    x_cuts: tuple = ()           # boundaries between neighbouring barrels, each (column, top row, bottom row[, body color]), given per frame by
                                  # experiments/2026-12-09_r3_cutout/cutout.py: stage 2 does not join pieces of stripe across one
 
     def to_dict(self) -> dict:
@@ -759,7 +759,8 @@ def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetCon
         other = sw.other
         sandwich = sw.above & sw.below
         n, lab, st, _ = cv2.connectedComponentsWithStats((sw.stripe & sandwich).astype(np.uint8), connectivity=8)
-        for ids in _join_pieces(st, cam, cfg, lab, sandwich, cuts):       # one candidate per group of pieces
+        bc = tuple(c[:3] for c in cuts if len(c) < 4 or c[3] == body)     # EXPERIMENT x_cuts: a 4th entry = the body color it holds for
+        for ids in _join_pieces(st, cam, cfg, lab, sandwich, bc):         # one candidate per group of pieces
             x, y = int(min(st[i][0] for i in ids)), int(min(st[i][1] for i in ids))
             bw, bh = int(max(st[i][0] + st[i][2] for i in ids)) - x, int(max(st[i][1] + st[i][3] for i in ids)) - y
             area = int(sum(st[i][4] for i in ids))

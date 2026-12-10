@@ -130,6 +130,17 @@ the base on the clean frames on all three). Six frames that lost a barrel were l
 and the flicker yardstick are run for the three part-b-only versions `R3j_` as well, and the same lines decide whether
 part b alone is kept as a candidate on a base. Nothing in the mechanism is changed.
 
+**Second addendum, 2026-12-09, after all results of `R3_`, `R3c_` and `R3j_` were seen (clean, seeds, gate, flicker).**
+Part b alone (`R3j_`) gains 1 to 4 barrels, loses none, on every base, but adds a few boxes off a barrel under noise.
+Reading those frames showed a BUG, not a number to tune: the code draws a boundary between two blue barrels that have
+an orange barrel between them (the plan says "neighbouring"; the code only asked for no third outline of the SAME
+color between), and the boundary cut the stripes of both body colors, so the orange barrel's own stripe was cut in
+two (`lampmid3_wood_cluster_01`, `lampmid6_wood_cluster_01` under noise: a second box). The fix, as the plan meant
+it: a boundary only between two outlines with no fitting outline of ANY color between them, and it holds only for
+stripes on that body color. Versions `R3k_today`, `R3k_R1`, `R3k_N10S1` (part b only, fixed; `make_specs_k.py`).
+`R3j_` stays reported as it ran. Judged exactly as above (clean, six seeds, gate, flicker; the same lines). No number
+is involved. This is the last change: whatever `R3k_` gives is the result.
+
 A PASS by the standard rule would be a strong result. NO CLEAR DIFFERENCE with every line above holding is "a
 structural fix that does no harm"; I will say it in those words. Any line failing is a negative result on that base,
 and I will not change the mechanism to make it pass. If I try a second idea after seeing these results, it gets its

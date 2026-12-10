@@ -38,6 +38,38 @@ def row(j) -> dict:
     return r
 
 
+def gate(name: str):
+    """check.py's gate, safe for a version WITHOUT the stack (``R3_today``): such a version calls ``pipeline.detect_frame``
+    itself, and check.py's gate replaces that very function, so the call would come back to itself. Here the original is
+    put back while the version runs, and the replacement while the report runs."""
+    import contextlib
+    import importlib.util
+    import io as sio
+    pl = C.pl
+    d = V.make(name)
+    keep = pl.detect_frame
+
+    def patched(frame, *a, **k):
+        pl.detect_frame = keep
+        try:
+            return d(frame)
+        finally:
+            pl.detect_frame = patched
+    pl.detect_frame = patched
+    try:
+        spec = importlib.util.spec_from_file_location("report_tool", C.ROOT / "tools" / "report.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        buf = sio.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main(["--gate"])
+    finally:
+        pl.detect_frame = keep
+    (C.OUT / name).mkdir(parents=True, exist_ok=True)
+    (C.OUT / name / "gate.md").write_text(f"# gate, {name} (pipeline.detect_frame replaced in-process)\n\n{buf.getvalue()}")
+    return rc, "; ".join(l for l in buf.getvalue().splitlines() if l.startswith("RESULT"))
+
+
 def judge(plan: dict, jobs: int) -> dict:
     frames = jg.train_frames()
     stems = frames[cnd.ORDINARY]
@@ -100,7 +132,7 @@ def main() -> int:
     G = {}
     if "gate" not in skip:
         for n in a.names:
-            G[n] = C.gate(n)
+            G[n] = gate(n)
             print("gate", n, G[n], flush=True)
     F = {}
     if "flicker" not in skip:                       # a version measured before (its flicker.json is there) is read, not run again
