@@ -88,3 +88,12 @@ gained, none lost, no rise in boxes off a barrel" is reported as promising, not 
 
 **Round 2.** At most one, per rule, with its reason written here (dated) BEFORE it runs. No tuning until something
 passes.
+
+## Round 2: decided 2026-12-09, after round 1 — none is run
+
+- **Guard (b):** no round 2. It FAILED on today and R1 (warm-lamp wood desk and bath tile: up to 26 barrels lost) and
+  raised boxes off a barrel on N10S1 (the glass table's jar frame), for the reason step 1 measured before any judging:
+  under a warm lamp the wood and the tile read almost as red as the orange paint (orange against the table, median 0.2
+  on `lampwarm6_wood`, 0.33 on `lampwarm6_bathtile`, under 0.5 for most barrels there). A lower floor would be a number
+  picked after seeing the failure, and step 1 shows no floor above 0 that keeps the warm wood barrels.
+- **Proposer (a):** no round 2. Its only numbers are reused ones; changing them now would be tuning toward a pass.
