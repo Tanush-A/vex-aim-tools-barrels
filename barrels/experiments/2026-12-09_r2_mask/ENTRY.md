@@ -24,7 +24,8 @@ channel on its own). The judge's noise was not changed. A second model, calibrat
   a painted pixel stay painted until its reading is 2 noise units past the limit ("sticky pixels", hysteresis in time).
   On R1 it meets every pre-registered condition: flickering barrels 45 to 28 (synthetic noise) and 55 to 26
   (calibrated noise), shown jumps 51 to 37, found unchanged on clean frames by construction, noise seeds +0.72 to
-  +3.35, gate PASS. On today it misses the rule by one seed at the black table. N10S1: see below.
+  +3.35, gate PASS. On today (60 to 39) and N10S1 (60 to 42) it cuts flicker as much but misses the rule by one noise
+  seed each, both at the black table, where noise itself finds barrels for the base.
 - **What does not work:** pixel hysteresis in space (Canny-style seeds and a looser limit joined to them): more paint,
   stray boxes up 3.0 to 10.8 (FAIL) or 3.0 to 7.4, flicker barely down.
 
@@ -160,7 +161,32 @@ the copy the base reads.
 **Results** (flicker: brightness 1 left out, synthetic noise, 11 runs through the 3-of-4 tracker; "seeds": change in
 found against the base, min / mean, and the six verdicts: P pass, n no clear difference, F fail):
 
-N10S1_TABLE
+| version | clean: found (change), gained / lost, stray boxes | seeds: change in found min / mean, verdicts | seeds: stray, mean change | gate | flickering barrels (share) | edge moves over 10 % | shown on/off | shown jumps | the rule |
+|---|---|---|---|---|---|---|---|---|---|
+| today_med3 | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | -5.19 / -2.38 nFnFnn | +0.14 | PASS (= base) | 60 -> 40 (15.3 -> 10.4 %) | 103 -> 77 | 17 -> 14 | 89 -> 69 | no: found |
+| today_avg3 | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | -4.56 / -0.92 nFFFnP | -0.54 | PASS (= base) | 60 -> 40 (15.3 -> 10.5 %) | 103 -> 74 | 17 -> 18 | 89 -> 71 | no: found, flicker |
+| today_med5 | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | -3.11 / -0.98 nFFnnF | +0.29 | PASS (= base) | 60 -> 37 (15.3 -> 9.7 %) | 103 -> 62 | 17 -> 13 | 89 -> 58 | no: found |
+| today_avg5 | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | -5.86 / -2.54 FFFnnF | -0.17 | PASS (= base) | 60 -> 33 (15.3 -> 8.7 %) | 103 -> 60 | 17 -> 18 | 89 -> 52 | no: found, flicker |
+| today_hystA | 174.27 (+6.19), 21 / 12, 3.02 -> 10.83 | -3.23 / -0.52 FnFnFn | +6.26 | FAIL | 60 -> 57 (15.3 -> 14.4 %) | 103 -> 90 | 17 -> 32 | 89 -> 71 | no: found, gate, flicker |
+| today_hystB | 173.16 (+5.08), 17 / 10, 3.02 -> 7.43 | -1.19 / +1.03 nnnnnn | +2.99 | PASS | 60 -> 53 (15.3 -> 13.5 %) | 103 -> 89 | 17 -> 21 | 89 -> 64 | no: flicker |
+| today_stick | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | +0.24 / +1.83 nnnnnn | +0.58 | PASS (= base) | 60 -> 58 (15.3 -> 14.8 %) | 103 -> 100 | 17 -> 24 | 89 -> 66 | no: flicker |
+| today_med3stick | 168.08 (+0.00), 0 / 0, 3.02 -> 3.02 | -1.93 / +1.05 nFnnnn | +0.63 | PASS (= base) | 60 -> 39 (15.3 -> 10.1 %) | 103 -> 65 | 17 -> 15 | 89 -> 50 | no: found |
+| R1_med3 | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | -1.81 / +0.96 nnnnPn | +0.20 | PASS (= base) | 45 -> 27 (11.1 -> 6.8 %) | 70 -> 48 | 23 -> 15 | 51 -> 42 | **WORKS** |
+| R1_avg3 | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | -2.78 / +1.95 nPFnPP | -1.07 | = base | 45 -> 24 (11.1 -> 6.1 %) | 70 -> 49 | 23 -> 19 | 51 -> 42 | no: found |
+| R1_med5 | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | -7.14 / +0.35 nPFPnn | +0.14 | = base | 45 -> 21 (11.1 -> 5.3 %) | 70 -> 43 | 23 -> 22 | 51 -> 30 | no: found |
+| R1_avg5 | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | -4.50 / -0.34 nnFnnF | -0.51 | = base | 45 -> 26 (11.1 -> 6.6 %) | 70 -> 39 | 23 -> 21 | 51 -> 34 | no: found |
+| R1_hystA | 184.03 (+6.36), 18 / 13, 3.72 -> 12.73 | +1.03 / +4.22 FPFFFn | +7.54 | not run | 45 -> 49 (11.1 -> 11.9 %) | 70 -> 61 | 23 -> 36 | 51 -> 56 | no: found, gate, flicker |
+| R1_hystB | 186.64 (+8.97), 18 / 8, 3.72 -> 7.86 | +3.36 / +6.77 nPnPPn | +3.03 | PASS | 45 -> 41 (11.1 -> 10.0 %) | 70 -> 67 | 23 -> 30 | 51 -> 42 | no: flicker |
+| R1_stick | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | -0.56 / +4.62 PnnPPn | +1.47 | = base | 45 -> 49 (11.1 -> 12.0 %) | 70 -> 67 | 23 -> 31 | 51 -> 47 | no: flicker |
+| R1_med3stick | 177.67 (+0.00), 0 / 0, 3.72 -> 3.72 | +0.72 / +3.35 nnnnPn | +1.02 | PASS (= base) | 45 -> 28 (11.1 -> 6.9 %) | 70 -> 44 | 23 -> 20 | 51 -> 37 | **WORKS** |
+| N10S1_med3 | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -5.69 / +2.75 FPPnPn | -0.47 | = base | 60 -> 49 (13.9 -> 11.4 %) | 98 -> 82 | 31 -> 23 | 57 -> 65 | no: found, flicker |
+| N10S1_avg3 | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -4.94 / +2.37 FPnnnn | -1.50 | = base | 60 -> 43 (13.9 -> 10.1 %) | 98 -> 72 | 31 -> 19 | 57 -> 56 | no: found |
+| N10S1_med5 | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -4.69 / +2.34 FPnPPn | -1.81 | = base | 60 -> 35 (13.9 -> 8.2 %) | 98 -> 74 | 31 -> 21 | 57 -> 54 | no: found |
+| N10S1_avg5 | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -2.31 / +2.41 nPnnnn | -1.68 | = base | 60 -> 35 (13.9 -> 8.3 %) | 98 -> 62 | 31 -> 17 | 57 -> 41 | **WORKS** |
+| N10S1_hystA | 189.72 (+0.55), 13 / 8, 2.72 -> 8.63 | -6.23 / +2.20 FPPnnn | +2.76 | not run | 60 -> 47 (13.9 -> 10.9 %) | 98 -> 84 | 31 -> 27 | 57 -> 48 | no: found, gate |
+| N10S1_hystB | 188.36 (-0.81), 11 / 9, 2.72 -> 7.86 | -7.67 / +1.53 FPnnnn | -0.09 | not run | 60 -> 45 (13.9 -> 10.4 %) | 98 -> 87 | 31 -> 26 | 57 -> 48 | no: found, gate |
+| N10S1_stick | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -1.31 / +3.09 nPnnPn | +0.55 | = base | 60 -> 53 (13.9 -> 12.2 %) | 98 -> 100 | 31 -> 13 | 57 -> 49 | no: flicker |
+| N10S1_med3stick | 189.17 (+0.00), 0 / 0, 2.72 -> 2.72 | -7.33 / +2.23 FPPnPn | -0.36 | = base | 60 -> 42 (13.9 -> 9.8 %) | 98 -> 67 | 31 -> 18 | 57 -> 48 | no: found |
 
 **On the real still frames** (55 frames with barrels, campus white, daylight): no version, base or fix, has a single
 raw gap, one-frame box or big move. The 5 shown on/off are the tracker starting up. The real still evidence is thin
@@ -168,8 +194,9 @@ and only from the easiest place; it neither confirms nor refutes the lamp result
 
 **On the full recordings** (four of six move; the detector would be off while moving): see `rec.md`. With R1:
 gaps 13 to 9, one-frame boxes 25 to 14, shown on/off 38 to 34, shown jumps 62 to 53 for `med3stick`. With today:
-gaps 12 to 8, one-frame boxes 19 to 10, on/off 38 to 32, jumps 67 to 58. With N10S1 the full recordings barely move
-(N10S1 is already steady there).
+gaps 12 to 8, one-frame boxes 19 to 10, on/off 38 to 32, jumps 67 to 58. With N10S1: gaps 3 to 7, one-frame boxes
+8 to 4, shown on/off 25 to 31, jumps 76 to 79: a little worse while the camera moves (the median of 3 lags one frame
+and the sticky pixels hold paint that has moved), which is when the detector would be off.
 
 **Under the calibrated camera noise** (`flick_real.md`; every one of the 11 runs a re-shot copy):
 
@@ -197,7 +224,47 @@ FLICK_REAL_TABLE
 
 ## 5. Recommendation
 
-FINAL_RECO
+**Recommend one mechanism: use the stillness, `med3stick`** (the middle of the last 3 frames, then sticky pixels).
+It is the one general fix that cuts flicker on every base, keeps found on clean frames by construction, and has no
+number fitted on train frames.
+
+| base | flickering barrels (synthetic) | shown on/off | shown jumps | seeds | the pre-registered rule |
+|---|---|---|---|---|---|
+| today | 60 -> 39 | 17 -> 15 | 89 -> 50 | -1.93 / +1.05, one FAIL (seed 2, black table) | missed, by one seed |
+| R1 | 45 -> 28 | 23 -> 20 | 51 -> 37 | +0.72 / +3.35, no FAIL | **meets it** |
+| N10S1 | 60 -> 42 | 31 -> 18 | 57 -> 48 | -7.33 / +2.23, one FAIL (seed 1, black table) | missed, by one seed |
+
+Plain `med3` also meets the rule on R1, and `avg5` on N10S1. No arm meets it on all three bases. The misses are all
+the same thing: a seed where noise found extra barrels on the black table for the base.
+
+**What it does, in plain words** (for the walkthrough):
+1. *Median of 3.* The robot stands still while the detector runs, so the last three camera frames show the same scene.
+   For each pixel and each color channel, take the middle one of its three values. Camera noise is different in every
+   frame; the middle value throws away the odd one out. The noise left is about two thirds of one frame's. A hand or
+   barrel that moves in one of the three frames leaves no ghost (the middle value ignores the one frame it is in);
+   the picture is one frame late.
+2. *Sticky pixels.* The color step still asks its four questions (hue low limit, hue high limit, saturation floor,
+   brightness). New: a pixel that was painted on the last frame stays painted as long as its reading is less than 2
+   "noise units" past the limit; to come back after it falls out, it must pass the limit itself. A noise unit is how
+   much camera noise moves that reading at that pixel: hue moves more where the color is weak (40 x 2 / chroma),
+   saturation more where the pixel is dark (255 x 2 / brightness). This is how a thermostat avoids clicking on and
+   off: two thresholds, one to switch on and one to switch off.
+3. *Nothing else changes.* The detector, stage 11 and stage 12 read the steadier picture and the steadier mask.
+   The very first frame of a still scene is exactly today's answer (no memory yet).
+
+**Where it would go live** (not built in `live/`; the wrapper is `tavg.Still` + `maskx.segment(kind="sticky")`, run
+by name as `R1_med3stick`): in `worldmap_bridge.BarrelDetectorHook.on_image`, where the camera frame becomes a
+`pipeline.Frame`: keep the last 3 frames, pass their middle to `detect_frame`; keep the last frame's two candidate
+masks for the sticky rule inside the color step (`pipeline.segment` would need an off-by-default `memory` argument).
+Empty both when the robot starts to move (the detector is off then anyway). Cost: one median of three 640 x 480 images
+and one extra comparison per pixel, a few milliseconds.
+
+**Before adopting:** a check on a real still scene under a lamp (no such recording exists: a 10-second `tm rec` of a
+still scene on the wood desk under the warm lamp would settle whether the lamp's real noise behaves like the
+simulation); and a way for the judge's seeds not to reward noise itself (see Cautions).
+
+**Not recommended:** pixel hysteresis in space (`hystA`, `hystB`), plain sticky pixels without the median, means
+over 5 frames (more lag, no better than `med3stick` on the rule).
 
 ## Cautions
 
