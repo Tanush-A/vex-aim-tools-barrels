@@ -6,6 +6,7 @@
   ["both_abpgray_neg_02", 400, 520, "lozenges"],
   ["window_glass_occlx_16", 300, 460, "tin"],
   ["window_abpwhite_occlx_15", 380, 500, "tin"],
-  ["campus_light_clutter_02", 380, 450, "pin_by_barrel"]
+  ["campus_light_clutter_02", 380, 450, "pin_by_barrel"],
+  ["lampwarm6_bathtile_clutter_01", 300, 380, "tin"]
  ]
 }
