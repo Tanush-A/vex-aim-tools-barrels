@@ -710,7 +710,7 @@ def main() -> int:
     ven_dir.mkdir(parents=True, exist_ok=True)
     ven = {k: r for k, r in valid(read_rows(ven_dir), ven_dir, want, ("{}.jpg",)).items() if not r.get("none")}   # "no file" is asked again: cheap
 
-    with Pool(a.jobs) as pool:
+    with Pool(a.jobs, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
         if not a.no_spot:
             checks = []
             for n in names:

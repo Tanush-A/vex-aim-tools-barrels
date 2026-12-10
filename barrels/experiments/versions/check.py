@@ -65,6 +65,8 @@ def _paths() -> dict:
 
 def _init(names, noise="old"):
     global _D, NOISE
+    import cv2
+    cv2.setNumThreads(1)            # one core per worker: the workers are the parallelism
     _D = {n: V.make(n) for n in names}
     NOISE = noise
 
