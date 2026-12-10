@@ -148,6 +148,10 @@ def _blur(frame, blur):
 
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
+    if spec.get("avg"):                    # R2 (2026-12-09): frame averaging around any arm (experiments/2026-12-09_r2_average)
+        sys.path.insert(0, str(HERE.parent / "2026-12-09_r2_average"))
+        import avgwrap  # noqa: E402
+        return avgwrap.wrap(make({k: v for k, v in spec.items() if k != "avg"}), spec["avg"])
     dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
     ccfg = dataclasses.replace(cn.ContrastConfig(), **spec.get("contrast", {}))
     state = {}

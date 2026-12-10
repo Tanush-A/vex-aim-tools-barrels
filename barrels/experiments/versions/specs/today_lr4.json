@@ -1,0 +1,10 @@
+{
+ "note": "today + no pixel changed: stage 11 reads the mean of its channel over 4 frames (guarded) (R2, 2026-12-09)",
+ "from": "2026-12-09_r2_average",
+ "spec": {
+  "avg": {
+   "k": 4,
+   "mode": "logratio"
+  }
+ }
+}

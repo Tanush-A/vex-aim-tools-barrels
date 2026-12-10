@@ -105,3 +105,71 @@ they cannot show whether lamp bands from mains flicker move between consecutive 
 correlation measured is at the recorded spacing, not the live one. They are three daylight or room scenes (campus
 window light, a wood desk, a black table); no lamp scene and no dim scene was recorded. The train frames are single
 photos, so found per placement cannot be judged on real bursts.
+
+## Part B — the averaging arms and the judged run (written after the audit, before any judged run)
+
+**What the audit found** (`results/2026-12-09_r2_average/audit/audit.md`, `supp.md`; commit b0995a6). No stop condition
+fired: no repeated frames (S1: 0 %); temporal correlation +0.22 and a 4-frame mean keeping 0.62 of the noise (S2:
+under 0.5 and 0.75); the exposure settles in 5 of 6 long stretches and the static clip ranges 2.5 % (S3: under 3 %).
+Verdict words: size does not match (the pixel spread does, 2.1 to 2.3 levels against 2.0 to 2.2, but the gain
+spread is 0.69 % against the simulator's 1.73 %); structure does not match (neighbour correlation 0.82 / 0.76);
+flicker prediction "too few to tell" (no barrel comes and goes from noise on a still stretch with today; the four that
+do in `r3` are a barrel being pushed, seen by eye, which the still rule let through).
+
+**Guard limits** from the Part A formulas: L_mean = 2.32 levels, L_reg = 10.40 levels (`frameavg.AvgConfig` defaults).
+On the recordings the guard resets on 109 of 165 moving pairs and on 30 of 165 still pairs (`check_avg.py`).
+
+**The wrapper** (`src/barrels/frameavg.py`, `experiments/2026-12-09_r2_average/avgwrap.py`; spec key `"avg"`, read in
+`arms.make`, so it composes with any version). Mean of R, G, B as floats over the buffer, rounded once to 8 bits
+(every later step reads 8-bit pictures; the rounding, 0.29 levels, is well under the noise left after four frames).
+The first frame of a scene is used alone, then the mean of 2, 3, 4. The buffer is emptied by the guard, by
+`reset()`, and by a new `make` (each train frame in the yardstick).
+
+**Arms** (versions in `experiments/versions/specs/`, written by `register.py`), for each base B in today, R1, R1_live,
+N10S1_live: `B` (one frame), `B_avg4` (guarded mean of 4: the main arm), `B_lr4` (no pixel changed: stage 11 reads the
+mean of its channel log((R+8)/(B+8)) over the same guarded 4 frames; everything else reads the newest frame). Extra
+rows for today only: `today_avg2`, `today_avg8` (guarded), `today_avg4ng` (no guard). The box vote the tracker already
+does is in every row: "flickering" and "edge moves" are the raw detector, "shown on/off" and "shown jumps" are after
+the tracker (3 of 4; `_live`: hold 3).
+
+**Still-frame yardstick** (`yard.py`). Each train frame (all 261; tables with and without brightness 1) is its own
+still scene: 7 warm-up frames (seeds 101 to 107, not counted) then 10 counted frames (seeds 1 to 10). No clean frame
+anywhere. Every arm sees exactly the same frames. The tracker runs through all 17. The warm-up is reported apart: found
+and shown per frame index 1 to 7. Three noise models, fixed now:
+- **real** (the main one): built from the audit: gain within ±1.2 % (sd 0.69 %), pixel noise sd 2.0, blurred white
+  noise (Gaussian, sigma 1.06 px: neighbour correlation 0.79), each frame's noise 0.27 × the previous one's plus fresh
+  noise (checked: lag-1 correlation +0.24, a mean of 4 keeps 0.60). Its limits: the real correlation falls off more
+  slowly with distance (0.48 at 4 px against 0.06 here), the real noise is larger in mid and dark tones, and the
+  exposure sawtooth is not modelled.
+- **full**: the judge's model (gain within ±3 %, sigma 2.0, independent). Its gain jitter will often trip the guard
+  (a 3 % gain is about 4 levels on a mid-gray frame against L_mean 2.32): reported as guard resets.
+- **half**: gain within ±1.5 %, sigma 1.0, independent: what the mean of four independent frames would be. One frame
+  per arm, the bases only (the coordinator's "noise seeds at half sigma" run). It is the best case for averaging.
+
+**Recordings** (`yard.py`, real frames): every still stretch of the audit, a fresh detector and tracker at its first
+frame, counted from its 4th frame on for every arm. The `r3` stretches (a barrel moving) are reported apart, as a
+test of ghosting and lag; the truly still ones are `r1_static`, the three `r4` stretches, `black[0:7]`, `wood[0:6]`.
+
+**What counts as "helps"** (per base; brightness 1 left out; the real model):
+- *Flicker*: flickering barrels (found in some and not all of the 10 counted frames, of those found at least once)
+  fall by at least 25 % against the same base on one frame. Under 10 %: "no effect"; between: "small".
+- *No harm*: found (mean over the 10 counted frames) not lower by more than 2.0 frame-barrels; boxes off a barrel
+  (mean) not higher by more than 1.0; no box on a clean empty frame.
+- *S4, the real clips*: on the truly still stretches, come-and-go clusters plus shown on/off must fall by at least 3
+  and by at least 30 % against the same base. If the base has fewer than 3 there, the clips cannot show a fall and
+  S4 is reported as "not shown on real frames" (the report's stop condition: the real clips do not confirm the
+  simulation). Averaging must also add no come-and-go cluster and no shown on/off change on those stretches.
+
+**Causes.** For today and N10S1_live, every barrel that flickers on one frame is put in one of: removed by averaging;
+left. For the left ones, the cause is traced on the frames it is lost (as `2026-12-04_color/flick_cause.py`): the box
+moves across a rule's tolerance (edge or side rule), the color step loses a color, or stage 11 falls under one of its
+thresholds. The biggest groups are named with example frames.
+
+**Design points.** (1) Fairness: the counted frames are noisy only and identical across arms; the warm-up is
+reported apart. (2) Real noise: the audit and the real model above; the recordings weighed as the most real evidence.
+(3) The clean judge and the gate are unchanged by construction (first frame alone); checked on 20 train frames per
+base (`check_avg.py`: identical for today, R1, N10S1_live, both arms), not by a full run. `check.py` now resets an
+averaging version before every still photo, and warns that its flicker run (which starts with the clean photo)
+flatters an average. (4) Cost: about 2 ms a frame for k = 4 (shared machine); delay: 3 more frames after the stop,
+at the live rate (the camera ran 6 to 10 frames a second in the clips; the laptop pipeline about 12 a second for
+today) about 0.25 to 0.5 s.

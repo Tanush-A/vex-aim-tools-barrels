@@ -53,6 +53,9 @@ def make(name: str):
     detect.track = sp.get("track", {})
     detect.uses_hints = bool(sp.get("hints"))
     detect.name = name if isinstance(name, str) else "spec"
+    if hasattr(d, "reset"):                # a version that keeps frames (R2 "avg"): reset() = a new still scene
+        detect.reset = d.reset
+        detect.averager = d.averager
     return detect
 
 

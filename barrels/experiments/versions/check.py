@@ -57,6 +57,8 @@ def _one(stem):
     for s in (0,) + SEEDS:
         f = f0 if s == 0 else M.noisy(f0, s, stem)
         for n, d in _D.items():
+            if hasattr(d, "reset"):        # R2 "avg": every still photo is its own scene (an empty buffer)
+                d.reset()
             out[(s, n)] = list(d(f))
     return stem, out
 
@@ -108,7 +110,7 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
 def gate(name: str) -> tuple[int, str]:
     d = V.make(name)
     keep = pl.detect_frame
-    pl.detect_frame = lambda frame, *a, **k: d(frame)
+    pl.detect_frame = lambda frame, *a, **k: (d.reset() if hasattr(d, "reset") else None, d(frame))[1]
     try:
         spec = importlib.util.spec_from_file_location("report_tool", ROOT / "tools" / "report.py")
         mod = importlib.util.module_from_spec(spec)
@@ -151,6 +153,10 @@ def flicker(names: list[str], jobs: int, fresh: bool) -> dict:
             res[n] = json.loads(p.read_text())["summary"]
         else:
             todo.append(n)
+    for n in todo:
+        if V.spec(n).get("avg"):
+            print(f"WARNING {n}: an averaging version (R2): this flicker run starts each sequence with the clean photo, which "
+                  "flatters an average; the fair one is experiments/2026-12-09_r2_average/yard.py")
     got = {n: [] for n in todo}
     stems = sorted(jg.train_frames()[cnd.ORDINARY])
     if LIMIT:
