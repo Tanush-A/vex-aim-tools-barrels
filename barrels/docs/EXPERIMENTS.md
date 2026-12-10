@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-10 | **R6 shape 1 and R2: camera-matched photo noise, do the margins hold?** (`wip/exp-noise-calib`; `experiments/2026-12-09_noise_calib/ENTRY.md`) | **No. The count verdicts hold; two flicker verdicts change.** A noise model built from the recordings (smaller whole-frame jitter, blotchy in space, noisier in dim scenes) leaves the found and stray-box margins almost unchanged but moves five of six flicker margins. Today flickers more under it (15 % to 27 % of barrels). C1s and N10S1_live pass the flicker clause under the old noise and fail it under the calibrated one, on stray boxes that come and go (C1s 54 against today's 36, margin 11; 42 of the 54 in dim scenes). No pass-rule or count-gate verdict changes. The dim part rests on 13 recorded frames at two places |
 | 2026-12-10 | **C1 and C1s: the surviving pieces combined** (`wip/exp-c1`; `experiments/2026-12-10_c1/ENTRY.md`) | **C1s passes every check, the flicker gate included (judge's simulated noise).** C1 = R1 + the body-against-table proposer + the stripe boundary between touching barrels; C1s adds the still camera (median of 3 frames, sticky pixels). 168.1 → 184.8 of 219 (+16.7; 41 gained, 1 lost, R1's own), six seeds PASS, count gate PASS, no clean-empty box. Against R1 +7.1, 18 / 0. C1s: flickering barrels 60 → 27, steady 331 → 390. C1 alone fails the flicker clause on blinking stray boxes, as R1 does. Camera-matched noise re-check running |
 | 2026-12-09 | **R2 and R6 shape 1: the burst audit, then a guarded mean of four frames** (`wip/exp-r2-average`) | **Averaging removes a quarter to a third of the flickering barrels, but not what the viewer sees switch on and off.** Guarded mean of 4 frames, under a noise model built from the audit: today 60 → 43, R1 45 → 30, N10S1_live 24 → 18; shown on/off unchanged (the remaining misses come in longer runs the tracker cannot bridge). With the two blends already in R1, today goes 60 → 31: they remove different flicker. Averaging stage 11's channel only does nothing. On the real still recordings nothing flickers, with or without averaging (daylight only), so the stop rule fires: the real clips cannot confirm the gain |
 | 2026-12-09 | **R2: why noise changes the mask, and fixes that use the stillness** (`wip/exp-r2-mask`) | **Cause found.** 72 % of the barrel pixels that flip under noise flip at two hue limits (orange hue 13: lamp light pushes orange toward yellow; blue hue 103: toward green). Under lamps 48 to 69 % of painted barrel pixels sit within 2 noise units of a limit (home 7 %). Noise in the color step alone makes 53 of 60 flickering barrels. **Fix: the median of the last 3 frames plus "sticky" pixels (a pixel stays painted until clearly past the limit).** On R1: flickering barrels 45 → 28, no noise seed FAIL; on today and N10S1 one seed fails at the black table |
@@ -104,6 +105,33 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 ---
 
+## 2026-12-10 — R6 shape 1 and R2: camera-matched photo noise, do the margins hold? (branch `wip/exp-noise-calib`, merged into `wip/versions`)
+
+Plan committed before any judged run (`experiments/2026-12-09_noise_calib/PREREG.md`; amendment 1 adds C1 and C1s before their first number). Train frames and the existing recordings only. The calibrated model is an option, off by default (`src/barrels/camnoise.py`; `--noise cal` in `check.py`, the margins scripts and `flicker.measure`); stored margins untouched; today still 168.08; tests pass. Eval code: walkthrough needed before it reaches `barrels`.
+
+The train frames share the recordings' noise: same JPEG stream, same quantization, same 8 px block grid. The model: one gain per frame (spread 0.685 %, old 1.73 %), pixel noise by kind of scene (bright scenes 1.1 to 4.9 levels by brightness, dim scenes about 3.6 to 6.1; train frames 91 bright, 170 dim), three blurred noises so neighbours move together, half of it shared by the channels. A 16 x 16 patch mean, which stage 11 reads, moves 8 to 15 times more than under the old model.
+
+| margin | old | calibrated |
+|---|---|---|
+| found, better / worse | +5.70 / −4.75 | +5.42 / −4.75 |
+| boxes off a barrel | +6.17 | +6.17 |
+| gate boxes HOME / PALEWOOD | 1 / 2 | 2 / 4 |
+| flickering share | 2.59 pts | 1.14 pts |
+| stray boxes that come and go | 6 | 11 |
+| shown on/off | 2.25 pts | 0.85 pts |
+| shown jumps | 0.26 pts | 2.23 pts |
+
+Today under the calibrated noise: flickering 15.3 % to 26.9 %, edge moves 26.8 % to 43.3 %, strays 22 to 36, shown on/off 2.8 % to 8.1 %. Bright scenes also double their flickering barrels, so the structure matters, not only the size.
+
+| version | seeds PASS of 6, old / calibrated | count gate | flicker clause, old / calibrated |
+|---|---|---|---|
+| C1s | 6 / 4 | PASS | **PASS / FAIL** (strays 26 / 54) |
+| N10S1_live | 6 / 6 | PASS | **PASS / FAIL** (strays 36 / 84) |
+| C1, R1, R1_live, S3F, N10S1, R1A, R1AP, R1_HP | 5 or 6 / 5 or 6 | PASS | FAIL / FAIL |
+| today_HP | 2 / 1 | PASS | FAIL / FAIL |
+
+Every flicker FAIL is on stray boxes. C1s under the calibrated noise: seeds 3 and 4 fail (cluttered-empty boxes 1.2 to 5.4; found at home_white); every barrel flicker number still far better than today (flickering 26.9 % to 12.6 %, edge moves 43 % to 17 %, shown on/off 8.1 % to 4.9 %); 42 of its 54 strays in dim scenes (bathroom tile 27), 12 in bright scenes, the same as today. The still recordings have too few events to tell the models apart. **Takeaway:** report verdicts under both noises; where they disagree only on flicker, prefer the calibrated one, but its dim part rests on 13 frames at two places. Do not adopt C1s on its old-noise flicker PASS alone. **Next:** a still recording under a lamp (30 to 60 frames at the wood desk and the bathroom tile); then C1s's dim-scene strays. Not modelled: JPEG blocks, extra noise on edges, the +0.20 frame-to-frame correlation.
+
 ## 2026-12-10 — C1 and C1s: the surviving pieces of the block combined (branch `wip/exp-c1`)
 
 Plan committed before the run (`experiments/2026-12-10_c1/PREREG.md`). Pieces, each judged alone on R1 with nothing of R1 lost and nothing fitted: the body-against-table proposer (R6 color 2), the stripe boundary between touching barrels (R3 part b), and for C1s the still camera (R2: median of the last 3 frames, sticky pixels). Left out: add-only correction (raises stray boxes), the half pass, the patches.
@@ -113,7 +141,7 @@ Plan committed before the run (`experiments/2026-12-10_c1/PREREG.md`). Pieces, e
 | C1 | PASS 184.81 (+16.73; 41 / 1) | 6 PASS | PASS | FAIL (blinking stray boxes 38 against 22) | PASS +7.14 (18 / 0), seeds 1 PASS 5 NO CLEAR DIFFERENCE |
 | C1s | PASS 184.81 (+16.73; 41 / 1) | 6 PASS (+11.56 to +15.93) | PASS | **PASS** | PASS +7.14 (18 / 0), seeds 4 PASS 2 NO CLEAR DIFFERENCE |
 
-By place (both): black table 5 → 17 of 26, ottoman 8.0 → 10.0, wood desk 8.78 → 10.56, bathroom 13.5 → 14.25; normal light unchanged. Flicker (brightness 1 out), C1s against today: flickering 60/391 → 27/417, steady 331 → 390, edge moves 107 → 55, blinking stray boxes 22 → 26 and shown on/off 11 → 18 (both inside their margins). Boxes off a barrel under noise rise (seed 6: 6.16 → 9.41, inside +6.17). Cautions: the seeds read the median of three independently noised copies; real noise is blotchy in space, so the camera-matched re-check (`wip/exp-noise-calib`) decides how much of this holds. No real still recording under a lamp exists.
+By place (both): black table 5 → 17 of 26, ottoman 8.0 → 10.0, wood desk 8.78 → 10.56, bathroom 13.5 → 14.25; normal light unchanged. Flicker (brightness 1 out), C1s against today: flickering 60/391 → 27/417, steady 331 → 390, edge moves 107 → 55, blinking stray boxes 22 → 26 and shown on/off 11 → 18 (both inside their margins). Boxes off a barrel under noise rise (seed 6: 6.16 → 9.41, inside +6.17). Cautions: the seeds read the median of three independently noised copies; real noise is blotchy in space, so the camera-matched re-check (`wip/exp-noise-calib`) decides how much of this holds. **Result, 2026-12-10:** under the calibrated noise C1s keeps its clean PASS and count gate, 4 of 6 seeds PASS, and fails the flicker clause on stray boxes (entry above). No real still recording under a lamp exists.
 
 ## 2026-12-09 — The logic block after the meeting with Dave (R1 to R6), each entry as it finished
 

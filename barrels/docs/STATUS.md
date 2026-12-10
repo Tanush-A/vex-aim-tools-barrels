@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-09 (logic block: R1, R3, R4, R5 done; the noise warning). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-10 (logic block R1 to R6 done; C1s lead candidate; camera-matched noise flips its flicker clause). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -24,15 +24,11 @@
 
 ## Open
 
-- **Logic block running since 2026-12-09 (this line is replaced when it ends). State by R-number:** every branch below is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`. Log: `EXPERIMENTS.md`, entry of 2026-12-09.
-  - **Warning first (R6 shape 1, burst audit):** the simulated photo noise behind every margin has the right size but the wrong structure (real noise is blocky and brightness-dependent; its whole-frame jitter is smaller). Verdicts below are on the old margins. A calibrated model and re-measured margins are running (`wip/exp-noise-calib`).
-  - **R1 done:** 177.7 of 219 (+9.6), weak noise PASS (5 of 6), gate PASS; R1_live meets every clause of its plan. The new flicker gate fails it on stray boxes that come and go.
-  - **R2:** flicker gate built (`report.py --gate`; today PASS; R1, S3F, N10S1 fail on blinking stray boxes only). Switches traced: the blends in R1 already made them gradual; nothing new adopted. Why noise flips the mask: 72 % of flips at two hue limits (orange 13, blue 103) on weakly colored lamp-lit paint; the median of the last 3 frames plus sticky pixels cuts R1's flickering barrels 45 → 28 with no seed FAIL (`wip/exp-r2-mask`). The guarded mean of four frames removes 25 to 33 % of flickering barrels on every version but not what the viewer sees switch on and off; the real still recordings (daylight only) show no flicker to remove (`wip/exp-r2-average`).
-  - **R3 done:** part b (a stripe marks where a barrel ends) keeps every barrel and helps touching frames a little; no clear difference. Part a dropped.
-  - **R4 done:** the half pass with a stripe-width rule drops tins and lozenges; no clear difference on any base; not recommended now. Shape checks (outline from edge directions, surround) on its added boxes stopped at the measuring step: they cost half-hidden barrels.
-  - **R5 done:** add-only correction R1A finds 183.4 (+5.7 over R1, PASS), keeps every R1 barrel, more stray boxes; no light rule.
-  - **Combined, 2026-12-10 (`wip/exp-c1`):** C1s = R1 + body proposer + touching boundary + still camera (median of 3, sticky pixels): 184.8 of 219 (+16.7), six seeds PASS, count gate PASS, **flicker clause PASS** (flickering 60 → 27), no clean-empty box. The first version to pass everything, on the old noise; the camera-matched re-check runs.
-  - **R6 color:** ranks 1, 3, 4 and 5 stopped at their measuring steps; rank 2 (body against the table): the add-only proposer finds +6.7 on R1 with nothing lost and no new stray box, clean PASS, seeds no clear difference. Shape 2 and 3 stopped at measuring; shape 1 (frame averaging) running under R2.
+- **Logic block done 2026-12-10 (R1 to R6; `reports/OVERNIGHT-2026-12-10.md`; tables in `EXPERIMENTS.md`).** Every branch is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`.
+  - **Lead candidate C1s** (R1 + body-against-table proposer + touching boundary + still camera, median of 3 with sticky pixels): 184.8 of 219 (+16.7), count gate PASS under both noises. Flicker clause: PASS on the old noise, **FAIL on the camera-matched noise** on stray boxes that come and go (54 against today's 36, margin 11; 42 of them in dim scenes). Every barrel flicker number is still far better than today.
+  - **The judge's photo noise had the wrong structure** (R6 shape 1): a calibrated model (`--noise cal`, off by default) leaves the count margins and verdicts unchanged and moves five of six flicker margins. Its dim part rests on 13 recorded frames.
+  - R1 PASS (177.7); flicker gate built; R2 cause found (hue limits); median of 3 + sticky pixels works; mean of four helps less; R3 part b small; R4 no clear difference; R5 R1A +5.7 over R1 with more strays; R6 color 2 in C1s, color 1, 3, 4, 5 and shape 2, 3 stopped at measuring.
+  - **Waiting for Tanush** (report, "Decisions"): a still lamp recording (30 to 60 frames at the wood desk and the bathroom tile, `tm rec`); which noise the gate uses; strays as a count or a share, raw or shown; the C1s test look after the recording (`experiments/2026-12-10_test_look/PLAN-DRAFT.md`, not run); walkthroughs of the flicker gate, the calibrated noise and C1s; brightness 1 in `data/conditions.json`; add-only correction yes or no.
 
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
 
