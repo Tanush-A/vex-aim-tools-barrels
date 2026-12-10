@@ -103,6 +103,11 @@ class ContrastConfig:
     #                                 hidden by something in front is not diluted by its hidden half); the share still has to pass
     x_low_keep: float = 0.5         # the frame may cut the LOWER body band to this share of its rows (0.5 today; a close-up's lower
     #                                 body runs out of the frame)
+    # EXPERIMENT (glare, 2026-12-09, research rank 5; glareproof.py): a second way to pass. > 0: a point whose window passes the
+    # margin share but not strength_min is still a candidate when its glare-proof strength (paint difference over chroma, blind
+    # to an equal amount added to R, G, B) is at least this. 0 = off (today).
+    x_glare_min: float = 0.0
+    x_glare_c0: float = 20.0        # ... chroma (RGB distance from gray) below this counts as gray in that score
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -295,6 +300,7 @@ class Response:
     S: np.ndarray
     U: np.ndarray
     L: np.ndarray
+    glare: dict | None = None       # EXPERIMENT (x_glare_min > 0): per color the glare-proof strength map (glareproof.py)
 
 
 def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
@@ -315,7 +321,11 @@ def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg
             strength[color] = _hmean(np.where(s > cfg.margin, s, 0.0), rb.half) / np.maximum(share[color], 1e-9)
         else:
             strength[color] = _hmean(s, rb.half)
-    return Response(chan, good, score, share, strength, rb, S, U, L)
+    glare = None
+    if cfg.x_glare_min > 0:
+        from . import glareproof as gp
+        glare = gp.strengths(gp.scores(rgb, good, rb, cfg, cfg.x_glare_c0)[0], rb)
+    return Response(chan, good, score, share, strength, rb, S, U, L, glare)
 
 
 def _inside(box, x: float, y: float) -> bool:
@@ -389,6 +399,8 @@ def find(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: C
         strong = resp.strength[color] >= cfg.strength_min
         if hm is not None:
             strong |= hm & (resp.strength[color] >= cfg.hint_strength_min)
+        if cfg.x_glare_min > 0 and resp.glare is not None:
+            strong |= resp.glare[color] >= cfg.x_glare_min
         ys, xs = np.nonzero((resp.share[color] >= cfg.width_share) & strong)
         if len(ys) == 0:
             continue
