@@ -1,0 +1,17 @@
+{
+ "note": "R1 + robust extents: a row or column counts with at least 0.5 of the typical one (x_robust; R2 switches, 2026-12-09)",
+ "from": "2026-12-09_r2_switch",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_robust": 0.5
+  }
+ }
+}

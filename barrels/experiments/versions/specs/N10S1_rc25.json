@@ -1,0 +1,29 @@
+{
+ "note": "N10S1 + robust side columns: a body column counts with at least 0.25 of the typical column (x_robust_cols; R2 switches, 2026-12-09)",
+ "from": "2026-12-09_r2_switch",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_robust_cols": 0.25
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true
+ }
+}
