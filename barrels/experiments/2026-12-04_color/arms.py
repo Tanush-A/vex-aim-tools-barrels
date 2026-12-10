@@ -146,8 +146,26 @@ def _blur(frame, blur):
     return pl.Frame.from_image(cv2.medianBlur(img, k) if kind == "median" else cv2.GaussianBlur(img, (k, k), 0))
 
 
+def _r5(spec: dict):
+    """R5 (2026-12-09): a spec with ``"addonly"`` (the base pass's boxes kept, other passes only add) is built by
+    experiments/2026-12-09_r5_addonly/addonly.py. None for every other spec (unless that file's disk memo is asked
+    for with the environment variable R5_MEMO: long experiment runs only)."""
+    import os
+    if "addonly" not in spec and not os.environ.get("R5_MEMO"):
+        return None
+    if "r5_addonly" not in sys.modules:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("r5_addonly", HERE.parent / "2026-12-09_r5_addonly" / "addonly.py")
+        sys.modules["r5_addonly"] = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(sys.modules["r5_addonly"])
+    return sys.modules["r5_addonly"].hook(spec, make)
+
+
 def make(arm: str | dict):
     spec = ARMS[arm] if isinstance(arm, str) else arm
+    r5 = _r5(spec)
+    if r5 is not None:
+        return r5
     dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
     ccfg = dataclasses.replace(cn.ContrastConfig(), **spec.get("contrast", {}))
     state = {}

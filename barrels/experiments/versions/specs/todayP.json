@@ -1,0 +1,16 @@
+{
+ "note": "REFERENCE: today with the color patches (C10) in its color step, no correction",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  }
+ }
+}

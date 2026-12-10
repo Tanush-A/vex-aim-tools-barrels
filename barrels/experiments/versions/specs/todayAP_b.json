@@ -1,0 +1,45 @@
+{
+ "note": "today + add-only pass 1: the color patches on the original picture; + add-only pass 2: corrected picture (K) with the patches",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "P",
+     "set": {
+      "sized": {
+       "win": {
+        "o_hi": 20,
+        "b_lo": 95,
+        "b_s": 60
+       },
+       "mode": "nodown",
+       "link": 10,
+       "fill": 0.4
+      }
+     }
+    },
+    {
+     "tag": "corrP",
+     "set": {
+      "stack": [
+       "K",
+       false,
+       false
+      ],
+      "sized": {
+       "win": {
+        "o_hi": 20,
+        "b_lo": 95,
+        "b_s": 60
+       },
+       "mode": "nodown",
+       "link": 10,
+       "fill": 0.4
+      }
+     }
+    }
+   ]
+  }
+ }
+}

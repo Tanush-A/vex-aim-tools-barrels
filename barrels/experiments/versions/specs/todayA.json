@@ -1,0 +1,20 @@
+{
+ "note": "today + add-only correction: today's boxes kept; today with the corrected color step (mode K) only adds boxes on no kept box",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "corr",
+     "set": {
+      "stack": [
+       "K",
+       false,
+       false
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

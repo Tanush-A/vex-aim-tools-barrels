@@ -1,0 +1,20 @@
+{
+ "note": "today + add-only correction, mode W (the added pass reads the corrected picture everywhere)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "corr",
+     "set": {
+      "stack": [
+       "W",
+       false,
+       false
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

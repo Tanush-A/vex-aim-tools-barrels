@@ -1,0 +1,16 @@
+{
+ "note": "REFERENCE: R1 on the corrected picture, color step, stage 11 and stage 12 (mode W)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   "W",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "note": "REFERENCE: today on the corrected picture, color step, stage 11 and stage 12 (mode W)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   "W",
+   false,
+   false
+  ]
+ }
+}

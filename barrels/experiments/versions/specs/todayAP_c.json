@@ -1,0 +1,30 @@
+{
+ "note": "today with the color patches in the BASE pass (not add-only) + add-only pass: corrected picture (K) with the patches",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "addonly": {
+   "passes": [
+    {
+     "tag": "corrP",
+     "set": {
+      "stack": [
+       "K",
+       false,
+       false
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

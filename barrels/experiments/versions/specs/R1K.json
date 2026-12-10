@@ -1,0 +1,16 @@
+{
+ "note": "REFERENCE: R1 with the corrected picture REPLACING the picture for the color step (mode K)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  }
+ }
+}

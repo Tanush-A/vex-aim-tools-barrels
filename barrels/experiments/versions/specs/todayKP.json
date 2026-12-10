@@ -1,0 +1,21 @@
+{
+ "note": "REFERENCE: today with correction (mode K) and the color patches both replacing the color step",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   "K",
+   false,
+   false
+  ],
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  }
+ }
+}

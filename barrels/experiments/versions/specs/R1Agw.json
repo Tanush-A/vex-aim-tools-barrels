@@ -1,0 +1,24 @@
+{
+ "note": "R1 + add-only pass of R1 on the picture with half of a gray-world white balance only (second half of the correction; whole pass, as mode W)",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "addonly": {
+   "passes": [
+    {
+     "tag": "halfgray",
+     "picture": "halfgray"
+    }
+   ]
+  }
+ }
+}

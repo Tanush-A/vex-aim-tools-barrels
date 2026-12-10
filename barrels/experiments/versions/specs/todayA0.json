@@ -1,0 +1,14 @@
+{
+ "note": "CONTROL: today + add-only pass of today itself on the same picture shot again with camera-like noise. No correction",
+ "from": "2026-12-09_r5_addonly",
+ "spec": {
+  "addonly": {
+   "passes": [
+    {
+     "tag": "shot2",
+     "picture": "second_shot"
+    }
+   ]
+  }
+ }
+}
