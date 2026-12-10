@@ -1,0 +1,5 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampcool6_ottoman_touch_01,1,blue,198 129 262 198,missed,found,gained,home_ottoman,lampcool6_ottoman,1
+4A8B_lampcool6_wood_touch_02,1,orange,170 129 232 196,missed,found,gained,home_wooddesk,lampcool6_wood,1
+4A8B_lampcool6_wood_touch_02,2,orange,230 129 289 194,off,found,gained,home_wooddesk,lampcool6_wood,1
+4A8B_lampmid6_ottoman_touch_01,1,blue,198 129 262 198,missed,found,gained,home_ottoman,lampmid6_ottoman,1

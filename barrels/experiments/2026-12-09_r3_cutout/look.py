@@ -109,7 +109,7 @@ def panel(name, spec: dict, frame, gts, c, z, extra=None, say=print):
     for o in outs:
         rect(p2, o.box, c, z, (255, 0, 255) if o.fits else (110, 0, 110), 1)
         say(f"    outline c{o.color} x {o.x} row {o.row} box {o.box} strength {o.strength:.2f} agree {o.agree} clash {o.clash} body {o.body_share:.2f} stripe run {o.run} {'fits' if o.fits else 'DOES NOT FIT: ' + o.why}")
-    for col, t, b in dcfg.x_cuts:
+    for col, t, b, *_ in dcfg.x_cuts:
         cv2.line(p2, (int((col - c[0]) * z), int((t - c[1]) * z)), (int((col - c[0]) * z), int((b - c[1]) * z)), (255, 0, 255), 1)
         cv2.line(p3, (int((col - c[0]) * z), int((t - c[1]) * z)), (int((col - c[0]) * z), int((b - c[1]) * z)), (255, 0, 255), 1)
         say(f"    boundary at column {col:.0f}, rows {t} to {b}")
