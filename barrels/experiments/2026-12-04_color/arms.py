@@ -169,7 +169,22 @@ def make(arm: str | dict):
             return stack.run(frame, *spec["stack"], model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2)
         return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
-    return detect
+    if spec.get("body") is None:
+        return detect
+    return _with_body(detect, spec, dcfg, ccfg)
+
+
+def _with_body(detect, spec, dcfg, ccfg):
+    """``body`` (2026-12-09_r6_body, rule (a)): the version's boxes, then ``bodytable.propose`` adds a barrel whose body
+    stands out from the table beside it and whose stripe passes a weaker floor; nothing is moved or removed. ``body``
+    is a dict of ``bodytable.ProposeConfig`` fields ({} = its defaults). The paint goes into the version's own color mask."""
+    from barrels import bodytable as bt
+    pcfg = dataclasses.replace(bt.ProposeConfig(), **spec["body"])
+
+    def detect_body(frame, hints=()):
+        boxes = detect(frame, hints)
+        return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
+    return detect_body
 
 
 def color_mask(arm, frame):
