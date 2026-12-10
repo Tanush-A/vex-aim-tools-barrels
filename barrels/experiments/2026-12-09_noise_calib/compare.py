@@ -70,7 +70,11 @@ def verdicts(folder: Path, n: str) -> dict:
     counts = "PASS" if "RESULT: PASS" in line else ("FAIL" if "RESULT: FAIL" in line else "?")
     m = re.search(r"FLICKER: (PASS|FAIL)", line)
     gate_md = (folder / n / "gate.md").read_text() if (folder / n / "gate.md").exists() else ""
-    worse = re.findall(r"^\s+(raw|shown)\s+(.+?)\s{2,}.*WORSE", gate_md, re.M)
+    worse = [re.split(r"\s{2,}", l.strip(), maxsplit=2)[:2] for l in gate_md.splitlines()
+             if l.strip().startswith(("raw ", "shown ")) and "WORSE" in l]
+    worse = [("", w[1]) for w in worse]
+    wl = [l.strip() for l in gate_md.splitlines() if l.strip().startswith(("raw ", "shown ")) and "WORSE" in l]
+    worse = [("", re.split(r"\s{2,}", l)[1] + " " + re.split(r"\s{2,}", l)[2].split(";")[0]) for l in wl]
     maj = max(set(seeds), key=seeds.count)
     return {"clean": j["clean"]["verdict"], "d_found": j["clean"]["d_found"], "seeds": seeds, "seeds_pass": seeds.count("PASS"),
             "seed_majority": maj, "seed_d": [r["d_found"] for r in j["noise"]], "gate_counts": counts, "flicker": m.group(1) if m else "?",
