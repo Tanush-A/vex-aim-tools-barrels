@@ -1,0 +1,552 @@
+{
+ "ref_angle": {
+  "orange": -176.53821026205696,
+  "blue": 5.721089681145096
+ },
+ "ref_n": {
+  "orange": 8,
+  "blue": 11
+ },
+ "S": 12.159289681145102,
+ "G": 9.86378973794308,
+ "traps": [
+  {
+   "object": "Vaseline tin",
+   "stem": "4A8B_lampmid6_bathtile_clutter_01",
+   "color": "blue",
+   "strength": 0.691,
+   "err": 21.087089681145102,
+   "len": 0.76217,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "Vaseline tin",
+   "stem": "4A8B_lampwarm6_bathtile_clutter_01",
+   "color": "blue",
+   "strength": 0.7837,
+   "err": 23.568089681145096,
+   "len": 0.82536,
+   "reasons": "extent_top"
+  },
+  {
+   "object": "Vaseline tin",
+   "stem": "4A8B_lampwarm6_bathtile_neg_02",
+   "color": "blue",
+   "strength": 0.6772,
+   "err": 24.893089681145085,
+   "len": 0.79071,
+   "reasons": "extent_top"
+  },
+  {
+   "object": "Vaseline tin",
+   "stem": "4A8B_lampwarm6_bathtile_occl_02",
+   "color": "blue",
+   "strength": 0.8037,
+   "err": 26.8900896811451,
+   "len": 0.72909,
+   "reasons": null
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampcool6_glass_clutter_01",
+   "color": "orange",
+   "strength": 1.0509,
+   "err": 9.86378973794308,
+   "len": 0.99646,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampcool6_glass_neg_02",
+   "color": "orange",
+   "strength": 1.0634,
+   "err": 10.395789737943005,
+   "len": 1.00742,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampmid3_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.8951,
+   "err": 18.898789737943048,
+   "len": 0.85504,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampmid3_glass_neg_02",
+   "color": "orange",
+   "strength": 0.96,
+   "err": 16.28978973794301,
+   "len": 0.91454,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampmid6_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.8461,
+   "err": 19.167789737943053,
+   "len": 0.82526,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampmid6_glass_neg_02",
+   "color": "orange",
+   "strength": 0.883,
+   "err": 18.068789737943007,
+   "len": 0.84661,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampwarm6_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.7217,
+   "err": 24.701789737943045,
+   "len": 0.74023,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_lampwarm6_glass_neg_02",
+   "color": "orange",
+   "strength": 0.6977,
+   "err": 25.21678973794303,
+   "len": 0.71659,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_window_glass_clutter_01",
+   "color": "orange",
+   "strength": 1.1254,
+   "err": 10.681789737943063,
+   "len": 1.04813,
+   "reasons": "orange_min|extent_top|extent_bottom"
+  },
+  {
+   "object": "blue tin (barcode)",
+   "stem": "4A8B_window_glass_neg_02",
+   "color": "orange",
+   "strength": 1.1954,
+   "err": 10.207789737943017,
+   "len": 1.15608,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "blue tube",
+   "stem": "4A8B_window_glass_occlx_16",
+   "color": "blue",
+   "strength": 1.2946,
+   "err": 1.9490896811450966,
+   "len": 1.56845,
+   "reasons": "extent_top"
+  },
+  {
+   "object": "cardboard edge (logged box)",
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "color": "orange",
+   "strength": 0.7473,
+   "err": 18.10578973794304,
+   "len": 0.87937,
+   "reasons": null
+  },
+  {
+   "object": "cream tin, blue lid",
+   "stem": "4A8B_overheaddim_palewood_neg_02",
+   "color": "orange",
+   "strength": 1.6124,
+   "err": 24.920789737943096,
+   "len": 1.39304,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "cream tin, blue lid",
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "color": "blue",
+   "strength": 0.9536,
+   "err": 7.307089681145101,
+   "len": 0.83782,
+   "reasons": "extent_top"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_lampcool6_glass_occl_02",
+   "color": "orange",
+   "strength": 0.7752,
+   "err": 11.09578973794305,
+   "len": 1.42512,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "color": "orange",
+   "strength": 0.9184,
+   "err": 5.010789737943014,
+   "len": 1.8566,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "color": "orange",
+   "strength": 0.9448,
+   "err": 5.637789737942967,
+   "len": 1.63975,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "color": "orange",
+   "strength": 0.8507,
+   "err": 7.624789737943047,
+   "len": 1.34178,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_window_glass_occl_02",
+   "color": "orange",
+   "strength": 0.5769,
+   "err": 10.323789737943002,
+   "len": 1.57261,
+   "reasons": "orange_min|extent_bottom"
+  },
+  {
+   "object": "flat blue tin",
+   "stem": "4A8B_window_glass_occlx_16",
+   "color": "blue",
+   "strength": 1.3698,
+   "err": 26.29908968114509,
+   "len": 1.85751,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "pill blister pack",
+   "stem": "4A8B_both_abpgray_neg_02",
+   "color": "blue",
+   "strength": 1.1383,
+   "err": 6.72491031885491,
+   "len": 0.98369,
+   "reasons": null
+  },
+  {
+   "object": "pill blister pack",
+   "stem": "4A8B_overheaddim_palewood_neg_02",
+   "color": "blue",
+   "strength": 0.862,
+   "err": 4.407089681145095,
+   "len": 0.7539,
+   "reasons": "extent_bottom"
+  },
+  {
+   "object": "red cube toy",
+   "stem": "4A8B_lampcool6_bathtile_clutter_01",
+   "color": "blue",
+   "strength": 0.7907,
+   "err": 0.43691031885489906,
+   "len": 0.91652,
+   "reasons": null
+  },
+  {
+   "object": "red cube toy",
+   "stem": "4A8B_lampcool6_bathtile_neg_02",
+   "color": "blue",
+   "strength": 0.7807,
+   "err": 0.4119103188548934,
+   "len": 0.88118,
+   "reasons": null
+  },
+  {
+   "object": "red cube toy",
+   "stem": "4A8B_lampmid3_bathtile_clutter_01",
+   "color": "blue",
+   "strength": 0.6237,
+   "err": 3.062910318854904,
+   "len": 0.68952,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_bathtile_clutter_01",
+   "color": "orange",
+   "strength": 0.8354,
+   "err": 17.846789737943027,
+   "len": 0.69504,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_bathtile_neg_02",
+   "color": "orange",
+   "strength": 0.91,
+   "err": 2.2492102620569767,
+   "len": 0.74229,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_bathtile_occl_02",
+   "color": "orange",
+   "strength": 0.8953,
+   "err": 3.1142102620569574,
+   "len": 0.72248,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.6026,
+   "err": 6.904210262056978,
+   "len": 0.60846,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_glass_neg_02",
+   "color": "orange",
+   "strength": 1.0876,
+   "err": 6.963210262056975,
+   "len": 0.94209,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampcool6_glass_occl_02",
+   "color": "blue",
+   "strength": 1.0738,
+   "err": 1.7609103188549113,
+   "len": 1.17102,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_bathtile_clutter_01",
+   "color": "orange",
+   "strength": 1.1503,
+   "err": 15.362789737943103,
+   "len": 1.11127,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_bathtile_neg_02",
+   "color": "orange",
+   "strength": 1.0914,
+   "err": 15.478789737943089,
+   "len": 1.13871,
+   "reasons": "extent_bottom"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_bathtile_occl_02",
+   "color": "orange",
+   "strength": 1.0007,
+   "err": 11.148789737943048,
+   "len": 1.04177,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.6493,
+   "err": 7.571210262056951,
+   "len": 0.65796,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_glass_neg_02",
+   "color": "orange",
+   "strength": 0.9201,
+   "err": 4.460210262056961,
+   "len": 0.82531,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "color": "orange",
+   "strength": 1.0026,
+   "err": 5.088210262056975,
+   "len": 0.90761,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_bathtile_clutter_01",
+   "color": "orange",
+   "strength": 0.7904,
+   "err": 24.541789737943077,
+   "len": 0.74206,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_bathtile_neg_02",
+   "color": "orange",
+   "strength": 0.7832,
+   "err": 1.2432102620569765,
+   "len": 0.61665,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_bathtile_occl_02",
+   "color": "orange",
+   "strength": 0.8053,
+   "err": 2.7097897379430265,
+   "len": 0.6796,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.6844,
+   "err": 0.40078973794302897,
+   "len": 0.7352,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_glass_neg_02",
+   "color": "orange",
+   "strength": 0.959,
+   "err": 3.7672102620569774,
+   "len": 0.85213,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "color": "orange",
+   "strength": 1.005,
+   "err": 5.539210262056969,
+   "len": 0.88629,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampwarm6_bathtile_neg_02",
+   "color": "orange",
+   "strength": 0.7255,
+   "err": 0.057789737943039654,
+   "len": 0.60417,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampwarm6_bathtile_occl_02",
+   "color": "orange",
+   "strength": 0.7089,
+   "err": 3.467789737943008,
+   "len": 0.61633,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampwarm6_glass_clutter_01",
+   "color": "orange",
+   "strength": 0.7256,
+   "err": 1.3647897379430276,
+   "len": 0.8213,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampwarm6_glass_neg_02",
+   "color": "orange",
+   "strength": 0.9332,
+   "err": 0.9397897379430447,
+   "len": 0.9529,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "color": "blue",
+   "strength": 0.9665,
+   "err": 4.263910318854897,
+   "len": 1.08208,
+   "reasons": null
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_window_glass_neg_02",
+   "color": "orange",
+   "strength": 1.0764,
+   "err": 11.033210262056969,
+   "len": 1.03672,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_window_glass_occl_02",
+   "color": "orange",
+   "strength": 1.2418,
+   "err": 13.542210262056955,
+   "len": 1.30317,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red jar (teal label, gold lid)",
+   "stem": "4A8B_window_glass_occlx_16",
+   "color": "orange",
+   "strength": 1.265,
+   "err": 13.966210262056961,
+   "len": 1.34398,
+   "reasons": "orange_min"
+  },
+  {
+   "object": "red-and-white package",
+   "stem": "4A8B_campus_light_neg_04",
+   "color": "blue",
+   "strength": 0.7315,
+   "err": 23.125910318854892,
+   "len": 0.74887,
+   "reasons": null
+  },
+  {
+   "object": "red-and-white package",
+   "stem": "4A8B_campus_light_neg_05",
+   "color": "blue",
+   "strength": 0.7077,
+   "err": 24.100910318854915,
+   "len": 0.63311,
+   "reasons": "orange_min"
+  }
+ ],
+ "rank1_stop_fired": true,
+ "T_all": 13.96949471806378,
+ "L_all": 0.53515825,
+ "line_dir": [
+  0.8531365273644785,
+  -0.5216877089566883
+ ],
+ "line_angle_deg": -31.445527911683044,
+ "angle_line_vs_orange_to_blue_home": 5.221928985762647,
+ "angle_line_vs_orange_to_blue_median": 9.402965770893156,
+ "wood_error_across": {
+  "lampcool3_wood": 0.4509301204819277,
+  "lampcool6_wood": 0.4024178427997705,
+  "lampmid3_wood": 0.36672105565117613,
+  "lampmid6_wood": 0.1898847963281698,
+  "lampwarm3_wood": 0.29251635111876073,
+  "lampwarm6_wood": 0.09350539300057373
+ },
+ "rank3_shares": {
+  "pooled": 0.8044741257176442,
+  "orange": 0.3890036449730673,
+  "blue": 0.9766007005351549,
+  "table": 0.618174620541133
+ },
+ "rank3_stop_fired": true
+}
