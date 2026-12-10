@@ -239,6 +239,7 @@ def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
 
 
 def main() -> int:
+    global LIMIT, OUT, NOISE, CAL_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
     ap.add_argument("--base", default="today")
@@ -251,7 +252,6 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="results folder (default results/versions)")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
-    global LIMIT, OUT, NOISE, CAL_DIR
     LIMIT = a.limit
     NOISE = a.noise
     if a.cal_dir:
