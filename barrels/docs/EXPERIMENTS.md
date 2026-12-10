@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-10 | **C1 and C1s: the surviving pieces combined** (`wip/exp-c1`; `experiments/2026-12-10_c1/ENTRY.md`) | **C1s passes every check, the flicker gate included (judge's simulated noise).** C1 = R1 + the body-against-table proposer + the stripe boundary between touching barrels; C1s adds the still camera (median of 3 frames, sticky pixels). 168.1 → 184.8 of 219 (+16.7; 41 gained, 1 lost, R1's own), six seeds PASS, count gate PASS, no clean-empty box. Against R1 +7.1, 18 / 0. C1s: flickering barrels 60 → 27, steady 331 → 390. C1 alone fails the flicker clause on blinking stray boxes, as R1 does. Camera-matched noise re-check running |
 | 2026-12-09 | **R2: why noise changes the mask, and fixes that use the stillness** (`wip/exp-r2-mask`) | **Cause found.** 72 % of the barrel pixels that flip under noise flip at two hue limits (orange hue 13: lamp light pushes orange toward yellow; blue hue 103: toward green). Under lamps 48 to 69 % of painted barrel pixels sit within 2 noise units of a limit (home 7 %). Noise in the color step alone makes 53 of 60 flickering barrels. **Fix: the median of the last 3 frames plus "sticky" pixels (a pixel stays painted until clearly past the limit).** On R1: flickering barrels 45 → 28, no noise seed FAIL; on today and N10S1 one seed fails at the black table |
 | 2026-12-09 | **R6 color 2: the body against the table beside it** (`wip/exp-r6-body`) | **The proposer passes on clean frames, not on the noise seeds.** Add-only: a barrel-sized body clearly more orange or blue than the table on both sides, plus a weaker stripe. R1 177.67 → 184.33 (15 gained, 0 lost, no new box off a barrel), today +6.16 the same way; seeds mostly NO CLEAR DIFFERENCE (all up). The relative guard ("redder than the table") FAILs: warm wood and tile are redder than orange paint |
 | 2026-12-09 | **R6 shape 2 and 3: outline support from edge directions, and what is around and inside the box** (`wip/exp-shape-checks`) | **Both stopped at the measuring step.** Edges agree with 93 % of labelled barrels' outlines, but the outline check would drop 13 % of half-hidden barrels (limit 5 %) and the surround check 8 to 11 % of barrels in a row (limit 2 %). Tins score as high as barrels on stripe layout. R4's stripe-width rule already does what these would. Edges do see 96 % of the barrels the color step misses: better as a proposer than as a veto |
@@ -101,6 +102,17 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 | 2026-10-07 | Lab 6: aivision + world-map accuracy | map ≈ 1 cm at 9–14 cm; aivision returns no box for close barrels |
 
 ---
+
+## 2026-12-10 — C1 and C1s: the surviving pieces of the block combined (branch `wip/exp-c1`)
+
+Plan committed before the run (`experiments/2026-12-10_c1/PREREG.md`). Pieces, each judged alone on R1 with nothing of R1 lost and nothing fitted: the body-against-table proposer (R6 color 2), the stripe boundary between touching barrels (R3 part b), and for C1s the still camera (R2: median of the last 3 frames, sticky pixels). Left out: add-only correction (raises stray boxes), the half pass, the patches.
+
+| version | against today, clean | seeds | count gate | flicker clause | against R1 |
+|---|---|---|---|---|---|
+| C1 | PASS 184.81 (+16.73; 41 / 1) | 6 PASS | PASS | FAIL (blinking stray boxes 38 against 22) | PASS +7.14 (18 / 0), seeds 1 PASS 5 NO CLEAR DIFFERENCE |
+| C1s | PASS 184.81 (+16.73; 41 / 1) | 6 PASS (+11.56 to +15.93) | PASS | **PASS** | PASS +7.14 (18 / 0), seeds 4 PASS 2 NO CLEAR DIFFERENCE |
+
+By place (both): black table 5 → 17 of 26, ottoman 8.0 → 10.0, wood desk 8.78 → 10.56, bathroom 13.5 → 14.25; normal light unchanged. Flicker (brightness 1 out), C1s against today: flickering 60/391 → 27/417, steady 331 → 390, edge moves 107 → 55, blinking stray boxes 22 → 26 and shown on/off 11 → 18 (both inside their margins). Boxes off a barrel under noise rise (seed 6: 6.16 → 9.41, inside +6.17). Cautions: the seeds read the median of three independently noised copies; real noise is blotchy in space, so the camera-matched re-check (`wip/exp-noise-calib`) decides how much of this holds. No real still recording under a lamp exists.
 
 ## 2026-12-09 — The logic block after the meeting with Dave (R1 to R6), each entry as it finished
 

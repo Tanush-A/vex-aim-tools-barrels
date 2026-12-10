@@ -31,6 +31,7 @@
   - **R3 done:** part b (a stripe marks where a barrel ends) keeps every barrel and helps touching frames a little; no clear difference. Part a dropped.
   - **R4 done:** the half pass with a stripe-width rule drops tins and lozenges; no clear difference on any base; not recommended now. Shape checks (outline from edge directions, surround) on its added boxes stopped at the measuring step: they cost half-hidden barrels.
   - **R5 done:** add-only correction R1A finds 183.4 (+5.7 over R1, PASS), keeps every R1 barrel, more stray boxes; no light rule.
+  - **Combined, 2026-12-10 (`wip/exp-c1`):** C1s = R1 + body proposer + touching boundary + still camera (median of 3, sticky pixels): 184.8 of 219 (+16.7), six seeds PASS, count gate PASS, **flicker clause PASS** (flickering 60 → 27), no clean-empty box. The first version to pass everything, on the old noise; the camera-matched re-check runs.
   - **R6 color:** ranks 1, 3, 4 and 5 stopped at their measuring steps; rank 2 (body against the table): the add-only proposer finds +6.7 on R1 with nothing lost and no new stray box, clean PASS, seeds no clear difference. Shape 2 and 3 stopped at measuring; shape 1 (frame averaging) running under R2.
 
 - **Plan from 2026-12-09 (`TODO.md`, R1–R8):** the liked package without correction; flicker structurally and in the gate; stripe cut-out; stage 11 half-hidden made safe; correction add-only; research chat; test look before any merge; speed last. No new data for now; brightness 1 out for now, brightness 3 in. Every detector version stays runnable side by side.
