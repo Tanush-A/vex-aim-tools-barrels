@@ -116,6 +116,14 @@ class ContrastConfig:
     #                                 edge, a found box, or unreadable (dark, glare) columns
     x_half_part: float = 0.0        # > 0: the run is NARROWER than this x W: the half pass is for a stripe seen in part; a stripe
     #                                 seen whole (0.76 to 0.88 W on whole barrels) has to pass stage 11's own strength floor
+    # EXPERIMENT R6 (2026-12-09, experiments/2026-12-09_r6_weighted): weighted evidence for dim light (contrast_weighted.py).
+    # False = today, byte for byte. True: band values from the band's sums (no brightness floor in the bands), and a window
+    # counts as strong only when its sandwich is at least x_w_k times its own noise under the model of sigma x_w_sigma.
+    x_weighted: bool = False
+    x_w_offset: float = 8.0         # log((sum R + o n) / (sum B + o n))
+    x_w_k: float = 5.0              # the sandwich in units of its own model noise
+    x_w_sigma: float = 2.0          # pixel noise per channel of the judge's photo-noise model (simulated, not measured)
+    x_w_vmin: int = 25              # the brightness floor of measure and paint when x_weighted (25 = today's)
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -314,6 +322,9 @@ def respond(rgb: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg
             rb: RowBands | None = None) -> Response:
     """Steps 1 to 4 on one picture, and per color the two maps ``find`` reads: per pixel, the share of the counting
     window that passes the margin, and the mean size of the score over it."""
+    if cfg.x_weighted:                                  # EXPERIMENT R6, off by default
+        from . import contrast_weighted as cw
+        return cw.respond(rgb, cam, cfg, rb)
     h = rgb.shape[0]
     rb = rb or row_bands(cam, h, cfg)
     chan = channel(rgb, cfg.offset)
