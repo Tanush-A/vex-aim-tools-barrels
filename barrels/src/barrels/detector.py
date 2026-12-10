@@ -83,9 +83,12 @@ class DetConfig:
                                  # stripe (rows and columns), a stage-1 piece's box and a cap piece's box (``_robust_box``)
     x_robust_cols: float = 0.0   # > 0: the same, for the COLUMNS of the body joined to a stripe only (``_col_share``); rows,
                                  # pieces and caps as today. Ignored when x_robust is set (that one covers the columns too)
+    # EXPERIMENT (R3, cut a barrel out by its stripe, 2026-12-09); () = today's behaviour
+    x_cuts: tuple = ()           # boundaries between neighbouring barrels, each (column, top row, bottom row[, body color]), given per frame by
+                                 # experiments/2026-12-09_r3_cutout/cutout.py: stage 2 does not join pieces of stripe across one
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        return asdict(self) | {"x_cuts": [list(c) for c in self.x_cuts]}     # lists: the same after a round trip through JSON
 
 
 @dataclass(frozen=True)
@@ -359,7 +362,7 @@ def detect(mask: np.ndarray, cfg: DetConfig = DetConfig(), cam: geo.CameraModel 
         mask[:_horizon_rows(cam)] = 0
     layers = sandwiches(mask, cam, cfg)                                        #    per body color: where the other color has it right above / below
     pieces = find_pieces(mask, cam, cfg, log)                                  # 1  blobs of barrel color, barrel-shaped. No box yet
-    cuts = _blob_cuts(mask, cam, cfg) if cfg.x_join_cut else ()
+    cuts = (_blob_cuts(mask, cam, cfg) if cfg.x_join_cut else ()) + tuple(cfg.x_cuts)
     stripes, leftover = find_stripes(mask, cam, cfg, log, layers, cuts=cuts)   # 2  stripes: one color with the other right above and below
     if cfg.x_stripe_fill > 0:
         thin = [st for st in stripes if st.n_other < cfg.x_stripe_fill * (st.bbox[2] - st.bbox[0]) * (st.bbox[3] - st.bbox[1])]
@@ -764,7 +767,8 @@ def find_stripes(mask: np.ndarray, cam: geo.CameraModel, cfg: DetConfig = DetCon
         other = sw.other
         sandwich = sw.above & sw.below
         n, lab, st, _ = cv2.connectedComponentsWithStats((sw.stripe & sandwich).astype(np.uint8), connectivity=8)
-        for ids in _join_pieces(st, cam, cfg, lab, sandwich, cuts):       # one candidate per group of pieces
+        bc = tuple(c[:3] for c in cuts if len(c) < 4 or c[3] == body)     # EXPERIMENT x_cuts: a 4th entry = the body color it holds for
+        for ids in _join_pieces(st, cam, cfg, lab, sandwich, bc):         # one candidate per group of pieces
             x, y = int(min(st[i][0] for i in ids)), int(min(st[i][1] for i in ids))
             bw, bh = int(max(st[i][0] + st[i][2] for i in ids)) - x, int(max(st[i][1] + st[i][3] for i in ids)) - y
             area = int(sum(st[i][4] for i in ids))

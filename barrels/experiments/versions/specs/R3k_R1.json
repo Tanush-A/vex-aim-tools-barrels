@@ -1,0 +1,20 @@
+{
+ "note": "R1 + the cutout, part b only, fixed: no stripe join across the boundary between two ADJACENT outlines of one color, for that color only (R3, 2026-12-09)",
+ "from": "2026-12-09_r3_cutout",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  }
+ }
+}

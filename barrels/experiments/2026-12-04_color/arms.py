@@ -183,13 +183,27 @@ def make(arm: str | dict):
             seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), **kw)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
+        d = dcfg
+        if spec.get("cutout"):                                 # R3 (2026-12-09): experiments/2026-12-09_r3_cutout/cutout.py
+            seg, d = _cutout().prepare(frame, spec["cutout"], m, CAM, dcfg, ccfg, seg, corrected=bool(spec.get("stack") and spec["stack"][0]))
         if trace is not None and seg is not None:
             trace["seg_step"] = "sized" if "sized" in spec else "blur"
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
-            return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=dcfg, hints=hints, seg=seg, ccfg=ccfg,
+            return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace)
-        return pl.detect_frame(frame, m, CAM, dcfg, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
+        return pl.detect_frame(frame, m, CAM, d, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     return detect
+
+
+def _cutout():
+    """The module of experiment R3 (cut a barrel out by its stripe), loaded only by a spec with ``"cutout"``."""
+    import importlib.util
+    if "r3_cutout" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("r3_cutout", HERE.parent / "2026-12-09_r3_cutout" / "cutout.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["r3_cutout"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["r3_cutout"]
 
 
 def color_mask(arm, frame):
