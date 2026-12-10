@@ -1,0 +1,1307 @@
+{
+ "4A8B_both_abpgray_close_01": {
+  "scene": "bright",
+  "fine_sd": 1.312,
+  "mean_luma": 131.7
+ },
+ "4A8B_both_abpgray_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.68,
+  "mean_luma": 126.8
+ },
+ "4A8B_both_abpgray_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.59,
+  "mean_luma": 129.1
+ },
+ "4A8B_both_abpgray_edge_01": {
+  "scene": "dim",
+  "fine_sd": 1.481,
+  "mean_luma": 128.9
+ },
+ "4A8B_both_abpgray_held_01": {
+  "scene": "dim",
+  "fine_sd": 1.477,
+  "mean_luma": 126.2
+ },
+ "4A8B_both_abpgray_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.693,
+  "mean_luma": 127.9
+ },
+ "4A8B_both_abpgray_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.717,
+  "mean_luma": 125.1
+ },
+ "4A8B_both_abpgray_touch_01": {
+  "scene": "dim",
+  "fine_sd": 1.539,
+  "mean_luma": 131.0
+ },
+ "4A8B_campus_light_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.994,
+  "mean_luma": 127.9
+ },
+ "4A8B_campus_light_cluster_02": {
+  "scene": "bright",
+  "fine_sd": 0.917,
+  "mean_luma": 131.4
+ },
+ "4A8B_campus_light_clutter_02": {
+  "scene": "bright",
+  "fine_sd": 0.94,
+  "mean_luma": 133.4
+ },
+ "4A8B_campus_light_core_01": {
+  "scene": "bright",
+  "fine_sd": 1.032,
+  "mean_luma": 125.5
+ },
+ "4A8B_campus_light_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.886,
+  "mean_luma": 131.5
+ },
+ "4A8B_campus_light_far_01": {
+  "scene": "bright",
+  "fine_sd": 0.932,
+  "mean_luma": 130.5
+ },
+ "4A8B_campus_light_hand_02": {
+  "scene": "bright",
+  "fine_sd": 0.836,
+  "mean_luma": 126.2
+ },
+ "4A8B_campus_light_held_01": {
+  "scene": "bright",
+  "fine_sd": 0.982,
+  "mean_luma": 133.0
+ },
+ "4A8B_campus_light_neg_02": {
+  "scene": "bright",
+  "fine_sd": 0.79,
+  "mean_luma": 123.1
+ },
+ "4A8B_campus_light_neg_03": {
+  "scene": "bright",
+  "fine_sd": 0.881,
+  "mean_luma": 132.7
+ },
+ "4A8B_campus_light_neg_04": {
+  "scene": "bright",
+  "fine_sd": 0.892,
+  "mean_luma": 129.5
+ },
+ "4A8B_campus_light_neg_05": {
+  "scene": "bright",
+  "fine_sd": 0.907,
+  "mean_luma": 130.4
+ },
+ "4A8B_campus_light_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.896,
+  "mean_luma": 132.0
+ },
+ "4A8B_campus_light_plain_01": {
+  "scene": "bright",
+  "fine_sd": 0.85,
+  "mean_luma": 122.4
+ },
+ "4A8B_campus_light_plain_02": {
+  "scene": "bright",
+  "fine_sd": 0.795,
+  "mean_luma": 126.6
+ },
+ "4A8B_campus_light_room_01": {
+  "scene": "bright",
+  "fine_sd": 0.863,
+  "mean_luma": 130.6
+ },
+ "4A8B_campus_light_room_03": {
+  "scene": "bright",
+  "fine_sd": 0.846,
+  "mean_luma": 132.5
+ },
+ "4A8B_campus_light_top_01": {
+  "scene": "bright",
+  "fine_sd": 0.95,
+  "mean_luma": 130.7
+ },
+ "4A8B_campus_light_topstripe_01": {
+  "scene": "bright",
+  "fine_sd": 1.006,
+  "mean_luma": 122.1
+ },
+ "4A8B_campus_light_touch_02": {
+  "scene": "bright",
+  "fine_sd": 0.896,
+  "mean_luma": 131.7
+ },
+ "4A8B_campus_light_window_01": {
+  "scene": "bright",
+  "fine_sd": 1.197,
+  "mean_luma": 124.4
+ },
+ "4A8B_lampcool1_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 0.919,
+  "mean_luma": 23.3
+ },
+ "4A8B_lampcool1_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 1.314,
+  "mean_luma": 22.8
+ },
+ "4A8B_lampcool1_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.106,
+  "mean_luma": 20.2
+ },
+ "4A8B_lampcool1_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.12,
+  "mean_luma": 22.8
+ },
+ "4A8B_lampcool1_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 0.945,
+  "mean_luma": 17.0
+ },
+ "4A8B_lampcool1_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.055,
+  "mean_luma": 20.0
+ },
+ "4A8B_lampcool1_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 1.058,
+  "mean_luma": 19.2
+ },
+ "4A8B_lampcool1_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.23,
+  "mean_luma": 20.1
+ },
+ "4A8B_lampcool1_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 1.473,
+  "mean_luma": 23.6
+ },
+ "4A8B_lampcool1_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 1.301,
+  "mean_luma": 21.8
+ },
+ "4A8B_lampcool3_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.116,
+  "mean_luma": 100.1
+ },
+ "4A8B_lampcool3_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.033,
+  "mean_luma": 115.8
+ },
+ "4A8B_lampcool3_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.23,
+  "mean_luma": 99.5
+ },
+ "4A8B_lampcool3_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.194,
+  "mean_luma": 102.3
+ },
+ "4A8B_lampcool3_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 2.134,
+  "mean_luma": 103.7
+ },
+ "4A8B_lampcool3_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.208,
+  "mean_luma": 99.2
+ },
+ "4A8B_lampcool3_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.239,
+  "mean_luma": 99.7
+ },
+ "4A8B_lampcool3_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.079,
+  "mean_luma": 108.7
+ },
+ "4A8B_lampcool3_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.123,
+  "mean_luma": 106.8
+ },
+ "4A8B_lampcool3_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.141,
+  "mean_luma": 106.9
+ },
+ "4A8B_lampcool6_bathtile_close_01": {
+  "scene": "dim",
+  "fine_sd": 1.774,
+  "mean_luma": 131.4
+ },
+ "4A8B_lampcool6_bathtile_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.96,
+  "mean_luma": 129.3
+ },
+ "4A8B_lampcool6_bathtile_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.978,
+  "mean_luma": 131.7
+ },
+ "4A8B_lampcool6_bathtile_edge_01": {
+  "scene": "dim",
+  "fine_sd": 1.98,
+  "mean_luma": 130.8
+ },
+ "4A8B_lampcool6_bathtile_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.954,
+  "mean_luma": 126.5
+ },
+ "4A8B_lampcool6_bathtile_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.93,
+  "mean_luma": 128.7
+ },
+ "4A8B_lampcool6_bathtile_touch_01": {
+  "scene": "dim",
+  "fine_sd": 1.983,
+  "mean_luma": 129.6
+ },
+ "4A8B_lampcool6_glass_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.954,
+  "mean_luma": 130.2
+ },
+ "4A8B_lampcool6_glass_clutter_01": {
+  "scene": "bright",
+  "fine_sd": 1.029,
+  "mean_luma": 128.5
+ },
+ "4A8B_lampcool6_glass_core_01": {
+  "scene": "bright",
+  "fine_sd": 0.949,
+  "mean_luma": 129.6
+ },
+ "4A8B_lampcool6_glass_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.929,
+  "mean_luma": 128.2
+ },
+ "4A8B_lampcool6_glass_neg_02": {
+  "scene": "bright",
+  "fine_sd": 1.027,
+  "mean_luma": 128.0
+ },
+ "4A8B_lampcool6_glass_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.953,
+  "mean_luma": 126.0
+ },
+ "4A8B_lampcool6_glass_touch_01": {
+  "scene": "bright",
+  "fine_sd": 0.908,
+  "mean_luma": 129.5
+ },
+ "4A8B_lampcool6_ottoman_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.221,
+  "mean_luma": 74.9
+ },
+ "4A8B_lampcool6_ottoman_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.55,
+  "mean_luma": 41.3
+ },
+ "4A8B_lampcool6_ottoman_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.319,
+  "mean_luma": 35.7
+ },
+ "4A8B_lampcool6_ottoman_edge_01": {
+  "scene": "dim",
+  "fine_sd": 2.321,
+  "mean_luma": 28.1
+ },
+ "4A8B_lampcool6_ottoman_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.486,
+  "mean_luma": 48.0
+ },
+ "4A8B_lampcool6_ottoman_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.485,
+  "mean_luma": 47.6
+ },
+ "4A8B_lampcool6_ottoman_touch_01": {
+  "scene": "dim",
+  "fine_sd": 2.349,
+  "mean_luma": 26.0
+ },
+ "4A8B_lampcool6_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.18,
+  "mean_luma": 143.9
+ },
+ "4A8B_lampcool6_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.186,
+  "mean_luma": 149.5
+ },
+ "4A8B_lampcool6_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.286,
+  "mean_luma": 139.0
+ },
+ "4A8B_lampcool6_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.267,
+  "mean_luma": 141.4
+ },
+ "4A8B_lampcool6_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 2.305,
+  "mean_luma": 143.0
+ },
+ "4A8B_lampcool6_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.276,
+  "mean_luma": 138.6
+ },
+ "4A8B_lampcool6_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.317,
+  "mean_luma": 138.5
+ },
+ "4A8B_lampcool6_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.24,
+  "mean_luma": 143.7
+ },
+ "4A8B_lampcool6_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.184,
+  "mean_luma": 145.6
+ },
+ "4A8B_lampcool6_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.206,
+  "mean_luma": 146.3
+ },
+ "4A8B_lampmid1_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 0.893,
+  "mean_luma": 22.6
+ },
+ "4A8B_lampmid1_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 1.197,
+  "mean_luma": 24.2
+ },
+ "4A8B_lampmid1_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.09,
+  "mean_luma": 21.3
+ },
+ "4A8B_lampmid1_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.163,
+  "mean_luma": 25.1
+ },
+ "4A8B_lampmid1_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 0.959,
+  "mean_luma": 16.3
+ },
+ "4A8B_lampmid1_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.02,
+  "mean_luma": 20.1
+ },
+ "4A8B_lampmid1_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 1.075,
+  "mean_luma": 20.7
+ },
+ "4A8B_lampmid1_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.164,
+  "mean_luma": 20.8
+ },
+ "4A8B_lampmid1_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 1.206,
+  "mean_luma": 20.4
+ },
+ "4A8B_lampmid1_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 1.189,
+  "mean_luma": 22.8
+ },
+ "4A8B_lampmid3_bathtile_close_01": {
+  "scene": "dim",
+  "fine_sd": 1.944,
+  "mean_luma": 133.8
+ },
+ "4A8B_lampmid3_bathtile_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.138,
+  "mean_luma": 128.2
+ },
+ "4A8B_lampmid3_bathtile_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.024,
+  "mean_luma": 132.3
+ },
+ "4A8B_lampmid3_bathtile_edge_01": {
+  "scene": "dim",
+  "fine_sd": 2.059,
+  "mean_luma": 131.0
+ },
+ "4A8B_lampmid3_bathtile_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.133,
+  "mean_luma": 129.2
+ },
+ "4A8B_lampmid3_bathtile_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.154,
+  "mean_luma": 126.6
+ },
+ "4A8B_lampmid3_bathtile_touch_01": {
+  "scene": "dim",
+  "fine_sd": 2.05,
+  "mean_luma": 131.1
+ },
+ "4A8B_lampmid3_glass_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.945,
+  "mean_luma": 127.6
+ },
+ "4A8B_lampmid3_glass_clutter_01": {
+  "scene": "bright",
+  "fine_sd": 0.991,
+  "mean_luma": 123.3
+ },
+ "4A8B_lampmid3_glass_core_01": {
+  "scene": "bright",
+  "fine_sd": 0.932,
+  "mean_luma": 126.4
+ },
+ "4A8B_lampmid3_glass_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.92,
+  "mean_luma": 126.8
+ },
+ "4A8B_lampmid3_glass_neg_02": {
+  "scene": "bright",
+  "fine_sd": 1.009,
+  "mean_luma": 124.0
+ },
+ "4A8B_lampmid3_glass_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.938,
+  "mean_luma": 122.9
+ },
+ "4A8B_lampmid3_glass_touch_01": {
+  "scene": "bright",
+  "fine_sd": 0.894,
+  "mean_luma": 127.1
+ },
+ "4A8B_lampmid3_ottoman_close_01": {
+  "scene": "dim",
+  "fine_sd": 1.642,
+  "mean_luma": 42.8
+ },
+ "4A8B_lampmid3_ottoman_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.77,
+  "mean_luma": 16.2
+ },
+ "4A8B_lampmid3_ottoman_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.48,
+  "mean_luma": 13.3
+ },
+ "4A8B_lampmid3_ottoman_edge_01": {
+  "scene": "dim",
+  "fine_sd": 1.244,
+  "mean_luma": 11.4
+ },
+ "4A8B_lampmid3_ottoman_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.919,
+  "mean_luma": 17.5
+ },
+ "4A8B_lampmid3_ottoman_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.902,
+  "mean_luma": 17.6
+ },
+ "4A8B_lampmid3_ottoman_touch_01": {
+  "scene": "dim",
+  "fine_sd": 1.208,
+  "mean_luma": 10.7
+ },
+ "4A8B_lampmid3_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.292,
+  "mean_luma": 99.9
+ },
+ "4A8B_lampmid3_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.021,
+  "mean_luma": 118.4
+ },
+ "4A8B_lampmid3_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.067,
+  "mean_luma": 111.3
+ },
+ "4A8B_lampmid3_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.0,
+  "mean_luma": 118.5
+ },
+ "4A8B_lampmid3_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 2.024,
+  "mean_luma": 111.1
+ },
+ "4A8B_lampmid3_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.062,
+  "mean_luma": 111.2
+ },
+ "4A8B_lampmid3_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.097,
+  "mean_luma": 111.0
+ },
+ "4A8B_lampmid3_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.952,
+  "mean_luma": 118.9
+ },
+ "4A8B_lampmid3_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.05,
+  "mean_luma": 117.0
+ },
+ "4A8B_lampmid3_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.022,
+  "mean_luma": 118.6
+ },
+ "4A8B_lampmid6_bathtile_close_01": {
+  "scene": "dim",
+  "fine_sd": 1.848,
+  "mean_luma": 130.0
+ },
+ "4A8B_lampmid6_bathtile_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.865,
+  "mean_luma": 133.1
+ },
+ "4A8B_lampmid6_bathtile_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.914,
+  "mean_luma": 137.8
+ },
+ "4A8B_lampmid6_bathtile_edge_01": {
+  "scene": "dim",
+  "fine_sd": 1.916,
+  "mean_luma": 136.8
+ },
+ "4A8B_lampmid6_bathtile_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.87,
+  "mean_luma": 131.5
+ },
+ "4A8B_lampmid6_bathtile_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.862,
+  "mean_luma": 132.2
+ },
+ "4A8B_lampmid6_bathtile_touch_01": {
+  "scene": "dim",
+  "fine_sd": 1.921,
+  "mean_luma": 135.9
+ },
+ "4A8B_lampmid6_glass_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.937,
+  "mean_luma": 134.0
+ },
+ "4A8B_lampmid6_glass_clutter_01": {
+  "scene": "bright",
+  "fine_sd": 1.022,
+  "mean_luma": 130.4
+ },
+ "4A8B_lampmid6_glass_core_01": {
+  "scene": "bright",
+  "fine_sd": 0.94,
+  "mean_luma": 130.9
+ },
+ "4A8B_lampmid6_glass_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.909,
+  "mean_luma": 130.1
+ },
+ "4A8B_lampmid6_glass_neg_02": {
+  "scene": "bright",
+  "fine_sd": 1.017,
+  "mean_luma": 129.9
+ },
+ "4A8B_lampmid6_glass_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.925,
+  "mean_luma": 130.1
+ },
+ "4A8B_lampmid6_glass_touch_01": {
+  "scene": "bright",
+  "fine_sd": 0.898,
+  "mean_luma": 131.7
+ },
+ "4A8B_lampmid6_ottoman_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.132,
+  "mean_luma": 85.4
+ },
+ "4A8B_lampmid6_ottoman_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.525,
+  "mean_luma": 43.8
+ },
+ "4A8B_lampmid6_ottoman_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.365,
+  "mean_luma": 38.4
+ },
+ "4A8B_lampmid6_ottoman_edge_01": {
+  "scene": "dim",
+  "fine_sd": 2.316,
+  "mean_luma": 29.2
+ },
+ "4A8B_lampmid6_ottoman_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.504,
+  "mean_luma": 51.5
+ },
+ "4A8B_lampmid6_ottoman_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.52,
+  "mean_luma": 49.9
+ },
+ "4A8B_lampmid6_ottoman_touch_01": {
+  "scene": "dim",
+  "fine_sd": 2.303,
+  "mean_luma": 28.0
+ },
+ "4A8B_lampmid6_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.44,
+  "mean_luma": 138.1
+ },
+ "4A8B_lampmid6_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.182,
+  "mean_luma": 145.6
+ },
+ "4A8B_lampmid6_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.27,
+  "mean_luma": 144.2
+ },
+ "4A8B_lampmid6_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.182,
+  "mean_luma": 145.7
+ },
+ "4A8B_lampmid6_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 2.113,
+  "mean_luma": 146.3
+ },
+ "4A8B_lampmid6_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.258,
+  "mean_luma": 143.4
+ },
+ "4A8B_lampmid6_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.274,
+  "mean_luma": 144.6
+ },
+ "4A8B_lampmid6_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.155,
+  "mean_luma": 144.0
+ },
+ "4A8B_lampmid6_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.198,
+  "mean_luma": 145.1
+ },
+ "4A8B_lampmid6_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.205,
+  "mean_luma": 142.7
+ },
+ "4A8B_lampwarm1_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 0.919,
+  "mean_luma": 23.1
+ },
+ "4A8B_lampwarm1_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 1.165,
+  "mean_luma": 26.6
+ },
+ "4A8B_lampwarm1_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.093,
+  "mean_luma": 22.0
+ },
+ "4A8B_lampwarm1_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.065,
+  "mean_luma": 27.5
+ },
+ "4A8B_lampwarm1_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 1.037,
+  "mean_luma": 19.7
+ },
+ "4A8B_lampwarm1_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.026,
+  "mean_luma": 20.9
+ },
+ "4A8B_lampwarm1_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 1.052,
+  "mean_luma": 20.5
+ },
+ "4A8B_lampwarm1_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.145,
+  "mean_luma": 22.1
+ },
+ "4A8B_lampwarm1_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 1.039,
+  "mean_luma": 24.1
+ },
+ "4A8B_lampwarm1_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 1.075,
+  "mean_luma": 28.5
+ },
+ "4A8B_lampwarm3_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.3,
+  "mean_luma": 98.3
+ },
+ "4A8B_lampwarm3_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.057,
+  "mean_luma": 116.0
+ },
+ "4A8B_lampwarm3_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.133,
+  "mean_luma": 108.2
+ },
+ "4A8B_lampwarm3_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.055,
+  "mean_luma": 114.8
+ },
+ "4A8B_lampwarm3_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 1.998,
+  "mean_luma": 112.7
+ },
+ "4A8B_lampwarm3_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.12,
+  "mean_luma": 107.6
+ },
+ "4A8B_lampwarm3_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.154,
+  "mean_luma": 106.6
+ },
+ "4A8B_lampwarm3_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.021,
+  "mean_luma": 115.1
+ },
+ "4A8B_lampwarm3_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.057,
+  "mean_luma": 115.2
+ },
+ "4A8B_lampwarm3_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.059,
+  "mean_luma": 115.5
+ },
+ "4A8B_lampwarm6_bathtile_close_01": {
+  "scene": "dim",
+  "fine_sd": 1.844,
+  "mean_luma": 128.7
+ },
+ "4A8B_lampwarm6_bathtile_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 1.913,
+  "mean_luma": 126.2
+ },
+ "4A8B_lampwarm6_bathtile_core_01": {
+  "scene": "dim",
+  "fine_sd": 1.96,
+  "mean_luma": 131.0
+ },
+ "4A8B_lampwarm6_bathtile_edge_01": {
+  "scene": "dim",
+  "fine_sd": 1.948,
+  "mean_luma": 131.2
+ },
+ "4A8B_lampwarm6_bathtile_neg_02": {
+  "scene": "dim",
+  "fine_sd": 1.908,
+  "mean_luma": 127.0
+ },
+ "4A8B_lampwarm6_bathtile_occl_02": {
+  "scene": "dim",
+  "fine_sd": 1.897,
+  "mean_luma": 128.2
+ },
+ "4A8B_lampwarm6_bathtile_touch_01": {
+  "scene": "dim",
+  "fine_sd": 1.942,
+  "mean_luma": 131.9
+ },
+ "4A8B_lampwarm6_glass_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.941,
+  "mean_luma": 132.5
+ },
+ "4A8B_lampwarm6_glass_clutter_01": {
+  "scene": "bright",
+  "fine_sd": 0.994,
+  "mean_luma": 131.5
+ },
+ "4A8B_lampwarm6_glass_core_01": {
+  "scene": "bright",
+  "fine_sd": 0.93,
+  "mean_luma": 132.0
+ },
+ "4A8B_lampwarm6_glass_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.896,
+  "mean_luma": 129.0
+ },
+ "4A8B_lampwarm6_glass_neg_02": {
+  "scene": "bright",
+  "fine_sd": 1.001,
+  "mean_luma": 129.3
+ },
+ "4A8B_lampwarm6_glass_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.938,
+  "mean_luma": 131.1
+ },
+ "4A8B_lampwarm6_glass_touch_01": {
+  "scene": "bright",
+  "fine_sd": 0.897,
+  "mean_luma": 130.8
+ },
+ "4A8B_lampwarm6_ottoman_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.139,
+  "mean_luma": 83.6
+ },
+ "4A8B_lampwarm6_ottoman_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.523,
+  "mean_luma": 43.2
+ },
+ "4A8B_lampwarm6_ottoman_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.358,
+  "mean_luma": 38.7
+ },
+ "4A8B_lampwarm6_ottoman_edge_01": {
+  "scene": "dim",
+  "fine_sd": 2.256,
+  "mean_luma": 28.8
+ },
+ "4A8B_lampwarm6_ottoman_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.605,
+  "mean_luma": 50.5
+ },
+ "4A8B_lampwarm6_ottoman_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.59,
+  "mean_luma": 48.7
+ },
+ "4A8B_lampwarm6_ottoman_touch_01": {
+  "scene": "dim",
+  "fine_sd": 2.3,
+  "mean_luma": 27.6
+ },
+ "4A8B_lampwarm6_wood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.404,
+  "mean_luma": 139.5
+ },
+ "4A8B_lampwarm6_wood_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.267,
+  "mean_luma": 141.7
+ },
+ "4A8B_lampwarm6_wood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.371,
+  "mean_luma": 141.0
+ },
+ "4A8B_lampwarm6_wood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.245,
+  "mean_luma": 141.7
+ },
+ "4A8B_lampwarm6_wood_held_01": {
+  "scene": "dim",
+  "fine_sd": 2.072,
+  "mean_luma": 140.9
+ },
+ "4A8B_lampwarm6_wood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.304,
+  "mean_luma": 140.4
+ },
+ "4A8B_lampwarm6_wood_occl_01": {
+  "scene": "dim",
+  "fine_sd": 2.372,
+  "mean_luma": 141.0
+ },
+ "4A8B_lampwarm6_wood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.241,
+  "mean_luma": 140.4
+ },
+ "4A8B_lampwarm6_wood_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.242,
+  "mean_luma": 139.8
+ },
+ "4A8B_lampwarm6_wood_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.263,
+  "mean_luma": 139.8
+ },
+ "4A8B_overheaddim_palewood_close_01": {
+  "scene": "dim",
+  "fine_sd": 2.285,
+  "mean_luma": 142.6
+ },
+ "4A8B_overheaddim_palewood_clutter_01": {
+  "scene": "dim",
+  "fine_sd": 2.538,
+  "mean_luma": 123.5
+ },
+ "4A8B_overheaddim_palewood_core_01": {
+  "scene": "dim",
+  "fine_sd": 2.442,
+  "mean_luma": 120.4
+ },
+ "4A8B_overheaddim_palewood_edge_01": {
+  "scene": "dim",
+  "fine_sd": 2.487,
+  "mean_luma": 128.5
+ },
+ "4A8B_overheaddim_palewood_neg_02": {
+  "scene": "dim",
+  "fine_sd": 2.422,
+  "mean_luma": 118.1
+ },
+ "4A8B_overheaddim_palewood_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.444,
+  "mean_luma": 114.5
+ },
+ "4A8B_overheaddim_palewood_touch_01": {
+  "scene": "dim",
+  "fine_sd": 2.383,
+  "mean_luma": 129.3
+ },
+ "4A8B_window_abpwhite_occlx_01": {
+  "scene": "bright",
+  "fine_sd": 0.913,
+  "mean_luma": 131.1
+ },
+ "4A8B_window_abpwhite_occlx_02": {
+  "scene": "bright",
+  "fine_sd": 0.915,
+  "mean_luma": 131.1
+ },
+ "4A8B_window_abpwhite_occlx_03": {
+  "scene": "bright",
+  "fine_sd": 0.946,
+  "mean_luma": 135.4
+ },
+ "4A8B_window_abpwhite_occlx_04": {
+  "scene": "bright",
+  "fine_sd": 0.982,
+  "mean_luma": 132.4
+ },
+ "4A8B_window_abpwhite_occlx_05": {
+  "scene": "bright",
+  "fine_sd": 0.958,
+  "mean_luma": 128.7
+ },
+ "4A8B_window_abpwhite_occlx_06": {
+  "scene": "bright",
+  "fine_sd": 0.946,
+  "mean_luma": 128.6
+ },
+ "4A8B_window_abpwhite_occlx_07": {
+  "scene": "bright",
+  "fine_sd": 0.962,
+  "mean_luma": 130.1
+ },
+ "4A8B_window_abpwhite_occlx_08": {
+  "scene": "bright",
+  "fine_sd": 0.961,
+  "mean_luma": 124.3
+ },
+ "4A8B_window_abpwhite_occlx_09": {
+  "scene": "bright",
+  "fine_sd": 0.905,
+  "mean_luma": 132.7
+ },
+ "4A8B_window_abpwhite_occlx_10": {
+  "scene": "bright",
+  "fine_sd": 0.914,
+  "mean_luma": 131.7
+ },
+ "4A8B_window_abpwhite_occlx_11": {
+  "scene": "bright",
+  "fine_sd": 0.922,
+  "mean_luma": 132.7
+ },
+ "4A8B_window_abpwhite_occlx_13": {
+  "scene": "bright",
+  "fine_sd": 0.969,
+  "mean_luma": 135.7
+ },
+ "4A8B_window_abpwhite_occlx_14": {
+  "scene": "bright",
+  "fine_sd": 0.929,
+  "mean_luma": 132.9
+ },
+ "4A8B_window_abpwhite_occlx_15": {
+  "scene": "bright",
+  "fine_sd": 1.141,
+  "mean_luma": 136.1
+ },
+ "4A8B_window_abpwhite_occlx_17": {
+  "scene": "bright",
+  "fine_sd": 0.91,
+  "mean_luma": 134.0
+ },
+ "4A8B_window_abpwhite_occlx_18": {
+  "scene": "bright",
+  "fine_sd": 0.979,
+  "mean_luma": 132.1
+ },
+ "4A8B_window_abpwhite_occlx_19": {
+  "scene": "bright",
+  "fine_sd": 1.023,
+  "mean_luma": 135.4
+ },
+ "4A8B_window_black_close_02": {
+  "scene": "dim",
+  "fine_sd": 2.047,
+  "mean_luma": 93.7
+ },
+ "4A8B_window_black_cluster_01": {
+  "scene": "dim",
+  "fine_sd": 2.283,
+  "mean_luma": 78.0
+ },
+ "4A8B_window_black_clutter_02": {
+  "scene": "dim",
+  "fine_sd": 2.266,
+  "mean_luma": 93.4
+ },
+ "4A8B_window_black_far_01": {
+  "scene": "dim",
+  "fine_sd": 2.274,
+  "mean_luma": 72.7
+ },
+ "4A8B_window_black_held_01": {
+  "scene": "dim",
+  "fine_sd": 1.994,
+  "mean_luma": 90.1
+ },
+ "4A8B_window_black_neg_01": {
+  "scene": "dim",
+  "fine_sd": 2.201,
+  "mean_luma": 77.7
+ },
+ "4A8B_window_black_occl_02": {
+  "scene": "dim",
+  "fine_sd": 2.256,
+  "mean_luma": 78.6
+ },
+ "4A8B_window_black_occl_03": {
+  "scene": "dim",
+  "fine_sd": 2.229,
+  "mean_luma": 78.6
+ },
+ "4A8B_window_black_occl_04": {
+  "scene": "dim",
+  "fine_sd": 2.216,
+  "mean_luma": 76.6
+ },
+ "4A8B_window_black_touch_02": {
+  "scene": "dim",
+  "fine_sd": 2.201,
+  "mean_luma": 77.1
+ },
+ "4A8B_window_glass_close_01": {
+  "scene": "bright",
+  "fine_sd": 1.064,
+  "mean_luma": 132.9
+ },
+ "4A8B_window_glass_clutter_01": {
+  "scene": "bright",
+  "fine_sd": 1.105,
+  "mean_luma": 131.7
+ },
+ "4A8B_window_glass_core_01": {
+  "scene": "bright",
+  "fine_sd": 1.036,
+  "mean_luma": 135.2
+ },
+ "4A8B_window_glass_edge_01": {
+  "scene": "bright",
+  "fine_sd": 1.03,
+  "mean_luma": 132.3
+ },
+ "4A8B_window_glass_neg_02": {
+  "scene": "bright",
+  "fine_sd": 1.103,
+  "mean_luma": 129.2
+ },
+ "4A8B_window_glass_occl_02": {
+  "scene": "bright",
+  "fine_sd": 1.036,
+  "mean_luma": 126.2
+ },
+ "4A8B_window_glass_occlx_16": {
+  "scene": "bright",
+  "fine_sd": 1.11,
+  "mean_luma": 127.7
+ },
+ "4A8B_window_glass_touch_01": {
+  "scene": "bright",
+  "fine_sd": 1.02,
+  "mean_luma": 132.7
+ },
+ "4A8B_window_light_close_01": {
+  "scene": "bright",
+  "fine_sd": 0.807,
+  "mean_luma": 118.3
+ },
+ "4A8B_window_light_close_02": {
+  "scene": "bright",
+  "fine_sd": 0.805,
+  "mean_luma": 120.1
+ },
+ "4A8B_window_light_cluster_01": {
+  "scene": "bright",
+  "fine_sd": 0.799,
+  "mean_luma": 124.3
+ },
+ "4A8B_window_light_cluster_02": {
+  "scene": "bright",
+  "fine_sd": 0.825,
+  "mean_luma": 127.7
+ },
+ "4A8B_window_light_core_01": {
+  "scene": "bright",
+  "fine_sd": 0.81,
+  "mean_luma": 129.4
+ },
+ "4A8B_window_light_core_02": {
+  "scene": "bright",
+  "fine_sd": 0.797,
+  "mean_luma": 126.4
+ },
+ "4A8B_window_light_core_03": {
+  "scene": "bright",
+  "fine_sd": 0.823,
+  "mean_luma": 126.8
+ },
+ "4A8B_window_light_edge_01": {
+  "scene": "bright",
+  "fine_sd": 0.78,
+  "mean_luma": 118.8
+ },
+ "4A8B_window_light_far_02": {
+  "scene": "bright",
+  "fine_sd": 0.817,
+  "mean_luma": 118.7
+ },
+ "4A8B_window_light_neg_01": {
+  "scene": "bright",
+  "fine_sd": 0.825,
+  "mean_luma": 116.2
+ },
+ "4A8B_window_light_neg_02": {
+  "scene": "bright",
+  "fine_sd": 0.806,
+  "mean_luma": 123.0
+ },
+ "4A8B_window_light_occl_01": {
+  "scene": "bright",
+  "fine_sd": 0.822,
+  "mean_luma": 125.9
+ },
+ "4A8B_window_light_occl_02": {
+  "scene": "bright",
+  "fine_sd": 0.817,
+  "mean_luma": 124.9
+ },
+ "4A8B_window_light_top_01": {
+  "scene": "bright",
+  "fine_sd": 0.756,
+  "mean_luma": 140.2
+ },
+ "4A8B_window_light_topstripe_01": {
+  "scene": "bright",
+  "fine_sd": 0.764,
+  "mean_luma": 139.7
+ },
+ "4A8B_window_light_touch_02": {
+  "scene": "bright",
+  "fine_sd": 0.784,
+  "mean_luma": 122.3
+ }
+}
