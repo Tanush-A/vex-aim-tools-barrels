@@ -1,6 +1,16 @@
 # TODO.md — what is next
 
-**Updated:** 2026-12-10 (logic block R1 to R6 done, `reports/OVERNIGHT-2026-12-10.md`; lead candidate C1s) · 2026-12-09 (logic: R1 to R5 running on branches; navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+**Updated:** 2026-12-11 (navigator: next logic block L-a to L-e) · 2026-12-10 (logic block R1 to R6 done, `reports/OVERNIGHT-2026-12-10.md`; lead candidate C1s) · 2026-12-09 (logic: R1 to R5 running on branches; navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+
+## Next logic block (navigator, 2026-12-11, from looking at the C1s gallery)
+
+| # | what | state |
+|---|---|---|
+| **L-a** | The add-only "already there" rule (`counting.is_on`, half the smaller box inside the other) ignores color and depth: in `lampcool3_wood_occl_04` the front blue barrel, painted by stage 11, is dropped because the back orange barrel's box overlaps it. Compare color and which barrel is nearer; count the occlusion frames it fixes | open |
+| **L-b** | Stage 12 paints wood grain and dark furniture as specks that sometimes clump into boxes: paint only solid, barrel-shaped clumps, or skip it where the table is close to the barrel color | open |
+| **L-c** | A close-up path: the one-sided stripe and N10S1's close-up yield and two-color close-up, tried on C1s (Dave's `robot_snap2` blue barrel; `lampcool6_ottoman_close_01`) | open |
+| **L-d** | For every miss: did the color step paint the barrel? Painted but no box = a logic bug; not painted = a color problem. One table by place | open |
+| **L-e** | The full combination never run: C1s's pieces (body proposer, touching boundary, still camera) on N10S1, and N10S1's close-up rules on C1s | open |
 
 ## Now: the plan after the meeting with Dave, 2026-12-04 (agreed with Tanush 2026-12-09)
 
