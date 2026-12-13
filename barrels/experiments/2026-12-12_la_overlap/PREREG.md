@@ -179,8 +179,8 @@ one round, nothing changed after a judged result.
 
 ## Amendment 2 (2026-12-13): this item stops after stage 1
 
-**Reason: the coordinator's plan, not any result.** Written while the stage 1 run was still waiting for its slot,
-before any of its numbers was read. Stages 2 and 3 of amendment 1 are not run here, for any version. The coordinator
+**Reason: the coordinator's plan, not any result.** Written while the stage 1 run was under way (the first of its
+three steps had just ended, as the slot log showed afterwards), before any of its numbers was read. Stages 2 and 3 of amendment 1 are not run here, for any version. The coordinator
 combines the pieces that pass stage 1 into two finalists and gives those the one full check under both noise models
 (`origin/wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`). Its rule for a piece that adds barrels, against its own
 base on the clean photos: found up by 0.5 placements or more, gained at least three times lost, no box on a clean

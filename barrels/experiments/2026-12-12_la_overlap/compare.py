@@ -76,6 +76,9 @@ def main() -> int:
     T = ["| version | noise | found (clean) | seeds PASS of 6 vs today | count gate | flicker clause | boxes off a barrel (clean) | boxes off a barrel, seeds (min to max) | stray boxes that come and go |",
          "|---|---|---|---|---|---|---|---|---|"]
     D: list[str] = []
+    S = ["### Stage 1: the clean photos, each version against its own base", "",
+         "| version | base | found, of 219 | found, base -> version | gained / lost | boxes off a barrel | boxes on clean empty frames | cluttered-empty boxes | the judge against its base | enters the combined finalist (the coordinator's rule) |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for b in ("C1s", "N10S1"):                      # with the rule off the bases must give their stored boxes
         nb, sb = jload(R / "stage1" / b / "boxes.json"), jload(stored(b, "old", "boxes.json"))
         if nb is not None and sb is not None:
@@ -112,11 +115,18 @@ def main() -> int:
         c2 = ex == ct.FOUND
         c4 = ORDER[c["verdict"]] >= ORDER[base_verdict]
         real_gain = cb is not None and cb["gained"] > cb["lost"] and c["clean_empty"] == 0 and d_extra < cb["gained"]
+        # the coordinator's entry rule for the combined finalists (origin/wip/exp-c2, experiments/2026-12-13_c2/PREREG.md)
+        c2 = {"found up by 0.5 or more": cb["d_found"] >= 0.5 - 1e-9, "gained at least three times lost": cb["gained"] >= 3 * cb["lost"] and cb["gained"] > 0,
+              "no box on a clean empty frame": cb["clean_empty"] == 0, "boxes off a barrel up by at most 0.5": cb["extra"] - cb["base_extra"] <= 0.5 + 1e-9,
+              "cluttered-empty boxes not up": cb["cluttered_empty"] <= cb["base_cluttered_empty"] + 1e-9} if cb else {}
+        S.append(f"| **{name}** | {base} | {c['found']} | {cb['base_found']} -> {cb['found']} ({cb['d_found']:+.2f}) | {cb['gained']} / {cb['lost']} | {cb['base_extra']} -> {cb['extra']} | "
+                 f"{cb['clean_empty']} | {cb['base_cluttered_empty']} -> {cb['cluttered_empty']} | {cb['verdict']} | {'yes' if c2 and all(c2.values()) else 'NO: ' + ', '.join(k for k, v in c2.items() if not v)} |")
         D += [f"## {name} (base {base})", "",
               f"**Stage 1, clean photos.** Against today: {c['verdict']}, found {c['base_found']} -> {c['found']} ({c['d_found']:+.2f}), gained / lost {c['gained']} / {c['lost']}, "
-              f"boxes off a barrel {c['base_extra']} -> {c['extra']}, boxes on clean empty frames {c['clean_empty']}."
+              f"boxes off a barrel {c['base_extra']} -> {c['extra']}, boxes on clean empty frames {c['clean_empty']}, cluttered-empty boxes {c['base_cluttered_empty']} -> {c['cluttered_empty']}."
               + (f" Against {base}: {cb['verdict']}, found {cb['base_found']} -> {cb['found']} ({cb['d_found']:+.2f}), gained / lost {cb['gained']} / {cb['lost']}, "
-                 f"boxes off a barrel {cb['base_extra']} -> {cb['extra']}." if base != "today" and cb else ""), "",
+                 f"boxes off a barrel {cb['base_extra']} -> {cb['extra']}, cluttered-empty boxes {cb['base_cluttered_empty']} -> {cb['cluttered_empty']}." if base != "today" and cb else ""), "",
+              "By place, against its base: " + ("; ".join(f"{p} {a} -> {b}" for p, (a, b) in cb["places"].items() if a != b) or "no place changes") + ".", "",
               f"Per frame, all {len(stems)} judged frames, against {base}: strict hits {d_found:+d}, boxes off a barrel {d_extra:+d}; frames whose boxes differ at all: {len(moved)}. "
               f"The census's barrels found: {len(got)} of {len(want)}" + (f" (not found: {', '.join('`' + k[0] + '` ' + CN[k[1]] for k in sorted(want - got))})" if want - got else "")
               + f". The train example's blue barrel: {ex}.", "",
@@ -178,7 +188,8 @@ def main() -> int:
                           f"{gb['extra_mean']:.2f} -> {gc['extra_mean']:.2f}; boxes on clean empty frames in the 11 runs {gc['clean_empty']}.", "",
                           f"Clause 6 (the same flicker verdict as {base}, and no measure worse than {base}'s by more than its margin): "
                           f"{'yes' if res_t.passed == bres.passed and not worse and not res_b.why else 'NO' + (' (' + ', '.join(worse) + ')' if worse else '')}.", ""]
-    text = "\n".join(L + T + [""] + D) + "\n"
+    T = ["### Every check, and what was not run", ""] + T
+    text = "\n".join(L + S + [""] + T + [""] + D) + "\n"
     (R / "compare.md").write_text(text)
     print(text)
     return 0
