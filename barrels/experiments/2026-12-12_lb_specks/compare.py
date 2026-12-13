@@ -163,7 +163,8 @@ def today_row(noise: str) -> str:
 
 
 def main() -> int:
-    pairs = [a.split(":") for a in sys.argv[1:]]
+    out = [a[len("--out="):] for a in sys.argv[1:] if a.startswith("--out=")]      # --out=PATH: also write the table there
+    pairs = [a.split(":") for a in sys.argv[1:] if not a.startswith("--")]
     L = ["# L-b: stage 12's specks. Every judged version against today and against its own base, both noises", "",
          "Found = placements of 219 on the clean train photos. Black table = found of 26 there: the clean photo / each of the six noise seeds.",
          "Stray boxes that come and go: on the gated train frames, 11 runs each (bright / dim scenes); margin against today +6 (old noise), +11 (camera-matched).", ""]
@@ -183,6 +184,8 @@ def main() -> int:
                     L.append(r)
         L.append("")
     print("\n".join(L))
+    for p in out:
+        Path(p).write_text("\n".join(L) + "\n")
     return 0
 
 
