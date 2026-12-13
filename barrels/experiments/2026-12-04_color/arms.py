@@ -211,6 +211,9 @@ def make(arm: str | dict):
             import functools
             p = spec["s12_persist"]
             s12_make = functools.partial(_persist().Persist12, mem=state.setdefault("s12_mem", {}), k=int(p["k"]), level=p["level"])
+        if spec.get("s12_solid") is not None:       # 2026-12-12_lb_specks: stage 12 paints only solid clumps (solid.py); {} = measure only
+            import functools
+            s12_make = functools.partial(_solid().Solid12, rule=spec["s12_solid"])
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace,
@@ -251,6 +254,18 @@ def _persist():
         sys.modules["c1s_persist"] = mod
         sp.loader.exec_module(mod)
     return sys.modules["c1s_persist"]
+
+
+def _solid():
+    """The module of experiment 2026-12-12_lb_specks (stage 12 paints only solid clumps), loaded only by a spec with
+    ``"s12_solid"``."""
+    import importlib.util
+    if "lb_solid" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("lb_solid", HERE.parent / "2026-12-12_lb_specks" / "solid.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["lb_solid"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["lb_solid"]
 
 
 def _cutout():
