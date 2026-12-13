@@ -111,7 +111,7 @@ def main() -> int:
                 for k in held:
                     held[k] += h[k]
             go = held["gain"] >= always + NEED and held["gain"] >= NEED
-            res[sw]["measures"][m] = {"limit_all": t_all, "in_sample": ins, "held_out": held, "folds": {p: {**v, "limit": _t(v["limit"])} for p, v in folds.items()}, "go": go}
+            res[sw]["measures"][m] = {"limit_all": t_all, "in_sample": ins, "held_out": held, "folds": {p: {**v, "limit": _lim(m, v["limit"])} for p, v in folds.items()}, "go": go}
             lims = sorted({_lim(m, v["limit"]) for v in folds.values()})
             L.append(f"| {m} | {_lim(m, t_all)} | {ins['gain']:+d} ({ins['safe']}) | {held['gain']:+d} ({held['dfound']:+d}, {held['dbox']:+d}; {held['safe']}) | "
                      f"{held['gain'] - always:+d} | {held['gain']:+d} | {'; '.join(lims)} | {'GO' if go else 'stop'} |")

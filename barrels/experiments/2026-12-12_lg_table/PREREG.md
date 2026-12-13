@@ -194,3 +194,37 @@ A version **passes** when all hold, under both noise models:
 clear difference from its base with fewer boxes off a barrel and fewer stray boxes that come and go" is the good
 outcome, and is reported as that. For `ref`, "no clear difference with barrels gained, none lost and no rise in boxes
 off a barrel" is reported as promising, not as a pass.
+
+---
+
+## Amendment 2 (2026-12-12, after `switch.py`, before any judged run): use 1 stops; use 2 is judged as registered
+
+### Use 1: every switch hits the stop condition of Amendment 1 (`results/2026-12-12_lg_table/switch.md`)
+
+| switch | always on: gain (barrels, boxes off a barrel) | best measure, held out | against always | against never | verdict |
+|---|---|---|---|---|---|
+| `N_patch` (N10S1's patches, gated) | +14 (+14, +0) | `in_wide`: +14 | +0 | +14 | STOP |
+| `C_patch` (C1s + patches, gated) | +9 (+7, -2) | `hue_gap`: +8 (the rule is "always safe") | -1 | +8 | STOP |
+| `N_wide` (frame-wide where the table is safe, else patches) | -54 (+2, +56) | `in_wide`: +0 (the rule is "never safe" in every fold) | +54 | +0 | STOP |
+
+- **The patches need no switch on these frames.** They add a box off a barrel on 0 (C) and 2 (N) of 231 frames, and
+  both of those frames have a table the reader calls safe (`in_wide` 0.000). The barrels the patches gain are mostly on
+  the wood desk (+7 of +14 in N, +7 of +7 in C) and the black table (+5 in N): the wood desk is the table nearest to
+  orange. A switch that turns the patches off on a table near the barrel colors would remove those gains and no box.
+  Held out, the best rule is "always safe" or one frame short of it.
+- **Frame-wide wide windows are not made safe by the table reading.** They add boxes on 38 frames; on 15 of those the
+  table reads as far from the barrel colors as a table can (`in_wide` 0.000: the white tables, the bath tile on the
+  corrected picture, the glass table's jar frames): the boxes come from walls, doors, jars and tiles above the bottom
+  rows. Fitted on all ten places the best rule is "a dark table, V at most 32.5" (+5), which is the ottoman alone; with
+  the ottoman held out no rule is found, and the held-out total is 0.
+
+So **no version of use 1 is judged** (`N10S1_tg`, `C1s_tg`, `N10S1_tw` are not built). The measuring tables are the
+result. The switch code (`tablegate.py`, the `table` key of `sized`) stays in the branch, off by default.
+
+### Use 2: judged as registered in Amendment 1, nothing changed
+
+Versions (specs committed with this amendment): `C1s_tr`, `C1s_ta`, `N10S1b_tr`, `N10S1b_ta`; `N10S1_q2p` is run beside
+them. One command per noise model (`run_checks.py old`, `run_checks.py cal`), each three calls of `check.py`:
+the five versions against `today` (pass rule, six seeds, count gate, flicker clause), the two C1s versions against C1s
+and the three N10S1 versions against N10S1 (`--skip gate,flicker`). Results: `results/2026-12-12_lg_table/versions_old`,
+`versions_cal`, `vs_C1s_old`, `vs_C1s_cal`, `vs_N10S1_old`, `vs_N10S1_cal`.

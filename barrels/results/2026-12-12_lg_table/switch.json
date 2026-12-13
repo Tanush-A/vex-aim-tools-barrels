@@ -1,0 +1,1088 @@
+{
+ "N_patch": {
+  "always": 14,
+  "measures": {
+   "in_wide": {
+    "limit_all": 0.6226499999999999,
+    "in_sample": {
+     "safe": 223,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 224,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 0.623",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 0.623",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 0.623",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 0.623",
+      "safe": 28,
+      "gain": -1,
+      "dfound": 0,
+      "dbox": 1
+     },
+     "home_black": {
+      "limit": "at most 0.623",
+      "safe": 10,
+      "gain": 5,
+      "dfound": 5,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 0.623",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "at most 0.623",
+      "safe": 28,
+      "gain": 1,
+      "dfound": 2,
+      "dbox": 1
+     },
+     "home_white": {
+      "limit": "at most 0.623",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "always safe",
+      "safe": 55,
+      "gain": 8,
+      "dfound": 7,
+      "dbox": -1
+     },
+     "uc_palewood": {
+      "limit": "at most 0.623",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "S": {
+    "limit_all": Infinity,
+    "in_sample": {
+     "safe": 224,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 223,
+     "gain": 12,
+     "dfound": 12,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "always safe",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "always safe",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "always safe",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": -1,
+      "dfound": 0,
+      "dbox": 1
+     },
+     "home_black": {
+      "limit": "at most 157.000",
+      "safe": 9,
+      "gain": 3,
+      "dfound": 3,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "always safe",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": 1,
+      "dfound": 2,
+      "dbox": 1
+     },
+     "home_white": {
+      "limit": "always safe",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "always safe",
+      "safe": 55,
+      "gain": 8,
+      "dfound": 7,
+      "dbox": -1
+     },
+     "uc_palewood": {
+      "limit": "always safe",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "V": {
+    "limit_all": 170.5,
+    "in_sample": {
+     "safe": 199,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 146,
+     "gain": 6,
+     "dfound": 7,
+     "dbox": 1
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 170.500",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 170.500",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 170.500",
+      "safe": 10,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 170.500",
+      "safe": 22,
+      "gain": -1,
+      "dfound": 0,
+      "dbox": 1
+     },
+     "home_black": {
+      "limit": "at most 170.500",
+      "safe": 10,
+      "gain": 5,
+      "dfound": 5,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 170.500",
+      "safe": 29,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "at most 170.500",
+      "safe": 28,
+      "gain": 1,
+      "dfound": 2,
+      "dbox": 1
+     },
+     "home_white": {
+      "limit": "at most 170.500",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 118.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 170.500",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "hue_gap": {
+    "limit_all": -Infinity,
+    "in_sample": {
+     "safe": 224,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 224,
+     "gain": 14,
+     "dfound": 14,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "always safe",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "always safe",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "always safe",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": -1,
+      "dfound": 0,
+      "dbox": 1
+     },
+     "home_black": {
+      "limit": "always safe",
+      "safe": 10,
+      "gain": 5,
+      "dfound": 5,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "always safe",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": 1,
+      "dfound": 2,
+      "dbox": 1
+     },
+     "home_white": {
+      "limit": "always safe",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "always safe",
+      "safe": 55,
+      "gain": 8,
+      "dfound": 7,
+      "dbox": -1
+     },
+     "uc_palewood": {
+      "limit": "always safe",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   }
+  },
+  "best": {
+   "measure": "in_wide",
+   "held_out_gain": 14,
+   "go": false
+  }
+ },
+ "C_patch": {
+  "always": 9,
+  "measures": {
+   "in_wide": {
+    "limit_all": 0.7858499999999999,
+    "in_sample": {
+     "safe": 202,
+     "gain": 8,
+     "dfound": 6,
+     "dbox": -2
+    },
+    "held_out": {
+     "safe": 165,
+     "gain": 1,
+     "dfound": 0,
+     "dbox": -1
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 0.786",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 0.786",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 0.786",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 0.786",
+      "safe": 28,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "at most 0.786",
+      "safe": 10,
+      "gain": 1,
+      "dfound": 1,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 0.798",
+      "safe": 31,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "at most 0.786",
+      "safe": 28,
+      "gain": -1,
+      "dfound": -1,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "at most 0.786",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 0.000",
+      "safe": 2,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 0.786",
+      "safe": 6,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "S": {
+    "limit_all": 176.5,
+    "in_sample": {
+     "safe": 196,
+     "gain": 8,
+     "dfound": 6,
+     "dbox": -2
+    },
+    "held_out": {
+     "safe": 161,
+     "gain": 1,
+     "dfound": 0,
+     "dbox": -1
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 176.500",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 176.500",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 176.500",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 176.500",
+      "safe": 21,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "at most 176.500",
+      "safe": 10,
+      "gain": 1,
+      "dfound": 1,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 176.500",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "at most 176.500",
+      "safe": 28,
+      "gain": -1,
+      "dfound": -1,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "at most 176.500",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 12.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 176.500",
+      "safe": 6,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "V": {
+    "limit_all": 184.5,
+    "in_sample": {
+     "safe": 187,
+     "gain": 8,
+     "dfound": 6,
+     "dbox": -2
+    },
+    "held_out": {
+     "safe": 146,
+     "gain": 1,
+     "dfound": 0,
+     "dbox": -1
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 184.500",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 184.500",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 184.500",
+      "safe": 19,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 185.000",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "at most 184.500",
+      "safe": 10,
+      "gain": 1,
+      "dfound": 1,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 184.500",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "at most 184.500",
+      "safe": 28,
+      "gain": -1,
+      "dfound": -1,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "at most 184.500",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 21.000",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 184.500",
+      "safe": 6,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "hue_gap": {
+    "limit_all": -Infinity,
+    "in_sample": {
+     "safe": 227,
+     "gain": 8,
+     "dfound": 6,
+     "dbox": -2
+    },
+    "held_out": {
+     "safe": 227,
+     "gain": 8,
+     "dfound": 6,
+     "dbox": -2
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "always safe",
+      "safe": 7,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "always safe",
+      "safe": 17,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "always safe",
+      "safe": 20,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "always safe",
+      "safe": 10,
+      "gain": 1,
+      "dfound": 1,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "always safe",
+      "safe": 36,
+      "gain": 1,
+      "dfound": 0,
+      "dbox": -1
+     },
+     "home_ottoman": {
+      "limit": "always safe",
+      "safe": 28,
+      "gain": -1,
+      "dfound": -1,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "always safe",
+      "safe": 16,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "always safe",
+      "safe": 59,
+      "gain": 7,
+      "dfound": 6,
+      "dbox": -1
+     },
+     "uc_palewood": {
+      "limit": "always safe",
+      "safe": 6,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   }
+  },
+  "best": {
+   "measure": "hue_gap",
+   "held_out_gain": 8,
+   "go": false
+  }
+ },
+ "N_wide": {
+  "always": -54,
+  "measures": {
+   "in_wide": {
+    "limit_all": -Infinity,
+    "in_sample": {
+     "safe": 0,
+     "gain": 0,
+     "dfound": 0,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 0,
+     "gain": 0,
+     "dfound": 0,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_ottoman": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "S": {
+    "limit_all": 3.5,
+    "in_sample": {
+     "safe": 9,
+     "gain": 1,
+     "dfound": 1,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 31,
+     "gain": -9,
+     "dfound": -2,
+     "dbox": 7
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "at most 3.500",
+      "safe": 6,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 40.500",
+      "safe": 25,
+      "gain": -9,
+      "dfound": -2,
+      "dbox": 7
+     },
+     "home_ottoman": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 3.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "V": {
+    "limit_all": 32.5,
+    "in_sample": {
+     "safe": 22,
+     "gain": 5,
+     "dfound": 3,
+     "dbox": -2
+    },
+    "held_out": {
+     "safe": 8,
+     "gain": 0,
+     "dfound": 0,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "at most 32.500",
+      "safe": 8,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_ottoman": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "at most 32.500",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   },
+   "hue_gap": {
+    "limit_all": Infinity,
+    "in_sample": {
+     "safe": 0,
+     "gain": 0,
+     "dfound": 0,
+     "dbox": 0
+    },
+    "held_out": {
+     "safe": 0,
+     "gain": 0,
+     "dfound": 0,
+     "dbox": 0
+    },
+    "folds": {
+     "abp_gray": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "abp_white": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "campus_study": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_bathtile": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_black": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_glass": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_ottoman": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_white": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "home_wooddesk": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     },
+     "uc_palewood": {
+      "limit": "never safe",
+      "safe": 0,
+      "gain": 0,
+      "dfound": 0,
+      "dbox": 0
+     }
+    },
+    "go": false
+   }
+  },
+  "best": {
+   "measure": "in_wide",
+   "held_out_gain": 0,
+   "go": false
+  }
+ }
+}
