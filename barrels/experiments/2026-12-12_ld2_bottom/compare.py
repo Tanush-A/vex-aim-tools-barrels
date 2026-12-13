@@ -161,6 +161,25 @@ def main() -> int:
             md.append(f"| {name} | camera-matched | the same photos | the same | {sv.count('PASS')} of 6 ({min(d):+.2f} to {max(d):+.2f}) | not run | not run | not run |")
     md += ["", "\"Edge moves\" = barrels whose box edge moves over 10 % of the height across the eleven re-shot copies, of those with a box in two or more.", ""]
 
+    # ---------------------------------------------------------------- against its own base, and the entry rule of the C2 plan
+    md += ["## Against its own base on the clean photos (and the entry rule of the C2 plan)", "",
+           "The C2 plan (`origin/wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`) lets a piece in when, against its own base on the clean photos: found +0.5 or",
+           "more, gained at least three times lost, no box on a clean empty frame, boxes off a barrel up by at most 0.5, cluttered-empty boxes not up.", "",
+           "| version | base | found | gained / lost (barrels per frame) | boxes off a barrel | boxes on clean empty frames | cluttered-empty boxes | verdict | enters C2? |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for name, base in VERSIONS:
+        jb = clean[name][1]
+        if jb is None:
+            md.append(f"| {name} | {base} | not run | | | | | | |")
+            continue
+        c = jb["clean"]
+        why = [w for w, bad in (("found under +0.5", c["d_found"] < 0.5), ("gained under three times lost", c["gained"] < 3 * c["lost"]),
+                                ("a box on a clean empty frame", c["clean_empty"] > 0), ("boxes off a barrel up by over 0.5", c["extra"] - c["base_extra"] > 0.5),
+                                ("cluttered-empty boxes up", c["cluttered_empty"] > c["base_cluttered_empty"])) if bad]
+        md.append(f"| {name} | {base} | {c['base_found']:.2f} -> {c['found']:.2f} ({c['d_found']:+.2f}) | {c['gained']} / {c['lost']} | {c['base_extra']:.2f} -> {c['extra']:.2f} | "
+                  f"{c['clean_empty']} | {c['base_cluttered_empty']:.2f} -> {c['cluttered_empty']:.2f} | {c['verdict']} | {'yes' if not why else 'no: ' + '; '.join(why)} |")
+    md.append("")
+
     # ---------------------------------------------------------------- the four barrels
     md += ["## The four side-cut barrels (clean photos)", "",
            "| frame, barrel | label bottom | allowed | version | base: box, bottom error | with the rule: box, bottom error | counts with the rule |", "|---|---|---|---|---|---|---|"]
@@ -210,6 +229,40 @@ def main() -> int:
         md.append(f"| {name} | {m['frames_changed']} of {m['frames']} | {m['same']} | {m['moved']} | {m['gone']} | {m['new']} | "
                   f"{sum(x > 0 for x in bt)} / {sum(x < 0 for x in bt)}, {medb:+d} px |")
         (OUT / f"moved_{name}.json").write_text(json.dumps(m["moved_list"]))
+    md.append("")
+
+    # ---------------------------------------------------------------- the moved bottoms against the labels
+    md += ["## The box bottoms the rule moves, against the labels (clean photos, brightness 1 left out)", "",
+           "Every labelled barrel with a box of its color on it before and after, where the box's bottom row changed. \"In\" = within the scorer's tolerance of the",
+           "label's bottom (a tenth of its height, at least 3 px). Barrels whose label bottom was estimated by hand are counted apart. Labels are read, never written.", "",
+           "| version | label bottom | bottoms moved | nearer the label | farther from it | out -> in (right) | in -> out (wrong) | in before and after | out before and after |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    try:
+        sys.path.insert(0, str(ROOT / "src"))
+        from barrels import counting as ct
+    except ImportError:
+        ct = None
+    for name, base in VERSIONS:
+        nb, bb = load(OUT / "clean_vs_today" / name / "boxes.json"), load(STORED["old"] / base / "boxes.json")
+        if nb is None or bb is None or ct is None:
+            md.append(f"| {name} | not run | | | | | | | |")
+            continue
+        stems = [s for s in sorted(bb) if "_".join(s.split("_")[1:3]) not in DIM1]
+        gts = ct.load_gts(stems)[0]
+        rows = {"seen": [0] * 7, "estimated by hand": [0] * 7}
+        for s in stems:
+            for g in gts[s]:
+                color, lab = COL[int(g.color)], tuple(int(v) for v in g.bbox)
+                a, b = own(bb[s], color, lab), own(nb.get(s, []), color, lab)
+                if a is None or b is None or a[1][3] == b[1][3]:
+                    continue
+                tol = max(3.0, 0.1 * (lab[3] - lab[1]))
+                ea, en = abs(a[1][3] - lab[3]), abs(b[1][3] - lab[3])
+                row = rows["estimated by hand" if "bottom_estimated" in g.flags else "seen"]
+                row[0] += 1; row[1] += en < ea; row[2] += en > ea
+                row[3] += ea > tol >= en; row[4] += ea <= tol < en; row[5] += ea <= tol and en <= tol; row[6] += ea > tol and en > tol
+        for tag, row in rows.items():
+            md.append(f"| {name} | {tag} | " + " | ".join(str(int(v)) for v in row) + " |")
     md.append("")
 
     # ---------------------------------------------------------------- the pass rule, C1s_low

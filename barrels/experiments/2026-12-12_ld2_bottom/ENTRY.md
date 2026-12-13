@@ -100,6 +100,18 @@ contact comes and goes (8 and 5 of 11 copies on `window_black_clutter_02`, 1 and
 | `C1s_low` | camera-matched | the same photos | the same | not run | not run | not run | not run |
 | `N10S1_low` | none, stage 1 only | 190.66 | +1.49 (189.17 before); 7 gained, 6 lost; **FAIL** (found at the glass table 15.0 to 13.8) | not run | not run | not run | not run |
 
+**Against its own base, clean photos, with the entry rule of the C2 plan** (`origin/wip/exp-c2`,
+`experiments/2026-12-13_c2/PREREG.md`: found +0.5 or more, gained at least three times lost, no clean-empty box, boxes
+off a barrel up by at most 0.5, cluttered-empty boxes not up):
+
+| version | base | found | gained / lost (per frame) | boxes off a barrel | clean-empty boxes | cluttered-empty boxes | enters C2? |
+|---|---|---|---|---|---|---|---|
+| `today_low` | today | 168.08 to 168.06 (-0.02) | 2 / 7 | 3.02 to 3.13 | 0 | 0.00 to 0.00 | no: found under +0.5, gained under three times lost |
+| `C1s_low` | C1s | 184.81 to 185.92 (+1.11) | 7 / 9 | 3.72 to 3.83 | 0 | 0.00 to 0.00 | no: gained under three times lost |
+| `N10S1_low` | N10S1 | 189.17 to 190.66 (+1.49) | 7 / 6 | 2.72 to 2.22 | 0 | 0.45 to 0.00 | no: gained under three times lost |
+
+**The rule enters neither finalist.** It fails the entry rule on every base, on "gained at least three times lost".
+
 **What it fixes** (C1s_low): all four barrels of the table in step 1. Bottom errors -15, -12, -20, -18 px become -10,
 -9, -2, -4. It also finds the same wood-desk barrel under two more lamps (`lampmid6_wood_core_01`,
 `lampwarm6_wood_core_01`, missed before) and one ottoman barrel (`lampmid3_ottoman_clutter_01`). 2.69 placements.
@@ -115,6 +127,19 @@ painted row lies far below the true seam. The barrel then reads too near and its
 **The rule is not local.** On C1s it moves 130 of 428 boxes on 99 of 231 frames; 105 bottoms go down, by a median of
 1 px. `today`: 47 boxes on 37 frames. `N10S1`: 93 boxes on 76 frames.
 
+**The moved bottoms, right and wrong** (barrels with a box before and after whose bottom row changed; label bottom
+seen, not estimated; "in" = within the scorer's tolerance):
+
+| version | bottoms moved | nearer the label | farther | out to in (right) | in to out (wrong) | in before and after |
+|---|---|---|---|---|---|---|
+| `today_low` | 19 | 8 | 10 | 2 | 6 | 11 |
+| `C1s_low` | 95 | 63 | 30 | 4 | 8 | 83 |
+| `N10S1_low` | 74 | 61 | 13 | 5 | 6 | 62 |
+
+  On the two blend versions two thirds to four fifths of the moved bottoms end nearer the label. But the ones that
+  cross the scorer's line go the wrong way more often than the right way, on every version. On barrels with a
+  hand-estimated bottom: 2, 4 and 2 more moved, 1, 1 and 0 of them from in to out.
+
 **The gain rests on three arrangements:** one barrel at the wood desk (`core_01`, four lights), one at ABP gray
 (`edge_01`), one at the black table (`clutter_02`), plus one ottoman barrel under one lamp.
 
@@ -126,6 +151,8 @@ painted row lies far below the true seam. The barrel then reads too near and its
 - `N10S1_low`: FAIL against `N10S1` on the clean photos (the glass table).
 - `today_low`: no gain.
 - One round. No second rule was tried.
+- After stage 1 the coordinator moved every full check to two combined finalists (C2 on C1s, N2 on N10S1). This rule
+  does not meet their entry rule (table above), so by that plan it is in neither.
 
 ## Not run (amendment 1, the coordinator's compute triage, not a result)
 
@@ -143,6 +170,52 @@ frame side" flips under noise, and the lowest row of a blob is one stray pixel a
 be the lowest row that holds a fair share of the stripe's columns. That is a second rule with a number in it, so it was
 not run here. The other honest reading: the side cut is 2.33 placements on C1s and 1.4 on the others, and the four
 barrels sit on three arrangements.
+
+## Flicker: not measured. What I expect, and why
+
+Flicker was the main risk of this rule and no flicker run exists for it. What there is:
+
+- **For "about the same":** the rule has no switch of its own. The nearer of two readings moves smoothly with the
+  paint. On four side-cut frames, eleven re-shot copies each (`seam_noise.md`; a fifth frame showed no stripe), the bottom predicted from the lowest row
+  moved about as much as the one from the median row: ranges of 0.0, 1.1, 3.3 and 4.5 px against 0.0, 1.2, 5.4 and 8.5
+  (old noise), and 1.1, 4.4, 6.7 and 13.6 against 0.0, 4.8, 6.0 and 17.0 (camera-matched). In the blend versions a seen
+  bottom within half the tolerance still carries 75 % of the drawn row.
+- **For "a little better" on side-cut barrels:** the predicted bottom now lies near the seen one. On the wood-desk
+  barrel they were 21 px apart with a tolerance of 18.7, right on the seen-or-predicted switch. Now they are about 10
+  apart.
+- **For "worse":** the lowest row is an extreme of a blob. One stray pixel moves it a row, and the predicted bottom 1.5
+  to 2 rows on a near barrel. The rule changes the reading on 35 to 46 % of stripe boxes (136 of 300, 150 of 325, 114
+  of 323 in the census), so its noise reaches many barrels, not four. And where paint runs below the seam, as on the
+  glass table, the lowest row is set by exactly the pixels that come and go between copies. There a bottom can jump
+  10 px on a 40 px barrel, which is an edge move.
+
+**My expectation:** edge moves about level on most barrels, a few more on barrels with ragged stripe paint, a few
+fewer on side-cut ones. A small net rise, with low confidence. If the rule is ever carried into a full check, the
+number to read is the edge share against the base plus the stored margin (0.0225 old noise, 0.016 camera-matched).
+
+## How to switch it on, and how it composes
+
+- **Switch:** the spec key `"det": {"x_low_seam": 1.0}`, which is the field `DetConfig.x_low_seam`. Any value above 0
+  is on. It is on or off, not a strength. By name: `today_low`, `C1s_low`, `N10S1_low`; each is its base's spec plus
+  that one key.
+- **Where it acts:** in `box_from_stripe` (stage 3) only: one line after `at = _at(s, cam)`, and the helper
+  `_nearer_reading`. It acts in every pass of stages 1 to 10 that gets the version's `DetConfig`: the first pass, stage
+  11's second pass, the frame-edge pass, stage 12's pass, the body proposer's pass. The cut-out (`cutout`) copies the
+  `DetConfig` and keeps the field.
+- **With the edge blend (`edge_mix`):** the blend mixes the seen edge with the new predicted row, and the tolerance is
+  the nearer barrel's, so a little larger. That is why tops and bottoms shift by a pixel or two on every stripe whose
+  reading changes (130 boxes on C1s). Without the blend (`today`) fewer boxes move (47): a seen edge is drawn as seen
+  unless it crosses the tolerance, and the wider W moves the sides of partly seen boxes.
+- **With the side blend (`x_side_mix`) and "seen whole":** the width W comes from the nearer reading, so the 0.8 W line
+  between "seen whole" and "partly seen" moves a little. No loss here traces to it; it was not checked by itself.
+- **Close-ups (`x_closeup_two`, the close-up yield, stage 4):** untouched. A piece without a stripe never goes through
+  `box_from_stripe`.
+- **Caps, pairs, half stripes, the verify stages, `Stripe.at`, the order of stage 3:** keep today's reading.
+- **The still camera (`avg`, sticky `x_mask`), `sized`, `stack`, `body`:** upstream of it or beside it. Nothing to set.
+- **Merging:** other items may edit `read_edges` or `box_from_stripe` (the close-up path, the one-sided stripe). The
+  conflict surface is that one line, the new field at the end of `DetConfig`, and the field count in
+  `tests/test_report.py` (29).
+- **Cost:** one geometry call per stripe.
 
 ## Checks
 

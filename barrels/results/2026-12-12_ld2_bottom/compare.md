@@ -14,6 +14,17 @@ the stages: `PREREG.md` with amendment 1. "Not run" = dropped by the compute tri
 
 "Edge moves" = barrels whose box edge moves over 10 % of the height across the eleven re-shot copies, of those with a box in two or more.
 
+## Against its own base on the clean photos (and the entry rule of the C2 plan)
+
+The C2 plan (`origin/wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`) lets a piece in when, against its own base on the clean photos: found +0.5 or
+more, gained at least three times lost, no box on a clean empty frame, boxes off a barrel up by at most 0.5, cluttered-empty boxes not up.
+
+| version | base | found | gained / lost (barrels per frame) | boxes off a barrel | boxes on clean empty frames | cluttered-empty boxes | verdict | enters C2? |
+|---|---|---|---|---|---|---|---|---|
+| today_low | today | 168.08 -> 168.06 (-0.02) | 2 / 7 | 3.02 -> 3.13 | 0 | 0.00 -> 0.00 | NO CLEAR DIFFERENCE | no: found under +0.5; gained under three times lost |
+| C1s_low | C1s | 184.81 -> 185.92 (+1.11) | 7 / 9 | 3.72 -> 3.83 | 0 | 0.00 -> 0.00 | NO CLEAR DIFFERENCE | no: gained under three times lost |
+| N10S1_low | N10S1 | 189.17 -> 190.66 (+1.49) | 7 / 6 | 2.72 -> 2.22 | 0 | 0.45 -> 0.00 | FAIL | no: gained under three times lost |
+
 ## The four side-cut barrels (clean photos)
 
 | frame, barrel | label bottom | allowed | version | base: box, bottom error | with the rule: box, bottom error | counts with the rule |
@@ -46,6 +57,20 @@ Against C1s on the clean photos: found 184.81 -> 185.92 (+1.11), gained 7, lost 
 | today_low | 37 of 231 | 344 | 47 | 1 | 2 | 22 / 0, +0 px |
 | C1s_low | 99 of 231 | 298 | 130 | 0 | 4 | 105 / 0, +1 px |
 | N10S1_low | 76 of 231 | 339 | 93 | 3 | 4 | 81 / 0, +1 px |
+
+## The box bottoms the rule moves, against the labels (clean photos, brightness 1 left out)
+
+Every labelled barrel with a box of its color on it before and after, where the box's bottom row changed. "In" = within the scorer's tolerance of the
+label's bottom (a tenth of its height, at least 3 px). Barrels whose label bottom was estimated by hand are counted apart. Labels are read, never written.
+
+| version | label bottom | bottoms moved | nearer the label | farther from it | out -> in (right) | in -> out (wrong) | in before and after | out before and after |
+|---|---|---|---|---|---|---|---|---|
+| today_low | seen | 19 | 8 | 10 | 2 | 6 | 11 | 0 |
+| today_low | estimated by hand | 2 | 0 | 1 | 0 | 1 | 1 | 0 |
+| C1s_low | seen | 95 | 63 | 30 | 4 | 8 | 83 | 0 |
+| C1s_low | estimated by hand | 4 | 0 | 3 | 0 | 1 | 1 | 2 |
+| N10S1_low | seen | 74 | 61 | 13 | 5 | 6 | 62 | 1 |
+| N10S1_low | estimated by hand | 2 | 0 | 1 | 0 | 0 | 1 | 1 |
 
 ## The pass rule for C1s_low (PREREG.md as amended), item by item
 
