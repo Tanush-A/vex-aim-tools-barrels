@@ -1,0 +1,3091 @@
+[
+ {
+  "version": "today",
+  "stem": "4A8B_both_abpgray_clutter_01",
+  "gi": 1,
+  "color": "orange",
+  "condition": "both_abpgray",
+  "in_scope": true,
+  "label": [
+   205,
+   114,
+   246,
+   158
+  ],
+  "label_flags": [
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   207,
+   117,
+   244,
+   152
+  ],
+  "source": "det2",
+  "box_flags": [],
+  "bottom_error_px": -6,
+  "bottom_tol_px": 4.4,
+  "iou": 0.718,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     208,
+     132,
+     244,
+     141
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     208,
+     132,
+     244,
+     141
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 136.5,
+    "pred_top": 111.2,
+    "pred_bottom": 156.6,
+    "H": 45.4,
+    "W": 41.8,
+    "tol": 6.8,
+    "seen_top": 117,
+    "seen_bottom": 152,
+    "drawn_top": 117,
+    "drawn_bottom": 152,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_gray",
+   "clutter",
+   "01",
+   1
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampcool6_wood_core_01",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampcool6_wood",
+  "in_scope": true,
+  "label": [
+   0,
+   168,
+   78,
+   309
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   171,
+   84,
+   289
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -20,
+  "bottom_tol_px": 14.1,
+  "iou": 0.786,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     218,
+     73,
+     269
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     0,
+     218,
+     73,
+     269
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 245.5,
+    "pred_top": 164.0,
+    "pred_bottom": 288.8,
+    "H": 124.8,
+    "W": 117.6,
+    "tol": 18.7,
+    "seen_top": 171,
+    "seen_bottom": 310,
+    "drawn_top": 171,
+    "drawn_bottom": 289,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 21 px below it, tolerance 18.7)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampcool6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampcool6_wood",
+  "in_scope": true,
+  "label": [
+   182,
+   130,
+   241,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   186,
+   141,
+   266,
+   214
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded"
+  ],
+  "bottom_error_px": 28,
+  "bottom_tol_px": 5.6,
+  "iou": 0.371,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     189,
+     153,
+     232,
+     191
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     189,
+     153,
+     232,
+     191
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 174.5,
+    "pred_top": 130.9,
+    "pred_bottom": 204.5,
+    "H": 73.6,
+    "W": 68.2,
+    "tol": 11.0,
+    "seen_top": 141,
+    "seen_bottom": 214,
+    "drawn_top": 141,
+    "drawn_bottom": 214,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampmid3_ottoman_clutter_01",
+  "gi": 0,
+  "color": "blue",
+  "condition": "lampmid3_ottoman",
+  "in_scope": true,
+  "label": [
+   79,
+   146,
+   177,
+   241
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   95,
+   150,
+   175,
+   229
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 9.5,
+  "iou": 0.679,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "half",
+    "rule": "bottom",
+    "stripe": [
+     95,
+     190,
+     175,
+     213
+    ],
+    "seam": 184.0,
+    "predicted_bottom": 228.5,
+    "predicted_top": 140.6,
+    "tol": 13.2,
+    "seen_far_edge": 150.0,
+    "expected_h": 88.0
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "half: bottom"
+  ],
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "clutter",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampmid3_wood_touch_02",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampmid3_wood",
+  "in_scope": true,
+  "label": [
+   170,
+   129,
+   232,
+   196
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   171,
+   126,
+   231,
+   204
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 8,
+  "bottom_tol_px": 6.7,
+  "iou": 0.835,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     174,
+     157,
+     231,
+     175
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     174,
+     157,
+     231,
+     175
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 166.5,
+    "pred_top": 126.9,
+    "pred_bottom": 194.6,
+    "H": 67.7,
+    "W": 62.6,
+    "tol": 10.2,
+    "seen_top": 126,
+    "seen_bottom": 204,
+    "drawn_top": 126,
+    "drawn_bottom": 204,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "touch",
+   "02",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampmid6_ottoman_edge_01",
+  "gi": 0,
+  "color": "blue",
+  "condition": "lampmid6_ottoman",
+  "in_scope": true,
+  "label": [
+   0,
+   141,
+   43,
+   229
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   149,
+   36,
+   219
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -10,
+  "bottom_tol_px": 8.8,
+  "iou": 0.666,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "thin_frame",
+    "stripe": [
+     14,
+     173,
+     32,
+     197
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     14,
+     173,
+     32,
+     197
+    ],
+    "body": 2,
+    "thin": true,
+    "center_row": 192.5,
+    "pred_top": 139.8,
+    "pred_bottom": 226.5,
+    "H": 86.7,
+    "W": 80.7,
+    "tol": 13.0,
+    "seen_top": 149,
+    "seen_bottom": 219,
+    "drawn_top": 149,
+    "drawn_bottom": 219,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "edge",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampmid6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampmid6_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   181,
+   139,
+   261,
+   232
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 46,
+  "bottom_tol_px": 5.8,
+  "iou": 0.325,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     181,
+     139,
+     233,
+     158
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampmid6_wood_touch_02",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampmid6_wood",
+  "in_scope": true,
+  "label": [
+   170,
+   129,
+   232,
+   196
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   171,
+   137,
+   231,
+   204
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 8,
+  "bottom_tol_px": 6.7,
+  "iou": 0.764,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     174,
+     157,
+     231,
+     174
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     174,
+     157,
+     231,
+     174
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 166.5,
+    "pred_top": 126.9,
+    "pred_bottom": 194.6,
+    "H": 67.7,
+    "W": 62.6,
+    "tol": 10.2,
+    "seen_top": 137,
+    "seen_bottom": 204,
+    "drawn_top": 137,
+    "drawn_bottom": 204,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "touch",
+   "02",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampwarm3_wood_touch_02",
+  "gi": 1,
+  "color": "orange",
+  "condition": "lampwarm3_wood",
+  "in_scope": true,
+  "label": [
+   230,
+   129,
+   289,
+   194
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   231,
+   130,
+   292,
+   201
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 7,
+  "bottom_tol_px": 6.5,
+  "iou": 0.833,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     231,
+     157,
+     288,
+     173
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     231,
+     157,
+     288,
+     173
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 165.5,
+    "pred_top": 126.4,
+    "pred_bottom": 193.3,
+    "H": 67.0,
+    "W": 61.9,
+    "tol": 10.0,
+    "seen_top": 130,
+    "seen_bottom": 201,
+    "drawn_top": 130,
+    "drawn_bottom": 201,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "touch",
+   "02",
+   1
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampwarm6_wood_cluster_01",
+  "gi": 3,
+  "color": "orange",
+  "condition": "lampwarm6_wood",
+  "in_scope": true,
+  "label": [
+   270,
+   125,
+   322,
+   183
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   268,
+   114,
+   327,
+   189
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 5.8,
+  "iou": 0.682,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     269,
+     150,
+     320,
+     163
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     269,
+     150,
+     320,
+     163
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 156.5,
+    "pred_top": 121.8,
+    "pred_bottom": 182.1,
+    "H": 60.3,
+    "W": 55.7,
+    "tol": 9.0,
+    "seen_top": 114,
+    "seen_bottom": 189,
+    "drawn_top": 114,
+    "drawn_bottom": 189,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "cluster",
+   "01",
+   3
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampwarm6_wood_occl_02",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm6_wood",
+  "in_scope": true,
+  "label": [
+   175,
+   117,
+   218,
+   162
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   176,
+   114,
+   216,
+   168
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "top_inferred"
+  ],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 4.5,
+  "iou": 0.784,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     179,
+     137,
+     216,
+     146
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     179,
+     137,
+     216,
+     146
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 141.5,
+    "pred_top": 113.9,
+    "pred_bottom": 163.0,
+    "H": 49.2,
+    "W": 45.2,
+    "tol": 7.4,
+    "seen_top": 51,
+    "seen_bottom": 168,
+    "drawn_top": 114,
+    "drawn_bottom": 168,
+    "inferred": [
+     "top_inferred"
+    ],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "02",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_lampwarm6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm6_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   179,
+   136,
+   254,
+   192
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 5.8,
+  "iou": 0.624,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     179,
+     136,
+     230,
+     174
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_window_abpwhite_occlx_06",
+  "gi": 0,
+  "color": "orange",
+  "condition": "window_abpwhite",
+  "in_scope": true,
+  "label": [
+   133,
+   115,
+   181,
+   160
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   131,
+   117,
+   184,
+   167
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 7,
+  "bottom_tol_px": 4.5,
+  "iou": 0.752,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     136,
+     136,
+     179,
+     147
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     136,
+     136,
+     179,
+     147
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 141.5,
+    "pred_top": 113.9,
+    "pred_bottom": 163.0,
+    "H": 49.2,
+    "W": 45.2,
+    "tol": 7.4,
+    "seen_top": 117,
+    "seen_bottom": 167,
+    "drawn_top": 117,
+    "drawn_bottom": 167,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_white",
+   "occlx",
+   "06",
+   0
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_window_black_clutter_02",
+  "gi": 3,
+  "color": "orange",
+  "condition": "window_black",
+  "in_scope": true,
+  "label": [
+   530,
+   144,
+   640,
+   247
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "right"
+  ],
+  "box": [
+   539,
+   143,
+   640,
+   235
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "top_inferred",
+   "truncated"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 10.3,
+  "iou": 0.804,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 199.5,
+    "pred_top": 143.1,
+    "pred_bottom": 234.9,
+    "H": 91.8,
+    "W": 85.6,
+    "tol": 13.8,
+    "seen_top": 125,
+    "seen_bottom": 275,
+    "drawn_top": 143,
+    "drawn_bottom": 235,
+    "inferred": [
+     "bottom_inferred",
+     "top_inferred"
+    ],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 40 px below it, tolerance 13.8)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_black",
+   "clutter",
+   "02",
+   3
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_window_black_far_01",
+  "gi": 2,
+  "color": "orange",
+  "condition": "window_black",
+  "in_scope": true,
+  "label": [
+   366,
+   114,
+   412,
+   158
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   369,
+   114,
+   412,
+   164
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 4.4,
+  "iou": 0.829,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     371,
+     134,
+     412,
+     142
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     371,
+     134,
+     412,
+     142
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 137.5,
+    "pred_top": 111.7,
+    "pred_bottom": 157.9,
+    "H": 46.2,
+    "W": 42.5,
+    "tol": 6.9,
+    "seen_top": 114,
+    "seen_bottom": 164,
+    "drawn_top": 114,
+    "drawn_bottom": 164,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_black",
+   "far",
+   "01",
+   2
+  ]
+ },
+ {
+  "version": "today",
+  "stem": "4A8B_window_glass_occl_02",
+  "gi": 0,
+  "color": "blue",
+  "condition": "window_glass",
+  "in_scope": true,
+  "label": [
+   254,
+   114,
+   300,
+   163
+  ],
+  "label_flags": [
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   268,
+   115,
+   307,
+   168
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded"
+  ],
+  "bottom_error_px": 5,
+  "bottom_tol_px": 4.9,
+  "iou": 0.552,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     279,
+     136,
+     298,
+     146
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     279,
+     136,
+     298,
+     146
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 141.5,
+    "pred_top": 113.9,
+    "pred_bottom": 163.0,
+    "H": 49.2,
+    "W": 45.2,
+    "tol": 7.4,
+    "seen_top": 115,
+    "seen_bottom": 168,
+    "drawn_top": 115,
+    "drawn_bottom": 168,
+    "inferred": [],
+    "edge_mix": 0.0,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "seen"
+  ],
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "occl",
+   "02",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_both_abpgray_edge_01",
+  "gi": 1,
+  "color": "blue",
+  "condition": "both_abpgray",
+  "in_scope": true,
+  "label": [
+   588,
+   150,
+   640,
+   260
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "right"
+  ],
+  "box": [
+   589,
+   150,
+   640,
+   245
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -15,
+  "bottom_tol_px": 11.0,
+  "iou": 0.847,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     191,
+     640,
+     220
+    ]
+   },
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     191,
+     640,
+     220
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     191,
+     640,
+     220
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     595,
+     191,
+     640,
+     220
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 204.5,
+    "pred_top": 145.5,
+    "pred_bottom": 240.9,
+    "H": 95.5,
+    "W": 89.0,
+    "tol": 14.3,
+    "seen_top": 151,
+    "seen_bottom": 251,
+    "drawn_top": 150,
+    "drawn_bottom": 245,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 251 and predicted 240.9 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_gray",
+   "edge",
+   "01",
+   1
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampcool6_wood_core_01",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampcool6_wood",
+  "in_scope": true,
+  "label": [
+   0,
+   168,
+   78,
+   309
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   169,
+   84,
+   289
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -20,
+  "bottom_tol_px": 14.1,
+  "iou": 0.799,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     218,
+     73,
+     269
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     218,
+     73,
+     269
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     0,
+     218,
+     73,
+     269
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 245.5,
+    "pred_top": 164.0,
+    "pred_bottom": 288.8,
+    "H": 124.8,
+    "W": 117.6,
+    "tol": 18.7,
+    "seen_top": 171,
+    "seen_bottom": 310,
+    "drawn_top": 169,
+    "drawn_bottom": 289,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 21 px below it, tolerance 18.7)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampcool6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampcool6_wood",
+  "in_scope": true,
+  "label": [
+   182,
+   130,
+   241,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   186,
+   132,
+   266,
+   207
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded"
+  ],
+  "bottom_error_px": 21,
+  "bottom_tol_px": 5.6,
+  "iou": 0.469,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     189,
+     153,
+     232,
+     191
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     189,
+     153,
+     232,
+     191
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 174.5,
+    "pred_top": 130.9,
+    "pred_bottom": 204.5,
+    "H": 73.6,
+    "W": 68.2,
+    "tol": 11.0,
+    "seen_top": 141,
+    "seen_bottom": 214,
+    "drawn_top": 132,
+    "drawn_bottom": 207,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 214 and predicted 204.5 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampmid3_ottoman_clutter_01",
+  "gi": 0,
+  "color": "blue",
+  "condition": "lampmid3_ottoman",
+  "in_scope": true,
+  "label": [
+   79,
+   146,
+   177,
+   241
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   95,
+   150,
+   175,
+   229
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 9.5,
+  "iou": 0.679,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "half",
+    "rule": "bottom",
+    "stripe": [
+     95,
+     190,
+     175,
+     213
+    ],
+    "seam": 184.0,
+    "predicted_bottom": 228.5,
+    "predicted_top": 140.6,
+    "tol": 13.2,
+    "seen_far_edge": 150.0,
+    "expected_h": 88.0
+   },
+   {
+    "pass": "stage12",
+    "stage": "half",
+    "rule": "bottom",
+    "stripe": [
+     95,
+     190,
+     175,
+     213
+    ],
+    "seam": 184.0,
+    "predicted_bottom": 228.5,
+    "predicted_top": 140.6,
+    "tol": 13.2,
+    "seen_far_edge": 150.0,
+    "expected_h": 88.0
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "half: bottom",
+   "half: bottom"
+  ],
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "clutter",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampmid6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampmid6_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   181,
+   139,
+   261,
+   232
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 46,
+  "bottom_tol_px": 5.8,
+  "iou": 0.325,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     181,
+     139,
+     233,
+     158
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     181,
+     139,
+     233,
+     158
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: ",
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampwarm3_wood_core_01",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm3_wood",
+  "in_scope": true,
+  "label": [
+   0,
+   168,
+   78,
+   309
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   160,
+   80,
+   291
+  ],
+  "source": "contrast_edge",
+  "box_flags": [
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -18,
+  "bottom_tol_px": 14.1,
+  "iou": 0.807,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "edge",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     220,
+     77,
+     270
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     0,
+     220,
+     77,
+     270
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 245.5,
+    "pred_top": 164.0,
+    "pred_bottom": 288.8,
+    "H": 124.8,
+    "W": 117.6,
+    "tol": 18.7,
+    "seen_top": 158,
+    "seen_bottom": 306,
+    "drawn_top": 160,
+    "drawn_bottom": 291,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 306 and predicted 288.8 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampwarm3_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm3_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   180,
+   139,
+   260,
+   234
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 48,
+  "bottom_tol_px": 5.8,
+  "iou": 0.326,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     180,
+     139,
+     228,
+     159
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_lampwarm6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm6_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   179,
+   136,
+   254,
+   192
+  ],
+  "source": "contrast",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 5.8,
+  "iou": 0.624,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     179,
+     136,
+     230,
+     174
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     179,
+     136,
+     230,
+     174
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: ",
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_window_abpwhite_occlx_06",
+  "gi": 0,
+  "color": "orange",
+  "condition": "window_abpwhite",
+  "in_scope": true,
+  "label": [
+   133,
+   115,
+   181,
+   160
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   131,
+   116,
+   184,
+   166
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 4.5,
+  "iou": 0.783,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     136,
+     136,
+     179,
+     147
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     136,
+     136,
+     179,
+     147
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     136,
+     136,
+     179,
+     147
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 141.5,
+    "pred_top": 113.9,
+    "pred_bottom": 163.0,
+    "H": 49.2,
+    "W": 45.2,
+    "tol": 7.4,
+    "seen_top": 117,
+    "seen_bottom": 167,
+    "drawn_top": 116,
+    "drawn_bottom": 166,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 167 and predicted 163.0 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_white",
+   "occlx",
+   "06",
+   0
+  ]
+ },
+ {
+  "version": "C1s",
+  "stem": "4A8B_window_black_clutter_02",
+  "gi": 3,
+  "color": "orange",
+  "condition": "window_black",
+  "in_scope": true,
+  "label": [
+   530,
+   144,
+   640,
+   247
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "right"
+  ],
+  "box": [
+   539,
+   143,
+   640,
+   235
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "top_inferred",
+   "truncated"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 10.3,
+  "iou": 0.804,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "fixed",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 199.5,
+    "pred_top": 143.1,
+    "pred_bottom": 234.9,
+    "H": 91.8,
+    "W": 85.6,
+    "tol": 13.8,
+    "seen_top": 125,
+    "seen_bottom": 275,
+    "drawn_top": 143,
+    "drawn_bottom": 235,
+    "inferred": [
+     "bottom_inferred",
+     "top_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   },
+   {
+    "stripe": [
+     540,
+     188,
+     640,
+     213
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 199.5,
+    "pred_top": 143.1,
+    "pred_bottom": 234.9,
+    "H": 91.8,
+    "W": 85.6,
+    "tol": 13.8,
+    "seen_top": 77,
+    "seen_bottom": 282,
+    "drawn_top": 143,
+    "drawn_bottom": 235,
+    "inferred": [
+     "bottom_inferred",
+     "top_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 40 px below it, tolerance 13.8)",
+   "predicted (seen is 47 px below it, tolerance 13.8)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_black",
+   "clutter",
+   "02",
+   3
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_both_abpgray_edge_01",
+  "gi": 1,
+  "color": "blue",
+  "condition": "both_abpgray",
+  "in_scope": true,
+  "label": [
+   588,
+   150,
+   640,
+   260
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "right"
+  ],
+  "box": [
+   589,
+   150,
+   640,
+   247
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -13,
+  "bottom_tol_px": 11.0,
+  "iou": 0.865,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     190,
+     640,
+     220
+    ]
+   },
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     190,
+     640,
+     220
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     595,
+     190,
+     640,
+     220
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     595,
+     190,
+     640,
+     220
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 205.5,
+    "pred_top": 146.0,
+    "pred_bottom": 242.1,
+    "H": 96.2,
+    "W": 89.7,
+    "tol": 14.4,
+    "seen_top": 151,
+    "seen_bottom": 251,
+    "drawn_top": 150,
+    "drawn_bottom": 247,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 251 and predicted 242.1 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_gray",
+   "edge",
+   "01",
+   1
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampcool3_wood_core_01",
+  "gi": 3,
+  "color": "blue",
+  "condition": "lampcool3_wood",
+  "in_scope": true,
+  "label": [
+   334,
+   109,
+   368,
+   144
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   336,
+   109,
+   370,
+   148
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 4,
+  "bottom_tol_px": 3.5,
+  "iou": 0.802,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     338,
+     126,
+     359,
+     132
+    ]
+   },
+   {
+    "pass": "edge",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     338,
+     126,
+     359,
+     132
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     338,
+     126,
+     359,
+     132
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     338,
+     126,
+     359,
+     132
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 129.5,
+    "pred_top": 107.3,
+    "pred_bottom": 147.5,
+    "H": 40.2,
+    "W": 36.9,
+    "tol": 6.0,
+    "seen_top": 109,
+    "seen_bottom": 140,
+    "drawn_top": 109,
+    "drawn_bottom": 148,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 8 px above it, tolerance 6.0)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   3
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampcool6_wood_core_01",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampcool6_wood",
+  "in_scope": true,
+  "label": [
+   0,
+   168,
+   78,
+   309
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   170,
+   77,
+   288
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -21,
+  "bottom_tol_px": 14.1,
+  "iou": 0.826,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     219,
+     73,
+     266
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     219,
+     73,
+     266
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     0,
+     219,
+     73,
+     266
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 244.5,
+    "pred_top": 163.6,
+    "pred_bottom": 287.7,
+    "H": 124.1,
+    "W": 116.9,
+    "tol": 18.6,
+    "seen_top": 172,
+    "seen_bottom": 307,
+    "drawn_top": 170,
+    "drawn_bottom": 288,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   },
+   {
+    "stripe": [
+     0,
+     219,
+     73,
+     266
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 244.5,
+    "pred_top": 163.6,
+    "pred_bottom": 287.7,
+    "H": 124.1,
+    "W": 116.9,
+    "tol": 18.6,
+    "seen_top": 172,
+    "seen_bottom": 480,
+    "drawn_top": 170,
+    "drawn_bottom": 288,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 19 px below it, tolerance 18.6)",
+   "predicted (seen is 192 px below it, tolerance 18.6)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampmid3_bathtile_clutter_01",
+  "gi": 0,
+  "color": "blue",
+  "condition": "lampmid3_bathtile",
+  "in_scope": true,
+  "label": [
+   73,
+   133,
+   152,
+   209
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   79,
+   133,
+   146,
+   198
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded"
+  ],
+  "bottom_error_px": -11,
+  "bottom_tol_px": 7.6,
+  "iou": 0.725,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     128,
+     163,
+     146,
+     182
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     128,
+     163,
+     146,
+     182
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     128,
+     163,
+     146,
+     182
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 172.5,
+    "pred_top": 129.9,
+    "pred_bottom": 202.0,
+    "H": 72.1,
+    "W": 66.8,
+    "tol": 10.8,
+    "seen_top": 134,
+    "seen_bottom": 195,
+    "drawn_top": 133,
+    "drawn_bottom": 198,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 195 and predicted 202.0 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_bathtile",
+   "clutter",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampmid3_ottoman_clutter_01",
+  "gi": 2,
+  "color": "orange",
+  "condition": "lampmid3_ottoman",
+  "in_scope": true,
+  "label": [
+   313,
+   141,
+   401,
+   236
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   327,
+   140,
+   400,
+   224
+  ],
+  "source": "det2",
+  "box_flags": [
+   "occluded"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 9.5,
+  "iou": 0.718,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     337,
+     184,
+     396,
+     205
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     337,
+     184,
+     396,
+     205
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     337,
+     184,
+     396,
+     205
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 188.5,
+    "pred_top": 137.8,
+    "pred_bottom": 221.7,
+    "H": 83.8,
+    "W": 77.9,
+    "tol": 12.6,
+    "seen_top": 141,
+    "seen_bottom": 232,
+    "drawn_top": 140,
+    "drawn_bottom": 224,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 232 and predicted 221.7 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "clutter",
+   "01",
+   2
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampmid6_wood_occl_04",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampmid6_wood",
+  "in_scope": true,
+  "label": [
+   178,
+   128,
+   238,
+   186
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   181,
+   139,
+   261,
+   214
+  ],
+  "source": "det3",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": 28,
+  "bottom_tol_px": 5.8,
+  "iou": 0.394,
+  "fails": [
+   "overlap",
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     181,
+     139,
+     230,
+     157
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     181,
+     139,
+     230,
+     157
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: ",
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "occl",
+   "04",
+   0
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_lampwarm3_wood_core_01",
+  "gi": 0,
+  "color": "orange",
+  "condition": "lampwarm3_wood",
+  "in_scope": true,
+  "label": [
+   0,
+   168,
+   78,
+   309
+  ],
+  "label_flags": [
+   "truncated"
+  ],
+  "label_cut_by_frame": [
+   "left"
+  ],
+  "box": [
+   0,
+   160,
+   80,
+   291
+  ],
+  "source": "contrast_edge",
+  "box_flags": [
+   "occluded",
+   "truncated"
+  ],
+  "bottom_error_px": -18,
+  "bottom_tol_px": 14.1,
+  "iou": 0.807,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "edge",
+    "stage": "barrel",
+    "rule": "hidden_side",
+    "stripe": [
+     0,
+     220,
+     77,
+     270
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     0,
+     220,
+     77,
+     270
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 245.5,
+    "pred_top": 164.0,
+    "pred_bottom": 288.8,
+    "H": 124.8,
+    "W": 117.6,
+    "tol": 18.7,
+    "seen_top": 158,
+    "seen_bottom": 306,
+    "drawn_top": 160,
+    "drawn_bottom": 291,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 306 and predicted 288.8 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "core",
+   "01",
+   0
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_window_abpwhite_occlx_06",
+  "gi": 0,
+  "color": "orange",
+  "condition": "window_abpwhite",
+  "in_scope": true,
+  "label": [
+   133,
+   115,
+   181,
+   160
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   131,
+   116,
+   184,
+   166
+  ],
+  "source": "contrast",
+  "box_flags": [],
+  "bottom_error_px": 6,
+  "bottom_tol_px": 4.5,
+  "iou": 0.783,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "contrast",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     135,
+     135,
+     179,
+     147
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "whole_stripe",
+    "stripe": [
+     135,
+     135,
+     179,
+     147
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     135,
+     135,
+     179,
+     147
+    ],
+    "body": 1,
+    "thin": false,
+    "center_row": 141.5,
+    "pred_top": 113.9,
+    "pred_bottom": 163.0,
+    "H": 49.2,
+    "W": 45.2,
+    "tol": 7.4,
+    "seen_top": 117,
+    "seen_bottom": 167,
+    "drawn_top": 116,
+    "drawn_bottom": 166,
+    "inferred": [],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "blend of seen 167 and predicted 163.0 (edge_mix 0.25)"
+  ],
+  "placement": [
+   "4A8B",
+   "abp_white",
+   "occlx",
+   "06",
+   0
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_window_black_occl_02",
+  "gi": 1,
+  "color": "orange",
+  "condition": "window_black",
+  "in_scope": true,
+  "label": [
+   271,
+   122,
+   327,
+   178
+  ],
+  "label_flags": [
+   "bottom_estimated",
+   "occluded"
+  ],
+  "label_cut_by_frame": [],
+  "box": [
+   273,
+   120,
+   326,
+   170
+  ],
+  "source": "stage12",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": -8,
+  "bottom_tol_px": 5.6,
+  "iou": 0.785,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "stage12",
+    "stage": "cap",
+    "rule": "",
+    "stripe": [
+     273,
+     120,
+     326,
+     138
+    ]
+   }
+  ],
+  "read_edges": [],
+  "bottom_set_by": [
+   "cap: "
+  ],
+  "placement": [
+   "4A8B",
+   "home_black",
+   "occl",
+   "02",
+   1
+  ]
+ },
+ {
+  "version": "N10S1",
+  "stem": "4A8B_window_black_occl_03",
+  "gi": 0,
+  "color": "blue",
+  "condition": "window_black",
+  "in_scope": true,
+  "label": [
+   270,
+   157,
+   376,
+   275
+  ],
+  "label_flags": [],
+  "label_cut_by_frame": [],
+  "box": [
+   272,
+   150,
+   384,
+   263
+  ],
+  "source": "det2",
+  "box_flags": [
+   "bottom_inferred",
+   "occluded"
+  ],
+  "bottom_error_px": -12,
+  "bottom_tol_px": 11.8,
+  "iou": 0.78,
+  "fails": [
+   "bottom edge"
+  ],
+  "kept": [
+   {
+    "pass": "sized",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     272,
+     210,
+     304,
+     236
+    ]
+   },
+   {
+    "pass": "stage12",
+    "stage": "barrel",
+    "rule": "body_span",
+    "stripe": [
+     272,
+     210,
+     304,
+     236
+    ]
+   }
+  ],
+  "read_edges": [
+   {
+    "stripe": [
+     272,
+     210,
+     304,
+     236
+    ],
+    "body": 2,
+    "thin": false,
+    "center_row": 223.5,
+    "pred_top": 154.3,
+    "pred_bottom": 263.4,
+    "H": 109.1,
+    "W": 102.3,
+    "tol": 16.4,
+    "seen_top": 149,
+    "seen_bottom": 300,
+    "drawn_top": 150,
+    "drawn_bottom": 263,
+    "inferred": [
+     "bottom_inferred"
+    ],
+    "edge_mix": 0.25,
+    "frame_h": 480,
+    "frame_w": 640
+   }
+  ],
+  "bottom_set_by": [
+   "predicted (seen is 37 px below it, tolerance 16.4)"
+  ],
+  "placement": [
+   "4A8B",
+   "home_black",
+   "occl",
+   "03",
+   0
+  ]
+ }
+]
