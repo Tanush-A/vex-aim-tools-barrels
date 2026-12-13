@@ -203,6 +203,8 @@ def main() -> int:
                 seen.add(n)
                 r = row(n, b, noise)
                 if r:
+                    while "| ? |" in r:             # a check that was not run (the compute triage of 2026-12-13)
+                        r = r.replace("| ? |", "| not run |")
                     L.append(r)
         L.append("")
     print("\n".join(L))

@@ -26,3 +26,13 @@ Frames that differ (C1s -> C1s_shape):
 - 4A8B_lampwarm6_wood_core_01 (home_wooddesk): 1 -> 0
 - 4A8B_lampwarm6_wood_occl_02 (home_wooddesk): 2 -> 0
 - 4A8B_window_glass_occlx_16 (home_glass): 7 -> 4
+
+By the step that drew them (bright / dim scenes):
+
+| step | C1s | C1s_shape |
+|---|---|---|
+| stage 12 (alone or with another step) | 31 (6 / 25) | 19 (4 / 15) |
+| stage 11 (contrast, frame edge) | 9 (1 / 8) | 9 (1 / 8) |
+| stages 1-10 | 11 (5 / 6) | 11 (5 / 6) |
+| body proposer | 3 (0 / 3) | 3 (0 / 3) |
+| all | 54 (12 / 42) | 42 (10 / 32) |
