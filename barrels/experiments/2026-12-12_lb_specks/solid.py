@@ -27,7 +27,7 @@ import cv2
 import numpy as np
 
 from barrels import stage12 as s12
-from barrels.io import ORANGE, OTHER
+from barrels.io import BLUE, ORANGE, OTHER
 
 RECORD: list | None = None      # measuring only (clumps.py, whatif.py): gets one dict per Stage12.run
 _K2 = np.ones((2, 2), np.uint8)
@@ -161,6 +161,32 @@ def kept(t: dict, rule: dict, cam) -> np.ndarray:
     return keep
 
 
+def table_near(frame, b, cfg, cam) -> dict:
+    """Option 2 (the table reader of L-g, ``barrels.tablerow``): how near is the table's color to the barrel colors
+    stage 12 reads from this frame? ``ratio[color]`` = the distance, in stage 12's own color space, between the
+    table's median color (bottom rows, found boxes masked out) and that color's reference, as a share of ``d``, the
+    distance between the two references. Empty when stage 12 has fewer than two references (its ``d`` is then
+    measured against the table itself) or when the reader does not see enough clean table (``ok`` False)."""
+    from barrels import tablerow
+    rgb = np.asarray(frame.rgb)
+    v = rgb.max(-1)
+    refs = s12.references(rgb, b.painted, (v >= cfg.v_min) & (v < cfg.clip), b.boxes, cfg)
+    out = {"refs": len(refs), "ok": False, "ratio": {}}
+    if len(refs) < 2:
+        return out
+    tr = tablerow.read(rgb, b.boxes, cam)
+    out["ok"] = bool(tr.ok)
+    if not tr.ok:
+        return out
+    x = np.asarray(tr.rgb, np.float64) + cfg.feat_offset
+    f = np.array([math.log(x[0] / x[1]), math.log(x[2] / x[1]), cfg.bright * math.log(float(x.sum()) / 3.0)])
+    d = float(np.linalg.norm(refs[ORANGE] - refs[BLUE]))
+    out["d"] = round(d, 4)
+    if d > 0:
+        out["ratio"] = {int(c): round(float(np.linalg.norm(f - r)) / d, 4) for c, r in refs.items()}
+    return out
+
+
 class Solid12(s12.Stage12):
     def __init__(self, cfg, model, cam, dcfg, *, rule: dict | None = None):
         super().__init__(cfg, model, cam, dcfg)
@@ -171,6 +197,14 @@ class Solid12(s12.Stage12):
     def run(self, frame, b=None):
         b = b if b is not None else s12.base(frame, self.model, self.cam, self.det_cfg)
         self._b, self._seen = b, None
+        if self.rule.get("table") is not None and b.boxes:
+            # option 2: stage 12 is skipped in a frame whose table is of a barrel color (nearer than ``table`` x d)
+            tn = table_near(frame, b, self.cfg, self.cam)
+            if tn["ratio"] and min(tn["ratio"].values()) < float(self.rule["table"]):
+                res = s12.Result(list(b.boxes), b, info={"table_skip": tn})
+                if RECORD is not None:
+                    RECORD.append({"frame": frame, "base": b, "res": res, "seen": None, "cfg": self.cfg, "det_cfg": self.det_cfg})
+                return res
         res = super().run(frame, b)
         if self.rule.get("fill") and res.added and res.mask is not None:
             # box level (a what-if only): a box stage 12 adds holds paint on at least this share of its pixels
@@ -189,7 +223,7 @@ class Solid12(s12.Stage12):
 
     def filter_paint(self, paint: np.ndarray) -> np.ndarray:
         measuring = RECORD is not None
-        if not (set(self.rule) - {"fill"}) and not measuring:
+        if not (set(self.rule) - {"fill", "table"}) and not measuring:
             return paint
         lab, t = clump_table(paint, self._b.painted != OTHER, self.cam, hull=measuring)
         keep = kept(t, self.rule, self.cam)

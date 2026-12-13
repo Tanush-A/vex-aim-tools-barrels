@@ -68,16 +68,20 @@ def one(stem: str) -> dict:
     G = gts[stem]
     st = _still()
     out = {name: {"runs": []} for name in _W["rules"]}
+    tables = []
     for r, f in enumerate(frames):
         pic = st.push(f) if st is not None else f
         k = cache.get(r)
         _W["memo"] = None
+        base = None
+        if k is not None:
+            assert C.crc(pic) == k["crc"], f"{stem} run {r}: the picture made again is not the one stage 12 read"
+            base = s12.Base(C.unpack(k["mask0"]), C.unpack(k["painted"]), list(k["boxes"]), list(k["boxes10"]))
+        tables.append(S.table_near(pic, base, k["cfg"], CAM) if base is not None else None)
         for name, rule in _W["rules"].items():
             if k is None:                       # stage 12 had nothing to paint with: the version's boxes stand (not kept: no stage 12 box among them)
                 out[name]["runs"].append(None)
                 continue
-            assert C.crc(pic) == k["crc"], f"{stem} run {r}: the picture made again is not the one stage 12 read"
-            base = s12.Base(C.unpack(k["mask0"]), C.unpack(k["painted"]), list(k["boxes"]), list(k["boxes10"]))
             res = S.Solid12(k["cfg"], None, CAM, k["det_cfg"], rule=rule).run(pic, base)
             others = [b for b in k["final"] if b.source != "stage12"]
             boxes = sorted(others + list(res.added), key=lambda b: b.bbox[0])
@@ -96,7 +100,45 @@ def one(stem: str) -> dict:
                     gi = max(on)[1] if on else None
                 added.append([b.color, list(b.bbox), C.CODE[s], gi])
             out[name]["runs"].append({"added": added, "found": c.n_gt(ct.FOUND), "strays": [[b.color, list(b.bbox), b.source] for b, s in zip(boxes, c.boxes) if s == ct.NOTHING]})
-    return {"stem": stem, "n": len(frames), "rules": out}
+    return {"stem": stem, "n": len(frames), "rules": out, "table": tables}
+
+
+def table_lines(recs: dict) -> list[str]:
+    """Option 2, measuring: per place, how near the table's color is to the nearer barrel color (``solid.table_near``),
+    and how many of stage 12's boxes (the version's own, rule "none") are in frames with a near table."""
+    import numpy as np
+    by: dict = {}
+    for stem, rec in recs.items():
+        p = by.setdefault(ct.place_of(stem), {"n": 0, "two": 0, "ok": 0, "m": [], "A": [], "B": []})
+        for r, tn in enumerate(rec["table"]):
+            if tn is None:
+                continue
+            p["n"] += 1
+            p["two"] += tn["refs"] == 2
+            p["ok"] += bool(tn["ratio"])
+            m = min(tn["ratio"].values()) if tn["ratio"] else None
+            if m is not None:
+                p["m"].append(m)
+            run = rec["rules"]["none"]["runs"][r]
+            for c, bb, st, gi in (run["added"] if run else []):
+                if st in "FO":
+                    p["A"].append(m)
+                elif st == "N":
+                    p["B"].append(m)
+
+    def under(v, k):
+        return sum(1 for x in v if x is not None and x < k)
+    L = ["", "## Option 2, measuring: the table's color against the barrel colors stage 12 reads (distance to the nearer one, as a share of d)", "",
+         "| place | frames x runs with stage 12 | two colors referenced | table read | nearest share: 10 / 50 / 90 % | barrels only stage 12 finds, box-runs | of them table within 0.35 / 0.5 | stray boxes of stage 12, box-runs | of them table within 0.35 / 0.5 |",
+         "|---|---:|---:|---:|---|---:|---|---:|---|"]
+    tot = {"n": 0, "two": 0, "ok": 0, "m": [], "A": [], "B": []}
+    for place in sorted(by):
+        for k, v in by[place].items():
+            tot[k] += v
+    for place, p in list(sorted(by.items())) + [("all", tot)]:
+        q = " / ".join(f"{x:.2f}" for x in np.percentile(p["m"], [10, 50, 90])) if p["m"] else "-"
+        L.append(f"| {place} | {p['n']} | {p['two']} | {p['ok']} | {q} | {len(p['A'])} | {under(p['A'], 0.35)} / {under(p['A'], 0.5)} | {len(p['B'])} | {under(p['B'], 0.35)} / {under(p['B'], 0.5)} |")
+    return L
 
 
 class _B:
@@ -167,6 +209,7 @@ def main() -> int:
         new = sorted(set(s["barrel_keys"]) - set(none["barrel_keys"]))
         if new:
             L.append(f"  - barrels new against none: {[(k, len(s['barrel_keys'][k])) for k in new]}")
+    L += table_lines(recs)
     print("\n".join(L))
     out = OUT / f"whatif_{a.noise}"
     out.mkdir(parents=True, exist_ok=True)

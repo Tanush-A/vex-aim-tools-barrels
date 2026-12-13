@@ -11,5 +11,7 @@
  "s0fit": {"floor_w": 16, "fit": [1.2, 1.15]},
  "s0c05fit": {"floor_w": 16, "core": 0.5, "fit": [1.2, 1.15]},
  "fill3": {"fill": 0.3},
- "fill5": {"fill": 0.5}
+ "fill5": {"fill": 0.5},
+ "t35": {"table": 0.35},
+ "t50": {"table": 0.5}
 }
