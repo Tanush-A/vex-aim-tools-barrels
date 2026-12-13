@@ -182,6 +182,10 @@ So the pass rule is read as follows: clauses 1, 3, 4, 5 and 6 for `C1s_shape` un
 clause 2 against today as written, against C1s only by the side-by-side numbers. Under the old noise nothing is
 claimed. `N10S1_shape` gets no verdict on clauses 3, 4 and 6.
 
+**Added 2026-12-13 05:50** (after the results above were in; a measuring step, no rule or clause touched): the
+coordinator's second message asked for the finalist's stray boxes split by the step that drew them. So the census of
+`C1s_shape` under the camera-matched noise is run after all (`census_run.py`, one version, one noise).
+
 ## Stop
 
 One round. No number, rule or clause is changed after a judged result, and no other candidate of the scan (box fill,

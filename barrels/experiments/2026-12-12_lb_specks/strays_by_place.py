@@ -47,6 +47,32 @@ def main() -> int:
     for s in sorted(v):
         if v[s] != b[s]:
             L.append(f"- {s} ({ct.place_of(s)}): {b[s]} -> {v[s]}")
+    # by the step that drew them (the census: census_run.py here, 2026-12-10_c1s_strays for C1s), when it was run
+    def step(g) -> str:
+        src = {x[2] for x in g["boxes"]}
+        if "stage12" in src:
+            return "stage 12 (alone or with another step)"
+        if "body" in src:
+            return "body proposer"
+        if src & {"contrast", "contrast_edge"}:
+            return "stage 11 (contrast, frame edge)"
+        return "stages 1-10"
+    rows = {}
+    for n in (a.base, a.name):
+        p = CP.census_path(n, a.noise)
+        if p is None:
+            continue
+        c = Counter()
+        for stem, r in json.loads(p.read_text())["frames"].items():
+            for g in r["strays"]:
+                if len(g["runs"]) < r["n"]:
+                    c[(step(g), CP.SCENES[stem]["scene"])] += 1
+        rows[n] = c
+    if rows:
+        L += ["", "By the step that drew them (bright / dim scenes):", "", "| step | " + " | ".join(rows) + " |", "|---|" + "---|" * len(rows)]
+        for st in ("stage 12 (alone or with another step)", "stage 11 (contrast, frame edge)", "stages 1-10", "body proposer"):
+            L.append(f"| {st} | " + " | ".join(f"{c[(st, 'bright')] + c[(st, 'dim')]} ({c[(st, 'bright')]} / {c[(st, 'dim')]})" for c in rows.values()) + " |")
+        L.append("| all | " + " | ".join(f"{sum(c.values())} ({sum(v for k, v in c.items() if k[1] == 'bright')} / {sum(v for k, v in c.items() if k[1] == 'dim')})" for c in rows.values()) + " |")
     print("\n".join(L))
     if a.md:
         (CP.R / f"strays_by_place_{a.name}_{a.noise}.md").write_text("\n".join(L) + "\n")

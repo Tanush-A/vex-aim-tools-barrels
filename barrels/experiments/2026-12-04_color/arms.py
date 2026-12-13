@@ -213,6 +213,7 @@ def make(arm: str | dict):
             s12_make = functools.partial(_persist().Persist12, mem=state.setdefault("s12_mem", {}), k=int(p["k"]), level=p["level"])
         if spec.get("s12_solid") is not None:       # 2026-12-12_lb_specks: stage 12 paints only solid clumps (solid.py); {} = measure only
             import functools
+            assert not spec.get("s12_persist"), "s12_solid and s12_persist each put their own Stage12 in: they are not composed"
             s12_make = functools.partial(_solid().Solid12, rule=spec["s12_solid"])
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
