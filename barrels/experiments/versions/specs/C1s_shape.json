@@ -1,0 +1,35 @@
+{
+ "note": "C1s + stage 12 paints only clumps that fit one barrel: a clump wider than 1.2 x or taller than 1.15 x the largest barrel that can hold it (lid at the clump's top row) loses its paint (L-b, 2026-12-12)",
+ "from": "2026-12-12_lb_specks",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  }
+ }
+}
