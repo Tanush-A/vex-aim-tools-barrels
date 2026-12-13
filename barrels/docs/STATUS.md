@@ -25,7 +25,13 @@
 ## Open
 
 - **Logic block L-a to L-g running since 2026-12-12 (this bullet is replaced when it ends).** Exploration: no test look, no merge. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1; both noise models reported. State by L-number:
-  - **L-a** (the "already there" rule ignores color and depth): started. **L-b** (stage 12 specks): started. **L-c + L-e** (close-up path; the combinations never run): started. **L-d** (painted or not, per miss, by place): started. **L-f** (warm indoor light, asymmetric sandwich): started. **L-g** (the table from the bottom rows): started.
+  - **L-d done:** most misses are color problems. Brightness 1 out, C1s misses 28.9 of 219: 19.8 not painted by any step (black table, ottoman, lamp 3), 4.5 logic, 4.6 a box that does not count. today 37.7 / 1.7 / 7.2, N10S1 12.8 / 6.0 / 5.3. Largest logic rule: the add-only rule against a box of the other color (1.5, L-a). Tables: `results/2026-12-12_ld_census/census.md` on `wip/versions`.
+  - **L-d2 started** (follow-up of L-d): frame-cut barrels whose box bottom is drawn 12 to 20 px high (2.3 placements on C1s).
+  - **L-a** (the "already there" rule ignores color and depth): running.
+  - **L-b** (stage 12 specks): running.
+  - **L-c + L-e** (close-up path; the combinations never run): running.
+  - **L-f** (warm indoor light, asymmetric sandwich): running.
+  - **L-g** (the table from the bottom rows): running.
 
 - **Logic block done 2026-12-10 (R1 to R6; `reports/OVERNIGHT-2026-12-10.md`; tables in `EXPERIMENTS.md`).** Every branch is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`.
   - **Lead candidate C1s** (R1 + body-against-table proposer + touching boundary + still camera, median of 3 with sticky pixels): 184.8 of 219 (+16.7), count gate PASS under both noises. Flicker clause: PASS on the old noise, **FAIL on the camera-matched noise** on stray boxes that come and go (54 against today's 36, margin 11; 42 of them in dim scenes). Every barrel flicker number is still far better than today.
