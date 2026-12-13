@@ -101,9 +101,18 @@ Versions: `today_asym`, `C1s_asym`, `N10S1_asym` (1.15, 0.95) and the fold versi
 
 ## Judged (one round; `results/2026-12-12_lf_warm/compare.md`)
 
-**Status: the old-noise run against today is done. The camera-noise run, the runs against each base and the wood
-desk fold were still queued when this was written (the machine slept through the night; `run_judged.sh` holds them).
-`compare.md` says "not run" where a number is missing, and `compare.py` fills it in when the files are there.**
+**What was run, and what was not.** Run: the standard check of the three versions against today under the OLD noise
+(clean judge, six seeds, count gate, flicker on still frames). It took 5.6 hours of a shared slot. The coordinator then
+cancelled the rest as compute triage (PREREG.md, "Amendment"). **Not run:**
+
+- the camera-matched noise (`--noise cal`): no seeds, no flicker run, no gate under it, for any version;
+- each version against its own base with seeds (`C1s_asym` against C1s, `N10S1_asym` against N10S1). The clean
+  comparison with the base below is read from the base's stored run;
+- the wood desk fold (`*_asymW`, 1.3 and 0.8), so there is **no leave-one-place-out result**. The numbers are the
+  all-places pick, in-sample at the wood desk, which is where most of the gain is. At the candidate level the fold
+  admits 3 missed wood desk barrels for today where the pick admits 7, so the held-out gain would be smaller.
+
+`compare.md` says "not run" in those cells.
 
 | version | noise | found | warm-lamp sets, found per frame | barrels gained / lost | seeds against today | count gate | flicker clause | boxes off a barrel |
 |---|---|---|---|---|---|---|---|---|
@@ -111,9 +120,10 @@ desk fold were still queued when this was written (the machine slept through the
 | `C1s_asym` | old | 184.81 -> 184.92 (+0.11) | 71 -> 71 of 87 | 1 / 0 | 6 of 6 PASS (as C1s) | PASS | **PASS -> FAIL** (strays 26 -> 30) | 3.72 -> 5.72 |
 | `N10S1_asym` | old | 189.17 -> 190.11 (+0.94) | 71 -> 73 of 87 | 6 / 0 | 4 PASS, **2 FAIL** (boxes on empty frames; N10S1 itself 6 PASS) | PASS | FAIL (strays 38; N10S1's own old-noise run predates the clause) | 2.72 -> 4.72 |
 
-- **Against the pass rule.** `today_asym`: rules 1 to 4 hold under the old noise, 9 barrels against 2 new boxes off a
+- **Against the pass rule (old noise only).** `today_asym`: rules 1, 2 and 4 hold, 9 barrels against 2 new boxes off a
   barrel, verdict NO CLEAR DIFFERENCE: safe by the counts, not a candidate. `C1s_asym`: fails rule 4 (the flicker
-  clause that C1s passes turns into a fail). `N10S1_asym`: two seeds fail against today where N10S1 has none.
+  clause that C1s passes turns into a fail). `N10S1_asym`: two seeds fail against today where N10S1 has none. Rule 3
+  (seeds against the own base) was not run for C1s and N10S1.
 - **Where the gain is (today).** All of it is lamp light: wood desk +0.66 placements (6 barrels on single frames, all
   at brightness 3), ottoman +0.5 (2 barrels), bath tile +0.25 (1 barrel). **Warm lamp: 2 barrels**, one at
   `lampwarm3_wood_clutter_01`, one at `lampwarm6_ottoman_touch_01`. Nothing at the window or overhead places.
@@ -164,4 +174,5 @@ desk fold were still queued when this was written (the machine slept through the
 
 `experiments/2026-12-12_lf_warm/`: `PREREG.md`, `measure.py`, `tables.py`, `fit.py`, `look.py`, `dave.py`, `compare.py`.
 `results/2026-12-12_lf_warm/`: `parts.md`, `parts.csv`, `sides.md`, `fit.md`, `compare.md`, `dave*.md`, `measure.json`,
-`versions_old/`, `versions_cal/`, `vs_C1s_*/`, `vs_N10S1_*/`, `lopo_*/`. Crops: `look/` (made by `look.py`, not committed).
+`versions_old/` (the one judged run). `run_judged.sh` holds the runs that were cancelled. Crops: `look/` (made by
+`look.py`, not committed).

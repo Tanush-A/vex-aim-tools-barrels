@@ -2,6 +2,8 @@
 
 Made by `experiments/2026-12-12_lf_warm/compare.py` from the files `check.py` wrote. `_asym` = upper side 1.15, lower side 0.95 (the all-places pick). Leave one place out = the same at nine places, the fold version `_asymW` (1.3, 0.8) at the wood desk. Found is in placements (of 219, the standard judge: every train frame); the margins are +5.70 / -4.75 found and +6.17 boxes off a barrel. "Per frame" numbers leave brightness 1 out.
 
+**Only the old-noise run against today was done** (PREREG.md, "Amendment, 2026-12-13": the rest was cancelled as compute triage). "not run" below = the camera-matched noise, the seeds against the own base, and the wood desk fold (so no leave-one-place-out composition). The clean comparison with a base is read from the base's stored run.
+
 ## The one table
 
 | version | noise | found: base -> version | verdict against its base | leave one place out | gained / lost (barrels per frame) | warm-lamp sets, found per frame | seeds against today | seeds against its base | count gate | flicker clause: base -> version | boxes off a barrel: base -> version |

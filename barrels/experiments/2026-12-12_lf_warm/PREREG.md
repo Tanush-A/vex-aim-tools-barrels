@@ -132,6 +132,24 @@ more than the margin of 5.70 placements. The verdict that counts is the leave-on
 - On Dave's two frames (looked at after the runs, changing nothing): the orange barrels read about 1.5 above and 0.5
   below, so W = 0.95 will not take them. The rule that would take them is the one train forbids.
 
+## Amendment, 2026-12-13 (after the first judged run; the coordinator's compute triage, not a result)
+
+Only the first run of "Runs" was done: `check.py today_asym C1s_asym N10S1_asym --noise old` (judge, six seeds, count
+gate, flicker, all against today). It took 5.6 hours of a shared slot: one OpenCV thread costs 2 to 3 times what was
+planned, and the machine slept. The coordinator read its judge files, ruled the asymmetric sandwich out as a finalist
+(about +1.4, +0.1 and +0.9 placements against the three bases, with new boxes on cluttered empty frames) and asked
+for the queued runs to be cancelled. **Dropped, never run:**
+
+- the camera-matched noise run (`--noise cal`) of all three versions: its seeds, its flicker run, its gate;
+- the runs against each base (`C1s_asym` against C1s, `N10S1_asym` against N10S1), both noise models: so no seeds
+  against the own base. The clean-photo comparison with the base is read from the base's stored run instead;
+- the wood desk fold (`today_asymW`, `C1s_asymW`, `N10S1_asymW`): so no leave-one-place-out composition. The numbers
+  reported are the all-places pick, in-sample at the wood desk (nine of the ten folds picked it).
+
+So pass rule items 1, 2 and 4 are answered under the old noise only, item 3 only against today, and "the verdict
+that counts is the leave-one-place-out composition" cannot be given. The conclusion does not lean on the missing
+runs: the version is not a candidate on the clean photos already. No number was changed and no other variant was run.
+
 ## Open details decided here
 
 - The parts of a barrel come from the label box and the camera geometry (no part labels exist for the lamp sets).
