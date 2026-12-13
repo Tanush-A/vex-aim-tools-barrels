@@ -16,6 +16,8 @@
 
 Dave (2026-12-11 meeting) is trying adaptation on the detector's numbers from whole-photo statistics, as opposed to adapting the color step; his result may change L-f and L-g.
 
+Reading for L-f, L-g and Dave's idea (research chat, 2026-12-12, nothing run on frames): `reports/RESEARCH-2026-12-12.md`. L-f: the asymmetric sandwich has support (shading cannot flip the sign); part of the lopsided reading is our own `+ 8`; measure the offset first, then strong side + same sign + a shadow check. L-g: histogram peaks of the masked bottom band with a "no table" answer, never a median with a spread box; a wider range is safe when almost no clean table falls in its added part. Dave's idea: no source tested such switching at a new place; a strength floor tied to measured noise is the one adaptation with a physical reason.
+
 
 ## Now: the plan after the meeting with Dave, 2026-12-04 (agreed with Tanush 2026-12-09)
 
