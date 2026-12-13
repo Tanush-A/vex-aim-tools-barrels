@@ -23,6 +23,9 @@ calibrated camera noise (``barrels.camnoise``) in steps 2 and 3 and judges with 
 ``--cal-dir`` (margins.json, flicker_margins.json, today's flicker run flicker.json, and copies of the stored
 baseline.json and protected.json: the counts of the gate are on the photo itself and do not change with the noise);
 ``--out DIR`` writes the results there instead of results/versions.
+
+``--clean`` (2026-12-13) is the cheap first stage: step 1 only, on the clean photos. A full check of one version costs
+about an hour of a job slot per noise model, so candidates are screened with ``--clean`` and only finalists get steps 2 to 4.
 """
 from __future__ import annotations
 
@@ -63,8 +66,10 @@ def _paths() -> dict:
             "baseline": CAL_DIR / "baseline.json"}
 
 
-def _init(names, noise="old"):
-    global _D, NOISE
+def _init(names, noise="old", seeds=None):
+    global _D, NOISE, SEEDS
+    if seeds is not None:
+        SEEDS = tuple(seeds)
     import cv2
     cv2.setNumThreads(1)            # one core per worker: the workers are the parallelism
     _D = {n: V.make(n) for n in names}
@@ -109,7 +114,7 @@ def judge_all(names: list[str], base: str, jobs: int) -> dict:
     truth = jg.load_truth(stems)
     runs: dict = {}
     todo = list(dict.fromkeys([base] + names))
-    with Pool(jobs, initializer=_init, initargs=(todo, NOISE)) as pool:
+    with Pool(jobs, initializer=_init, initargs=(todo, NOISE, SEEDS)) as pool:
         for stem, out in pool.imap_unordered(_one, stems, chunksize=2):
             for k, preds in out.items():
                 r = runs.setdefault(k, jg.Run(k[1] + (f" seed {k[0]}" if k[0] else "")))
@@ -252,7 +257,8 @@ def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
         for tag, r in [("clean", c)] + [(f"noise seed {r['seed']}", r) for r in J["noise"]]:
             L.append(f"| {tag} | {r['verdict']} | {r['base_found']} -> {r['found']} | {r['d_found']:+.2f} | {r['gained']} / {r['lost']} | {r['base_extra']} -> {r['extra']} | {r['clean_empty']} | {r['base_cluttered_empty']} -> {r['cluttered_empty']} |")
         d = [r["d_found"] for r in J["noise"]]
-        L += ["", f"Noise seeds: change {min(d):+.2f} to {max(d):+.2f}, mean {np.mean(d):+.2f}; verdicts {[r['verdict'] for r in J['noise']]}.", "",
+        L += ["", f"Noise seeds: change {min(d):+.2f} to {max(d):+.2f}, mean {np.mean(d):+.2f}; verdicts {[r['verdict'] for r in J['noise']]}." if d
+              else "Noise seeds: not run (--clean, the first stage: the clean photos only).", "",
               "| place | " + base + " | " + name + " |", "|---|---|---|"]
         L += [f"| {p} | {b} | {v} |" for p, (b, v) in c["places"].items()]
         L += ["", f"Reason: {c['reason']}", ""]
@@ -269,7 +275,7 @@ def summary(name: str, base: str, J: dict | None, G, F: dict | None) -> str:
 
 
 def main() -> int:
-    global LIMIT, OUT, NOISE, CAL_DIR
+    global LIMIT, OUT, NOISE, CAL_DIR, SEEDS
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
     ap.add_argument("--base", default="today")
@@ -279,10 +285,14 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY: about this many frames, no gate, results under results/versions/_smoke")
     ap.add_argument("--noise", choices=("old", "cal"), default="old", help="the photo noise of the seeds and the flicker run (default old: the judge's)")
     ap.add_argument("--cal-dir", default=None, help=f"with --noise cal: the stored files measured under it (default {CAL_DIR})")
+    ap.add_argument("--clean", action="store_true", help="first stage only: the pass rule on the clean photos; no noise seeds, no flicker, no gate (minutes, not hours)")
     ap.add_argument("--out", default=None, help="results folder (default results/versions)")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
     LIMIT = a.limit
+    if a.clean:
+        SEEDS = ()
+        skip |= {"flicker", "gate"}
     NOISE = a.noise
     if a.cal_dir:
         CAL_DIR = Path(a.cal_dir)
