@@ -1,0 +1,33 @@
+{
+ "note": "REFERENCE ONLY (the wood desk fold of L-f's leave-one-place-out): N10S1 + the asymmetric sandwich with upper side 1.3, lower side 0.8 (2026-12-12)",
+ "from": "2026-12-12_lf_warm",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "contrast": {
+   "x_asym": true,
+   "x_asym_strong": 1.3,
+   "x_asym_weak": 0.8
+  }
+ }
+}

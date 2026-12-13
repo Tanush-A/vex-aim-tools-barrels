@@ -1,0 +1,11 @@
+{
+ "note": "today + the asymmetric sandwich (L-f): upper side at 1.15, lower side down to 0.95, run last, add-only (2026-12-12)",
+ "from": "2026-12-12_lf_warm",
+ "spec": {
+  "contrast": {
+   "x_asym": true,
+   "x_asym_strong": 1.15,
+   "x_asym_weak": 0.95
+  }
+ }
+}

@@ -133,6 +133,13 @@ class ContrastConfig:
     # by "the orange part is redder than the table beside it" by ``margin`` (bodytable.Read.orange_vs_table; the absolute
     # check stays when no side of the table can be read, and inside a live hint box). False: today.
     x_orange_vs_table: bool = False
+    # EXPERIMENT L-f (2026-12-12, experiments/2026-12-12_lf_warm): the asymmetric sandwich (contrast_asym.py). False = today.
+    # True: one more pass, run last, that only adds boxes: a stripe whose strong side reaches x_asym_strong and whose weak
+    # side reaches x_asym_weak (both of one sign) is a candidate; then stage 11's own checks and paint.
+    x_asym: bool = False
+    x_asym_strong: float = 1.15     # the strong side's bar (1.15 = strength_min)
+    x_asym_weak: float = 1.15       # the weak side's bar; both at strength_min = stage 11's own rule, so nothing is added
+    x_asym_lower: bool = True       # the weak side must be the lower one (the body below the stripe, in the barrel's own shadow)
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -631,11 +638,19 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)
     if not any(c.info.get("painted") for c in cands):
-        return list(boxes) if not cfg.x_half else half_pass(rgb, mask, painted, list(boxes), cands, cam, det_cfg, cfg, log)
+        out = list(boxes) if not cfg.x_half else half_pass(rgb, mask, painted, list(boxes), cands, cam, det_cfg, cfg, log)
+        return out if not cfg.x_asym else _asym_pass(rgb, painted, out, cands, cam, det_cfg, cfg, log)
     new = det.detect(painted, det_cfg if det_cfg is not None else det.DetConfig(), cam)
     out = list(boxes) + [replace(b, source=SOURCE) for b in new if not any(ct.is_on(b, o) for o in boxes)]
     out = sorted(out, key=lambda b: b.bbox[0])
-    return out if not cfg.x_half else half_pass(rgb, mask, painted, out, cands, cam, det_cfg, cfg, log)
+    out = out if not cfg.x_half else half_pass(rgb, mask, painted, out, cands, cam, det_cfg, cfg, log)
+    return out if not cfg.x_asym else _asym_pass(rgb, painted, out, cands, cam, det_cfg, cfg, log)
+
+
+def _asym_pass(*a):
+    """EXPERIMENT L-f (2026-12-12), off by default (``ContrastConfig.x_asym``): the asymmetric sandwich, see contrast_asym.py."""
+    from . import contrast_asym
+    return contrast_asym.asym_pass(*a)
 
 
 # ---------------------------------------------------------------- 9. EXPERIMENT R4 (2026-12-09): the half pass

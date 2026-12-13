@@ -155,6 +155,9 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
             steps.append(("stage12", res12.mask))
     if getattr(CFG, "x_half", False):    # EXPERIMENT R4 (2026-12-09): the half pass, LAST (stage 12 never learns from its boxes); adds only
         out = cn.half_pass(rgb, mask0, mask, list(out), cands, cam, dcfg, CFG)
+    if getattr(CFG, "x_asym", False):    # EXPERIMENT L-f (2026-12-12): the asymmetric sandwich, LAST (stage 12 never learns from its boxes); adds only
+        from barrels import contrast_asym
+        out = contrast_asym.asym_pass(rgb, mask, list(out), cands, cam, dcfg, CFG)
     return out
 
 
