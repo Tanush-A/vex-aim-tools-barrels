@@ -24,13 +24,13 @@
 
 ## Open
 
-- **Logic block L-a to L-g running since 2026-12-12 (this bullet is replaced when it ends).** Exploration: no test look, no merge. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1; both noise models reported. State by L-number:
+- **Logic block L-a to L-g running since 2026-12-12 (this bullet is replaced when it ends).** Exploration: no test look, no merge. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1. **Compute triage since 2026-12-13:** a full check costs hours of a job slot per version, so every candidate is screened on the clean photos (`check.py --clean`) and only one finalist per item gets the seeds, the gate, the flicker run and the camera-matched noise. State by L-number:
   - **L-d done:** most misses are color problems. Brightness 1 out, C1s misses 28.9 of 219: 19.8 not painted by any step (black table, ottoman, lamp 3), 4.5 logic, 4.6 a box that does not count. today 37.7 / 1.7 / 7.2, N10S1 12.8 / 6.0 / 5.3. Largest logic rule: the add-only rule against a box of the other color (1.5, L-a). Tables: `results/2026-12-12_ld_census/census.md` on `wip/versions`.
   - **L-d2 started** (follow-up of L-d): frame-cut barrels whose box bottom is drawn 12 to 20 px high (2.3 placements on C1s).
   - **L-a** (the "already there" rule ignores color and depth): running.
   - **L-b** (stage 12 specks): running.
   - **L-c + L-e** (close-up path; the combinations never run): running.
-  - **L-f** (warm indoor light, asymmetric sandwich): running.
+  - **L-f done:** the asymmetric sandwich is not a finalist (today +1.4 on 7 lamp frames, C1s +0.1, N10S1 +0.9, two new boxes on cluttered empty frames; the Dave-like form puts a candidate on a clean empty frame). The per-part tables are the result: under a warm lamp the fixed colors paint almost no blue (saturation about 40 against 113) and lose lit orange over hue 13; stage 11 paints most of the rest. Old noise only.
   - **L-g** (the table from the bottom rows): running.
 
 - **Logic block done 2026-12-10 (R1 to R6; `reports/OVERNIGHT-2026-12-10.md`; tables in `EXPERIMENTS.md`).** Every branch is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`.

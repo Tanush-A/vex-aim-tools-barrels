@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-13 | **L-f: warm indoor light, what each rule paints, and an asymmetric sandwich** (`wip/exp-lf-warm`, merged into `wip/versions`; `experiments/2026-12-12_lf_warm/ENTRY.md`, `results/2026-12-12_lf_warm/parts.md`) | **The asymmetric sandwich is not a finalist; the per-part tables are the result.** Under a warm lamp the fixed colors paint unlit orange and almost no blue (blue saturation about 40 against a floor of 113; lit orange goes over hue 13); stage 11 paints most of the rest. The form Dave's frames suggest (lower side at half the upper) is refused by the train frames: every such setting puts a candidate on a clean empty frame. The slight form the train frames allow (1.15 above, 0.95 below) gives today +1.4 (9 barrels on 7 lamp frames, NO CLEAR DIFFERENCE), C1s +0.1, N10S1 +0.9, with two new boxes on cluttered empty frames. Old noise only; the camera-matched run was dropped (compute triage) |
 | 2026-12-12 | **L-d: for every miss, was the barrel painted?** (`wip/exp-ld-census`, merged into `wip/versions`; `experiments/2026-12-12_ld_census/ENTRY.md`, tables in `results/2026-12-12_ld_census/census.md`) | **Most misses are color problems; logic bugs are few and grow as the paint gets better.** Brightness 1 out, of 219 placements: C1s misses 28.9: 19.8 not painted by any step, 4.5 logic (1.5 never proposed, 3.0 proposed then dropped), 4.6 a box that does not count. today 37.7 / 1.7 / 7.2; N10S1 12.8 / 6.0 / 5.3. Color misses sit at the black table (7.0), the ottoman (4.3), ABP white (4.0, hidden barrels) and the wood desk (2.8), mostly under lamp 3. The largest single logic rule is the add-only "already there" rule against a box of the other color (1.5 placements, 4 frames: L-a). Frame-cut barrels with the bottom edge drawn 12 to 20 px high cost 2.3. Measuring only |
 | 2026-12-10 | **R8, measuring step: time per frame** (`wip/exp-r8-speed`, merged into `wip/versions`; `experiments/2026-12-10_r8_speed/ENTRY.md`) | **C1s takes 298 ms a frame against today's 79** (R1 219, C1 293), about 3.4 frames a second. Stage 12 about 95 ms; stage 11's response about 86 ms because it is computed 4 times on the same picture; the detector 52; the cutout 36; the body proposer 26. First speed step when R8 opens: compute stage 11's response once per picture. Also 2026-12-10: the gallery shows C1s (versions that remember frames are read as the clean judge reads them) and paints the cutout, body proposer and add-only steps (`wip/exp-gallery2`, merged) |
 | 2026-12-10 | **C1s's stray boxes in dim scenes** (`wip/exp-c1s-strays`, merged into `wip/versions`; `experiments/2026-12-10_c1s_strays/ENTRY.md`) | **Cause found: stage 12; no fix passes the whole rule.** Under the calibrated noise stage 12 makes 31 of C1s's 54 blinking stray boxes (20 of 27 at the bathroom tile): each noisy run paints different specks on the dark cabinet, and stages 1 to 10 join them into barrel-sized boxes. Keeping a stage-12 box only if its color was there in the 2 frames before (C1s_bx) passes the flicker clause under both noises (strays 54 to 37) with the same clean boxes, but loses 1 to 2 black-table barrels per noisy picture against C1s. The black-table finds and the strays come and go with the noise alike |
@@ -109,6 +110,39 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 ---
 
 ## 2026-12-12 — The logic block L-a to L-g (exploration; no test look, no merge), each entry as it finished
+
+### L-f: warm indoor light like Dave's: what each rule paints, and an asymmetric sandwich (branch `wip/exp-lf-warm`, merged into `wip/versions`)
+
+Plan committed before any judged run (`experiments/2026-12-12_lf_warm/PREREG.md`, with an amendment for the checks dropped). Dave's two frames were looked at only; every number is from train frames.
+
+**Measured, no change** (5 warm-lamp sets, 60 plain barrels; share of the part's pixels painted in its own color; parts from label boxes and the camera geometry):
+
+| barrel, part | fixed colors | what refuses the rest | + stage 11 | R1 final (stage 12's share) | N10S1 final |
+|---|---|---|---|---|---|
+| orange, lid | 18 % | hue (median 17) | 43 % | 63 % (20) | 50 % |
+| orange, body above the stripe | 57 % | hue | 82 % | 89 % (7) | 76 % |
+| orange, stripe (blue) | 13 % | hue and saturation | 78 % | 78 % (0) | 52 % |
+| orange, body below the stripe | 94 % | | 98 % | 98 % (0) | 95 % |
+| blue, lid | 10 % | hue and saturation | 66 % | 66 % (0) | 57 % |
+| blue, body above the stripe | 12 % | hue and saturation (about 36) | 88 % | 88 % (0) | 87 % |
+| blue, stripe (orange) | 80 % | hue | 92 % | 97 % (4) | 87 % |
+| blue, body below the stripe | 12 % | hue and saturation | 85 % | 85 % (0) | 67 % |
+
+The fixed colors paint unlit orange and almost no blue; lit orange goes over hue 13. Stage 11 paints most of what is missing, least on the lid. Stage 12 adds lit orange only. N10S1's image correction does more for blue than its wider windows. The glass table under the warm lamp is no problem; wood, bath tile and ottoman are. Blue comes back as the lamp cools (blue upper body 12 % warm, 28 % mid, 52 % cool). Full tables: `results/2026-12-12_lf_warm/parts.md`, `sides.md`.
+
+**How asymmetric are real barrels?** The lower side is the weaker one on nearly every lamp-lit blue barrel, but only by a little (1.75 above, 1.46 below at `lampwarm6_wood`). Of today's 95 misses per frame 15 have a weak lower side (C1s 8 of 62, N10S1 13 of 52), all just under the bar or half hidden from below. No plain train barrel has a strong upper side and a lower side at half of it; a tube on a clean empty campus frame, the red jar, the pill packs, a dark pouch and the desk's far edge do. Every setting with the lower side at 0.65 or less puts a candidate on that clean empty frame: the pre-registered stop for the Dave-like form.
+
+**Judged, the slight form** (upper side 1.15, lower side 0.95, the weak side must be the lower one), old noise, against today:
+
+| version | found | seeds | count gate | flicker clause | boxes off a barrel |
+|---|---|---|---|---|---|
+| today_asym | 168.08 → 169.49 (+1.41; 9 / 0), NO CLEAR DIFFERENCE | 6 NO CLEAR DIFFERENCE | PASS | PASS (strays 22 → 27) | 3.02 → 5.02 |
+| C1s_asym | 184.92 (C1s 184.81; 1 / 0) | 6 PASS | PASS | FAIL (strays 26 → 30; C1s passes) | 3.72 → 5.72 |
+| N10S1_asym | 190.11 (N10S1 189.17; 6 / 0) | 4 PASS, 2 FAIL | PASS | FAIL (strays 38) | 2.72 → 4.72 |
+
+No box on a clean empty frame in any run. Two new boxes on cluttered empty frames (a pill pack, a dark tin). today's gain is 9 barrels on 7 lamp frames, 6 of them at the wood desk at brightness 3, five in one clutter scene; on the warm lamps alone 2 barrels. On C1s the body proposer already had the same barrels. On Dave's frames (looking only) the orange barrels read 1.44 above and 0.49 below, and 1.46 and 0.33; the train numbers give no candidate there; the camera geometry also puts the stripe 15 to 30 rows too high on those close-ups.
+
+**Takeaway:** a sandwich loose enough for Dave's shaded orange barrels is one the train frames forbid; not adopted, not a finalist. Warm light is a paint problem for blue (saturation) and for lit orange (hue), which is L-g's ground. **Not run** (coordinator's compute triage): the camera-matched noise; seeds against each version's own base; the leave-the-wood-desk-out fold, so the gain is in-sample where most of it sits.
 
 ### L-d: for every miss, was the barrel painted by any step? (branch `wip/exp-ld-census`, merged into `wip/versions`)
 
