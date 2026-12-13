@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-13 | **L-g: the table from the bottom rows, after the close-up check** (`wip/exp-lg-table`, merged into `wip/versions`; `experiments/2026-12-12_lg_table/ENTRY.md`, `results/2026-12-12_lg_table/table_by_place.md`) | **The table can be read reliably; the reading does not tell safe frames from unsafe ones; neither use earns a place.** With the detector's boxes masked the reader answers on 96 to 98 % of frames and is wrong on 0.5 to 3.5 % of those (10 % with no boxes: close-ups read as table). The reading follows how much the wide windows paint (rank correlation 0.76) but not the boxes they cause (0.27): those come from walls, jars and tiles above the bottom rows, and the patches' gains sit on the "unsafe" tables. Held out by place, no rule beats "always on". As the table for body-against-table it adds stray boxes in one form and removes one true barrel in the other. Clean photos only |
 | 2026-12-13 | **L-e and L-c: the combinations never run, and a one-sided stripe for close-ups** (`wip/exp-lce-closeup`, merged into `wip/versions`; `experiments/2026-12-12_lce_closeup/ENTRY.md`) | **Clean photos only.** C1s's pieces on N10S1 add a little and lose nothing (190.86, +1.69 over N10S1, 9 gained, 0 lost; they mostly overlap with what N10S1 finds). N10S1's close-up rules change no train frame on C1s. The patches without correction on C1s: +1.53 but 13 gained, 6 lost. The one-sided stripe, read only on the rows where the frame cuts the lower body, finds 3 more close-ups on each base (+0.75, 0 lost), all on labelled close-ups, none on an empty frame; with everything, N10S1_Cs_O finds 191.61. The close-up gain is one ottoman placement under three lamps plus one wood-desk frame. No seeds, gate or flicker (compute triage); the pieces go into C2 and N2 |
 | 2026-12-13 | **L-a: the add-only "already there" rule, with color and depth** (`wip/exp-la-overlap`, merged into `wip/versions`; `experiments/2026-12-12_la_overlap/ENTRY.md`) | **Cause confirmed; the fix works on the clean photos and breaks nothing there.** A box of the other color no longer blocks a new box when the two are staggered like one barrel in front of another and stand at least a barrel width apart on the table; same color always blocks. C1s 184.81 → 186.25 (5 gained, 0 lost), N10S1 189.17 → 190.17 (1 / 0), today 168.08 → 168.41 (3 / 0); no other frame changes, boxes off a barrel unchanged. The gain rests on five frames (four of one wood-desk scene under the cool lamp, one at the black table). Clean photos only (compute triage); it enters C2 and N2 |
 | 2026-12-13 | **L-d2: the bottom edge of frame-cut barrels** (follow-up of L-d; `wip/exp-ld2-bottom`, merged into `wip/versions`; `experiments/2026-12-12_ld2_bottom/ENTRY.md`) | **Cause found, the rule not adopted.** The four barrels are cut by the frame's side, not its bottom: only the stripe's flank is in view, it sits higher in the picture, the stripe reads as a farther barrel, and the predicted bottom comes out 12 to 20 px high. Reading the stripe's lowest row as the seam fixes all four and three more (2.7 placements) but breaks 9 barrels whose paint runs below the seam (1.6, mostly the glass table): C1s +1.1 (7 gained, 9 lost), N10S1 +1.5 with a FAIL at the glass table, today −0.02. Clean photos only (compute triage) |
@@ -113,6 +114,40 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 ---
 
 ## 2026-12-12 — The logic block L-a to L-g (exploration; no test look, no merge), each entry as it finished
+
+### L-g: the table from the bottom rows, after the close-up check (branch `wip/exp-lg-table`, merged into `wip/versions`)
+
+Plan committed before each step (`experiments/2026-12-12_lg_table/PREREG.md`, four amendments). The reader is `src/barrels/tablerow.py` (`read(rgb, boxes, cam) -> TableRead`): the bottom rows with every box the detector has masked out, a close-up counted as "no table here", an answer only when enough clean table is left. Pure function; no version changes unless a spec asks for it.
+
+**Can the table be read? Yes.** Truth for measuring only: the same rows with the label boxes masked.
+
+| boxes from | reader answers (of 231) | wrong | lost |
+|---|---|---|---|
+| none (the v1 prior) | 231 | 23 (10.0 %) | 0 |
+| today or C1s | 227 | 8 (3.5 %) | 2 |
+| N10S1 | 222 | 1 (0.5 %) | 0 |
+
+Where reader and truth both answer, the color is the same (saturation within 8). The one real failure is a barrel at the lens that the detector does not box (`held_01`): 7 of the 8 wrong readings, two scenes; a robot carrying a barrel sees that scene all the time. Without boxes all 23 wrong readings are close-ups read as table, so the close-up check does its job. One read costs 27 ms.
+
+**Table color by place** (`table_by_place.md`): far from the barrel colors: the white tables, ABP gray, the black table, the ottoman, the bath tile under the cool lamp. Inside the wide orange window: the wood desk under mid and warm lamps (62 to 98 % of table pixels), the bath tile under the warm lamp (47 %), the pale wood (16 %). Inside the wide blue window: the glass table in window light (84 %) and under the cool lamp (28 %).
+
+**Does the reading predict danger? No.** N10S1's patches are already safe (a box off a barrel on 0 of 231 frames on C1, 2 on N10S1, both on tables the reader calls safe), and their gains sit on the "unsafe" tables (of +14 barrels, 7 at the wood desk, 5 at the black table). Frame-wide wide windows add boxes on 38 frames; on 17 of them the table reads nothing inside the wide windows: the boxes come from walls, jars and tiles above the bottom rows. Rank correlation of the reading with painted pixels 0.76 and 0.46; with the boxes added 0.27 and 0.08. Held out by place (gain = barrels found minus boxes off a barrel): patches gated on N10S1 +14 against +14 always on; C1s + patches gated +8 against +9; frame-wide where safe −54 against 0. The pre-registered stop for use 1.
+
+**The versions, clean photos:**
+
+| version | found | against its base, gained / lost | boxes off a barrel |
+|---|---|---|---|
+| C1s_tr (body proposer, table = bottom rows) | 184.81 | +0.00; 1 / 1 | 3.72 → 5.22 |
+| C1s_ta (side boxes and bottom rows) | 184.56 | −0.25; 0 / 1 | 3.72 |
+| N10S1_q2p (reference: N10S1 + the proposer as it is) | 190.61 | +1.44; 8 / 0 | 2.72 |
+| N10S1b_tr | 190.61 | +1.44; 8 / 0 | 2.72 → 4.42 |
+| N10S1b_ta | 190.36 | +1.19; 7 / 0 | 2.72 |
+| N10S1_tg (patches gated by the table) | 189.17 | 0 / 0 | 2.72 |
+| C1s_tg (C1s + patches, gated) | 186.22 | +1.42; 12 / 6 | 3.41 |
+
+No box on a clean empty frame. Dave's frames, looking only: `robot_snap0` reads a dark neutral table (R, G, B 41 / 40 / 40, saturation 0); `robot_snap2` reads hue 13, saturation 34, brightness 49 although the missed orange barrel's foot reaches the bottom rows; on the corrected picture the same table reads bluish.
+
+**Takeaway:** the reader works and is kept as a tool; the danger of wider colors does not live in the bottom rows, so a table switch buys nothing; as the proposer's table it is no better than the table beside the barrel. Neither use enters C2 or N2. If the proposer's stray boxes under noise turn out to matter, `x_table: "also"` is the form to try. **Cautions:** each difference rests on 1 to 4 frames; the three tables near the barrel colors are one wood desk, one bath floor, one glass table; a smoke script named a test frame once and `judge.load_frame` refused it before the file was opened. **Not run** (coordinator's compute triage): seeds, the count gate, the flicker run, either noise.
 
 ### L-e and L-c: the combinations never run, and a one-sided stripe for close-ups (branch `wip/exp-lce-closeup`, merged into `wip/versions`)
 
