@@ -247,7 +247,7 @@ def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel
     beside it by ``body_min`` (side boxes on ``boxes`` dropped), and which passes stage 11's own checks (``measure``:
     orange part, extent) is painted into ``mask`` (where it is OTHER) as stage 11 paints; stages 1-10 run on that mask
     and a box that holds such a candidate's stripe point and is on none of ``boxes`` is added (source "body")."""
-    from . import contrast as cn, counting as ct, detector as det
+    from . import contrast as cn, counting as ct, detector as det, overlap as ov
     ccfg = ccfg if ccfg is not None else cn.ContrastConfig()
     wcfg = replace(ccfg, strength_min=pcfg.stripe_min)
     resp = cn.respond(rgb, cam, wcfg)
@@ -283,5 +283,5 @@ def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel
         return list(boxes)
     run = det.detect(painted, det_cfg, cam)
     new = [replace(b, source=SOURCE) for b in run
-           if any(cn._inside(b.bbox, c.x, c.row) for c in keep) and not any(ct.is_on(b, o) for o in boxes)]
+           if any(cn._inside(b.bbox, c.x, c.row) for c in keep) and not ov.blocked(b, boxes, det_cfg, cam, "body")]
     return sorted(list(boxes) + new, key=lambda b: b.bbox[0])

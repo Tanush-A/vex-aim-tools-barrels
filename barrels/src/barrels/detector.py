@@ -86,6 +86,10 @@ class DetConfig:
     # EXPERIMENT (R3, cut a barrel out by its stripe, 2026-12-09); () = today's behaviour
     x_cuts: tuple = ()           # boundaries between neighbouring barrels, each (column, top row, bottom row[, body color]), given per frame by
                                  # experiments/2026-12-09_r3_cutout/cutout.py: stage 2 does not join pieces of stripe across one
+    # EXPERIMENT (L-a, the add-only "already there" rule, 2026-12-12); 0 = today's behaviour
+    x_overlap: float = 0.0       # > 0: a later step (stage 11, the frame-edge rule, stage 12, the body proposer) no longer refuses a new
+                                 # box for lying on an earlier box of the OTHER color when the two are two barrels by the rule of
+                                 # ``overlap.already_there`` (src/barrels/overlap.py). Stages 1-10 themselves never read it
 
     def to_dict(self) -> dict:
         return asdict(self) | {"x_cuts": [list(c) for c in self.x_cuts]}     # lists: the same after a round trip through JSON

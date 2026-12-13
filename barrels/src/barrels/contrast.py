@@ -625,7 +625,7 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     half of the smaller box inside the other), left to right; an added box has ``source == SOURCE``. So a barrel the fixed colors found is never lost or moved.
     ``log``: pass a list to get one dict per candidate (its color, stripe point, strength and ``reasons``,
     ``painted``); diagnostics only, the answer never depends on it."""
-    from . import counting as ct, detector as det
+    from . import counting as ct, detector as det, overlap as ov
     painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints))
     if log is not None:
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
@@ -633,7 +633,7 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     if not any(c.info.get("painted") for c in cands):
         return list(boxes) if not cfg.x_half else half_pass(rgb, mask, painted, list(boxes), cands, cam, det_cfg, cfg, log)
     new = det.detect(painted, det_cfg if det_cfg is not None else det.DetConfig(), cam)
-    out = list(boxes) + [replace(b, source=SOURCE) for b in new if not any(ct.is_on(b, o) for o in boxes)]
+    out = list(boxes) + [replace(b, source=SOURCE) for b in new if not ov.blocked(b, boxes, det_cfg, cam, "stage11")]
     out = sorted(out, key=lambda b: b.bbox[0])
     return out if not cfg.x_half else half_pass(rgb, mask, painted, out, cands, cam, det_cfg, cfg, log)
 
@@ -763,7 +763,7 @@ def half_pass(rgb: np.ndarray, base: np.ndarray, painted: np.ndarray, boxes: lis
     """``boxes`` plus the boxes of the half pass (see the note above). ``base``: the color step's own mask (for
     ``half_checks``); ``painted``: the mask after stage 11 (a copy of it is painted); ``cands``: stage 11's candidates.
     Never moves or drops a box of ``boxes``. ``log``: one dict per half candidate, diagnostics only."""
-    from . import counting as ct, detector as det
+    from . import counting as ct, detector as det, overlap as ov
     resp = respond(rgb, cam, replace(cfg, x_pass_mean=False))
     halves = half_candidates(rgb, resp, boxes, cands, cam, cfg)
     mask, free, feat = None, None, None
@@ -791,7 +791,7 @@ def half_pass(rgb: np.ndarray, base: np.ndarray, painted: np.ndarray, boxes: lis
     new = det.detect(mask, det_cfg if det_cfg is not None else det.DetConfig(), cam)
     out = list(boxes)
     for c in kept:
-        mine = [b for b in new if b.color == c.color and _inside(b.bbox, c.x, c.row) and not any(ct.is_on(b, o) for o in out)]
+        mine = [b for b in new if b.color == c.color and _inside(b.bbox, c.x, c.row) and not ov.blocked(b, out, det_cfg, cam, "half")]
         if mine:
             out.append(replace(max(mine, key=lambda b: det.box_iou(b.bbox, c.box)), source=HALF_SOURCE))
     return sorted(out, key=lambda b: b.bbox[0])

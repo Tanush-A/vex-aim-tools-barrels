@@ -47,6 +47,7 @@ from . import contrast as cn
 from . import counting as ct
 from . import detector as det
 from . import geometry as geo
+from . import overlap as ov
 from . import pipeline as pl
 from .io import BLUE, ORANGE, OTHER
 
@@ -116,7 +117,7 @@ def base(frame: pl.Frame, model: pl.Model | None = None, cam=None, det_cfg=None)
     if not any(c.info.get("painted") for c in cands):
         return Base(mask0, mask0, list(boxes10), list(boxes10))
     new = det.detect(painted, det_cfg, cam)
-    out = list(boxes10) + [replace(b, source=cn.SOURCE) for b in new if not any(ct.is_on(b, o) for o in boxes10)]
+    out = list(boxes10) + [replace(b, source=cn.SOURCE) for b in new if not ov.blocked(b, boxes10, det_cfg, cam, "stage11")]
     return Base(mask0, painted, sorted(out, key=lambda b: b.bbox[0]), list(boxes10))
 
 
@@ -417,7 +418,7 @@ class Stage12:
         second = det.detect(mask, self.det_cfg, self.cam)
         h, w = mask.shape
         for nb in second:
-            if any(ct.is_on(nb, o) for o in b.boxes):
+            if ov.blocked(nb, b.boxes, self.det_cfg, self.cam, "stage12"):
                 continue
             r = _clip(*nb.bbox, h, w)
             if r is None or int(newp[r[1]:r[3], r[0]:r[2]].sum()) < cfg.min_new_px:
