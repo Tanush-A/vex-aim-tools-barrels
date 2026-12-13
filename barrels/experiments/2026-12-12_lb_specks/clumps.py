@@ -174,7 +174,8 @@ def one(stem: str) -> dict:
 def stored_path(name: str, noise: str) -> Path:
     if noise == "cal":
         return ROOT / "results" / "2026-12-09_noise_calib" / "versions_cal" / name / "flicker.json"
-    return ROOT / "results" / "versions" / name / "flicker.json"
+    p = ROOT / "results" / "2026-12-09_noise_calib" / "versions_old" / name / "flicker.json"     # the old-noise runs of 2026-12-09
+    return p if p.exists() else ROOT / "results" / "versions" / name / "flicker.json"
 
 
 def main() -> int:
@@ -199,9 +200,9 @@ def main() -> int:
         recs = {s: recs[s] for s in stems}
         sp = stored_path(name, a.noise)
         same = None
-        if sp.exists():
-            js = json.loads(sp.read_text())
-            fr = js["snapshot"]["frames"] if "snapshot" in js else js["frames"]
+        js = json.loads(sp.read_text()) if sp.exists() else {}
+        fr = js["snapshot"]["frames"] if "snapshot" in js else js.get("frames")     # a run stored before the flicker gate has neither: no check
+        if fr is not None:
             st = {r["stem"]: sorted(r["strays"]) for r in fr}
             diff = [s for s in stems if sorted(recs[s]["check"]) != st.get(s)]
             same = not diff

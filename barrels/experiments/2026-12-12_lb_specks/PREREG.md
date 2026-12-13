@@ -70,8 +70,12 @@ finds; removed = stage 12's stray boxes that come and go.
   loses 4 of the 13 black-table barrels; ottoman left out: no rule). N10S1 picks the 0.3 box-fill rule in every fold.
   The pick is not the same in the two versions.
 
-**Under the old noise:** the same measuring is running when this is written; its tables are added below before the
-judged run starts. No number of the rule depends on it.
+**Under the old noise** (amended 2026-12-13, before any judged run): the same measuring ran for C1s (stray counts
+equal the stored run on 231 of 231 frames). For N10S1 it ran to the end and then lost its record to a fault in
+`clumps.py` (the check against a stored file in an older layout; fixed). So: the C1s tables and scan under the old
+noise are written by the first commands of the same sequence that then runs the judged round, the N10S1 measuring
+under the old noise is run again after the judged round, and both are reported in `ENTRY.md`. I do not read them
+before the judged run is under way, and no number of the rule, the pass rule or the stop depends on them.
 
 ## The stop condition, and what it says
 
