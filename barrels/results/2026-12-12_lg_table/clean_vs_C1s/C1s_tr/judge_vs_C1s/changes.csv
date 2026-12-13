@@ -1,0 +1,4 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampmid3_bathtile_occl_02,1,orange,346 107 376 137,missed,found,gained,home_bathtile,lampmid3_bathtile,1
+4A8B_lampmid6_bathtile_occl_02,1,orange,346 107 376 137,missed,off,other,home_bathtile,lampmid6_bathtile,1
+4A8B_lampwarm6_ottoman_touch_01,2,blue,262 129 325 198,found,missed,lost,home_ottoman,lampwarm6_ottoman,1
