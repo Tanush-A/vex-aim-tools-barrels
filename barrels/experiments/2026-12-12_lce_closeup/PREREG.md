@@ -158,6 +158,60 @@ one-sided rule of part 2 passes its own stage 1 on that version (it reads missed
 empty frame), it is folded in: the finalist is that version plus the one-sided rule, so that the one full check
 covers both parts. If no version has a real clean gain against its base, there is no finalist and no stage 2.
 
+### Amendment 2 (2026-12-13, after the measuring step, before the rule is built or judged): the one-sided rule
+
+**What the measuring step found** (`results/2026-12-12_lce_closeup/why.md`, `oneside_census.md`; stored boxes, the
+reason logs, one pass of stage 11's response; brightness 1 out):
+
+- 35 labelled close-up barrels in scope, on 35 frames, 15 placements. C1s misses 10, N10S1 misses 3.
+- Of C1s's 10 misses, 6 are the held blue barrel at the wood desk. It shows no stripe at all (label flag
+  `no_stripe`), and the fixed colors paint 0 to 13 % of it. No stripe rule can read it; N10S1 finds it with the wider
+  colors. The other 4 show a stripe that the frame cuts: the ottoman close-up under 3 lamps and the wood desk close-up
+  under the warm lamp at brightness 6.
+- On the rows where the frame cuts the lower body band (stripe rows 439 and below), the one-sided reading with stage
+  11's own numbers makes 10 candidates on 231 frames. All 10 are on a labelled close-up barrel of the right color. 9
+  pass stage 11's two checks. None is on an empty frame (7 clean, 23 cluttered), none on a far barrel, none on nothing.
+- It reads 4 of the close-ups C1s misses and 3 of the 3 N10S1 misses. **These are 2 placements at 2 places** (ottoman
+  close-up, wood desk close-up).
+- Allowed on the rows stage 11 can read, the same reading makes 228 new candidates, 112 passing, 82 of them on
+  nothing (27 on empty frames, 1 on a clean empty frame). So the limit "only where the frame cuts the other side" is
+  what makes it safe.
+
+**The stop condition is not hit:** 4 read (at least 3), no candidate on a clean empty frame where the rule may fire.
+
+**The rule.**
+
+- Where: only on stripe rows where the frame's bottom edge cuts the lower body band to under half of its rows
+  (`x_low_keep`, 0.5, stage 11's own limit for "cannot read"), while the stripe band and the upper body band keep at
+  least half of theirs. Stage 11 reads none of these rows, so the two never compete. The frame's top edge never cuts
+  a body band of a barrel standing on the table with this camera, so there is no top side. Rows where the barrel is
+  only tall (both bands in the frame) are NOT included: that is the asymmetric sandwich, another worker's item.
+- What: stage 11's response with the stripe band against the upper body band alone. Then stage 11's own `find`,
+  `measure` (the orange part reads reddish; the barrel ends at its top where the row says) and `paint`.
+- Numbers: none is new and none is fitted. The margin 0.5, the width share 0.5, the strength floor 1.15, the orange
+  floor 0.8, the extent 0.15 and the paint numbers are stage 11's. So no leave-one-place-out is needed.
+- A candidate whose stripe point lies in a found box, or in the predicted box of a stage 11 candidate, is left alone.
+- Add-only, as stage 11: stages 1 to 10 run on the painted mask and a box is added only when it is on no box found.
+- One switch, `ContrastConfig.x_oneside_cut`, off by default. The code is `src/barrels/contrast_oneside.py`, called
+  from one place in `contrast.contrast_mask`. Today is unchanged with the switch off.
+
+**Versions:** `C1s_O`, `N10S1_O`, `C1s_YTO` (C1s + yield + two-color close-up + one-sided).
+
+**What I expect (clean photos).**
+
+- `C1s_O`: the 3 ottoman frames gain a box, +0.75 placement (184.81 to about 185.56). The wood desk close-up does not:
+  C1s already has a wrong orange close-up box there (the wood painted orange), and the stripe point lies inside it.
+- `C1s_YTO`: also the wood desk close-up, because the yield lets the wrong orange box give way to a blue stripe
+  painted inside it. 4 frames, about +0.86, and one wrong-color box fewer.
+- `N10S1_O`: 3 ottoman frames, +0.75 (189.17 to about 189.92).
+- Nothing lost, no new box on an empty frame. Not known before it is built: whether the box stages 1 to 10 draw from
+  the paint meets the strict rule (overlap 0.5, bottom edge).
+- The gain is far inside the margin (+5.70). On the counts alone it can only be NO CLEAR DIFFERENCE. What decides is:
+  close-up barrels found, nothing lost, no clean-empty box.
+
+**It is folded into the finalist** (Amendment 1) when, on that version's clean photos, it gains at least 3 close-up
+barrel frames, loses none, adds no box off a barrel and none on an empty frame.
+
 **Part 2** gets stage 1 only, unless it is folded into the finalist. The measuring census of the one-sided reading
 (one pass of stage 11's response over the in-scope frames, a single process) runs outside the slots if it takes under
 5 minutes, as the coordinator allows.
