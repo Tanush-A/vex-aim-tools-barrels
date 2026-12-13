@@ -212,6 +212,16 @@ reason logs, one pass of stage 11's response; brightness 1 out):
 **It is folded into the finalist** (Amendment 1) when, on that version's clean photos, it gains at least 3 close-up
 barrel frames, loses none, adds no box off a barrel and none on an empty frame.
 
+### Amendment 3 (2026-12-13, after the stage 1 of part 1, before the stage 1 of part 2 was read): no full check here
+
+The coordinator's decision, for compute, not for a result: this experiment runs no stage 2 and no stage 3. The
+coordinator builds two combined finalists across all items of the block (one on C1s, one on `N10S1_Cs`, each with the
+pieces of the other items that pass their stage 1) and gives those two the full check under both noise models. So
+for every version of this experiment the six noise seeds, the count gate, the flicker clause and the camera-matched
+noise are **not run**, and no version here is called a candidate. The finalist rule of Amendment 1 was applied once,
+before this decision (N10S1_C and N10S1_Cs tie at 190.86; I named `N10S1_Cs`), and `N10S1_Cs_O` is registered so
+that the fold-in can be read at stage 1.
+
 **Part 2** gets stage 1 only, unless it is folded into the finalist. The measuring census of the one-sided reading
 (one pass of stage 11's response over the in-scope frames, a single process) runs outside the slots if it takes under
 5 minutes, as the coordinator allows.

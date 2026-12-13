@@ -48,4 +48,4 @@ if __name__ == "__main__":
     part1()
     if "--part2" in sys.argv:
         import make_specs2
-        make_specs2.part2(spec, put)
+        make_specs2.part2(spec, put, extra=("N10S1_Cs",))      # the finalist of stage 1 (ENTRY.md), with the one-sided rule folded in
