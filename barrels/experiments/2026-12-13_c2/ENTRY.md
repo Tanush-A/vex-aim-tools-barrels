@@ -46,9 +46,18 @@ By place, clean photos (today / C2 / N2): black table 5 / 18 / 22 of 26; ottoman
 11.0 / 12.11; bathroom 13.5 / 14.25 / 14.25; glass 14.8 / 15 / 15; home white, campus, ABP gray, pale wood, ABP white
 unchanged.
 
-Against the bases on the six seeds, judge's noise (`vs_base_old/`): C2 against C1s +2.19 to +3.81, 8 to 12 gained and 0
-lost on every seed, boxes off a barrel lower on every seed. N2 against N10S1_Cs +0.50 to +2.61, 2 to 5 gained and 0 lost
-on every seed, boxes off a barrel the same or 0.11 higher. Every verdict NO CLEAR DIFFERENCE (inside +5.70).
+Against the bases on the six seeds (`vs_base_old/`, `vs_base_cal/`):
+
+| | judge's noise | camera-matched noise |
+|---|---|---|
+| C2 against C1s, found | +2.19 to +3.81; 8 to 12 gained, 0 lost on every seed | +2.19 to +3.33; 8 to 10 gained, 0 lost on every seed |
+| C2 against C1s, boxes off a barrel | lower on every seed (by 0.4 to 1.4) | lower on every seed (by 0.4 to 2.6) |
+| C2 against C1s, verdicts | 6 NO CLEAR DIFFERENCE | 4 PASS (boxes off a barrel down by more than the noise), 2 NO CLEAR DIFFERENCE |
+| N2 against N10S1_Cs, found | +0.50 to +2.61; 2 to 5 gained, 0 lost on every seed | +1.50 to +1.75; 3 or 4 gained, 0 lost on every seed |
+| N2 against N10S1_Cs, boxes off a barrel | the same or 0.11 higher | the same on five seeds, 0.22 higher on one |
+| N2 against N10S1_Cs, verdicts | 6 NO CLEAR DIFFERENCE | 6 NO CLEAR DIFFERENCE |
+
+The gains in found are all inside the +5.70 margin. No seed loses a barrel against its base under either noise.
 
 Frames that change on the clean photos. C2 against C1s, 9: `lampcool3_wood_occl_04`, `lampcool6_wood_cluster_01`,
 `lampcool6_wood_occl_02`, `lampcool6_wood_occl_04`, `window_black_occl_04` (L-a); `lampcool6`, `lampmid6`,
