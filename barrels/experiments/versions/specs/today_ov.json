@@ -1,0 +1,9 @@
+{
+ "note": "today + the add-only overlap rule (L-a, 2026-12-12): an earlier box of the other color does not block a new box when the two are two barrels, one in front of the other",
+ "from": "2026-12-12_la_overlap",
+ "spec": {
+  "det": {
+   "x_overlap": 1.0
+  }
+ }
+}

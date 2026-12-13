@@ -195,8 +195,12 @@ def make(arm: str | dict):
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
-            kw = {k: v for k, v in spec["sized"].items() if k != "win"}
+            kw = {k: v for k, v in spec["sized"].items() if k not in ("win", "table")}
             seg = lambda fr: colorx.sized(_blur(fr, spec.get("blur")), m, state["wide"], CAM, hints=hints if spec.get("hints") == 2 else (), segment=segfn, **kw)
+            if spec["sized"].get("table"):      # L-g (2026-12-12): the wide windows only when the table read from the bottom rows says the frame is safe
+                px = segfn or (lambda f, mdl: pl.segment(f, mdl)[0])
+                seg = _tablegate().gate(seg, lambda fr: px(_blur(fr, spec.get("blur")), m), lambda fr: px(_blur(fr, spec.get("blur")), state["wide"]),
+                                        spec["sized"]["table"], CAM, dcfg)
         elif spec.get("blur"):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
         elif xm:
@@ -211,6 +215,10 @@ def make(arm: str | dict):
             import functools
             p = spec["s12_persist"]
             s12_make = functools.partial(_persist().Persist12, mem=state.setdefault("s12_mem", {}), k=int(p["k"]), level=p["level"])
+        if spec.get("s12_solid") is not None:       # 2026-12-12_lb_specks: stage 12 paints only solid clumps (solid.py); {} = measure only
+            import functools
+            assert not spec.get("s12_persist"), "s12_solid and s12_persist each put their own Stage12 in: they are not composed"
+            s12_make = functools.partial(_solid().Solid12, rule=spec["s12_solid"])
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace,
@@ -253,6 +261,30 @@ def _persist():
     return sys.modules["c1s_persist"]
 
 
+def _tablegate():
+    """The module of experiment L-g (the wide windows gated by the table read from the bottom rows), loaded only by a spec
+    whose ``"sized"`` has a ``"table"`` rule."""
+    import importlib.util
+    if "lg_tablegate" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("lg_tablegate", HERE.parent / "2026-12-12_lg_table" / "tablegate.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["lg_tablegate"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["lg_tablegate"]
+
+
+def _solid():
+    """The module of experiment 2026-12-12_lb_specks (stage 12 paints only solid clumps), loaded only by a spec with
+    ``"s12_solid"``."""
+    import importlib.util
+    if "lb_solid" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("lb_solid", HERE.parent / "2026-12-12_lb_specks" / "solid.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["lb_solid"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["lb_solid"]
+
+
 def _cutout():
     """The module of experiment R3 (cut a barrel out by its stripe), loaded only by a spec with ``"cutout"``."""
     import importlib.util
@@ -274,6 +306,11 @@ def color_mask(arm, frame):
         fc = pl.Frame.from_image(stack.corr.exposure_then_half_gray(np.asarray(frame.bgr)))
     fc = _blur(fc, spec.get("blur"))
     if "sized" in spec:
-        kw = {k: v for k, v in spec["sized"].items() if k != "win"}
-        return colorx.sized(fc, m, model_for(spec["sized"]["win"]), CAM, **kw)
+        kw = {k: v for k, v in spec["sized"].items() if k not in ("win", "table")}
+        wide = model_for(spec["sized"]["win"])
+        if spec["sized"].get("table"):          # L-g: the same gate as in ``make`` (no sticky memory here: for looking and for the body proposer's paint)
+            dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
+            return _tablegate().gate(lambda fr: colorx.sized(fr, m, wide, CAM, **kw), lambda fr: pl.segment(fr, m)[0], lambda fr: pl.segment(fr, wide)[0],
+                                     spec["sized"]["table"], CAM, dcfg)(fc)
+        return colorx.sized(fc, m, wide, CAM, **kw)
     return pl.segment(fc, m)[0]

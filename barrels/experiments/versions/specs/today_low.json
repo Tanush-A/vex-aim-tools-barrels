@@ -1,0 +1,9 @@
+{
+ "note": "today + the nearer of two readings of a stripe: its middle row, and its lowest row as the bottom seam (L-d2, x_low_seam; 2026-12-12)",
+ "from": "2026-12-12_ld2_bottom",
+ "spec": {
+  "det": {
+   "x_low_seam": 1.0
+  }
+ }
+}

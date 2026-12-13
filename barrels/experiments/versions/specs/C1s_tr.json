@@ -1,0 +1,31 @@
+{
+ "note": "C1s with the bottom-row table as the proposer's reference: the body must stand out by 0.5 from the table read from the bottom rows (tablerow.read), in place of the two side boxes (L-g use 2, 2026-12-12)",
+ "from": "2026-12-12_lg_table",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {
+   "x_table": "ref"
+  },
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  }
+ }
+}

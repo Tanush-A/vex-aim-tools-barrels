@@ -238,6 +238,10 @@ class ProposeConfig:
     differs from its neighbour" (``margin``), now between the body and the table."""
     stripe_min: float = 0.9          # a weaker stripe: strength at least this (stage 11 asks 1.15)
     body_min: float = 0.5            # the body stands out from the table on both sides (``Read.score``) by at least this
+    x_table: str = ""                # EXPERIMENT L-g (2026-12-12), "" = off. The table read from the bottom rows of the frame
+                                     # (``tablerow.read`` with ``boxes`` masked out): "ref" in place of the side boxes, "also" as one
+                                     # more table the body must stand out from, "fallback" only when no side box can be read.
+                                     # When the reader has too little clean table, the rule runs as with "" (the side boxes alone)
 
 
 def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel, det_cfg, pcfg: ProposeConfig = ProposeConfig(),
@@ -247,12 +251,17 @@ def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel
     beside it by ``body_min`` (side boxes on ``boxes`` dropped), and which passes stage 11's own checks (``measure``:
     orange part, extent) is painted into ``mask`` (where it is OTHER) as stage 11 paints; stages 1-10 run on that mask
     and a box that holds such a candidate's stripe point and is on none of ``boxes`` is added (source "body")."""
-    from . import contrast as cn, counting as ct, detector as det
+    from . import contrast as cn, counting as ct, detector as det, overlap as ov
     ccfg = ccfg if ccfg is not None else cn.ContrastConfig()
     wcfg = replace(ccfg, strength_min=pcfg.stripe_min)
     resp = cn.respond(rgb, cam, wcfg)
     cands = cn.find(rgb, cam, wcfg, resp=resp)
     found = [tuple(b.bbox) for b in boxes]
+    tq = None                                   # L-g: the bottom-row table's q, when asked for and readable
+    if pcfg.x_table:
+        from . import tablerow
+        t = tablerow.read(rgb, boxes, cam)
+        tq = t.q if t.ok else None
     S = None
     feat = None
     painted = np.asarray(mask).copy()
@@ -264,6 +273,14 @@ def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel
         S = S or Pixels(rgb)
         rd = read_box(S, c.box, c.stripe, others=found)
         sc = rd.score(c.color)
+        if tq is not None:                      # L-g: the body against the bottom-row table (one table, no "smaller of two sides")
+            st = None if rd.body is None else (1.0 if c.color == ORANGE else -1.0) * (rd.body[2] - tq)
+            if pcfg.x_table == "ref":
+                sc = st
+            elif pcfg.x_table == "also":
+                sc = None if sc is None or st is None else min(sc, st)
+            elif pcfg.x_table == "fallback" and sc is None:
+                sc = st
         row = {"color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3), "body": None if sc is None else round(sc, 3)}
         if sc is None or sc < pcfg.body_min:
             row["why"] = "no_table" if sc is None else "body"
@@ -283,5 +300,5 @@ def propose(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraModel
         return list(boxes)
     run = det.detect(painted, det_cfg, cam)
     new = [replace(b, source=SOURCE) for b in run
-           if any(cn._inside(b.bbox, c.x, c.row) for c in keep) and not any(ct.is_on(b, o) for o in boxes)]
+           if any(cn._inside(b.bbox, c.x, c.row) for c in keep) and not ov.blocked(b, boxes, det_cfg, cam, "body")]
     return sorted(list(boxes) + new, key=lambda b: b.bbox[0])

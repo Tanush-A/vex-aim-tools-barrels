@@ -29,7 +29,7 @@ sys.path.insert(0, str(BARRELS / "experiments" / "2026-11-27_contrast_gaps"))
 import corr  # noqa: E402
 import gaps  # noqa: E402
 
-from barrels import contrast as cn, counting as ct, detector as det, geometry as geo, pipeline as pl, stage12 as s12  # noqa: E402
+from barrels import contrast as cn, counting as ct, detector as det, geometry as geo, overlap as ov, pipeline as pl, stage12 as s12  # noqa: E402
 from barrels.io import OTHER  # noqa: E402
 
 CAM = geo.AIM_4A8B6118_BOXFIT
@@ -92,13 +92,14 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
         return False
 
     skip = [b for b in b10 if not yields(b)]
-    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints))   # hints: live only (2026-12-03)
+    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints),   # hints: live only (2026-12-03)
+                                      found=tuple(skip), overlap=float(getattr(dcfg, "x_overlap", 0.0) or 0.0))          # L-a (2026-12-12), 0 = off
     gone = [b for b in b10 if yields(b) and loses(b)]
     kept10 = [b for b in b10 if b not in gone]
     out = list(kept10)
     if any(c.info.get("painted") for c in cands):
         run2 = det.detect(painted, dcfg, cam)
-        new = [replace(b, source=cn.SOURCE) for b in run2 if not any(ct.is_on(b, o) for o in kept10)]
+        new = [replace(b, source=cn.SOURCE) for b in run2 if not ov.blocked(b, kept10, dcfg, cam, "stage11")]
         out += new
         out += [g for g in gone if not any(ct.is_on(n, g) or ct.is_on(g, n) for n in new)]     # nothing took its place: it stays
     else:
@@ -128,7 +129,7 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
                 c.info["painted"] = cn.paint(c, feat, resp.good, painted2, CFG, free)
             if any(c.info.get("painted") for c in keep):
                 final = det.detect(painted2, dcfg, cam)
-                out += [replace(b, source="contrast_edge") for b in final if not any(ct.is_on(b, o) for o in out)]
+                out += [replace(b, source="contrast_edge") for b in final if not ov.blocked(b, out, dcfg, cam, "edge")]
                 mask = painted2
                 if steps is not None:
                     steps.append(("edge", painted2))
@@ -139,7 +140,7 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
         if kept:
             m2 = g11.paint(mask, kept, rbg)
             run3 = det.detect(m2, dcfg, cam)
-            new = [replace(b, source="gray") for b in run3 if not any(ct.is_on(b, o) for o in out)]
+            new = [replace(b, source="gray") for b in run3 if not ov.blocked(b, out, dcfg, cam, "gray")]
             if new:
                 out = sorted(out + new, key=lambda b: b.bbox[0])
                 mask = m2

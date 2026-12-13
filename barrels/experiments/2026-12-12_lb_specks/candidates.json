@@ -1,0 +1,17 @@
+{
+ "c05": {"core": 0.5},
+ "c10": {"core": 1.0},
+ "u05": {"core": 0.5, "of": "union"},
+ "u10": {"core": 1.0, "of": "union"},
+ "s0": {"floor_w": 16},
+ "s0u": {"floor_w": 16, "of": "union"},
+ "s0c05": {"floor_w": 16, "core": 0.5},
+ "fit": {"fit": [1.2, 1.15]},
+ "c05fit": {"core": 0.5, "fit": [1.2, 1.15]},
+ "s0fit": {"floor_w": 16, "fit": [1.2, 1.15]},
+ "s0c05fit": {"floor_w": 16, "core": 0.5, "fit": [1.2, 1.15]},
+ "fill3": {"fill": 0.3},
+ "fill5": {"fill": 0.5},
+ "t35": {"table": 0.35},
+ "t50": {"table": 0.5}
+}
