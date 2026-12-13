@@ -90,3 +90,23 @@ masks, and writes on the row when the two runs' boxes differ. A version whose sp
 still gets its boxes; the tab then says which key, and the step view shows whatever masks the trace returned (or only
 the color step's mask, as "no step view for this version"). A new step can join the step view by appending
 `(name, mask)` to `trace["masks"]`; give it a name and two colors in `STEPS` of `gallery.py`.
+
+**The pieces of the logic block of 2026-12-12 (added 2026-12-13).** Four of them keep nothing of their own paint, so
+the gallery reads them through taps (`_tap` in `gallery.py`): for one traced run a tap stands in front of the real
+function, calls it, keeps what it painted and is taken off again. No box changes; the row would say so if one did.
+
+| spec key | what the step view shows |
+|---|---|
+| `det.x_overlap` (L-a, the already-there rule) | a white outline just outside a box the rule let in on an earlier box of the other color |
+| `contrast.x_oneside_cut` (L-c, the one-sided stripe) | its paint (dark red; dark violet for the blue class), after stage 11's; an outline on a box on its stripe |
+| `s12_solid` (L-b, stage 12 fits one barrel) | the paint the rule took away from stage 12, dim (dim brown; dim teal): it is in no mask |
+| `contrast.x_asym` (L-f, the asymmetric pass) | its paint (olive; dark cyan), on top of the last step's mask; an outline on a box it added |
+| `det.x_low_seam` (L-d2), `body.x_table` (L-g) | nothing: they move or refuse boxes and paint nothing |
+
+Under the step view of such a version there is one more line: per piece, the boxes it added, changed or removed,
+counted against the same version run without that piece on the same photo (`PIECES`, `pieces_of`, `box_diff`). One
+worker renders every version of a photo, so a run two versions share (C1s is C1s_ov without its piece) is made once.
+
+`summary.md` ends with two more tables: per version, on how many train photos the boxes drawn differ from the clean
+boxes its experiment stored (`STORED`; expected 0) and how many rows have a note on the step view; and what each
+piece did over the train photos.
