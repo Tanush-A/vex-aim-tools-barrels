@@ -26,7 +26,8 @@
 
 - **Logic block L-a to L-g running since 2026-12-12 (this bullet is replaced when it ends).** Exploration: no test look, no merge. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1. **Compute triage since 2026-12-13:** a full check costs hours of a job slot per version, so every candidate is screened on the clean photos (`check.py --clean`) and only one finalist per item gets the seeds, the gate, the flicker run and the camera-matched noise. State by L-number:
   - **L-d done:** most misses are color problems. Brightness 1 out, C1s misses 28.9 of 219: 19.8 not painted by any step (black table, ottoman, lamp 3), 4.5 logic, 4.6 a box that does not count. today 37.7 / 1.7 / 7.2, N10S1 12.8 / 6.0 / 5.3. Largest logic rule: the add-only rule against a box of the other color (1.5, L-a). Tables: `results/2026-12-12_ld_census/census.md` on `wip/versions`.
-  - **L-d2 started** (follow-up of L-d): frame-cut barrels whose box bottom is drawn 12 to 20 px high (2.3 placements on C1s).
+  - **L-d2 done, not adopted:** the four barrels are cut by the frame's side; only the stripe's flank shows, so the barrel reads farther and the bottom 12 to 20 px high. Reading the stripe's lowest row as the seam fixes them but breaks more whole stripes (C1s 7 gained, 9 lost; N10S1 FAIL at the glass table). Clean photos only.
+  - **C2 and N2 planned** (`wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`): the pieces that pass on the clean photos combined on C1s and on N10S1 + C1s's pieces; these two get the full check under both noises.
   - **L-a** (the "already there" rule ignores color and depth): running.
   - **L-b** (stage 12 specks): running.
   - **L-c + L-e** (close-up path; the combinations never run): running.
