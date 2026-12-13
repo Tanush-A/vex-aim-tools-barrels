@@ -1,0 +1,32 @@
+{
+ "note": "L-c: C1s + the one-sided stripe on the rows where the frame cuts the lower body (contrast_oneside, 2026-12-13)",
+ "from": "2026-12-12_lce_closeup",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  }
+ }
+}

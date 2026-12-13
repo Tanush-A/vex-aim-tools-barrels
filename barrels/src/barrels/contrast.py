@@ -133,6 +133,10 @@ class ContrastConfig:
     # by "the orange part is redder than the table beside it" by ``margin`` (bodytable.Read.orange_vs_table; the absolute
     # check stays when no side of the table can be read, and inside a live hint box). False: today.
     x_orange_vs_table: bool = False
+    # EXPERIMENT (L-c, 2026-12-13, experiments/2026-12-12_lce_closeup): True adds the one-sided stripe (contrast_oneside.py):
+    # on the rows where the frame's bottom edge cuts the lower body band (stage 11 reads none of them), a stripe is read
+    # against the upper body band alone, with the numbers above. False: today.
+    x_oneside_cut: bool = False
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -611,6 +615,9 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
             feat = features(rgb, cfg.feat_offset, cfg.bright)
         measure(c, resp, feat, cfg, hints, avoid=skip_boxes)
         c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
+    if cfg.x_oneside_cut:                               # EXPERIMENT L-c (2026-12-13), off by default: a close barrel whose lower
+        from . import contrast_oneside as co            # body the frame cuts, read from its stripe against the upper body alone
+        cands = cands + co.extend(rgb, out, free, cands, cam, cfg, skip_boxes, feat)
     return out, cands
 
 
