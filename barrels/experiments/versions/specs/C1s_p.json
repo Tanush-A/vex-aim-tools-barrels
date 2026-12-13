@@ -1,0 +1,39 @@
+{
+ "note": "C1s + N10S1's wide colors in barrel-sized patches, no switch: the reference for C1s_tg that shows what the table switch itself does (L-g, 2026-12-13; the combination itself is item L-e)",
+ "from": "2026-12-12_lg_table",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  }
+ }
+}

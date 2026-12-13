@@ -1,0 +1,33 @@
+{
+ "note": "N10S1 with its wide colors gated by the table: the patches only when the table read from the bottom rows has at most 0.62265 of its pixels inside the wide windows, else the fixed colors (L-g use 1; its registered verdict is STOP, run on clean photos for the record, 2026-12-13)",
+ "from": "2026-12-12_lg_table",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4,
+   "table": {
+    "max": {
+     "in_wide": 0.62265
+    }
+   }
+  },
+  "yield": true
+ }
+}
