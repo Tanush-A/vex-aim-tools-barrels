@@ -176,3 +176,17 @@ census's own check).
 So "meets all six" can be said for no version. The most that can be said: `today_ov` and `N10S1_ov` pass or fail stage
 1; `C1s_ov` passes or fails the stages it reached, with the calibrated flicker clause open. The stop conditions stand:
 one round, nothing changed after a judged result.
+
+## Amendment 2 (2026-12-13): this item stops after stage 1
+
+**Reason: the coordinator's plan, not any result.** Written while the stage 1 run was still waiting for its slot,
+before any of its numbers was read. Stages 2 and 3 of amendment 1 are not run here, for any version. The coordinator
+combines the pieces that pass stage 1 into two finalists and gives those the one full check under both noise models
+(`origin/wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`). Its rule for a piece that adds barrels, against its own
+base on the clean photos: found up by 0.5 placements or more, gained at least three times lost, no box on a clean
+empty frame, boxes off a barrel up by at most 0.5, cluttered-empty boxes not up. `compare.py` prints that test beside
+this plan's own clauses.
+
+So for `today_ov`, `C1s_ov` and `N10S1_ov`: clauses 1 and 2 and the clean half of clause 4 are judged. **Not run, for
+every version: the noise seeds (clauses 3 and 4), the count gate (clause 5), the flicker clause (clause 6), anything
+under the calibrated noise.** Nothing here says the rule is safe under noise.
