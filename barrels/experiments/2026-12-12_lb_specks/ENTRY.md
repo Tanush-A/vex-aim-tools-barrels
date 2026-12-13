@@ -12,7 +12,7 @@ check); `python -m pytest` 1087 passed. Not merged anywhere.
 **Can solid clumps be told from specks? No.** The barrels that only stage 12 finds are not solid paint. They are a
 body with a hole where the highlight is, a thin lid arc, a few bands, and in N10S1 often only the outline of a
 stripe. Some strays are solid (a jar label, a tin, the dark doorway behind the wood desk). Every rule that asks for
-solid paint loses 3 to 16 of C1s's 21 such barrels and 7 to 34 of N10S1's 39. The rule as named, "stage 12 paints
+solid paint loses 3 to 13 of C1s's 21 such barrels and 7 to 34 of N10S1's 39. The rule as named, "stage 12 paints
 only solid, barrel-shaped clumps", hit the stop condition at the measuring step and was not judged.
 
 **What does work, on C1s:** the "barrel-shaped" half alone. A clump that cannot fit ONE barrel loses its paint (wider
