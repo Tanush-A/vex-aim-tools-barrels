@@ -115,6 +115,18 @@ def main():
             if noise == "old":
                 detail.append((base, name, b0, b1, jb, jf))
     L.append("")
+    # ---- the warm-lamp sets, each on its own (clean photos; per frame, not per placement)
+    L += ["## The warm-lamp sets, each on its own (clean photos; barrels found per frame, strict rule): base -> `_asym`", "",
+          "| set | barrels | " + " | ".join(f"`{b}`" for b in BASES) + " |", "|---|---|---|---|---|"]
+    for cond in T.WARM + ["all mid-lamp sets", "all cool-lamp sets"]:
+        group = T.MID if cond.startswith("all mid") else T.COOL if cond.startswith("all cool") else [cond]
+        ss = [s for s in scope if ct.condition_of(s) in group]
+        cells = []
+        for base, name, b0, b1, jb, jf in detail:
+            cb, cv = frame_counts(b0, truth, ss), frame_counts(b1, truth, ss)
+            cells.append(f"{sum(x.n_gt(ct.FOUND) for x in cb.values())} -> {sum(x.n_gt(ct.FOUND) for x in cv.values())}")
+        L.append(f"| {cond} | {sum(len(truth.gts[s]) for s in ss)} | " + " | ".join(cells) + " |")
+    L.append("")
     # ---- empty frames, the added boxes
     L += ["## The empty frames (clean photos, brightness 1 out)", "",
           f"{len(empties['clean'])} clean empty frames, {len(empties['cluttered'])} cluttered empty frames.", "",
