@@ -593,18 +593,22 @@ def paint(c: Candidate, feat: np.ndarray, good: np.ndarray, out: np.ndarray, cfg
 
 
 def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
-                  skip_boxes: tuple = (), hints: tuple = ()) -> tuple[np.ndarray, list[Candidate]]:
+                  skip_boxes: tuple = (), hints: tuple = (), found: tuple = (), overlap: float = 0.0) -> tuple[np.ndarray, list[Candidate]]:
     """A copy of the class mask ``base`` (the fixed colors' mask; kept as it is, only pixels it left OTHER are
     painted) with the paint of every candidate that passes its checks. ``skip_boxes``: boxes (x0, y0, x1, y1) of
     barrels already found; a candidate whose stripe point lies in one is left alone. Returns (mask, candidates); each
-    candidate's ``info["painted"]`` says how many pixels it got (0 = refused, see ``info["reasons"]``)."""
+    candidate's ``info["painted"]`` says how many pixels it got (0 = refused, see ``info["reasons"]``).
+    EXPERIMENT L-a (2026-12-12), ``overlap`` above 0 (``DetConfig.x_overlap``; 0 = today): ``found`` are the Barrels
+    behind ``skip_boxes``, and a box of the other color that stands behind the candidate no longer makes it
+    ``found_already`` (``overlap.found_already``)."""
+    from . import overlap as ov
     out = np.asarray(base).copy()
     free = out == OTHER
     resp = respond(rgb, cam, cfg)
     cands = find(rgb, cam, cfg, resp=resp, hints=hints)
     feat = None
     for c in cands:
-        if any(_inside(b, c.x, c.row) for b in skip_boxes):
+        if (ov.found_already(c, found, cam) if overlap else any(_inside(b, c.x, c.row) for b in skip_boxes)):
             c.info = {"reasons": ["found_already"], "painted": 0}
             continue
         if feat is None:
@@ -626,7 +630,8 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     ``log``: pass a list to get one dict per candidate (its color, stripe point, strength and ``reasons``,
     ``painted``); diagnostics only, the answer never depends on it."""
     from . import counting as ct, detector as det, overlap as ov
-    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints))
+    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints),
+                                   found=tuple(boxes), overlap=float(getattr(det_cfg, "x_overlap", 0.0) or 0.0))
     if log is not None:
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)

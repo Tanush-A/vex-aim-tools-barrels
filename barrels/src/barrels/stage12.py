@@ -113,7 +113,8 @@ def base(frame: pl.Frame, model: pl.Model | None = None, cam=None, det_cfg=None)
     det_cfg = det_cfg if det_cfg is not None else det.DetConfig()
     mask0 = pl.segment(frame, model)[0]
     boxes10 = det.detect(mask0, det_cfg, cam)
-    painted, cands = cn.contrast_mask(frame.rgb, mask0, cam, cn.ContrastConfig(), skip_boxes=tuple(b.bbox for b in boxes10))
+    painted, cands = cn.contrast_mask(frame.rgb, mask0, cam, cn.ContrastConfig(), skip_boxes=tuple(b.bbox for b in boxes10),
+                                      found=tuple(boxes10), overlap=float(getattr(det_cfg, "x_overlap", 0.0) or 0.0))
     if not any(c.info.get("painted") for c in cands):
         return Base(mask0, mask0, list(boxes10), list(boxes10))
     new = det.detect(painted, det_cfg, cam)

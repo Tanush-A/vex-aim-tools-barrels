@@ -92,7 +92,8 @@ def run(frame: pl.Frame, corr_mode: str | None, edge: bool, stage12: bool, model
         return False
 
     skip = [b for b in b10 if not yields(b)]
-    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints))   # hints: live only (2026-12-03)
+    painted, cands = cn.contrast_mask(rgb, mask0, cam, CFG, skip_boxes=tuple(b.bbox for b in skip), hints=tuple(hints),   # hints: live only (2026-12-03)
+                                      found=tuple(skip), overlap=float(getattr(dcfg, "x_overlap", 0.0) or 0.0))          # L-a (2026-12-12), 0 = off
     gone = [b for b in b10 if yields(b) and loses(b)]
     kept10 = [b for b in b10 if b not in gone]
     out = list(kept10)

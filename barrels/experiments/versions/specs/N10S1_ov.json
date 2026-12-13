@@ -1,0 +1,29 @@
+{
+ "note": "N10S1 + the add-only overlap rule (L-a, 2026-12-12): an earlier box of the other color does not block a new box when the two are two barrels, one in front of the other",
+ "from": "2026-12-12_la_overlap",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_overlap": 1.0
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true
+ }
+}
