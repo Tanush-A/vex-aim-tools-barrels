@@ -149,6 +149,39 @@ compare.py C1s_shape:C1s N10S1_shape:N10S1 > results/2026-12-12_lb_specks/compar
 black table found on the clean photo and on each seed, seeds, count gate, flicker clause, stray boxes that come and
 go and stage 12's share of them.
 
+## Amendment, 2026-12-13 05:30: checks dropped (the coordinator's compute triage, NOT the results)
+
+Written while the first judged command was running (`check.py C1s_shape N10S1_shape --noise cal`: its judge part,
+clean photos and six seeds against today, had finished for both versions; the flicker run of `C1s_shape` was under
+way). With one OpenCV thread a frame costs 2 to 3 times the planned time and other workers waited hours for a slot, so
+the coordinator cut every item to its minimum. Nothing below was decided from a result.
+
+Kept:
+
+- `C1s_shape`, the one finalist: the full check under the camera-matched noise (judge on the clean photos and six
+  seeds against today, the flicker run, the count gate and the flicker clause). The running command is let finish
+  the flicker run of `C1s_shape`; the gate is then made from that stored run by `check.py`'s own `gate()`
+  (`finish_gate.py`), so the numbers are the standard check's.
+- `N10S1_shape`: what had finished (the judge on the clean photos and six seeds against today, camera-matched noise),
+  and the clean-photo judge against N10S1 (`check.py --clean`).
+- `C1s_shape` against C1s on the clean photos (`check.py --base C1s --clean`).
+
+Dropped, not run:
+
+- Every check under the old noise (the judge's seeds, flicker, gate), both versions.
+- `N10S1_shape`: its flicker run, count gate and flicker clause under either noise.
+- The seed runs against the base (`--base C1s`, `--base N10S1`). In their place the report sets the two runs against
+  today side by side: the same six re-shot photos, so found and each place can be compared seed by seed, but the
+  judge's formal verdict of version against base on the seeds is not made.
+- The census of the judged versions (which step drew each stray box). Stage 12's share of `C1s_shape`'s stray boxes
+  is therefore NOT measured; only the what-if's count of stage 12 alone is given.
+- The measuring step under the old noise for N10S1 (the run that lost its record is not run again). C1s under the old
+  noise was measured and scanned.
+
+So the pass rule is read as follows: clauses 1, 3, 4, 5 and 6 for `C1s_shape` under the camera-matched noise only;
+clause 2 against today as written, against C1s only by the side-by-side numbers. Under the old noise nothing is
+claimed. `N10S1_shape` gets no verdict on clauses 3, 4 and 6.
+
 ## Stop
 
 One round. No number, rule or clause is changed after a judged result, and no other candidate of the scan (box fill,
