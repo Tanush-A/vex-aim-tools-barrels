@@ -112,3 +112,36 @@ the same way, but the defaults do not change whatever it shows.
   verify stages keep today's reading. A smaller change, and every existing version gives identical boxes.
 - A gain here rests on four barrels on three arrangements. The report will say so.
 - `barrels/docs` is not edited (the block's rule); the write-up is `ENTRY.md` and `results/2026-12-12_ld2_bottom/compare.md`.
+
+## Amendment 1 (2026-12-13): fewer checks, in stages. Written before any run with the rule on
+
+**Reason: the coordinator's compute triage, not a result.** A full check of three versions under one noise took 5.6
+hours of a shared slot tonight, and other workers waited 3 to 5 hours. No judged run of this experiment had started:
+the full run was still waiting for a slot and was killed there. What had been read by then: the census with no rule on,
+and its stop check A (44 predicted bottoms moved in, 16 moved out, so no stop).
+
+The runs are now staged (`check.py --clean`, cherry-picked from `wip/versions` ae053da7: no seeds, no gate, no flicker):
+
+1. **Stage 1, clean photos only, all three versions:** `today_low`, `C1s_low`, `N10S1_low` against `today`, and
+   `C1s_low` against `C1s`, `N10S1_low` against `N10S1`.
+2. **Stage 2, the full check under the old noise (six seeds, the count gate, the flicker run), for `C1s_low` only, and
+   only if stage 1 shows a real gain against `C1s`:** item 1 of the pass rule holds (found not lower, not FAIL, at
+   least two of the four barrels found), more barrels are gained than lost, and no box appears on a clean empty frame.
+3. **Stage 3, the camera-matched noise, for `C1s_low` only, and only if it passes stage 2:** its six seeds against
+   today (`--skip gate,flicker`).
+4. `today_low` and `N10S1_low` stay at stage 1.
+
+**What is dropped from the plan above, and what that does to the pass rule:**
+
+- `today_low` and `N10S1_low`: items 2, 3 and 4 (the seeds, the gate, the flicker run) are not run under either noise.
+  They can only be reported as "clean photos only". Neither can be said to work.
+- `C1s_low`, item 2 (the seeds against its base): not run as its own call. It is read from the stage-2 run against
+  today and the stored run of `C1s` on the same re-shot photos (`results/versions/C1s/judge_vs_today.json`): per seed,
+  found is not lower than the base's by more than 4.75 placements and boxes off a barrel are not higher by more than
+  6.17. The per-place clauses of the judge are not checked for the seeds against the base.
+- `C1s_low` under the camera-matched noise: no gate and no flicker run. Item 4 (edge moves, the flicker clause) is
+  judged under the old noise only. Item 3 under that noise is the seeds only, and only at stage 3.
+- Items 1 and 3 and 4 under the old noise are as written, for `C1s_low`.
+
+So the most this round can say is: the rule works on `C1s` under the old noise, with its seeds under the
+camera-matched noise, and its flicker under that noise not measured.
