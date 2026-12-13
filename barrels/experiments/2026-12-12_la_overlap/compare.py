@@ -69,10 +69,11 @@ def main() -> int:
     ng = fk.load_margins().not_gated
     M = jg.load_margins()
     census = jload(R / "census.json")
-    L = ["# L-a: the add-only overlap rule, judged in stages (2026-12-13)", "",
-         "Made by `experiments/2026-12-12_la_overlap/compare.py` from the runs of `run.sh`. Plan, pass rule and the staging: `PREREG.md` "
-         "(amendment 1). old = the judge's photo noise, cal = the camera-matched noise. Found is out of 219 placements. "
-         "\"not run\" = dropped by the compute triage, not by a result.", ""]
+    L = ["# L-a: the add-only overlap rule, stage 1 (the clean photos), 2026-12-13", "",
+         "Made by `experiments/2026-12-12_la_overlap/compare.py` from the runs of `run.sh stage1`. Plan, pass rule and the staging: `PREREG.md` "
+         "(amendments 1 and 2). Found is out of 219 placements. **Only the clean photos were judged.** The noise seeds, the count gate, the "
+         "flicker clause and everything under the calibrated noise are \"not run\": dropped by the coordinator's compute triage, not by a result. "
+         "The rows of the bases in the second table are their stored runs, for reference (old = the judge's photo noise, cal = the camera-matched noise).", ""]
     T = ["| version | noise | found (clean) | seeds PASS of 6 vs today | count gate | flicker clause | boxes off a barrel (clean) | boxes off a barrel, seeds (min to max) | stray boxes that come and go |",
          "|---|---|---|---|---|---|---|---|---|"]
     D: list[str] = []
@@ -142,6 +143,8 @@ def main() -> int:
             bsv = [r["verdict"] for r in b["noise"]] if b else []
             bex = f"{min(r['extra'] for r in b['noise'])} to {max(r['extra'] for r in b['noise'])}" if b else ""
             bfl = None if base == "today" else jload(stored(base, noise, "flicker.json"))
+            if bfl is not None and "snapshot" not in bfl:          # an older stored file: the snapshot itself, or the numbers only
+                bfl = {"snapshot": bfl, "summary": {"in_scope": fk.summarize(fk.gated(bfl["frames"], ng))}} if "frames" in bfl else None
             fpath, mpath = (fk.FLICKER_PATH, fk.MARGINS_PATH) if noise == "old" else (CAL / "baseline_cal" / "flicker.json", CAL / "baseline_cal" / "flicker_margins.json")
             FM = fk.load_margins(mpath)
             if b:
