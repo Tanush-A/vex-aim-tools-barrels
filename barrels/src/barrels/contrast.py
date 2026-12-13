@@ -600,18 +600,22 @@ def paint(c: Candidate, feat: np.ndarray, good: np.ndarray, out: np.ndarray, cfg
 
 
 def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.AIM_4A8B6118_BOXFIT, cfg: ContrastConfig = ContrastConfig(),
-                  skip_boxes: tuple = (), hints: tuple = ()) -> tuple[np.ndarray, list[Candidate]]:
+                  skip_boxes: tuple = (), hints: tuple = (), found: tuple = (), overlap: float = 0.0) -> tuple[np.ndarray, list[Candidate]]:
     """A copy of the class mask ``base`` (the fixed colors' mask; kept as it is, only pixels it left OTHER are
     painted) with the paint of every candidate that passes its checks. ``skip_boxes``: boxes (x0, y0, x1, y1) of
     barrels already found; a candidate whose stripe point lies in one is left alone. Returns (mask, candidates); each
-    candidate's ``info["painted"]`` says how many pixels it got (0 = refused, see ``info["reasons"]``)."""
+    candidate's ``info["painted"]`` says how many pixels it got (0 = refused, see ``info["reasons"]``).
+    EXPERIMENT L-a (2026-12-12), ``overlap`` above 0 (``DetConfig.x_overlap``; 0 = today): ``found`` are the Barrels
+    behind ``skip_boxes``, and a box of the other color that stands behind the candidate no longer makes it
+    ``found_already`` (``overlap.found_already``)."""
+    from . import overlap as ov
     out = np.asarray(base).copy()
     free = out == OTHER
     resp = respond(rgb, cam, cfg)
     cands = find(rgb, cam, cfg, resp=resp, hints=hints)
     feat = None
     for c in cands:
-        if any(_inside(b, c.x, c.row) for b in skip_boxes):
+        if (ov.found_already(c, found, cam) if overlap else any(_inside(b, c.x, c.row) for b in skip_boxes)):
             c.info = {"reasons": ["found_already"], "painted": 0}
             continue
         if feat is None:
@@ -632,8 +636,9 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
     half of the smaller box inside the other), left to right; an added box has ``source == SOURCE``. So a barrel the fixed colors found is never lost or moved.
     ``log``: pass a list to get one dict per candidate (its color, stripe point, strength and ``reasons``,
     ``painted``); diagnostics only, the answer never depends on it."""
-    from . import counting as ct, detector as det
-    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints))
+    from . import counting as ct, detector as det, overlap as ov
+    painted, cands = contrast_mask(rgb, mask, cam, cfg, skip_boxes=tuple(b.bbox for b in boxes), hints=tuple(hints),
+                                   found=tuple(boxes), overlap=float(getattr(det_cfg, "x_overlap", 0.0) or 0.0))
     if log is not None:
         log.extend({"stage": "contrast", "color": c.color, "row": c.row, "x": c.x, "strength": round(c.strength, 3),
                     "reasons": list(c.info.get("reasons", [])), "painted": int(c.info.get("painted", 0))} for c in cands)
@@ -641,7 +646,7 @@ def add_boxes(rgb: np.ndarray, mask: np.ndarray, boxes: list, cam: geo.CameraMod
         out = list(boxes) if not cfg.x_half else half_pass(rgb, mask, painted, list(boxes), cands, cam, det_cfg, cfg, log)
         return out if not cfg.x_asym else _asym_pass(rgb, painted, out, cands, cam, det_cfg, cfg, log)
     new = det.detect(painted, det_cfg if det_cfg is not None else det.DetConfig(), cam)
-    out = list(boxes) + [replace(b, source=SOURCE) for b in new if not any(ct.is_on(b, o) for o in boxes)]
+    out = list(boxes) + [replace(b, source=SOURCE) for b in new if not ov.blocked(b, boxes, det_cfg, cam, "stage11")]
     out = sorted(out, key=lambda b: b.bbox[0])
     out = out if not cfg.x_half else half_pass(rgb, mask, painted, out, cands, cam, det_cfg, cfg, log)
     return out if not cfg.x_asym else _asym_pass(rgb, painted, out, cands, cam, det_cfg, cfg, log)
@@ -778,7 +783,7 @@ def half_pass(rgb: np.ndarray, base: np.ndarray, painted: np.ndarray, boxes: lis
     """``boxes`` plus the boxes of the half pass (see the note above). ``base``: the color step's own mask (for
     ``half_checks``); ``painted``: the mask after stage 11 (a copy of it is painted); ``cands``: stage 11's candidates.
     Never moves or drops a box of ``boxes``. ``log``: one dict per half candidate, diagnostics only."""
-    from . import counting as ct, detector as det
+    from . import counting as ct, detector as det, overlap as ov
     resp = respond(rgb, cam, replace(cfg, x_pass_mean=False))
     halves = half_candidates(rgb, resp, boxes, cands, cam, cfg)
     mask, free, feat = None, None, None
@@ -806,7 +811,7 @@ def half_pass(rgb: np.ndarray, base: np.ndarray, painted: np.ndarray, boxes: lis
     new = det.detect(mask, det_cfg if det_cfg is not None else det.DetConfig(), cam)
     out = list(boxes)
     for c in kept:
-        mine = [b for b in new if b.color == c.color and _inside(b.bbox, c.x, c.row) and not any(ct.is_on(b, o) for o in out)]
+        mine = [b for b in new if b.color == c.color and _inside(b.bbox, c.x, c.row) and not ov.blocked(b, out, det_cfg, cam, "half")]
         if mine:
             out.append(replace(max(mine, key=lambda b: det.box_iou(b.bbox, c.box)), source=HALF_SOURCE))
     return sorted(out, key=lambda b: b.bbox[0])

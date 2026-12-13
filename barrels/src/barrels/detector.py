@@ -91,6 +91,10 @@ class DetConfig:
                                  # centre (today), and its lowest row as the stripe's bottom seam (9 mm up, at the near side). With
                                  # part of the stripe out of view, or the barrel far to the side, the middle row is a flank's row and
                                  # reads too far; the lowest point of a stripe is its nearest (``_nearer_reading``)
+    # EXPERIMENT (L-a, the add-only "already there" rule, 2026-12-12); 0 = today's behaviour
+    x_overlap: float = 0.0       # > 0: a later step (stage 11, the frame-edge rule, stage 12, the body proposer) no longer refuses a new
+                                 # box for lying on an earlier box of the OTHER color when the two are two barrels by the rule of
+                                 # ``overlap.already_there`` (src/barrels/overlap.py). Stages 1-10 themselves never read it
 
     def to_dict(self) -> dict:
         return asdict(self) | {"x_cuts": [list(c) for c in self.x_cuts]}     # lists: the same after a round trip through JSON
