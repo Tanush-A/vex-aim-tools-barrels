@@ -126,3 +126,53 @@ One round. A coding mistake may be fixed; the rule and its form are not changed 
 fails on a version (a found barrel lost, or new boxes off a barrel at least as many as the barrels gained), that
 version fails and the report says so. If the rule fixes fewer barrels than the census's ceiling, the difference is
 reported frame by frame, not repaired.
+
+## Amendment 1 (2026-12-13): the checks are staged, and some are dropped
+
+**Reason: the coordinator's compute triage, not any result.** With one OpenCV thread a frame costs 2 to 3 times the
+estimate; a three-version full check under one noise took 5.6 hours of a job slot for another worker. The first run
+of this plan (`run.sh old`) waited 3.4 hours for a slot, ran 2 minutes and was stopped on the coordinator's word. It
+wrote no result. When this was written no judged number of the rule existed; the only thing seen was the build check
+of `look.py` on the seven frames the census names (commit fa9eb531: `today_ov` finds 3 of its 4, `C1s_ov` 5 of 5,
+`N10S1_ov` 1 of 1).
+
+The rule, its form, the versions and the six clauses are unchanged. What changes is which clauses get run:
+
+| stage | what runs | for | when |
+|---|---|---|---|
+| 1 | `check.py ... --clean`: the pass rule on the clean photos only (no seeds, no gate, no flicker), against today and against its own base | `today_ov`, `C1s_ov`, `N10S1_ov` | always |
+| 2 | the full check under the old noise: six seeds, the count gate, the flicker clause; one candidate per call | `C1s_ov` only | only if stage 1 shows a real gain against C1s: more barrels gained than lost, no new box on a clean empty frame, boxes off a barrel not up by as much as the barrels gained |
+| 3 | the six seeds under the calibrated noise (`--noise cal --skip gate,flicker`) | `C1s_ov` only | only if it passes stage 2 |
+
+`today_ov` and `N10S1_ov` stay at stage 1 unless they tell a different story from `C1s_ov`.
+
+```
+check.py today_ov C1s_ov N10S1_ov C1s N10S1 --clean --out results/2026-12-12_la_overlap/stage1
+check.py C1s_ov   --base C1s   --clean --out results/2026-12-12_la_overlap/stage1_vs_C1s
+check.py N10S1_ov --base N10S1 --clean --out results/2026-12-12_la_overlap/stage1_vs_N10S1
+check.py C1s_ov --noise old --out results/2026-12-12_la_overlap/stage2_old                       (stage 2)
+check.py C1s_ov --noise cal --skip gate,flicker --out results/2026-12-12_la_overlap/stage3_cal   (stage 3)
+```
+
+`C1s` and `N10S1` are named in the first call only so that their boxes are written: with the rule off they must equal
+the stored `results/versions/<name>/boxes.json` on every frame (the second switch, in `contrast_mask`, came after the
+census's own check).
+
+**Which clause is judged where, and what is dropped:**
+
+- Clauses 1 and 2, and the clean half of clause 4: stage 1, all three versions, as planned.
+- Clause 3 (seeds against its own base): no run of its own. For `C1s_ov` it is read from stage 2 and the stored run of
+  C1s, both against today on the same re-shot photos: seed by seed, found not lower than C1s's by more than the margin
+  (4.75) and boxes off a barrel not higher by more than the margin (6.17). The judge's per-place clauses against the
+  base on the seeds are **not checked**. For `today_ov` and `N10S1_ov`: **not run**.
+- Clause 4, the seeds: `C1s_ov` under the old noise at stage 2, under the calibrated noise at stage 3 if it gets
+  there. `today_ov`, `N10S1_ov`: **not run**.
+- Clause 5 (count gate): `C1s_ov` at stage 2 (the counts are on the photo itself and do not depend on the noise).
+  `today_ov`, `N10S1_ov`: **not run**.
+- Clause 6 (flicker): `C1s_ov` under the old noise at stage 2, against today's stored run and against C1s's stored
+  run. Under the calibrated noise: **not run** for any version (C1s itself fails that clause on stray boxes).
+  `today_ov`, `N10S1_ov`: **not run** under either noise.
+
+So "meets all six" can be said for no version. The most that can be said: `today_ov` and `N10S1_ov` pass or fail stage
+1; `C1s_ov` passes or fails the stages it reached, with the calibrated flicker clause open. The stop conditions stand:
+one round, nothing changed after a judged result.
