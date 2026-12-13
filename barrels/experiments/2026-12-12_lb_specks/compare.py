@@ -52,7 +52,7 @@ def _from_clumps(name: str, noise: str) -> str:
     state): the grouping of ``flicker.stray_runs`` (same color, on the first box seen)."""
     p = R / f"clumps_{noise}" / f"{name}.json"
     if not p.exists():
-        return "?"
+        return "?" if name in STORED else "not measured"
     n12 = 0
     for rec in json.loads(p.read_text())["frames"].values():
         groups: list = []
@@ -143,7 +143,29 @@ def row(name: str, base: str | None, noise: str) -> str | None:
             vb = (f"clean {jb['clean']['verdict']} ({jb['clean']['d_found']:+.2f}); seeds {v.count('PASS')} PASS, {v.count('NO CLEAR DIFFERENCE')} no clear difference, "
                   f"{v.count('FAIL')} FAIL ({min(db):+.2f} .. {max(db):+.2f})")
         else:
-            vb = "?"
+            # the compute triage of 2026-12-13: the seed runs against the base were not made. The clean-photo judge
+            # against the base (check.py --clean) and, side by side, the two runs against today on the same re-shots.
+            parts = []
+            pc = R / f"clean_vs_{base}" / name / f"judge_vs_{base}.json"
+            if pc.exists():
+                jc = json.loads(pc.read_text())["clean"]
+                parts.append(f"clean {jc['verdict']} ({jc['d_found']:+.2f}; gained / lost {jc['gained']} / {jc['lost']})")
+            pb = vdir(base, noise) / "judge_vs_today.json"
+            if pb.exists():
+                sb = {x["seed"]: x for x in json.loads(pb.read_text())["noise"]}
+                df, worst = [], (0.0, "")
+                for x in seeds:
+                    y = sb.get(x["seed"])
+                    if y is None:
+                        continue
+                    df.append(x["found"] - y["found"])
+                    for pl_, (_, v) in x["places"].items():
+                        dp = v - y["places"][pl_][1]
+                        if dp < worst[0]:
+                            worst = (dp, f"{pl_}, seed {x['seed']}")
+                if df:
+                    parts.append(f"seeds side by side (no verdict): found {min(df):+.2f} .. {max(df):+.2f}; worst place {worst[0]:+.2f}" + (f" ({worst[1]})" if worst[1] else ""))
+            vb = "; ".join(parts) if parts else "?"
     s = flick(name, noise)
     g = gate_line(name, noise)
     empty = max([j["clean"]["clean_empty"]] + [x["clean_empty"] for x in seeds] + ([s["clean_empty"]] if s else []))
