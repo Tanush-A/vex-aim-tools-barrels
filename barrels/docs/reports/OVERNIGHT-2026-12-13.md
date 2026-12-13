@@ -34,7 +34,7 @@ Rules kept: train frames only, no test frame opened, brightness 1 out, no learne
 | boxes on cluttered empty frames, clean photos | 0 | 0.45 |
 | box on a clean empty frame, any run | none | none |
 
-By the rule set in advance, which allows no failing seed, neither version passes. Both are better than their bases on every count measured. C1s failed the flicker clause under the camera-matched noise with 54 stray boxes, and N10S1 failed it under both noises.
+By the rule set in advance, which allows no failing seed, neither version passes. Both are better than their bases on every count measured. Against its base, neither loses a barrel on any noise seed under either noise, and C2 has fewer boxes off a barrel than C1s on every seed. C1s failed the flicker clause under the camera-matched noise with 54 stray boxes, and N10S1 failed it under both noises.
 
 **The two failing seeds.** C2's is C1s's own. Two half-hidden back barrels at the home white table are found on the newest noisy copy and lost when the still camera reads the median of three copies. N2's is stage 12 drawing four blue boxes on one cluttered glass-table frame. N2's base draws the same boxes, so the new rules are not the cause.
 
