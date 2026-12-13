@@ -1,0 +1,817 @@
+[
+ {
+  "frame": "robot_snap0",
+  "version": "today",
+  "barrel": "the orange barrel, a close-up cut by the frame bottom",
+  "rough_box": [
+   212,
+   226,
+   438,
+   480
+  ],
+  "stripe_rows": [
+   388,
+   433
+  ],
+  "stripe_px_in_view": 10170,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.4,
+    0.0
+   ],
+   [
+    "contrast",
+    0.4,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "orange",
+    [
+     211,
+     248,
+     439,
+     480
+    ],
+    "det1"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.4,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "kept",
+      "",
+      "orange",
+      [
+       211,
+       248,
+       439,
+       480
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.00 (share passing), best share 0.00"
+  ],
+  "others": {},
+  "stage11_candidates": []
+ },
+ {
+  "frame": "robot_snap0",
+  "version": "C1s",
+  "barrel": "the orange barrel, a close-up cut by the frame bottom",
+  "rough_box": [
+   212,
+   226,
+   438,
+   480
+  ],
+  "stripe_rows": [
+   388,
+   433
+  ],
+  "stripe_px_in_view": 10170,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.4,
+    0.0
+   ],
+   [
+    "contrast",
+    0.4,
+    0.0
+   ],
+   [
+    "stage12",
+    0.4,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "orange",
+    [
+     211,
+     248,
+     439,
+     480
+    ],
+    "det1"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.4,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "kept",
+      "",
+      "orange",
+      [
+       211,
+       248,
+       439,
+       480
+      ]
+     ]
+    ]
+   },
+   {
+    "pass": "stage12",
+    "body": 0.4,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "dropped",
+      "add-only: already there",
+      "orange",
+      [
+       211,
+       248,
+       439,
+       480
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.00 (share passing), best share 0.00"
+  ],
+  "others": {
+   "stage12": "references ['orange'], painted 88 px, flood {1: 0.0003}"
+  },
+  "stage11_candidates": []
+ },
+ {
+  "frame": "robot_snap0",
+  "version": "N10S1",
+  "barrel": "the orange barrel, a close-up cut by the frame bottom",
+  "rough_box": [
+   212,
+   226,
+   438,
+   480
+  ],
+  "stripe_rows": [
+   388,
+   433
+  ],
+  "stripe_px_in_view": 10170,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.4,
+    0.0
+   ],
+   [
+    "corrected",
+    0.32,
+    0.0
+   ],
+   [
+    "sized",
+    0.51,
+    0.0
+   ],
+   [
+    "contrast",
+    0.51,
+    0.0
+   ],
+   [
+    "stage12",
+    0.51,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "orange",
+    [
+     211,
+     248,
+     438,
+     480
+    ],
+    "det1"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "sized",
+    "body": 0.51,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "kept",
+      "",
+      "orange",
+      [
+       211,
+       248,
+       438,
+       480
+      ]
+     ]
+    ]
+   },
+   {
+    "pass": "stage12",
+    "body": 0.51,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "dropped",
+      "add-only: already there",
+      "orange",
+      [
+       211,
+       248,
+       438,
+       480
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.00 (share passing), best share 0.00"
+  ],
+  "others": {
+   "stage12": "references ['orange'], painted 105 px, flood {1: 0.0004}"
+  },
+  "stage11_candidates": []
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "today",
+  "barrel": "the blue barrel, left",
+  "rough_box": [
+   18,
+   198,
+   205,
+   395
+  ],
+  "stripe_rows": [
+   322,
+   362
+  ],
+  "stripe_px_in_view": 7480,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.0,
+    0.39
+   ],
+   [
+    "contrast",
+    0.0,
+    0.39
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "orange",
+    [
+     30,
+     269,
+     205,
+     480
+    ],
+    "det1"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.0,
+    "stripe": 0.39,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "kept",
+      "",
+      "orange",
+      [
+       30,
+       269,
+       205,
+       480
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "refused: found_already",
+   "strength 1.21"
+  ],
+  "others": {},
+  "stage11_candidates": [
+   {
+    "color": "blue",
+    "x": 98,
+    "row": 328,
+    "strength": 1.21,
+    "reasons": [
+     "found_already"
+    ],
+    "painted": 0,
+    "orange_part": null,
+    "off": {}
+   }
+  ]
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "today",
+  "barrel": "the orange barrel, right",
+  "rough_box": [
+   228,
+   200,
+   410,
+   415
+  ],
+  "stripe_rows": [
+   338,
+   381
+  ],
+  "stripe_px_in_view": 7826,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.48,
+    0.0
+   ],
+   [
+    "contrast",
+    0.48,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.48,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": []
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.48 (share passing), best share 0.54"
+  ],
+  "others": {},
+  "stage11_candidates": []
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "C1s",
+  "barrel": "the blue barrel, left",
+  "rough_box": [
+   18,
+   198,
+   205,
+   395
+  ],
+  "stripe_rows": [
+   322,
+   362
+  ],
+  "stripe_px_in_view": 7480,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.0,
+    0.39
+   ],
+   [
+    "contrast",
+    0.0,
+    0.39
+   ],
+   [
+    "stage12",
+    0.0,
+    0.39
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "orange",
+    [
+     30,
+     269,
+     205,
+     480
+    ],
+    "det1"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.0,
+    "stripe": 0.39,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "kept",
+      "",
+      "orange",
+      [
+       30,
+       269,
+       205,
+       480
+      ]
+     ]
+    ]
+   },
+   {
+    "pass": "stage12",
+    "body": 0.0,
+    "stripe": 0.39,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "piece/width"
+    ],
+    "boxes_made_on_it": [
+     [
+      "dropped",
+      "add-only: already there",
+      "orange",
+      [
+       30,
+       269,
+       205,
+       480
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "refused: found_already",
+   "strength 1.21"
+  ],
+  "others": {
+   "stage12": "references ['orange'], painted 2051 px, flood {1: 0.0075}"
+  },
+  "stage11_candidates": [
+   {
+    "color": "blue",
+    "x": 98,
+    "row": 328,
+    "strength": 1.21,
+    "reasons": [
+     "found_already"
+    ],
+    "painted": 0,
+    "orange_part": null,
+    "off": {}
+   }
+  ]
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "C1s",
+  "barrel": "the orange barrel, right",
+  "rough_box": [
+   228,
+   200,
+   410,
+   415
+  ],
+  "stripe_rows": [
+   338,
+   381
+  ],
+  "stripe_px_in_view": 7826,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.48,
+    0.0
+   ],
+   [
+    "contrast",
+    0.48,
+    0.0
+   ],
+   [
+    "stage12",
+    0.48,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [],
+  "passes": [
+   {
+    "pass": "fixed",
+    "body": 0.48,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": []
+   },
+   {
+    "pass": "stage12",
+    "body": 0.48,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/width",
+     "piece/width"
+    ],
+    "boxes_made_on_it": []
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.48 (share passing), best share 0.54"
+  ],
+  "others": {
+   "stage12": "references ['orange'], painted 2051 px, flood {1: 0.0075}"
+  },
+  "stage11_candidates": []
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "N10S1",
+  "barrel": "the blue barrel, left",
+  "rough_box": [
+   18,
+   198,
+   205,
+   395
+  ],
+  "stripe_rows": [
+   322,
+   362
+  ],
+  "stripe_px_in_view": 7480,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.0,
+    0.39
+   ],
+   [
+    "corrected",
+    0.15,
+    0.2
+   ],
+   [
+    "sized",
+    0.15,
+    0.2
+   ],
+   [
+    "contrast",
+    0.74,
+    0.36
+   ]
+  ],
+  "final_boxes_on_it": [
+   [
+    "blue",
+    [
+     0,
+     197,
+     200,
+     382
+    ],
+    "contrast"
+   ]
+  ],
+  "passes": [
+   {
+    "pass": "sized",
+    "body": 0.15,
+    "stripe": 0.2,
+    "log_reason": "stripe/area",
+    "log_entries": [
+     "cap/narrow",
+     "cap/width",
+     "cap/width (read as the other color)",
+     "half/far_edge",
+     "half/width",
+     "half/width (read as the other color)",
+     "piece/covered",
+     "piece/width",
+     "stripe/area",
+     "stripe/area (read as the other color)",
+     "stripe/height (read as the other color)",
+     "stripe/width",
+     "stripe/width (read as the other color)"
+    ],
+    "boxes_made_on_it": [
+     [
+      "dropped",
+      "yield: a box of stages 1-10 gave way to stage 11's",
+      "orange",
+      [
+       33,
+       273,
+       202,
+       480
+      ]
+     ]
+    ]
+   },
+   {
+    "pass": "contrast",
+    "body": 0.74,
+    "stripe": 0.36,
+    "log_reason": "barrel/kept",
+    "log_entries": [
+     "barrel/kept",
+     "cap/width (read as the other color)",
+     "half/width (read as the other color)",
+     "piece/covered",
+     "piece/width",
+     "stripe/area (read as the other color)",
+     "stripe/height (read as the other color)",
+     "stripe/width (read as the other color)"
+    ],
+    "boxes_made_on_it": [
+     [
+      "added",
+      "",
+      "blue",
+      [
+       0,
+       197,
+       200,
+       382
+      ]
+     ]
+    ]
+   }
+  ],
+  "stage11": [
+   "painted",
+   "strength 1.21, 25698 px"
+  ],
+  "others": {
+   "stage12": "references ['orange', 'blue'], painted 0 px, flood {1: 0.0464, 2: 0.3433}"
+  },
+  "stage11_candidates": [
+   {
+    "color": "blue",
+    "x": 98,
+    "row": 328,
+    "strength": 1.21,
+    "reasons": [],
+    "painted": 25698,
+    "orange_part": 1.37,
+    "off": {
+     "left": null,
+     "right": 0.36,
+     "above": 0.63,
+     "below": 0.18
+    }
+   }
+  ]
+ },
+ {
+  "frame": "robot_snap2",
+  "version": "N10S1",
+  "barrel": "the orange barrel, right",
+  "rough_box": [
+   228,
+   200,
+   410,
+   415
+  ],
+  "stripe_rows": [
+   338,
+   381
+  ],
+  "stripe_px_in_view": 7826,
+  "stripe_waived": false,
+  "by_step": [
+   [
+    "fixed",
+    0.48,
+    0.0
+   ],
+   [
+    "corrected",
+    0.24,
+    0.0
+   ],
+   [
+    "sized",
+    0.24,
+    0.0
+   ],
+   [
+    "contrast",
+    0.24,
+    0.0
+   ]
+  ],
+  "final_boxes_on_it": [],
+  "passes": [
+   {
+    "pass": "sized",
+    "body": 0.24,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/not_hidden",
+     "cap/width",
+     "piece/stripeless",
+     "piece/width"
+    ],
+    "boxes_made_on_it": []
+   },
+   {
+    "pass": "contrast",
+    "body": 0.24,
+    "stripe": 0.0,
+    "log_reason": "piece/width",
+    "log_entries": [
+     "cap/not_hidden",
+     "cap/width",
+     "piece/stripeless",
+     "piece/width"
+    ],
+    "boxes_made_on_it": []
+   }
+  ],
+  "stage11": [
+   "no candidate",
+   "best strength 0.48 (share passing), best share 0.54"
+  ],
+  "others": {
+   "stage12": "references ['orange', 'blue'], painted 0 px, flood {1: 0.0464, 2: 0.3433}"
+  },
+  "stage11_candidates": []
+ }
+]

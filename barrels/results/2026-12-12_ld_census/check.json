@@ -1,0 +1,29 @@
+{
+ "today": {
+  "found": 168.08,
+  "expected": 168.08,
+  "placements": 219,
+  "frames": 261,
+  "trace_differs": [],
+  "stage12_inconsistent": [],
+  "misses": 175
+ },
+ "C1s": {
+  "found": 184.81,
+  "expected": 184.81,
+  "placements": 219,
+  "frames": 261,
+  "trace_differs": [],
+  "stage12_inconsistent": [],
+  "misses": 135
+ },
+ "N10S1": {
+  "found": 189.17,
+  "expected": 189.17,
+  "placements": 219,
+  "frames": 261,
+  "trace_differs": [],
+  "stage12_inconsistent": [],
+  "misses": 124
+ }
+}

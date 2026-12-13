@@ -1,0 +1,4383 @@
+{
+"today": {
+"by_place": {
+"home_white": {
+"C": [
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+]
+},
+"campus_study": {},
+"abp_white": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"abp_gray": {
+"D": [
+[
+"4A8B_both_abpgray_clutter_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"uc_palewood": {
+"A": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+]
+},
+"home_glass": {
+"D": [
+[
+"4A8B_window_glass_occl_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_bathtile": {
+"A": [
+[
+"4A8B_lampmid3_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+]
+]
+},
+"home_ottoman": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_core_01",
+1,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_lampwarm6_ottoman_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+1,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_lampmid6_ottoman_touch_01",
+0,
+"contrast",
+"barrel/kept"
+]
+],
+"C": [
+[
+"4A8B_lampcool6_ottoman_touch_01",
+0,
+"would count",
+"add-only: already there, on a box of its own color"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid6_ottoman_edge_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_wooddesk": {
+"A": [
+[
+"4A8B_lampcool3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampcool3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampcool3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampcool3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_top"
+],
+[
+"4A8B_lampcool6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_core_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+]
+],
+"C": [
+[
+"4A8B_lampcool3_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+]
+],
+"D": [
+[
+"4A8B_lampcool6_wood_cluster_01",
+2,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_02",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_touch_02",
+0,
+"two barrels in one box",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_touch_02",
+1,
+"loose box",
+"its own box fails the strict rule on overlap"
+],
+[
+"4A8B_lampmid3_wood_touch_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampmid6_wood_touch_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_touch_02",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_close_01",
+0,
+"wrong color",
+"a box drawn by det1 sits on it"
+],
+[
+"4A8B_lampwarm6_wood_cluster_01",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_black": {
+"A": [
+[
+"4A8B_window_black_close_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_close_02",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+2,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+3,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_clutter_02",
+0,
+"body and stripe not painted",
+"refused: orange_min"
+],
+[
+"4A8B_window_black_clutter_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_far_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_far_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_far_01",
+3,
+"stripe not painted",
+"refused: orange_min"
+],
+[
+"4A8B_window_black_held_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_held_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_03",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_04",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_touch_02",
+1,
+"body not painted",
+"refused: found_already"
+]
+],
+"D": [
+[
+"4A8B_window_black_clutter_02",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_far_01",
+2,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+}
+},
+"by_light": {
+"window": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_close_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_close_02",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+2,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+3,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_clutter_02",
+0,
+"body and stripe not painted",
+"refused: orange_min"
+],
+[
+"4A8B_window_black_clutter_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_far_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_far_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_far_01",
+3,
+"stripe not painted",
+"refused: orange_min"
+],
+[
+"4A8B_window_black_held_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_window_black_held_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_03",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_04",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_touch_02",
+1,
+"body not painted",
+"refused: found_already"
+]
+],
+"C": [
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_clutter_02",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_far_01",
+2,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_glass_occl_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"overhead": {
+"A": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+]
+},
+"window + ceiling": {
+"D": [
+[
+"4A8B_both_abpgray_clutter_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"lamp 6": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampcool6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_top"
+],
+[
+"4A8B_lampcool6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid6_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm6_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_core_01",
+1,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_lampwarm6_ottoman_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+]
+],
+"B": [
+[
+"4A8B_lampmid6_ottoman_touch_01",
+0,
+"contrast",
+"barrel/kept"
+]
+],
+"C": [
+[
+"4A8B_lampcool6_ottoman_touch_01",
+0,
+"would count",
+"add-only: already there, on a box of its own color"
+]
+],
+"D": [
+[
+"4A8B_lampcool6_wood_cluster_01",
+2,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_02",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_touch_02",
+0,
+"two barrels in one box",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_touch_02",
+1,
+"loose box",
+"its own box fails the strict rule on overlap"
+],
+[
+"4A8B_lampmid6_ottoman_edge_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampmid6_wood_touch_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_close_01",
+0,
+"wrong color",
+"a box drawn by det1 sits on it"
+],
+[
+"4A8B_lampwarm6_wood_cluster_01",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"lamp 3": {
+"A": [
+[
+"4A8B_lampcool3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampcool3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampcool3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampcool3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_bathtile_edge_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_core_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+3,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+]
+],
+"C": [
+[
+"4A8B_lampcool3_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid3_wood_touch_02",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_touch_02",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+}
+},
+"brightness_1": {
+"A": [
+[
+"4A8B_lampcool1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampcool1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+]
+]
+}
+},
+"C1s": {
+"by_place": {
+"home_white": {
+"C": [
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+]
+},
+"campus_study": {},
+"abp_white": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"abp_gray": {
+"D": [
+[
+"4A8B_both_abpgray_edge_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"uc_palewood": {
+"A": [
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"stage12",
+"barrel/slice_not_full"
+]
+]
+},
+"home_glass": {},
+"home_bathtile": {
+"A": [
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+]
+]
+},
+"home_ottoman": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"stage12",
+"stripe/height"
+],
+[
+"4A8B_lampmid6_ottoman_clutter_01",
+1,
+"stage12",
+"stripe/area"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_wooddesk": {
+"A": [
+[
+"4A8B_lampcool3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampcool6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+]
+],
+"C": [
+[
+"4A8B_lampcool3_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_lampcool6_wood_cluster_01",
+2,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_lampcool6_wood_clutter_01",
+1,
+"would count",
+"stage 12 guard: extent_top"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+]
+],
+"D": [
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_02",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_close_01",
+0,
+"wrong color",
+"a box drawn by det1 sits on it"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_black": {
+"A": [
+[
+"4A8B_window_black_cluster_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_clutter_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_03",
+1,
+"body and stripe not painted",
+"no candidate"
+]
+],
+"C": [
+[
+"4A8B_window_black_occl_04",
+0,
+"would count",
+"add-only: already there, on a box of the other color"
+]
+],
+"D": [
+[
+"4A8B_window_black_clutter_02",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+}
+},
+"by_light": {
+"window": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_cluster_01",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_cluster_01",
+1,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_clutter_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_window_black_occl_03",
+1,
+"body and stripe not painted",
+"no candidate"
+]
+],
+"C": [
+[
+"4A8B_window_black_occl_04",
+0,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_clutter_02",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"overhead": {
+"A": [
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"stage12",
+"barrel/slice_not_full"
+]
+]
+},
+"window + ceiling": {
+"D": [
+[
+"4A8B_both_abpgray_edge_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"lamp 6": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_wood_clutter_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm6_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+]
+],
+"B": [
+[
+"4A8B_lampmid6_ottoman_clutter_01",
+1,
+"stage12",
+"stripe/area"
+]
+],
+"C": [
+[
+"4A8B_lampcool6_wood_cluster_01",
+2,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_lampcool6_wood_clutter_01",
+1,
+"would count",
+"stage 12 guard: extent_top"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+]
+],
+"D": [
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampcool6_wood_occl_02",
+1,
+"wrong color",
+"a box drawn by det2 sits on it"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_close_01",
+0,
+"wrong color",
+"a box drawn by det1 sits on it"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"lamp 3": {
+"A": [
+[
+"4A8B_lampcool3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+1,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"body not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"body not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"stage12",
+"stripe/height"
+]
+],
+"C": [
+[
+"4A8B_lampcool3_wood_occl_04",
+1,
+"would count",
+"add-only: already there, on a box of the other color"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+]
+]
+}
+},
+"brightness_1": {
+"A": [
+[
+"4A8B_lampcool1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampcool1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+0,
+"fixed",
+"piece/stripeless"
+]
+]
+}
+},
+"N10S1": {
+"by_place": {
+"home_white": {
+"C": [
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+]
+},
+"campus_study": {},
+"abp_white": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"abp_gray": {
+"D": [
+[
+"4A8B_both_abpgray_edge_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"uc_palewood": {
+"A": [
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"stage12",
+"barrel/slice_not_full"
+]
+]
+},
+"home_glass": {},
+"home_bathtile": {
+"A": [
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_bathtile_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_ottoman": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+1,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"stage12",
+"cap/kept, a box of the other color"
+]
+],
+"C": [
+[
+"4A8B_lampmid6_ottoman_touch_01",
+0,
+"would be loose",
+"add-only: already there, on a box of its own color"
+]
+],
+"D": [
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"home_wooddesk": {
+"A": [
+[
+"4A8B_lampcool3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+3,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body and stripe not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampcool3_wood_clutter_01",
+2,
+"stage12",
+"stripe/area"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+2,
+"contrast",
+"stripe/area"
+],
+[
+"4A8B_lampmid3_wood_occl_02",
+0,
+"stage12",
+"barrel/slice_not_full"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"sized",
+"barrel/slice_not_full"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"stage12",
+"barrel/side_unexplained"
+],
+[
+"4A8B_lampwarm6_wood_cluster_01",
+3,
+"stage12",
+"stripe/height"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"stage12",
+"barrel/kept, a box of the other color"
+]
+],
+"C": [
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+]
+],
+"D": [
+[
+"4A8B_lampcool3_wood_core_01",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"wrong color",
+"a box drawn by det2 sits on it"
+]
+]
+},
+"home_black": {
+"A": [
+[
+"4A8B_window_black_clutter_02",
+1,
+"body not painted",
+"no candidate"
+]
+],
+"C": [
+[
+"4A8B_window_black_held_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_window_black_occl_04",
+0,
+"would count",
+"add-only: already there, on a box of the other color"
+]
+],
+"D": [
+[
+"4A8B_window_black_occl_02",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+}
+},
+"by_light": {
+"window": {
+"A": [
+[
+"4A8B_window_abpwhite_occlx_02",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_03",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_window_abpwhite_occlx_10",
+0,
+"stripe not painted",
+"refused: found_already"
+],
+[
+"4A8B_window_abpwhite_occlx_19",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_window_black_clutter_02",
+1,
+"body not painted",
+"no candidate"
+]
+],
+"C": [
+[
+"4A8B_window_black_held_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_window_black_occl_04",
+0,
+"would count",
+"add-only: already there, on a box of the other color"
+],
+[
+"4A8B_window_light_cluster_01",
+2,
+"would be loose",
+"inside the pass: verify, front"
+]
+],
+"D": [
+[
+"4A8B_window_abpwhite_occlx_06",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_occl_02",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_window_black_occl_03",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"overhead": {
+"A": [
+[
+"4A8B_overheaddim_palewood_occl_02",
+0,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_overheaddim_palewood_edge_01",
+0,
+"stage12",
+"barrel/slice_not_full"
+]
+]
+},
+"window + ceiling": {
+"D": [
+[
+"4A8B_both_abpgray_edge_01",
+1,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+},
+"lamp 6": {
+"A": [
+[
+"4A8B_lampcool6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampcool6_wood_occl_04",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampmid6_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid6_ottoman_occl_02",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm6_ottoman_clutter_01",
+1,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+0,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm6_ottoman_touch_01",
+1,
+"body not painted",
+"too weak"
+]
+],
+"B": [
+[
+"4A8B_lampwarm6_wood_cluster_01",
+3,
+"stage12",
+"stripe/height"
+],
+[
+"4A8B_lampwarm6_wood_occl_04",
+0,
+"stage12",
+"barrel/kept, a box of the other color"
+]
+],
+"C": [
+[
+"4A8B_lampmid6_ottoman_touch_01",
+0,
+"would be loose",
+"add-only: already there, on a box of its own color"
+],
+[
+"4A8B_lampmid6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+],
+[
+"4A8B_lampwarm6_wood_core_01",
+0,
+"would be loose",
+"inside the pass: verify, readings"
+]
+],
+"D": [
+[
+"4A8B_lampcool6_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid6_wood_occl_04",
+0,
+"loose box",
+"its own box fails the strict rule on overlap and bottom edge"
+],
+[
+"4A8B_lampwarm6_wood_occl_01",
+0,
+"wrong color",
+"a box drawn by det2 sits on it"
+]
+]
+},
+"lamp 3": {
+"A": [
+[
+"4A8B_lampcool3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_bathtile_occl_02",
+0,
+"stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_ottoman_close_01",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+2,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_core_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_edge_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_occl_02",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_ottoman_touch_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+3,
+"body and stripe not painted",
+"too weak"
+],
+[
+"4A8B_lampmid3_wood_occl_01",
+0,
+"body and stripe not painted",
+"refused: extent_top (as the other color)"
+],
+[
+"4A8B_lampmid3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm3_wood_cluster_01",
+1,
+"stripe not painted",
+"refused: extent_bottom"
+],
+[
+"4A8B_lampwarm3_wood_clutter_01",
+2,
+"body not painted",
+"too weak"
+],
+[
+"4A8B_lampwarm3_wood_occl_04",
+0,
+"body not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampcool3_wood_clutter_01",
+2,
+"stage12",
+"stripe/area"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+1,
+"stage12",
+"cap/kept, a box of the other color"
+],
+[
+"4A8B_lampmid3_wood_clutter_01",
+2,
+"contrast",
+"stripe/area"
+],
+[
+"4A8B_lampmid3_wood_occl_02",
+0,
+"stage12",
+"barrel/slice_not_full"
+],
+[
+"4A8B_lampwarm3_wood_occl_01",
+0,
+"sized",
+"barrel/slice_not_full"
+],
+[
+"4A8B_lampwarm3_wood_occl_02",
+0,
+"stage12",
+"barrel/side_unexplained"
+]
+],
+"D": [
+[
+"4A8B_lampcool3_wood_core_01",
+3,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid3_bathtile_clutter_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampmid3_ottoman_clutter_01",
+2,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+],
+[
+"4A8B_lampwarm3_wood_core_01",
+0,
+"loose box",
+"its own box fails the strict rule on bottom edge"
+]
+]
+}
+},
+"brightness_1": {
+"A": [
+[
+"4A8B_lampcool1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampcool1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+1,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampmid1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_close_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_cluster_01",
+3,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+1,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+2,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_clutter_01",
+3,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+2,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_core_01",
+3,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_held_01",
+0,
+"body not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_01",
+0,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_02",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+1,
+"body and stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+0,
+"stripe not painted",
+"no candidate"
+],
+[
+"4A8B_lampwarm1_wood_touch_02",
+1,
+"stripe not painted",
+"no candidate"
+]
+],
+"B": [
+[
+"4A8B_lampcool1_wood_occl_04",
+0,
+"sized",
+"piece/stripeless"
+],
+[
+"4A8B_lampmid1_wood_occl_04",
+0,
+"sized",
+"piece/stripeless"
+],
+[
+"4A8B_lampwarm1_wood_occl_04",
+0,
+"sized",
+"half/width"
+]
+]
+}
+}
+}
