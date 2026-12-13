@@ -1,0 +1,34 @@
+{
+ "note": "C1s + the asymmetric sandwich (L-f): upper side at 1.15, lower side down to 0.95, run last, add-only (2026-12-12)",
+ "from": "2026-12-12_lf_warm",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_asym": true,
+   "x_asym_strong": 1.15,
+   "x_asym_weak": 0.95
+  }
+ }
+}

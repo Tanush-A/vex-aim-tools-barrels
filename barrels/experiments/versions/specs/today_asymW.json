@@ -1,0 +1,11 @@
+{
+ "note": "REFERENCE ONLY (the wood desk fold of L-f's leave-one-place-out): today + the asymmetric sandwich with upper side 1.3, lower side 0.8 (2026-12-12)",
+ "from": "2026-12-12_lf_warm",
+ "spec": {
+  "contrast": {
+   "x_asym": true,
+   "x_asym_strong": 1.3,
+   "x_asym_weak": 0.8
+  }
+ }
+}
