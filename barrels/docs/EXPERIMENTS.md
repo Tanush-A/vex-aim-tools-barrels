@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-13 | **L-b: stage 12's specks** (`wip/exp-lb-specks`, merged into `wip/versions`; `experiments/2026-12-12_lb_specks/ENTRY.md`) | **Solid clumps cannot be told from specks; a narrower shape rule passes on C1s.** The barrels only stage 12 finds are not solid paint (a body with a hole at the highlight, a lid arc, a few bands), and some strays are solid; every solidity rule loses 3 to 13 of C1s's 21 such barrels. Removing only the paint of clumps that cannot fit one barrel (C1s_shape; no fitted number) keeps every barrel and, under the camera-matched noise, cuts the stray boxes that come and go from 54 to 42 (limit 47): the flicker clause turns from FAIL to PASS, the count gate passes, 5 of 6 seeds. The margin is 5 boxes on 9 frames at three places; 22 of the 42 left are the bathroom cabinet specks. Skipping stage 12 by the table color removes no stray. N10S1's strays not measured |
 | 2026-12-13 | **L-g: the table from the bottom rows, after the close-up check** (`wip/exp-lg-table`, merged into `wip/versions`; `experiments/2026-12-12_lg_table/ENTRY.md`, `results/2026-12-12_lg_table/table_by_place.md`) | **The table can be read reliably; the reading does not tell safe frames from unsafe ones; neither use earns a place.** With the detector's boxes masked the reader answers on 96 to 98 % of frames and is wrong on 0.5 to 3.5 % of those (10 % with no boxes: close-ups read as table). The reading follows how much the wide windows paint (rank correlation 0.76) but not the boxes they cause (0.27): those come from walls, jars and tiles above the bottom rows, and the patches' gains sit on the "unsafe" tables. Held out by place, no rule beats "always on". As the table for body-against-table it adds stray boxes in one form and removes one true barrel in the other. Clean photos only |
 | 2026-12-13 | **L-e and L-c: the combinations never run, and a one-sided stripe for close-ups** (`wip/exp-lce-closeup`, merged into `wip/versions`; `experiments/2026-12-12_lce_closeup/ENTRY.md`) | **Clean photos only.** C1s's pieces on N10S1 add a little and lose nothing (190.86, +1.69 over N10S1, 9 gained, 0 lost; they mostly overlap with what N10S1 finds). N10S1's close-up rules change no train frame on C1s. The patches without correction on C1s: +1.53 but 13 gained, 6 lost. The one-sided stripe, read only on the rows where the frame cuts the lower body, finds 3 more close-ups on each base (+0.75, 0 lost), all on labelled close-ups, none on an empty frame; with everything, N10S1_Cs_O finds 191.61. The close-up gain is one ottoman placement under three lamps plus one wood-desk frame. No seeds, gate or flicker (compute triage); the pieces go into C2 and N2 |
 | 2026-12-13 | **L-a: the add-only "already there" rule, with color and depth** (`wip/exp-la-overlap`, merged into `wip/versions`; `experiments/2026-12-12_la_overlap/ENTRY.md`) | **Cause confirmed; the fix works on the clean photos and breaks nothing there.** A box of the other color no longer blocks a new box when the two are staggered like one barrel in front of another and stand at least a barrel width apart on the table; same color always blocks. C1s 184.81 → 186.25 (5 gained, 0 lost), N10S1 189.17 → 190.17 (1 / 0), today 168.08 → 168.41 (3 / 0); no other frame changes, boxes off a barrel unchanged. The gain rests on five frames (four of one wood-desk scene under the cool lamp, one at the black table). Clean photos only (compute triage); it enters C2 and N2 |
@@ -114,6 +115,28 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 ---
 
 ## 2026-12-12 — The logic block L-a to L-g (exploration; no test look, no merge), each entry as it finished
+
+### L-b: stage 12's specks (branch `wip/exp-lb-specks`, merged into `wip/versions`)
+
+Plan and the 15 candidate rules with their numbers committed before the scan (`experiments/2026-12-12_lb_specks/PREREG.md`).
+
+**Measured: solid clumps cannot be told from specks.** The barrels only stage 12 finds are a body with a hole at the highlight, a thin lid arc, a few bands, and in N10S1 often only the outline of a stripe; some strays are solid (a jar label, a tin, the dark doorway behind the wood desk). Every solidity rule loses 3 to 13 of C1s's 21 such barrels and 7 to 34 of N10S1's 39. The rule as named hit its stop at measuring and was not judged.
+
+**Judged: the "barrel-shaped" half alone.** A clump wider than 1.2 times or taller than 1.15 times the largest barrel that can hold it loses its paint, inside stage 12, before stages 1 to 10 read it (`"s12_solid": {"fit": [1.2, 1.15]}`; both numbers are the detector's own `body_width` and `bottom_tol`). Camera-matched noise:
+
+| version | found | black table: clean / six seeds | seeds PASS | count gate | flicker clause | strays that come and go, bright / dim (stage 12's) |
+|---|---|---|---|---|---|---|
+| today | 168.08 | 5 / 7 8 7 4 7 9 | | | | 36, 12 / 24 (0) |
+| C1s | 184.81 | 17 / 21 17 19 18 19 22 | 4 of 6 | PASS | FAIL | 54, 12 / 42 (31) |
+| C1s_shape | 184.81 | 17 / 21 17 19 18 19 22 | 5 of 6 | PASS | **PASS** | 42, 10 / 32 (19) |
+| N10S1 | 189.17 | 21 / 19 17 21 19 22 20 | 6 of 6 | PASS | FAIL | 75, 26 / 49 (29) |
+| N10S1_shape | 189.17 | 21 / 19 17 21 19 22 20 | 6 of 6 | not run | not run | not run |
+
+On the clean photos nothing is gained or lost on either base; boxes off a barrel 3.72 → 3.47 on C1s, 2.72 → 2.97 on N10S1. Beside C1s on each seed: found the same on five and +0.25 on one, no place lower, boxes off a barrel lower on every seed; seed 3 turns from FAIL to PASS, the FAIL left (seed 4, home white) is C1s's own. No box on a clean empty frame in any run. By step: stage 12's strays 31 → 19; stage 11's stay 9, stages 1 to 10 stay 11, the body proposer's 3.
+
+**Option 2, skip stage 12 where the table is close to the barrel color** (the L-g reader): measured, not judged. At the bathroom, where the strays are, the table is never near a barrel color; skipping removes 0 strays on C1s and 1 on N10S1 and loses 2 and 5 barrels.
+
+**Takeaway:** it enters C2 (found unchanged, fewer strays than its base under the camera-matched noise). It does not enter N2: N10S1's strays were not measured with it. **Cautions:** the gain is 12 boxes on 9 frames at three places (wood desk 6 → 1, bathroom 27 → 22, glass 12 → 10) and the margin to the limit is 5 boxes. The rule was picked on these train frames among 15 pre-listed candidates; with the black table held out the pick would have been a box-fill rule that loses 4 of 13 barrels there. The example stop bar in the brief (keep 95 %, remove half the strays) was not met (39 % removed); the plan said before the run that it would be judged anyway. Two touching barrels that only stage 12 paints as one clump would lose their paint; none exists in the train frames. **Not run** (coordinator's compute triage): every check under the old noise; N10S1_shape's flicker run and gate; formal seed verdicts against the bases. Two long runs ended with an error code: one lost an hour of old-noise measuring for N10S1 to a script crash; the other was stopped on purpose and lost nothing.
 
 ### L-g: the table from the bottom rows, after the close-up check (branch `wip/exp-lg-table`, merged into `wip/versions`)
 
