@@ -1,0 +1,15 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_both_abpgray_edge_01,2,blue,588 150 640 260,off,found,gained,abp_gray,both_abpgray,1
+4A8B_lampcool6_glass_core_01,1,orange,143 112 182 152,found,off,lost,home_glass,lampcool6_glass,1
+4A8B_lampcool6_wood_core_01,1,orange,0 168 78 309,off,found,gained,home_wooddesk,lampcool6_wood,1
+4A8B_lampmid3_glass_clutter_01,4,orange,520 118 579 169,found,off,lost,home_glass,lampmid3_glass,1
+4A8B_lampmid3_glass_core_01,1,orange,143 112 182 152,found,off,lost,home_glass,lampmid3_glass,1
+4A8B_lampmid3_ottoman_clutter_01,3,orange,313 141 401 236,off,found,gained,home_ottoman,lampmid3_ottoman,1
+4A8B_lampmid6_glass_core_01,1,orange,143 112 182 152,found,off,lost,home_glass,lampmid6_glass,1
+4A8B_lampmid6_wood_core_01,1,orange,0 168 78 309,missed,found,gained,home_wooddesk,lampmid6_wood,1
+4A8B_lampwarm3_wood_core_01,1,orange,0 168 78 309,off,found,gained,home_wooddesk,lampwarm3_wood,1
+4A8B_lampwarm6_glass_core_01,1,orange,143 112 182 152,found,off,lost,home_glass,lampwarm6_glass,1
+4A8B_lampwarm6_wood_core_01,1,orange,0 168 78 309,missed,found,gained,home_wooddesk,lampwarm6_wood,1
+4A8B_window_black_held_01,1,orange,0 132 48 208,missed,off,other,home_black,window_black,1
+4A8B_window_black_occl_03,1,blue,270 157 376 275,off,found,gained,home_black,window_black,1
+4A8B_window_glass_core_01,1,orange,143 112 182 152,found,off,lost,home_glass,window_glass,1

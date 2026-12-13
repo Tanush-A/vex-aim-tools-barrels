@@ -1,0 +1,30 @@
+{
+ "note": "C1s + the nearer of two readings of a stripe: its middle row, and its lowest row as the bottom seam (L-d2, x_low_seam; 2026-12-12)",
+ "from": "2026-12-12_ld2_bottom",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_low_seam": 1.0
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  }
+ }
+}

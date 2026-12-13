@@ -86,6 +86,11 @@ class DetConfig:
     # EXPERIMENT (R3, cut a barrel out by its stripe, 2026-12-09); () = today's behaviour
     x_cuts: tuple = ()           # boundaries between neighbouring barrels, each (column, top row, bottom row[, body color]), given per frame by
                                  # experiments/2026-12-09_r3_cutout/cutout.py: stage 2 does not join pieces of stripe across one
+    # EXPERIMENT (L-d2, the bottom of a barrel the frame's side cuts, 2026-12-12); 0 = today's behaviour
+    x_low_seam: float = 0.0      # > 0: stage 3 reads a stripe's barrel twice and believes the nearer: its middle row as the stripe's
+                                 # centre (today), and its lowest row as the stripe's bottom seam (9 mm up, at the near side). With
+                                 # part of the stripe out of view, or the barrel far to the side, the middle row is a flank's row and
+                                 # reads too far; the lowest point of a stripe is its nearest (``_nearer_reading``)
 
     def to_dict(self) -> dict:
         return asdict(self) | {"x_cuts": [list(c) for c in self.x_cuts]}     # lists: the same after a round trip through JSON
@@ -326,6 +331,23 @@ def _at(s: "Stripe", cam: geo.CameraModel) -> BarrelAt | None:
     """The barrel a stripe's centre row predicts. It is built once, with the stripe (``Stripe.at``); a stripe made by hand
     (a test) has none, and it is looked up here."""
     return s.at if s.at is not None else BarrelAt.from_stripe_row(cam, s.center_row)
+
+
+def _nearer_reading(s: "Stripe", at: BarrelAt, cam: geo.CameraModel, cfg: "DetConfig") -> BarrelAt:
+    """EXPERIMENT x_low_seam (L-d2, 2026-12-12; 0 = ``at`` as it is, today). The barrel of a stripe, read twice; the nearer.
+
+    ``at`` is read off the stripe's middle row, taken for the stripe's centre at the barrel's NEAR side. That holds for a
+    barrel straight ahead and seen whole. A stripe is an arc: its flanks lie farther from the camera than its middle, and
+    so higher in the picture. When the frame's side (or anything else) hides the middle, or the barrel stands far to the
+    side and shows its flank, the middle row of what is seen is a flank's row: the barrel reads too far and too small, and
+    its predicted bottom is too high. The second reading takes the stripe's LOWEST row for its bottom seam at the near
+    side (9 mm above the table): the lowest point of an arc is its nearest, whatever the bearing. Hiding part of a stripe
+    can only make it read too far, never too near, so the nearer of the two is believed. No number is fitted: the 9 mm
+    is the barrel's own."""
+    if cfg.x_low_seam <= 0:
+        return at
+    low = BarrelAt.from_seam_row(cam, float(s.bbox[3]), (geo.BARREL_HEIGHT_MM - geo.STRIPE_HEIGHT_MM) / 2)
+    return low if low is not None and low.d < at.d else at
 
 
 THINNEST_STRIPE_PX = 4.0         # a fact, not a setting: the stripe of a barrel on the table is at least this tall (``on_the_table``
@@ -1373,6 +1395,7 @@ def box_from_stripe(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, cfg: DetC
         _note(log, "barrel", "no_geometry", s.bbox, body=s.body)
         return None, "no_geometry"
     x0, y0, x1, y1 = s.bbox
+    at = _nearer_reading(s, at, cam, cfg)                          # EXPERIMENT x_low_seam (0 = the middle row's reading, today)
     W = at.W
     edges = read_edges(s, at, mask, cfg)
     if edges is None:
