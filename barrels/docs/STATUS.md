@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-10 (logic block R1 to R6 done; C1s lead candidate; camera-matched noise flips its flicker clause). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-12 (logic block L-a to L-g started; before it: 2026-12-10, block R1 to R6 done, C1s lead candidate). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -23,6 +23,9 @@
 `BarrelViewer` and `BarrelTracker` in their own windows; the `b` key in Dave's camera viewer (checked on the robot 2026-12-02; it now hides the vendor's boxes, not yet seen live). Seen live: boxes flicker under very small changes (TODO F1); `camview.measure_rate(robot)` for the live rate (**not yet run**). Commands: `RUNBOOK.md`.
 
 ## Open
+
+- **Logic block L-a to L-g running since 2026-12-12 (this bullet is replaced when it ends).** Exploration: no test look, no merge. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1; both noise models reported. State by L-number:
+  - **L-a** (the "already there" rule ignores color and depth): started. **L-b** (stage 12 specks): started. **L-c + L-e** (close-up path; the combinations never run): started. **L-d** (painted or not, per miss, by place): started. **L-f** (warm indoor light, asymmetric sandwich): started. **L-g** (the table from the bottom rows): started.
 
 - **Logic block done 2026-12-10 (R1 to R6; `reports/OVERNIGHT-2026-12-10.md`; tables in `EXPERIMENTS.md`).** Every branch is merged into `wip/versions`, where each judged version runs by name; nothing is merged into `barrels`.
   - **Lead candidate C1s** (R1 + body-against-table proposer + touching boundary + still camera, median of 3 with sticky pixels): 184.8 of 219 (+16.7), count gate PASS under both noises. Flicker clause: PASS on the old noise, **FAIL on the camera-matched noise** on stray boxes that come and go (54 against today's 36, margin 11; 42 of them in dim scenes). Every barrel flicker number is still far better than today.
