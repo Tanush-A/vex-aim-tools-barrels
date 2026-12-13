@@ -61,7 +61,10 @@ def row(name: str, noise: str, close: dict) -> str | None:
     stray = str(fl.get("strays_blinking", fl.get("stray_blinking", "?"))) if fl else "?"      # older stored runs used the second name
     share = f"{100 * fl['share']:.1f} %" if fl and "share" in fl else "?"
     ex = [s["extra"] for s in seeds]
-    return (f"| {name} | {noise} | {c['found']} ({c['d_found']:+.2f}; {c['gained']} / {c['lost']}) | {v.count('PASS')} PASS, {v.count('FAIL')} FAIL "
+    if not seeds:                               # stage 1 only (--clean): the pass rule on the clean photos, nothing else was run
+        return (f"| {name} | {noise} | {c['found']} ({c['d_found']:+.2f}; {c['gained']} / {c['lost']}), {c['verdict']} | not run | not run | not run | not run | not run | "
+                f"{c['extra']} | {c['clean_empty']} | {close.get(name, '?')} |")
+    return (f"| {name} | {noise} | {c['found']} ({c['d_found']:+.2f}; {c['gained']} / {c['lost']}), {c['verdict']} | {v.count('PASS')} PASS, {v.count('FAIL')} FAIL "
             f"({min(s['d_found'] for s in seeds):+.2f} to {max(s['d_found'] for s in seeds):+.2f}) | {count} | {flick} | {stray} | {share} | "
             f"{c['extra']} (seeds {min(ex)} to {max(ex)}) | {c['clean_empty']} | {close.get(name, '?')} |")
 
@@ -116,8 +119,8 @@ def main() -> int:
             j = json.loads(p.read_text())
             c, v = j["clean"], [s["verdict"] for s in j["noise"]]
             d = [s["d_found"] for s in j["noise"]]
-            L.append(f"| {n} | {b} | {noise} | {c['verdict']} {c['d_found']:+.2f} ({c['gained']} / {c['lost']}) | "
-                     f"{v.count('PASS')} PASS, {v.count('NO CLEAR DIFFERENCE')} no clear difference, {v.count('FAIL')} FAIL ({min(d):+.2f} to {max(d):+.2f}) |")
+            L.append(f"| {n} | {b} | {noise} | {c['verdict']} {c['d_found']:+.2f} ({c['gained']} / {c['lost']}); boxes off a barrel {c['base_extra']} -> {c['extra']} | "
+                     + (f"{v.count('PASS')} PASS, {v.count('NO CLEAR DIFFERENCE')} no clear difference, {v.count('FAIL')} FAIL ({min(d):+.2f} to {max(d):+.2f}) |" if d else "not run |"))
     L += ["", "## Which barrels (clean photos, in scope, per barrel and frame; found = the strict rule)", ""]
 
     def line(what: str, a: set, b: set) -> str:

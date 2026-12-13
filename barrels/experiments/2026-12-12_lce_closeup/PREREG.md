@@ -127,4 +127,37 @@ rule of part 1 applies. Beside it: close-up barrels found, of the labelled close
 
 ## Amendments
 
-(none yet)
+### Amendment 1 (2026-12-13, written before any judged result exists): staged checks
+
+**Why.** The coordinator's compute triage, not the results. With one OpenCV thread a frame costs 2 to 3 times what
+was planned, and versions with the still camera more. My first run (the six combinations, old noise, the full check
+against three bases) held a slot for 6 hours 20 minutes and was stopped on the coordinator's order before it wrote
+anything. No judged number of this experiment has been seen.
+
+**The new protocol.**
+
+1. **Stage 1, every candidate:** the pass rule on the clean photos only (`check.py --clean`; `check_multi.py --clean`
+   does it for today, C1s and N10S1 in one pass). No noise seeds, no count gate, no flicker.
+2. **Stage 2, one finalist for L-e and L-c together:** the full check under the old noise (six seeds, the count gate,
+   the flicker clause). Only when its clean result shows a real gain against its own base: more barrels gained than
+   lost, and no box on a clean empty frame.
+3. **Stage 3:** the camera-matched noise, only if the finalist passes stage 2, and only its seeds
+   (`--skip gate,flicker`).
+
+**Checks dropped for every version that is not the finalist:** the six noise seeds, the count gate, the flicker
+clause, and everything under the camera-matched noise. For the finalist: the count gate and the flicker clause under
+the camera-matched noise.
+
+**What this does to the rule above.** "Is a candidate" can be said of the finalist only, and only under the checks
+that ran. For the others the report says "clean result only". "Adds up", "adds a little" and "overlaps" are judged on
+the clean photos, as planned.
+
+**How the finalist is picked (fixed now).** Among the versions with a real clean gain against their own base, the
+one with the most found on the clean photos against today; on a tie the one with fewer boxes off a barrel. If the
+one-sided rule of part 2 passes its own stage 1 on that version (it reads missed close-ups and puts no box on a clean
+empty frame), it is folded in: the finalist is that version plus the one-sided rule, so that the one full check
+covers both parts. If no version has a real clean gain against its base, there is no finalist and no stage 2.
+
+**Part 2** gets stage 1 only, unless it is folded into the finalist. The measuring census of the one-sided reading
+(one pass of stage 11's response over the in-scope frames, a single process) runs outside the slots if it takes under
+5 minutes, as the coordinator allows.

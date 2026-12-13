@@ -38,7 +38,7 @@ def judge_all(names: list[str], bases: list[str], jobs: int) -> dict:
     truth = jg.load_truth(stems)
     runs: dict = {}
     todo = list(dict.fromkeys(bases + names))
-    with Pool(jobs, initializer=C._init, initargs=(todo, C.NOISE)) as pool:
+    with Pool(jobs, initializer=C._init, initargs=(todo, C.NOISE, C.SEEDS)) as pool:
         for stem, out in pool.imap_unordered(C._one, stems, chunksize=2):
             for k, preds in out.items():
                 r = runs.setdefault(k, jg.Run(k[1] + (f" seed {k[0]}" if k[0] else "")))
@@ -53,8 +53,9 @@ def judge_all(names: list[str], bases: list[str], jobs: int) -> dict:
         (C.OUT / n).mkdir(parents=True, exist_ok=True)
         box = {s: [(b.color, list(b.bbox), b.source) for b in runs[(0, n)].boxes[s]] for s in stems}
         (C.OUT / n / "boxes.json").write_text(json.dumps(box))
-        seeds = {str(sd): {s: [(b.color, list(b.bbox), b.source) for b in runs[(sd, n)].boxes[s]] for s in stems} for sd in C.SEEDS}
-        (C.OUT / n / "boxes_seeds.json").write_text(json.dumps(seeds))
+        if C.SEEDS:
+            seeds = {str(sd): {s: [(b.color, list(b.bbox), b.source) for b in runs[(sd, n)].boxes[s]] for s in stems} for sd in C.SEEDS}
+            (C.OUT / n / "boxes_seeds.json").write_text(json.dumps(seeds))
     res: dict = {}
     for base in bases:
         res[base] = {}
@@ -78,9 +79,13 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY")
     ap.add_argument("--noise", choices=("old", "cal"), default="old")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--clean", action="store_true", help="stage 1 (as check.py --clean): the pass rule on the clean photos only; no seeds, no flicker, no gate")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
     bases = a.bases.split(",")
+    if a.clean:
+        C.SEEDS = ()
+        skip |= {"flicker", "gate"}
     C.LIMIT, C.NOISE, C.OUT = a.limit, a.noise, Path(a.out)
     if C.NOISE != "old":
         missing = [str(p) for p in C._paths().values() if p is not None and not p.exists()]
@@ -104,7 +109,8 @@ def main() -> int:
                 print()
             elif J:
                 c = J[base][n]
-                print(f"{n} against {base}: clean {c['clean']['verdict']} {c['clean']['d_found']:+.2f} ({c['clean']['gained']} / {c['clean']['lost']}); "
+                print(f"{n} against {base}: clean {c['clean']['verdict']} {c['clean']['base_found']} -> {c['clean']['found']} {c['clean']['d_found']:+.2f} "
+                      f"({c['clean']['gained']} / {c['clean']['lost']}); boxes off a barrel {c['clean']['base_extra']} -> {c['clean']['extra']}; clean-empty {c['clean']['clean_empty']}; "
                       f"seeds {[r['verdict'] for r in c['noise']]} {[r['d_found'] for r in c['noise']]}")
     return 0
 
