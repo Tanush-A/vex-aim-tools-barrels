@@ -8,6 +8,7 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
+| 2026-12-13 | **C2 and N2: the pieces of the block L-a to L-g combined** (`wip/exp-c2`; `experiments/2026-12-13_c2/PREREG.md`, `results/2026-12-13_c2/`) | **Both pass every check but one noise seed under the camera-matched noise.** C2 = C1s + the already-there rule (L-a) + the one-sided stripe (L-c) + stage 12's shape rule (L-b): 187.0 of 219 (today 168.1, C1s 184.8). N2 = N10S1 + C1s's pieces + the still camera + L-a + L-c: 192.6 (N10S1 189.2). Judge's noise: 6 of 6 seeds PASS, count gate PASS, flicker clause PASS for both. Camera-matched noise: count gate PASS and flicker clause PASS for both (stray boxes that come and go 43 and 45 against today's 36, margin 11; C1s had 54, N10S1 75), 5 of 6 seeds each. C2's failing seed is C1s's own (two half-hidden barrels at the home white table, lost by the still camera); N2's is stage 12 boxes on one cluttered glass frame, from its base. No box on a clean empty frame in any run |
 | 2026-12-13 | **L-b: stage 12's specks** (`wip/exp-lb-specks`, merged into `wip/versions`; `experiments/2026-12-12_lb_specks/ENTRY.md`) | **Solid clumps cannot be told from specks; a narrower shape rule passes on C1s.** The barrels only stage 12 finds are not solid paint (a body with a hole at the highlight, a lid arc, a few bands), and some strays are solid; every solidity rule loses 3 to 13 of C1s's 21 such barrels. Removing only the paint of clumps that cannot fit one barrel (C1s_shape; no fitted number) keeps every barrel and, under the camera-matched noise, cuts the stray boxes that come and go from 54 to 42 (limit 47): the flicker clause turns from FAIL to PASS, the count gate passes, 5 of 6 seeds. The margin is 5 boxes on 9 frames at three places; 22 of the 42 left are the bathroom cabinet specks. Skipping stage 12 by the table color removes no stray. N10S1's strays not measured |
 | 2026-12-13 | **L-g: the table from the bottom rows, after the close-up check** (`wip/exp-lg-table`, merged into `wip/versions`; `experiments/2026-12-12_lg_table/ENTRY.md`, `results/2026-12-12_lg_table/table_by_place.md`) | **The table can be read reliably; the reading does not tell safe frames from unsafe ones; neither use earns a place.** With the detector's boxes masked the reader answers on 96 to 98 % of frames and is wrong on 0.5 to 3.5 % of those (10 % with no boxes: close-ups read as table). The reading follows how much the wide windows paint (rank correlation 0.76) but not the boxes they cause (0.27): those come from walls, jars and tiles above the bottom rows, and the patches' gains sit on the "unsafe" tables. Held out by place, no rule beats "always on". As the table for body-against-table it adds stray boxes in one form and removes one true barrel in the other. Clean photos only |
 | 2026-12-13 | **L-e and L-c: the combinations never run, and a one-sided stripe for close-ups** (`wip/exp-lce-closeup`, merged into `wip/versions`; `experiments/2026-12-12_lce_closeup/ENTRY.md`) | **Clean photos only.** C1s's pieces on N10S1 add a little and lose nothing (190.86, +1.69 over N10S1, 9 gained, 0 lost; they mostly overlap with what N10S1 finds). N10S1's close-up rules change no train frame on C1s. The patches without correction on C1s: +1.53 but 13 gained, 6 lost. The one-sided stripe, read only on the rows where the frame cuts the lower body, finds 3 more close-ups on each base (+0.75, 0 lost), all on labelled close-ups, none on an empty frame; with everything, N10S1_Cs_O finds 191.61. The close-up gain is one ottoman placement under three lamps plus one wood-desk frame. No seeds, gate or flicker (compute triage); the pieces go into C2 and N2 |
@@ -115,6 +116,38 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 ---
 
 ## 2026-12-12 — The logic block L-a to L-g (exploration; no test look, no merge), each entry as it finished
+
+### C2 and N2: the pieces of the block combined (branch `wip/exp-c2`)
+
+Plan and the rule for which pieces enter committed before the items' stage 1 results were read (`experiments/2026-12-13_c2/PREREG.md`; not blind for L-e and L-f, already known then); the composition fixed in amendment 1 before any run. A full check costs about an hour of a job slot per version and noise model on a quiet machine, so the full check went to these two versions and not to each item.
+
+- **C2** = C1s + `det.x_overlap` (L-a) + `contrast.x_oneside_cut` (L-c) + `s12_solid` (L-b).
+- **N2** = N10S1 + body proposer + touching boundary + still camera (L-e's N10S1_Cs) + `det.x_overlap` + `contrast.x_oneside_cut`.
+- Left out by the entry rule: L-d2's lowest-row seam (more lost than gained), L-f's asymmetric sandwich, L-g's table uses, the patches on C1s (6 lost), and on C2 the close-up yield and two-color close-up (no train frame changes on C1s); L-b's rule on N2 (its strays on N10S1 were not measured).
+
+| | C2 | N2 |
+|---|---|---|
+| clean photos, against today 168.08 | PASS 187.00 (+18.92; 49 / 1) | PASS 192.61 (+24.53; 69 / 5) |
+| clean photos, against its base | C1s +2.19; 8 / 0 | N10S1_Cs +1.75; 4 / 0 |
+| boxes off a barrel, clean (today 3.02) | 3.47 | 2.72 |
+| cluttered-empty boxes, clean | 0.0 | 0.45 |
+| judge's noise: seeds | 6 PASS (+14.00 to +19.12) | 6 PASS (+15.93 to +21.04) |
+| judge's noise: count gate / flicker clause | PASS / PASS | PASS / PASS |
+| judge's noise: steady 331, flickering 60 of 391, strays 22, shown on/off 11 of 390 (today) | 401; 22 of 423; 22; 14 of 432 | 401; 35 of 436; 25; 8 of 440 |
+| camera-matched noise: seeds | 5 PASS, 1 FAIL (+17.46 to +24.27) | 5 PASS, 1 FAIL (+20.74 to +28.93) |
+| camera-matched noise: count gate / flicker clause | PASS / PASS | PASS / PASS |
+| camera-matched noise: steady 297, flickering 109 of 406, strays 36, shown on/off 32 of 397 (today) | 375; 53 of 428; 43; 18 of 435 | 382; 62 of 444; 45; 14 of 444 |
+| box on a clean empty frame, any run | none | none |
+
+By place on the clean photos (today / C2 / N2): black table 5 / 18 / 22 of 26; ottoman 8.0 / 10.75 / 11.25; wood desk 8.78 / 11.0 / 12.11; bathroom 13.5 / 14.25 / 14.25; glass 14.8 / 15 / 15; the other five places unchanged. C2 against C1s changes 9 frames: the five of L-a, the three close-ups of L-c, one frame of L-b; N2 against its base 4 frames. C2 against C1s on the six seeds, judge's noise: +2.19 to +3.81, 8 to 12 gained and 0 lost on every seed, boxes off a barrel lower on every seed; NO CLEAR DIFFERENCE each time (inside +5.70).
+
+**The two failing seeds, both seed 4 under the camera-matched noise** (`seed_diag.py`, `seed_empty.py`). C2: found at the home white table 28 → 26, two half-hidden back barrels (`window_light_occl_01`, `window_light_occl_02`); C2 finds both on the newest noisy copy alone and loses them reading the median of three copies; R1, with no still camera, keeps them; C1s and C1s_shape fail the same seed the same way. So it is the still camera's, inherited from C1s; C1s's other failing seed (cluttered-empty boxes on seed 3) is gone in C2. N2: boxes on cluttered empty frames 0.45 → 5.51 (margin 3.6); almost all on `window_glass_occlx_16`, four blue stage 12 boxes and one of stage 11; N2's base draws the same five, N10S1 alone one. So it comes from C1s's pieces and the still camera on N10S1, not from L-a or L-c.
+
+**By the pre-registered pass rule neither version passes** (no seed may FAIL under either noise). Against their bases both are better on every count that was measured: C2 passes the flicker clause under the camera-matched noise where C1s failed it (strays 54 → 43), with one failing seed where C1s had two; N2 passes the flicker clause under both noises where N10S1 failed both (strays 32 → 25 and 75 → 45), and gains a failing seed N10S1 did not have.
+
+Dave's two frames, looking only: every version boxes the orange close-up of `robot_snap0`. On `robot_snap2` today, C1s and C2 draw a wrong orange box on the blue barrel; N10S1 and N2 draw the blue barrel (the close-up yield); no version boxes the orange barrel.
+
+**Cautions.** C2's gain over C1s is 8 barrels on 8 frames; N2's over its base 4 on 4. The pieces were screened on the clean photos only, so if a combined version had failed, the piece at fault would not be known without more runs. The dim part of the camera-matched noise still rests on 13 recorded frames at two places. Tests: 1103 passed on the merged tree; today 168.08 and identical to `pipeline.detect_frame`.
 
 ### L-b: stage 12's specks (branch `wip/exp-lb-specks`, merged into `wip/versions`)
 
