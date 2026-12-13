@@ -244,8 +244,8 @@ def tables() -> None:
            "by the frame bottom). Error = the row minus the label's bottom row, as a share of the label's height (negative = too high). The scorer allows 10 %.",
            "Three readings of the same stripe: the row the detector uses (the median row of the stripe's pixels), the stripe's lowest row read as its",
            "bottom seam, and the seen bottom of the body.", "",
-           "| version | how the stripe is seen | boxes | predicted bottom: median error | share of boxes beyond 10 % | lowest-row reading: median error | beyond 10 % | seen bottom: median error | beyond 10 % |",
-           "|---|---|---|---|---|---|---|---|---|"]
+           "| version | how the stripe is seen | boxes | predicted bottom: median error | share of boxes beyond 10 % | lowest-row reading: median error | beyond 10 % | seen bottom: median error | beyond 10 % | the nearer of the two readings: median error | beyond 10 % | boxes where the lowest row reads nearer |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 
     def med(v):
         v = sorted(v)
@@ -272,8 +272,11 @@ def tables() -> None:
                 near = "near (label 85 px tall or more)" if H >= 85 else "farther"
                 e = {"pred": (rd["pred_bottom"] - g["bbox"][3]) / H, "low": None if rd["low_seam_bottom"] is None else (rd["low_seam_bottom"] - g["bbox"][3]) / H,
                      "seen": (rd["seen_bottom"] - g["bbox"][3]) / H}
+                lower = rd["low_seam_bottom"] is not None and rd["low_seam_bottom"] > rd["pred_bottom"]     # the lowest row reads the barrel nearer
+                e["near2"] = e["low"] if lower else e["pred"]
+                e["lower"] = int(lower)
                 groups[(grp, near)].append(e)
-                rows4.append({"version": v, "stem": r["stem"], "label": g["bbox"], "group": grp, "near": near, **{k: (None if x is None else round(x, 3)) for k, x in e.items()},
+                rows4.append({"version": v, "stem": r["stem"], "label": g["bbox"], "H": H, "group": grp, "near": near, **{k: (None if x is None else round(x, 3)) for k, x in e.items()},
                               "set_by": set_by(b), "state": g["state"]})
         for k in sorted(groups):
             es = groups[k]
@@ -281,7 +284,7 @@ def tables() -> None:
             def cell(key):
                 vals = [e[key] for e in es if e[key] is not None]
                 return f"{100 * med(vals):+.1f} % | {sum(abs(x) > 0.10 for x in vals)} of {len(vals)}"
-            md.append(f"| {v} | {k[0]}, {k[1]} | {len(es)} | {cell('pred')} | {cell('low')} | {cell('seen')} |")
+            md.append(f"| {v} | {k[0]}, {k[1]} | {len(es)} | {cell('pred')} | {cell('low')} | {cell('seen')} | {cell('near2')} | {sum(e['lower'] for e in es)} |")
     (OUT / "census_rows4.json").write_text(json.dumps(rows4, indent=0))
 
     # ---- 5. which reading set the bottom, and does the box count
@@ -309,6 +312,28 @@ def tables() -> None:
             if sb in c:
                 k = c[sb]
                 md.append(f"| {v} | {sb} | {k[0]} | {k[1]} | {k[2]} | {k[3]} |")
+    # ---- 6. the stop check of PREREG.md: does the nearer of the two readings move more predicted bottoms in than out
+    md += ["", "## 6. The nearer of the two readings against the middle-row reading (the stop check of PREREG.md)", "",
+           "The same boxes as in 4, measured with no rule on. A predicted bottom is 'in' when it is within the scorer's tolerance of the label's bottom (a tenth",
+           "of the label's height, at least 3 px). Moved in = out with the middle-row reading and in with the nearer of the two. Moved out = the reverse.", "",
+           "| version | how the stripe is seen | boxes | the reading changes | moved in | moved out |", "|---|---|---|---|---|---|"]
+    tot = [0, 0]
+    for v in versions:
+        by = defaultdict(lambda: [0, 0, 0, 0])
+        for r4 in rows4:
+            if r4["version"] != v:
+                continue
+            k = by[f"{r4['group']}, {r4['near']}"]
+            t = max(0.10, 3.0 / r4["H"])
+            a, b = abs(r4["pred"]) <= t, abs(r4["near2"]) <= t
+            k[0] += 1; k[1] += r4["lower"]; k[2] += int((not a) and b); k[3] += int(a and (not b))
+        for name in sorted(by):
+            k = by[name]
+            md.append(f"| {v} | {name} | {k[0]} | {k[1]} | {k[2]} | {k[3]} |")
+        mi, mo = sum(k[2] for k in by.values()), sum(k[3] for k in by.values())
+        tot[0] += mi; tot[1] += mo
+        md.append(f"| {v} | **all** | {sum(k[0] for k in by.values())} | {sum(k[1] for k in by.values())} | **{mi}** | **{mo}** |")
+    md += ["", f"Over the three versions: moved in {tot[0]}, moved out {tot[1]}."]
     (OUT / "census.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
