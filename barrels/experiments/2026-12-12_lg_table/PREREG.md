@@ -111,3 +111,86 @@ table that decides anything.
 
 Written as an amendment below, after step 2 and before any judged run: the rule of each use, its numbers (chosen on
 train leaving one place out), the pass rule and the stop conditions.
+
+---
+
+## Amendment 1 (2026-12-12, after step 2; written before `switch.py` ran and before any judged run): how the two uses are decided
+
+### What step 2 showed (tables: `results/2026-12-12_lg_table/measure.md`, `table_by_place.md`, `danger.md`, `dave.md`)
+
+- **The reader.** 231 frames with brightness 1 out. With no boxes (the v1 prior) it is WRONG on 23 frames (10 %), every
+  one a close-up read as table. With the boxes of stages 1 to 10, of `today` or of `C1s`: ok on 227, WRONG on 8 (3.5 %).
+  With N10S1's boxes: ok on 222, WRONG on 1 (0.5 %). On the corrected picture (`b10c`): ok on 224, WRONG on 3 (1.3 %).
+  Where reader and truth are both ok the two colors are the same to within 0.083 (saturation within 8 to 13). The
+  reader's stop condition (5 %) is not hit for either use.
+- **The patches are already safe on the train frames.** N10S1's wide windows in barrel-sized patches add a box off a
+  barrel on 0 of 231 frames in family C and on 2 of 231 in family N (and remove one on 2). Frame-wide, the same windows
+  add boxes on 38 frames in each family (+48 and +56 boxes).
+- **The table reading follows the paint, not the boxes.** Rank correlation of `in_wide` with the pixels the wide windows
+  add off a barrel: 0.76 (C), 0.46 (N); with the boxes frame-wide windows add: 0.27 and 0.08.
+
+### Use 1: the switch is chosen and tested by `switch.py`, on the step 2 numbers only (no detector is run)
+
+Three switches. A frame's **gain** is barrels found minus boxes off a barrel, of the "on" side against the "off" side
+(per frame, not per placement; `danger.json`):
+
+| switch | when the table says safe | otherwise | gain per frame |
+|---|---|---|---|
+| `N_patch` (the wide ranges exist: N10S1) | N10S1's patches | fixed colors only | `found_patch` - `box_patch`, family N |
+| `C_patch` (they do not: C1s + patches) | N10S1's patches on C1 | fixed colors only (C1) | `found_patch` - `box_patch`, family C |
+| `N_wide` (more than the patches, where the table allows) | the wide windows frame-wide | N10S1's patches | (`found_wide` - `found_patch`) - (`box_wide` - `box_patch`), family N |
+
+**The rule's shape:** one limit on one number of the reading. Safe = the reader says ok and: `in_wide` at most t (the
+primary measure of 2c), or `S` at most t, or `V` at most t (a dark table, as Dave's), or `hue_gap` at least t. No
+reading (not ok) = not safe. The limits tried: every value between two neighbouring values seen on the fitting frames,
+plus "never safe" and "always safe".
+
+**Leaving one place out.** For each of the 10 places: on the frames of the other 9 (brightness 1 out), the limit with
+the largest summed gain; ties go to the limit that calls fewer frames safe. That limit is then applied to the held-out
+place. The held-out total = the sum over the 10 places of the gain on the frames the held-out limit calls safe. Beside
+it: "always" (the sum of every frame's gain) and "never" (0).
+
+**Stop condition (a number, fixed now).** A switch GOES ON only when, for its best measure, the held-out total is at
+least 3 above "always" AND at least 3 above "never" (3 barrels-or-boxes: below that nothing could show against the
+judge's margins). Otherwise the switch STOPS: the reading does not separate safe from unsafe places held out. The
+measure is the one with the best held-out total; a tie goes to `in_wide`. Four measures are tried for each switch, so a
+GO by one measure only, by under 5, is reported as weak.
+
+**If a switch goes on:** its judged version uses the limit fitted on all 10 places, and the entry says how far the ten
+held-out limits are from it. Versions: `N10S1_tg` (N_patch), `C1s_tg` (C_patch: C1s + `sized` with the rule),
+`N10S1_tw` (N_wide). The reader reads the picture the color step reads, with the boxes of stages 1 to 10 on the fixed
+colors (`tablegate.py`).
+
+### Use 2: the bottom-row table in the body-against-table proposer (`bodytable.ProposeConfig.x_table`)
+
+Nothing is fitted, so nothing is left out: the floor stays the proposer's own 0.5, and the reader's numbers are those
+of section 1. The table is `tablerow.read(picture, the version's boxes)`; when the reader has too little clean table
+the proposer runs as it does today (side boxes alone). Two rules, each judged on its own:
+
+- **`ref`, the reference:** the body must stand out by 0.5 from the bottom-row table, in place of the two side boxes.
+  Hypothesis: it adds barrels that have no readable side box (step 2d: 66 of the 79 labelled barrels without a side box
+  have a bottom reading) and barrels beside a darker or redder patch of table; it may add boxes where the table near
+  the robot is lit differently from the table beside the barrel (2d: the side boxes read 0.16 to 0.27 lower in q than
+  the bottom rows on the wood desk, the pale wood, the white and gray tables, and 0.16 to 0.20 higher on the bath tile).
+- **`also`, the extra check:** the body must stand out by 0.5 from the side boxes AND from the bottom-row table.
+  Hypothesis: fewer weak proposals, so fewer boxes that come and go under noise, at the price of a few barrels.
+
+Versions: `C1s_tr`, `C1s_ta` (C1s with `body.x_table` = `ref` / `also`; base C1s), `N10S1b_tr`, `N10S1b_ta` (N10S1 + the
+proposer, `N10S1_q2p`, with the same; base N10S1, and `N10S1_q2p` is run beside them as the like-for-like reference).
+
+**Stop conditions for use 2.** The reader's (section 2a): not hit (3.5 % with C1s's boxes, 0.5 % with N10S1's). None
+other: both rules are judged once. No round 2 unless its reason is written here, dated, before it runs.
+
+### The pass rule (both uses), by `experiments/versions/check.py`, under the old and the camera-matched noise
+
+A version **passes** when all hold, under both noise models:
+
+- against `today`: clean PASS; no noise seed FAIL; the count gate PASS; the flicker clause PASS; no box on a clean
+  empty frame in any run;
+- against its base (C1s or N10S1): clean not FAIL and no noise seed FAIL (PASS on the clean frames and on every seed =
+  "better than its base"; otherwise "no clear difference from its base", with the barrels gained and lost).
+
+**Honest outcomes that are not "better than its base":** for `also` and for a gate, which mostly remove things, "no
+clear difference from its base with fewer boxes off a barrel and fewer stray boxes that come and go" is the good
+outcome, and is reported as that. For `ref`, "no clear difference with barrels gained, none lost and no rise in boxes
+off a barrel" is reported as promising, not as a pass.
