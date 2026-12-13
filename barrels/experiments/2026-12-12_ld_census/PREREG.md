@@ -24,7 +24,7 @@ Painted and no box is a logic problem. Not painted is a color problem. One table
 
 ## The traced run
 
-`trace.py` runs a version's steps in the order `versions.make` runs them and keeps, for every pass of stages 1 to 10
+`steptrace.py` runs a version's steps in the order `versions.make` runs them and keeps, for every pass of stages 1 to 10
 (on the color step's mask, on stage 11's mask, on the frame-edge mask, on stage 12's mask, on the body proposer's
 mask): the class mask the pass read, its reason log (`detector.detect(mask, log=[])`), its boxes, and for each box
 whether it was added or which rule dropped it. It also keeps stage 11's candidates with their reasons, stage 12's
@@ -112,6 +112,23 @@ classes C and D mean the detector already answered at this barrel.
   a B may still be a barrel painted too raggedly for any rule.
 - The log entry "on the barrel" may belong to a bigger blob that holds the barrel (a wood desk painted orange).
   That is still the reason no box was made there.
+
+## Amendment 1 (2026-12-12, written while coding, before the first run of any frame)
+
+Details the plan left open. Fixed now, before any frame was run:
+
+1. Class C, "that box is not in the final answer": the final answer holds no box of the same color that is the same
+   barrel as it (overlap over 0.5, the detector's own `is_same_barrel`). A pass that finds again a box that is already
+   there has lost nothing.
+2. A box "made" by a pass: a box the pass returned, or one its log marks `kept` that it did not return (dropped inside
+   the pass). A box refused while it was being made (`body_min`, `side_unexplained`, ...) was never proposed: class B.
+3. A B refusal may be a `kept` entry: a box was made from this barrel's paint, but in the other color or off the
+   barrel. It is written as such.
+4. Several log entries of one stage on the barrel: the one whose body color is the barrel's first, then the first in
+   the log. "On the barrel" for a log entry: half of the smaller of the entry's box and the label inside the other.
+5. The mask a pass read is taken after the horizon clip, where the version has it.
+6. Class A's "which color is missing" is read in the pass whose mask paints the barrel best.
+7. Stage 12 inside-rule names: `min_new_px` is asked before the guard, as in the code.
 
 ## Stop condition
 
