@@ -63,10 +63,39 @@ def row(name: str, noise: str, close: dict) -> str | None:
     ex = [s["extra"] for s in seeds]
     if not seeds:                               # stage 1 only (--clean): the pass rule on the clean photos, nothing else was run
         return (f"| {name} | {noise} | {c['found']} ({c['d_found']:+.2f}; {c['gained']} / {c['lost']}), {c['verdict']} | not run | not run | not run | not run | not run | "
-                f"{c['extra']} | {c['clean_empty']} | {close.get(name, '?')} |")
+                f"{c['extra']} | {c['clean_empty']} | {c['cluttered_empty']} | {close.get(name, '?')} |")
     return (f"| {name} | {noise} | {c['found']} ({c['d_found']:+.2f}; {c['gained']} / {c['lost']}), {c['verdict']} | {v.count('PASS')} PASS, {v.count('FAIL')} FAIL "
             f"({min(s['d_found'] for s in seeds):+.2f} to {max(s['d_found'] for s in seeds):+.2f}) | {count} | {flick} | {stray} | {share} | "
-            f"{c['extra']} (seeds {min(ex)} to {max(ex)}) | {c['clean_empty']} | {close.get(name, '?')} |")
+            f"{c['extra']} (seeds {min(ex)} to {max(ex)}) | {c['clean_empty']} | {c['cluttered_empty']} | {close.get(name, '?')} |")
+
+
+def where(name: str) -> Path | None:
+    """The results folder that holds a version's clean boxes (this experiment's first, then the stored ones)."""
+    return next((b for b in (NEW["old"], NEW["cal"], *STORED["old"]) if (b / name / "boxes.json").exists()), None)
+
+
+def box_changes(n: str, b: str) -> list[str]:
+    """Every train frame on which two versions' boxes differ, with what was added and removed and what each box is."""
+    if where(n) is None or where(b) is None:
+        return []
+    A, B = cu.stored(n, where(n)), cu.stored(b, where(b))
+    stems = jg.train_frames()[cnd.ORDINARY]
+    truth = jg.load_truth(stems)
+
+    def side(mine, other, states) -> str:
+        have = {(y.color, y.bbox) for y in other}
+        return "; ".join(f"{'orange' if x.color == 1 else 'blue'} {list(x.bbox)} `{x.source}`: {st}" for x, st in zip(mine, states) if (x.color, x.bbox) not in have) or "none"
+    L = []
+    for s in sorted(stems):
+        if [(x.color, x.bbox) for x in A[s]] == [(x.color, x.bbox) for x in B[s]]:
+            continue
+        gts = truth.gts[s]
+        fa, fb = ct.classify_frame(s, A[s], gts, truth.clean[s]), ct.classify_frame(s, B[s], gts, truth.clean[s])
+        kind = "barrels" if gts else ("clean empty" if truth.clean[s] else "cluttered empty")
+        tag = "" if fk.is_gated(s) else " (brightness 1, out)"
+        L.append(f"| {s[5:]}{tag} | {ct.place_of(s)} | {kind} | {side(A[s], B[s], fa.boxes)} | {side(B[s], A[s], fb.boxes)} | "
+                 f"{sum(g == 'found' for g in fb.gt)} -> {sum(g == 'found' for g in fa.gt)} of {len(gts)} |")
+    return L
 
 
 def states(name: str) -> dict:
@@ -103,8 +132,11 @@ def main() -> int:
          "(change against today; barrels gained / lost). Seeds: six noise seeds against today. Stray boxes and the flickering share:",
          "flicker on still frames, brightness 1 left out. Close-up barrels: of the labelled close-ups in scope (35 on 35 frames, 15 placements).",
          "The rows of today's bases (R1, C1s, N10S1) are the stored results.", "",
-         "| version | noise | found, clean | seeds vs today | count gate | flicker clause | stray boxes that come and go | flickering share | boxes off a barrel, clean | boxes on clean empty | close-up barrels found |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "**Stage 1 only for every version of this experiment.** \"not run\" = the six noise seeds, the count gate and the flicker clause were",
+         "not run, and nothing was run under the camera-matched noise (`cal`). The reason is compute, not a result: the coordinator's staged",
+         "protocol of 2026-12-13 (PREREG.md, Amendments 1 and 3). The full check goes to two combined finalists across the block.", "",
+         "| version | noise | found, clean | seeds vs today | count gate | flicker clause | stray boxes that come and go | flickering share | boxes off a barrel, clean | boxes on clean empty | boxes on cluttered empty | close-up barrels found |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for noise in ("old", "cal"):
         for n in list(REF[1:]) + names:
             r = row(n, noise, rows_cu)
@@ -142,6 +174,12 @@ def main() -> int:
                 f = found(ST[n])
                 L.append(f"- `{n}` finds {len(f)} barrels: of the {len(c1 - n1)} only C1s finds it has {len((c1 - n1) & f)}, of the {len(n1 - c1)} only N10S1 finds it has {len((n1 - c1) & f)}; "
                          f"{len(f - c1 - n1)} that neither lead finds; it misses {len((c1 & n1) - f)} that both find.")
+    for n, b in pairs:
+        if not n.endswith("O"):
+            continue
+        ch = box_changes(n, b)
+        L += ["", f"### Every frame where `{n}` and `{b}` differ (the one-sided rule; clean photos, every train frame)", "",
+              "| frame | place | kind | boxes added | boxes removed | barrels found |", "|---|---|---|---|---|---|"] + (ch or ["| none | | | | | |"])
     text = "\n".join(L) + "\n"
     (RES / "compare.md").write_text(text)
     print(text)
