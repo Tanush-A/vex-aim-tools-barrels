@@ -140,6 +140,10 @@ class ContrastConfig:
     x_asym_strong: float = 1.15     # the strong side's bar (1.15 = strength_min)
     x_asym_weak: float = 1.15       # the weak side's bar; both at strength_min = stage 11's own rule, so nothing is added
     x_asym_lower: bool = True       # the weak side must be the lower one (the body below the stripe, in the barrel's own shadow)
+    # EXPERIMENT (L-c, 2026-12-13, experiments/2026-12-12_lce_closeup): True adds the one-sided stripe (contrast_oneside.py):
+    # on the rows where the frame's bottom edge cuts the lower body band (stage 11 reads none of them), a stripe is read
+    # against the upper body band alone, with the numbers above. False: today.
+    x_oneside_cut: bool = False
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -622,6 +626,9 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
             feat = features(rgb, cfg.feat_offset, cfg.bright)
         measure(c, resp, feat, cfg, hints, avoid=skip_boxes)
         c.info["painted"] = paint(c, feat, resp.good, out, cfg, free)
+    if cfg.x_oneside_cut:                               # EXPERIMENT L-c (2026-12-13), off by default: a close barrel whose lower
+        from . import contrast_oneside as co            # body the frame cuts, read from its stripe against the upper body alone
+        cands = cands + co.extend(rgb, out, free, cands, cam, cfg, skip_boxes, feat)
     return out, cands
 
 

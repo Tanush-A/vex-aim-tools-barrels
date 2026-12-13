@@ -1,0 +1,6589 @@
+{
+ "frames": {
+  "barrels": 201,
+  "cluttered empty": 23,
+  "clean empty": 7
+ },
+ "rows": [
+  {
+   "stem": "4A8B_both_abpgray_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 275,
+   "x": 353,
+   "strength": 1.5,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.43,
+   "run_ends": [
+    225,
+    423
+   ],
+   "body": -0.089,
+   "W": 138.5,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    189,
+    250,
+    467,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_both_abpgray_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 100,
+   "x": 392,
+   "strength": 1.477,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 0.95,
+   "run_ends": [
+    384,
+    400
+   ],
+   "body": 0.332,
+   "W": 16.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 103,
+   "x": 429,
+   "strength": 1.488,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.01,
+   "run_ends": [
+    420,
+    439
+   ],
+   "body": 0.4,
+   "W": 18.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 107,
+   "x": 22,
+   "strength": 1.581,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.02,
+   "run_ends": [
+    12,
+    34
+   ],
+   "body": 0.338,
+   "W": 21.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 456,
+   "strength": 1.172,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.25,
+   "run_ends": [
+    440,
+    480
+   ],
+   "body": -0.464,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 366,
+   "x": 333,
+   "strength": 1.8,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.24,
+   "run_ends": [
+    183,
+    434
+   ],
+   "body": -0.085,
+   "W": 201.9,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    330,
+    514,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_both_abpgray_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 99,
+   "x": 390,
+   "strength": 1.646,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.31,
+   "run_ends": [
+    378,
+    399
+   ],
+   "body": 0.389,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 102,
+   "x": 431,
+   "strength": 1.319,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.94,
+   "run_ends": [
+    423,
+    440
+   ],
+   "body": 0.369,
+   "W": 18.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 110,
+   "x": 6,
+   "strength": 1.24,
+   "share": 0.789,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 0.59,
+   "run_ends": [
+    0,
+    14
+   ],
+   "body": null,
+   "W": 23.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 459,
+   "strength": 1.18,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.15,
+   "run_ends": [
+    441,
+    478
+   ],
+   "body": -0.363,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 108,
+   "x": 22,
+   "strength": 1.5,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.03,
+   "run_ends": [
+    11,
+    34
+   ],
+   "body": 0.351,
+   "W": 22.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 102,
+   "x": 430,
+   "strength": 1.397,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.83,
+   "run_ends": [
+    423,
+    438
+   ],
+   "body": 0.58,
+   "W": 18.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 153,
+   "x": 529,
+   "strength": 1.259,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.88,
+   "run_ends": [
+    506,
+    553
+   ],
+   "body": -0.043,
+   "W": 53.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_both_abpgray_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 108,
+   "x": 520,
+   "strength": 1.1,
+   "share": 0.947,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.81,
+   "run_ends": [
+    511,
+    529
+   ],
+   "body": 1.102,
+   "W": 22.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_clutter_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 99,
+   "x": 163,
+   "strength": 1.294,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 4.92,
+   "run_ends": [
+    124,
+    203
+   ],
+   "body": 0.069,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_clutter_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 99,
+   "x": 148,
+   "strength": 1.313,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 4.92,
+   "run_ends": [
+    124,
+    203
+   ],
+   "body": 0.08,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_clutter_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 99,
+   "x": 132,
+   "strength": 1.08,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 4.92,
+   "run_ends": [
+    124,
+    203
+   ],
+   "body": -0.079,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 365,
+   "x": 304,
+   "strength": 1.594,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.14,
+   "run_ends": [
+    190,
+    420
+   ],
+   "body": -0.013,
+   "W": 201.2,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    332,
+    512,
+    479
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_campus_light_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 137,
+   "x": 442,
+   "strength": 1.422,
+   "share": 0.857,
+   "reasons": [],
+   "run_w": 0.71,
+   "run_ends": [
+    427,
+    457
+   ],
+   "body": 0.278,
+   "W": 42.5,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_neg_05",
+   "kind": "clean empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 137,
+   "x": 441,
+   "strength": 2.03,
+   "share": 0.886,
+   "reasons": [],
+   "run_w": 0.73,
+   "run_ends": [
+    426,
+    457
+   ],
+   "body": 0.338,
+   "W": 42.5,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_neg_05",
+   "kind": "clean empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 99,
+   "x": 156,
+   "strength": 1.17,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 4.23,
+   "run_ends": [
+    115,
+    183
+   ],
+   "body": -0.089,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_neg_05",
+   "kind": "clean empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 121,
+   "x": 233,
+   "strength": 1.108,
+   "share": 0.778,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.67,
+   "run_ends": [
+    223,
+    244
+   ],
+   "body": 0.243,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_campus_light_top_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 307,
+   "x": 346,
+   "strength": 1.569,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.29,
+   "run_ends": [
+    219,
+    427
+   ],
+   "body": -0.091,
+   "W": 160.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    160,
+    280,
+    493,
+    478
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_campus_light_topstripe_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 469,
+   "x": 349,
+   "strength": 1.574,
+   "share": 0.919,
+   "reasons": [],
+   "run_w": 0.74,
+   "run_ends": [
+    248,
+    451
+   ],
+   "body": 1.524,
+   "W": 273.8,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    221,
+    238,
+    468,
+    477
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_campus_light_topstripe_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 265,
+   "x": 369,
+   "strength": 1.541,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.39,
+   "run_ends": [
+    252,
+    435
+   ],
+   "body": -0.132,
+   "W": 131.5,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    221,
+    238,
+    468,
+    477
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool3_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 263,
+   "x": 215,
+   "strength": 1.843,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.38,
+   "run_ends": [
+    150,
+    330
+   ],
+   "body": -0.242,
+   "W": 130.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool3_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 271,
+   "x": 269,
+   "strength": 1.726,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.46,
+   "run_ends": [
+    139,
+    337
+   ],
+   "body": -0.484,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool3_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 129,
+   "x": 397,
+   "strength": 1.696,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.38,
+   "run_ends": [
+    379,
+    430
+   ],
+   "body": 0.736,
+   "W": 36.9,
+   "on": "other barrel",
+   "gt": 2,
+   "gt_box": [
+    377,
+    111,
+    410,
+    146
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool3_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 363,
+   "x": 305,
+   "strength": 1.662,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.18,
+   "run_ends": [
+    188,
+    423
+   ],
+   "body": -0.037,
+   "W": 199.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool3_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 151,
+   "x": 250,
+   "strength": 1.175,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.25,
+   "run_ends": [
+    212,
+    277
+   ],
+   "body": 0.666,
+   "W": 52.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_bathtile_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 263,
+   "x": 285,
+   "strength": 1.369,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.33,
+   "run_ends": [
+    178,
+    351
+   ],
+   "body": -0.167,
+   "W": 130.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    122,
+    242,
+    395,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_bathtile_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 136,
+   "x": 556,
+   "strength": 1.156,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.1,
+   "run_ends": [
+    533,
+    579
+   ],
+   "body": -0.229,
+   "W": 41.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 271,
+   "x": 327,
+   "strength": 1.85,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.36,
+   "run_ends": [
+    211,
+    395
+   ],
+   "body": -0.157,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 284,
+   "x": 269,
+   "strength": 1.569,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.46,
+   "run_ends": [
+    197,
+    409
+   ],
+   "body": -0.225,
+   "W": 144.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.734,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.96,
+   "run_ends": [
+    558,
+    603
+   ],
+   "body": -0.07,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 520,
+   "strength": 1.363,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.44,
+   "run_ends": [
+    491,
+    536
+   ],
+   "body": 0.074,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 394,
+   "strength": 2.606,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 2.04,
+   "run_ends": [
+    380,
+    441
+   ],
+   "body": -0.327,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 426,
+   "strength": 2.49,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 2.04,
+   "run_ends": [
+    380,
+    441
+   ],
+   "body": 0.086,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 122,
+   "x": 517,
+   "strength": 1.495,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.37,
+   "run_ends": [
+    490,
+    534
+   ],
+   "body": 0.184,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 468,
+   "x": 352,
+   "strength": 1.838,
+   "share": 0.968,
+   "reasons": [],
+   "run_w": 0.78,
+   "run_ends": [
+    247,
+    459
+   ],
+   "body": 1.297,
+   "W": 273.1,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 252,
+   "x": 318,
+   "strength": 1.223,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.39,
+   "run_ends": [
+    257,
+    427
+   ],
+   "body": -0.437,
+   "W": 122.4,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 142,
+   "x": 310,
+   "strength": 2.379,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.98,
+   "run_ends": [
+    288,
+    333
+   ],
+   "body": 0.648,
+   "W": 45.9,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    288,
+    116,
+    333,
+    163
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_ottoman_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 162,
+   "x": 246,
+   "strength": 1.409,
+   "share": 0.633,
+   "reasons": [],
+   "run_w": 0.5,
+   "run_ends": [
+    232,
+    262
+   ],
+   "body": 1.519,
+   "W": 59.8,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    225,
+    125,
+    286,
+    192
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_ottoman_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 132,
+   "x": 304,
+   "strength": 1.229,
+   "share": 0.909,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 0.77,
+   "run_ends": [
+    290,
+    320
+   ],
+   "body": -0.781,
+   "W": 39.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "blue",
+   "row": 469,
+   "x": 224,
+   "strength": 1.916,
+   "share": 0.959,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.77,
+   "run_ends": [
+    118,
+    330
+   ],
+   "body": 1.799,
+   "W": 273.8,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 260,
+   "x": 216,
+   "strength": 1.872,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.37,
+   "run_ends": [
+    152,
+    328
+   ],
+   "body": -0.26,
+   "W": 128.0,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 271,
+   "x": 269,
+   "strength": 1.652,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.47,
+   "run_ends": [
+    138,
+    337
+   ],
+   "body": -0.486,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 117,
+   "x": 174,
+   "strength": 1.344,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.3,
+   "run_ends": [
+    152,
+    189
+   ],
+   "body": 0.062,
+   "W": 28.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 363,
+   "x": 304,
+   "strength": 2.106,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.19,
+   "run_ends": [
+    186,
+    424
+   ],
+   "body": -0.073,
+   "W": 199.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 118,
+   "x": 174,
+   "strength": 1.264,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.3,
+   "run_ends": [
+    151,
+    189
+   ],
+   "body": 0.055,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 127,
+   "x": 418,
+   "strength": 1.273,
+   "share": 0.862,
+   "reasons": [],
+   "run_w": 0.7,
+   "run_ends": [
+    406,
+    431
+   ],
+   "body": -0.385,
+   "W": 35.5,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 151,
+   "x": 236,
+   "strength": 1.23,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.23,
+   "run_ends": [
+    210,
+    274
+   ],
+   "body": 0.463,
+   "W": 52.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 218,
+   "x": 158,
+   "strength": 1.101,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.11,
+   "run_ends": [
+    0,
+    208
+   ],
+   "body": 0.264,
+   "W": 98.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 127,
+   "x": 420,
+   "strength": 1.38,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.84,
+   "run_ends": [
+    405,
+    435
+   ],
+   "body": -0.407,
+   "W": 35.5,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 117,
+   "x": 158,
+   "strength": 1.263,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.37,
+   "run_ends": [
+    144,
+    183
+   ],
+   "body": 0.039,
+   "W": 28.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampcool6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 217,
+   "x": 120,
+   "strength": 1.153,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.79,
+   "run_ends": [
+    32,
+    208
+   ],
+   "body": 0.606,
+   "W": 98.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_bathtile_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 528,
+   "strength": 1.15,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.8,
+   "run_ends": [
+    514,
+    568
+   ],
+   "body": 0.263,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_bathtile_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 118,
+   "x": 525,
+   "strength": 1.113,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.95,
+   "run_ends": [
+    511,
+    568
+   ],
+   "body": 0.231,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_bathtile_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 120,
+   "x": 552,
+   "strength": 1.1,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.66,
+   "run_ends": [
+    517,
+    568
+   ],
+   "body": 0.032,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_bathtile_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 532,
+   "strength": 1.19,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.67,
+   "run_ends": [
+    518,
+    568
+   ],
+   "body": 0.133,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 271,
+   "x": 277,
+   "strength": 1.783,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.36,
+   "run_ends": [
+    210,
+    394
+   ],
+   "body": -0.144,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.628,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.96,
+   "run_ends": [
+    558,
+    603
+   ],
+   "body": 0.011,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 517,
+   "strength": 1.241,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.37,
+   "run_ends": [
+    490,
+    533
+   ],
+   "body": 0.041,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 395,
+   "strength": 2.636,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 2.0,
+   "run_ends": [
+    381,
+    441
+   ],
+   "body": -0.312,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 120,
+   "x": 425,
+   "strength": 2.511,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.96,
+   "run_ends": [
+    381,
+    441
+   ],
+   "body": -0.044,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.893,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.92,
+   "run_ends": [
+    559,
+    602
+   ],
+   "body": 0.035,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 517,
+   "strength": 1.48,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.37,
+   "run_ends": [
+    490,
+    533
+   ],
+   "body": 0.103,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 468,
+   "x": 368,
+   "strength": 1.211,
+   "share": 0.927,
+   "reasons": [],
+   "run_w": 0.69,
+   "run_ends": [
+    274,
+    463
+   ],
+   "body": 1.335,
+   "W": 273.1,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 253,
+   "x": 317,
+   "strength": 1.412,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.42,
+   "run_ends": [
+    256,
+    431
+   ],
+   "body": -0.435,
+   "W": 123.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 198,
+   "x": 133,
+   "strength": 1.794,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.88,
+   "run_ends": [
+    96,
+    171
+   ],
+   "body": null,
+   "W": 84.9,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    79,
+    146,
+    177,
+    241
+   ],
+   "state_C1s": "off",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 142,
+   "x": 318,
+   "strength": 1.205,
+   "share": 0.757,
+   "reasons": [],
+   "run_w": 0.61,
+   "run_ends": [
+    304,
+    332
+   ],
+   "body": 0.979,
+   "W": 45.9,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    288,
+    116,
+    333,
+    163
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_ottoman_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 170,
+   "x": 119,
+   "strength": 1.278,
+   "share": 0.925,
+   "reasons": [],
+   "run_w": 0.75,
+   "run_ends": [
+    95,
+    144
+   ],
+   "body": null,
+   "W": 65.4,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    77,
+    133,
+    155,
+    208
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 266,
+   "x": 214,
+   "strength": 1.553,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.4,
+   "run_ends": [
+    148,
+    333
+   ],
+   "body": -0.311,
+   "W": 132.2,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 130,
+   "x": 396,
+   "strength": 1.354,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.33,
+   "run_ends": [
+    378,
+    428
+   ],
+   "body": 0.547,
+   "W": 37.6,
+   "on": "other barrel",
+   "gt": 2,
+   "gt_box": [
+    377,
+    111,
+    410,
+    146
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 256,
+   "strength": 1.268,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.96,
+   "run_ends": [
+    234,
+    279
+   ],
+   "body": 0.469,
+   "W": 46.6,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    236,
+    118,
+    280,
+    166
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 156,
+   "x": 555,
+   "strength": 1.164,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.94,
+   "run_ends": [
+    528,
+    636
+   ],
+   "body": 0.77,
+   "W": 55.7,
+   "on": "other barrel",
+   "gt": 3,
+   "gt_box": [
+    529,
+    123,
+    594,
+    184
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 128,
+   "x": 349,
+   "strength": 1.449,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.33,
+   "run_ends": [
+    320,
+    368
+   ],
+   "body": 0.929,
+   "W": 36.2,
+   "on": "other barrel",
+   "gt": 3,
+   "gt_box": [
+    334,
+    109,
+    368,
+    144
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 363,
+   "x": 303,
+   "strength": 1.476,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.15,
+   "run_ends": [
+    189,
+    418
+   ],
+   "body": 0.079,
+   "W": 199.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 225,
+   "x": 70,
+   "strength": 1.135,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.82,
+   "run_ends": [
+    19,
+    208
+   ],
+   "body": 0.488,
+   "W": 103.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_bathtile_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 162,
+   "x": 14,
+   "strength": 1.193,
+   "share": 0.612,
+   "reasons": [],
+   "run_w": 0.5,
+   "run_ends": [
+    0,
+    30
+   ],
+   "body": 1.107,
+   "W": 59.8,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    0,
+    127,
+    31,
+    196
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 271,
+   "x": 277,
+   "strength": 1.755,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.36,
+   "run_ends": [
+    210,
+    394
+   ],
+   "body": -0.139,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 122,
+   "x": 508,
+   "strength": 1.157,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.19,
+   "run_ends": [
+    490,
+    528
+   ],
+   "body": -0.761,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 141,
+   "x": 578,
+   "strength": 1.718,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.88,
+   "run_ends": [
+    559,
+    599
+   ],
+   "body": -0.151,
+   "W": 45.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 122,
+   "x": 516,
+   "strength": 1.286,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.37,
+   "run_ends": [
+    489,
+    533
+   ],
+   "body": 0.067,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 424,
+   "strength": 2.349,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.0,
+   "run_ends": [
+    381,
+    441
+   ],
+   "body": -0.1,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 395,
+   "strength": 2.286,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.0,
+   "run_ends": [
+    381,
+    441
+   ],
+   "body": -0.33,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.73,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.92,
+   "run_ends": [
+    559,
+    602
+   ],
+   "body": 0.068,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 519,
+   "strength": 1.364,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.4,
+   "run_ends": [
+    491,
+    535
+   ],
+   "body": 0.011,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 468,
+   "x": 351,
+   "strength": 1.515,
+   "share": 0.945,
+   "reasons": [],
+   "run_w": 0.76,
+   "run_ends": [
+    248,
+    455
+   ],
+   "body": 1.175,
+   "W": 273.1,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 252,
+   "x": 318,
+   "strength": 1.174,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.38,
+   "run_ends": [
+    257,
+    426
+   ],
+   "body": -0.304,
+   "W": 122.4,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 142,
+   "x": 310,
+   "strength": 2.107,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.98,
+   "run_ends": [
+    288,
+    333
+   ],
+   "body": 0.497,
+   "W": 45.9,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    288,
+    116,
+    333,
+    163
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_ottoman_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 136,
+   "x": 242,
+   "strength": 1.22,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.84,
+   "run_ends": [
+    225,
+    260
+   ],
+   "body": -0.56,
+   "W": 41.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    225,
+    125,
+    286,
+    192
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "blue",
+   "row": 468,
+   "x": 224,
+   "strength": 2.052,
+   "share": 0.986,
+   "reasons": [],
+   "run_w": 0.79,
+   "run_ends": [
+    116,
+    332
+   ],
+   "body": 1.896,
+   "W": 273.1,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 266,
+   "x": 210,
+   "strength": 1.991,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.43,
+   "run_ends": [
+    144,
+    333
+   ],
+   "body": -0.337,
+   "W": 132.2,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 273,
+   "x": 269,
+   "strength": 1.793,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.47,
+   "run_ends": [
+    136,
+    338
+   ],
+   "body": -0.664,
+   "W": 137.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 457,
+   "strength": 1.255,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 3.56,
+   "run_ends": [
+    371,
+    485
+   ],
+   "body": -0.101,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 350,
+   "strength": 1.199,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.68,
+   "run_ends": [
+    312,
+    367
+   ],
+   "body": 0.067,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 158,
+   "x": 593,
+   "strength": 1.278,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.65,
+   "run_ends": [
+    528,
+    622
+   ],
+   "body": 0.464,
+   "W": 57.1,
+   "on": "other barrel",
+   "gt": 3,
+   "gt_box": [
+    529,
+    123,
+    594,
+    184
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 117,
+   "x": 172,
+   "strength": 1.149,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.16,
+   "run_ends": [
+    156,
+    189
+   ],
+   "body": 0.032,
+   "W": 28.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 451,
+   "strength": 1.271,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.03,
+   "run_ends": [
+    420,
+    485
+   ],
+   "body": -0.03,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 243,
+   "x": 34,
+   "strength": 1.18,
+   "share": 0.753,
+   "reasons": [],
+   "run_w": 0.6,
+   "run_ends": [
+    0,
+    70
+   ],
+   "body": 0.26,
+   "W": 116.2,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    0,
+    168,
+    78,
+    309
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 362,
+   "x": 303,
+   "strength": 1.95,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.15,
+   "run_ends": [
+    189,
+    418
+   ],
+   "body": 0.078,
+   "W": 199.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 457,
+   "strength": 1.186,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.4,
+   "run_ends": [
+    439,
+    484
+   ],
+   "body": -0.041,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 126,
+   "x": 422,
+   "strength": 1.214,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.03,
+   "run_ends": [
+    404,
+    440
+   ],
+   "body": -0.603,
+   "W": 34.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 225,
+   "x": 51,
+   "strength": 1.162,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.95,
+   "run_ends": [
+    0,
+    202
+   ],
+   "body": 0.461,
+   "W": 103.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 221,
+   "x": 156,
+   "strength": 1.174,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.05,
+   "run_ends": [
+    0,
+    207
+   ],
+   "body": 0.203,
+   "W": 100.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 155,
+   "x": 474,
+   "strength": 1.181,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.96,
+   "run_ends": [
+    448,
+    501
+   ],
+   "body": 0.145,
+   "W": 55.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 225,
+   "x": 51,
+   "strength": 1.201,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.95,
+   "run_ends": [
+    0,
+    202
+   ],
+   "body": 0.477,
+   "W": 103.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 221,
+   "x": 156,
+   "strength": 1.198,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.05,
+   "run_ends": [
+    0,
+    207
+   ],
+   "body": 0.215,
+   "W": 100.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 126,
+   "x": 420,
+   "strength": 1.204,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.89,
+   "run_ends": [
+    405,
+    436
+   ],
+   "body": -0.54,
+   "W": 34.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 338,
+   "strength": 1.095,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.31,
+   "run_ends": [
+    312,
+    355
+   ],
+   "body": 0.091,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 470,
+   "strength": 1.145,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 5.28,
+   "run_ends": [
+    314,
+    487
+   ],
+   "body": -0.056,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampmid6_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 346,
+   "strength": 1.216,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 5.37,
+   "run_ends": [
+    314,
+    486
+   ],
+   "body": -0.113,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 263,
+   "x": 217,
+   "strength": 1.396,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.38,
+   "run_ends": [
+    152,
+    331
+   ],
+   "body": -0.266,
+   "W": 130.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 343,
+   "strength": 1.298,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 5.31,
+   "run_ends": [
+    315,
+    485
+   ],
+   "body": 0.116,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 467,
+   "strength": 1.106,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.17,
+   "run_ends": [
+    416,
+    487
+   ],
+   "body": -0.066,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 129,
+   "x": 392,
+   "strength": 1.262,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.71,
+   "run_ends": [
+    374,
+    437
+   ],
+   "body": 0.671,
+   "W": 36.9,
+   "on": "other barrel",
+   "gt": 2,
+   "gt_box": [
+    377,
+    111,
+    410,
+    146
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 124,
+   "x": 450,
+   "strength": 1.328,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.97,
+   "run_ends": [
+    424,
+    490
+   ],
+   "body": 0.067,
+   "W": 33.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 363,
+   "x": 302,
+   "strength": 1.408,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.13,
+   "run_ends": [
+    190,
+    416
+   ],
+   "body": 0.035,
+   "W": 199.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 329,
+   "strength": 1.174,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.68,
+   "run_ends": [
+    313,
+    368
+   ],
+   "body": 0.005,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 125,
+   "x": 472,
+   "strength": 1.171,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.02,
+   "run_ends": [
+    421,
+    490
+   ],
+   "body": -0.045,
+   "W": 34.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 227,
+   "x": 54,
+   "strength": 1.266,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.88,
+   "run_ends": [
+    2,
+    200
+   ],
+   "body": 0.696,
+   "W": 105.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 220,
+   "x": 157,
+   "strength": 1.294,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.08,
+   "run_ends": [
+    0,
+    208
+   ],
+   "body": -0.035,
+   "W": 100.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 156,
+   "x": 464,
+   "strength": 1.156,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.13,
+   "run_ends": [
+    433,
+    496
+   ],
+   "body": 0.143,
+   "W": 55.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 121,
+   "x": 329,
+   "strength": 1.18,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.66,
+   "run_ends": [
+    300,
+    352
+   ],
+   "body": 0.061,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 226,
+   "x": 90,
+   "strength": 1.401,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.14,
+   "run_ends": [
+    0,
+    223
+   ],
+   "body": 0.692,
+   "W": 104.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 220,
+   "x": 174,
+   "strength": 1.224,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.25,
+   "run_ends": [
+    0,
+    225
+   ],
+   "body": -0.029,
+   "W": 100.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 157,
+   "x": 478,
+   "strength": 1.179,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.94,
+   "run_ends": [
+    452,
+    505
+   ],
+   "body": 0.155,
+   "W": 56.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 124,
+   "x": 323,
+   "strength": 1.124,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.65,
+   "run_ends": [
+    307,
+    362
+   ],
+   "body": 0.031,
+   "W": 33.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 126,
+   "x": 420,
+   "strength": 1.154,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.15,
+   "run_ends": [
+    401,
+    441
+   ],
+   "body": -0.651,
+   "W": 34.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 124,
+   "x": 335,
+   "strength": 1.164,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.35,
+   "run_ends": [
+    307,
+    352
+   ],
+   "body": 0.084,
+   "W": 33.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_occl_04",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 344,
+   "strength": 1.157,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.47,
+   "run_ends": [
+    313,
+    361
+   ],
+   "body": 0.074,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 352,
+   "strength": 1.165,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.74,
+   "run_ends": [
+    312,
+    369
+   ],
+   "body": 0.15,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm3_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 468,
+   "strength": 1.138,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 3.57,
+   "run_ends": [
+    370,
+    487
+   ],
+   "body": -0.068,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 190,
+   "x": 39,
+   "strength": 1.383,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.0,
+   "run_ends": [
+    0,
+    79
+   ],
+   "body": 0.246,
+   "W": 79.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 118,
+   "x": 594,
+   "strength": 1.234,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.05,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": -0.029,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 624,
+   "strength": 1.145,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.96,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": 0.374,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 614,
+   "strength": 1.172,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.32,
+   "run_ends": [
+    569,
+    640
+   ],
+   "body": 0.404,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 594,
+   "strength": 1.175,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.32,
+   "run_ends": [
+    569,
+    640
+   ],
+   "body": 0.12,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 624,
+   "strength": 1.156,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.32,
+   "run_ends": [
+    569,
+    640
+   ],
+   "body": 0.346,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 190,
+   "x": 39,
+   "strength": 1.309,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.94,
+   "run_ends": [
+    0,
+    154
+   ],
+   "body": 0.453,
+   "W": 79.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 119,
+   "x": 594,
+   "strength": 1.118,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.0,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": -0.03,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 624,
+   "strength": 1.089,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.96,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": 0.368,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 119,
+   "x": 594,
+   "strength": 1.222,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.0,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": 0.008,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 190,
+   "x": 48,
+   "strength": 1.202,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.83,
+   "run_ends": [
+    9,
+    154
+   ],
+   "body": 0.407,
+   "W": 79.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 624,
+   "strength": 1.108,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.96,
+   "run_ends": [
+    580,
+    640
+   ],
+   "body": 0.352,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 624,
+   "strength": 1.181,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.28,
+   "run_ends": [
+    570,
+    640
+   ],
+   "body": 0.276,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_bathtile_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 118,
+   "x": 588,
+   "strength": 1.167,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.49,
+   "run_ends": [
+    567,
+    640
+   ],
+   "body": 0.053,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 270,
+   "x": 280,
+   "strength": 1.69,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.33,
+   "run_ends": [
+    213,
+    392
+   ],
+   "body": -0.125,
+   "W": 135.0,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 122,
+   "x": 508,
+   "strength": 1.234,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.19,
+   "run_ends": [
+    490,
+    528
+   ],
+   "body": -0.725,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 141,
+   "x": 580,
+   "strength": 1.648,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.88,
+   "run_ends": [
+    560,
+    600
+   ],
+   "body": -0.054,
+   "W": 45.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 122,
+   "x": 517,
+   "strength": 1.235,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.44,
+   "run_ends": [
+    488,
+    534
+   ],
+   "body": 0.019,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 120,
+   "x": 425,
+   "strength": 2.232,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.96,
+   "run_ends": [
+    381,
+    441
+   ],
+   "body": -0.073,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 395,
+   "strength": 2.009,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.94,
+   "run_ends": [
+    381,
+    439
+   ],
+   "body": -0.315,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.68,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.92,
+   "run_ends": [
+    559,
+    602
+   ],
+   "body": 0.194,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 518,
+   "strength": 1.336,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.44,
+   "run_ends": [
+    489,
+    534
+   ],
+   "body": -0.025,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 469,
+   "x": 352,
+   "strength": 1.386,
+   "share": 0.946,
+   "reasons": [],
+   "run_w": 0.76,
+   "run_ends": [
+    248,
+    457
+   ],
+   "body": 1.157,
+   "W": 273.8,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 251,
+   "x": 366,
+   "strength": 1.112,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.38,
+   "run_ends": [
+    259,
+    427
+   ],
+   "body": -0.423,
+   "W": 121.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    218,
+    232,
+    470,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 142,
+   "x": 310,
+   "strength": 1.785,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.98,
+   "run_ends": [
+    288,
+    333
+   ],
+   "body": 0.397,
+   "W": 45.9,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    288,
+    116,
+    333,
+    163
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 102,
+   "x": 184,
+   "strength": 1.354,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 2.37,
+   "run_ends": [
+    160,
+    203
+   ],
+   "body": 0.903,
+   "W": 18.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 103,
+   "x": 168,
+   "strength": 1.157,
+   "share": 0.941,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.85,
+   "run_ends": [
+    160,
+    176
+   ],
+   "body": null,
+   "W": 18.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 167,
+   "x": 231,
+   "strength": 1.852,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.96,
+   "run_ends": [
+    200,
+    324
+   ],
+   "body": 0.287,
+   "W": 63.3,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    198,
+    129,
+    262,
+    198
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 167,
+   "x": 292,
+   "strength": 1.789,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.96,
+   "run_ends": [
+    200,
+    324
+   ],
+   "body": 0.537,
+   "W": 63.3,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    262,
+    129,
+    325,
+    198
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "missed",
+   "free_C1s": false,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 103,
+   "x": 213,
+   "strength": 1.201,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.33,
+   "run_ends": [
+    198,
+    223
+   ],
+   "body": null,
+   "W": 18.8,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_ottoman_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 102,
+   "x": 173,
+   "strength": 1.164,
+   "share": 0.933,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.5,
+   "run_ends": [
+    172,
+    181
+   ],
+   "body": 0.446,
+   "W": 18.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "blue",
+   "row": 470,
+   "x": 222,
+   "strength": 1.49,
+   "share": 0.95,
+   "reasons": [],
+   "run_w": 0.77,
+   "run_ends": [
+    118,
+    328
+   ],
+   "body": 1.393,
+   "W": 274.5,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 262,
+   "x": 214,
+   "strength": 1.641,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.39,
+   "run_ends": [
+    150,
+    330
+   ],
+   "body": -0.291,
+   "W": 129.4,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    109,
+    239,
+    358,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 124,
+   "x": 470,
+   "strength": 1.354,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 3.59,
+   "run_ends": [
+    367,
+    487
+   ],
+   "body": 0.013,
+   "W": 33.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 340,
+   "strength": 1.288,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 4.95,
+   "run_ends": [
+    324,
+    486
+   ],
+   "body": 0.22,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 119,
+   "x": 383,
+   "strength": 1.209,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.87,
+   "run_ends": [
+    369,
+    425
+   ],
+   "body": 0.124,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 445,
+   "strength": 1.252,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 3.71,
+   "run_ends": [
+    367,
+    486
+   ],
+   "body": 0.069,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 154,
+   "x": 476,
+   "strength": 1.243,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.92,
+   "run_ends": [
+    451,
+    501
+   ],
+   "body": -0.248,
+   "W": 54.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 341,
+   "strength": 1.207,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.34,
+   "run_ends": [
+    314,
+    358
+   ],
+   "body": -0.228,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 466,
+   "strength": 1.314,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.08,
+   "run_ends": [
+    417,
+    485
+   ],
+   "body": 0.065,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 384,
+   "strength": 1.276,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.53,
+   "run_ends": [
+    369,
+    416
+   ],
+   "body": -0.347,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 441,
+   "strength": 1.258,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 2.09,
+   "run_ends": [
+    417,
+    484
+   ],
+   "body": 0.104,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "orange",
+   "row": 364,
+   "x": 304,
+   "strength": 1.741,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.16,
+   "run_ends": [
+    189,
+    421
+   ],
+   "body": 0.029,
+   "W": 200.5,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    97,
+    335,
+    514,
+    480
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 396,
+   "strength": 1.344,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 5.38,
+   "run_ends": [
+    320,
+    485
+   ],
+   "body": 0.157,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 469,
+   "strength": 1.352,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 5.32,
+   "run_ends": [
+    312,
+    486
+   ],
+   "body": 0.069,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 344,
+   "strength": 1.382,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 5.27,
+   "run_ends": [
+    316,
+    485
+   ],
+   "body": 0.187,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 444,
+   "strength": 1.327,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 5.27,
+   "run_ends": [
+    316,
+    485
+   ],
+   "body": 0.065,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_held_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 121,
+   "x": 366,
+   "strength": 1.123,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 5.3,
+   "run_ends": [
+    319,
+    485
+   ],
+   "body": 0.127,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 118,
+   "x": 380,
+   "strength": 1.362,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.5,
+   "run_ends": [
+    357,
+    401
+   ],
+   "body": 0.065,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 224,
+   "x": 51,
+   "strength": 1.246,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.86,
+   "run_ends": [
+    0,
+    191
+   ],
+   "body": 0.591,
+   "W": 103.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 152,
+   "x": 466,
+   "strength": 1.264,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.91,
+   "run_ends": [
+    443,
+    491
+   ],
+   "body": 0.257,
+   "W": 52.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 221,
+   "x": 141,
+   "strength": 1.202,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.9,
+   "run_ends": [
+    0,
+    192
+   ],
+   "body": 0.059,
+   "W": 100.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 122,
+   "x": 332,
+   "strength": 1.178,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.12,
+   "run_ends": [
+    314,
+    350
+   ],
+   "body": 0.235,
+   "W": 32.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 389,
+   "strength": 1.319,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.24,
+   "run_ends": [
+    367,
+    405
+   ],
+   "body": 0.152,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 154,
+   "x": 476,
+   "strength": 1.299,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.94,
+   "run_ends": [
+    451,
+    502
+   ],
+   "body": 0.231,
+   "W": 54.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 338,
+   "strength": 1.241,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.01,
+   "run_ends": [
+    322,
+    355
+   ],
+   "body": 0.175,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 226,
+   "x": 52,
+   "strength": 1.239,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.92,
+   "run_ends": [
+    0,
+    200
+   ],
+   "body": 0.562,
+   "W": 104.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 223,
+   "x": 150,
+   "strength": 1.14,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.98,
+   "run_ends": [
+    0,
+    202
+   ],
+   "body": 0.114,
+   "W": 102.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 336,
+   "strength": 1.229,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 0.92,
+   "run_ends": [
+    322,
+    352
+   ],
+   "body": 0.205,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_occl_04",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 334,
+   "strength": 1.228,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.07,
+   "run_ends": [
+    317,
+    352
+   ],
+   "body": 0.132,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 450,
+   "strength": 1.374,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 5.01,
+   "run_ends": [
+    323,
+    487
+   ],
+   "body": 0.023,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 339,
+   "strength": 1.28,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 5.01,
+   "run_ends": [
+    323,
+    487
+   ],
+   "body": 0.108,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_lampwarm6_wood_touch_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 120,
+   "x": 384,
+   "strength": 1.202,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.86,
+   "run_ends": [
+    369,
+    426
+   ],
+   "body": 0.193,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_close_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 479,
+   "x": 441,
+   "strength": 1.277,
+   "share": 0.88,
+   "reasons": [],
+   "run_w": 0.52,
+   "run_ends": [
+    325,
+    470
+   ],
+   "body": 1.011,
+   "W": 280.8,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    291,
+    243,
+    566,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_clutter_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 118,
+   "x": 273,
+   "strength": 1.41,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.33,
+   "run_ends": [
+    259,
+    298
+   ],
+   "body": 1.498,
+   "W": 29.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_core_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 125,
+   "x": 169,
+   "strength": 1.436,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.35,
+   "run_ends": [
+    152,
+    198
+   ],
+   "body": 0.569,
+   "W": 34.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 166,
+   "x": 16,
+   "strength": 1.603,
+   "share": 0.627,
+   "reasons": [],
+   "run_w": 0.51,
+   "run_ends": [
+    0,
+    32
+   ],
+   "body": 0.511,
+   "W": 62.6,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    0,
+    131,
+    35,
+    199
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_edge_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 125,
+   "x": 169,
+   "strength": 1.475,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.35,
+   "run_ends": [
+    152,
+    198
+   ],
+   "body": 0.524,
+   "W": 34.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 116,
+   "x": 194,
+   "strength": 1.661,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.11,
+   "run_ends": [
+    179,
+    210
+   ],
+   "body": -0.328,
+   "W": 27.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 523,
+   "strength": 1.523,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.47,
+   "run_ends": [
+    507,
+    555
+   ],
+   "body": -0.286,
+   "W": 32.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 164,
+   "strength": 1.474,
+   "share": 0.889,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 0.77,
+   "run_ends": [
+    152,
+    176
+   ],
+   "body": 0.94,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 154,
+   "x": 376,
+   "strength": 1.241,
+   "share": 0.578,
+   "reasons": [],
+   "run_w": 0.46,
+   "run_ends": [
+    364,
+    389
+   ],
+   "body": 0.235,
+   "W": 54.3,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    344,
+    115,
+    388,
+    162
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_overheaddim_palewood_touch_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 125,
+   "x": 164,
+   "strength": 1.134,
+   "share": 0.862,
+   "reasons": [],
+   "run_w": 0.73,
+   "run_ends": [
+    152,
+    177
+   ],
+   "body": 0.425,
+   "W": 34.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_08",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 160,
+   "x": 135,
+   "strength": 2.362,
+   "share": 0.915,
+   "reasons": [],
+   "run_w": 0.74,
+   "run_ends": [
+    114,
+    157
+   ],
+   "body": 0.09,
+   "W": 58.4,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    111,
+    114,
+    160,
+    164
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_11",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 123,
+   "x": 125,
+   "strength": 1.309,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.25,
+   "run_ends": [
+    101,
+    142
+   ],
+   "body": -0.566,
+   "W": 32.7,
+   "on": "barrel of the other color",
+   "gt": 1,
+   "gt_box": [
+    99,
+    117,
+    147,
+    169
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 110,
+   "x": 331,
+   "strength": 1.67,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 6.41,
+   "run_ends": [
+    296,
+    448
+   ],
+   "body": 0.137,
+   "W": 23.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 168,
+   "x": 425,
+   "strength": 1.624,
+   "share": 0.943,
+   "reasons": [],
+   "run_w": 0.72,
+   "run_ends": [
+    413,
+    459
+   ],
+   "body": 0.477,
+   "W": 64.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 109,
+   "x": 350,
+   "strength": 1.536,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 6.47,
+   "run_ends": [
+    298,
+    447
+   ],
+   "body": 0.053,
+   "W": 23.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 110,
+   "x": 313,
+   "strength": 1.269,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 6.41,
+   "run_ends": [
+    296,
+    448
+   ],
+   "body": 0.047,
+   "W": 23.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 111,
+   "x": 358,
+   "strength": 1.367,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 6.19,
+   "run_ends": [
+    296,
+    447
+   ],
+   "body": 0.092,
+   "W": 24.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 111,
+   "x": 410,
+   "strength": 1.19,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 6.19,
+   "run_ends": [
+    296,
+    447
+   ],
+   "body": 0.411,
+   "W": 24.4,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 109,
+   "x": 429,
+   "strength": 1.212,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 6.47,
+   "run_ends": [
+    298,
+    447
+   ],
+   "body": 0.086,
+   "W": 23.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 171,
+   "x": 372,
+   "strength": 1.111,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.15,
+   "run_ends": [
+    334,
+    410
+   ],
+   "body": -0.13,
+   "W": 66.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_15",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 306,
+   "x": 546,
+   "strength": 1.195,
+   "share": 1.0,
+   "reasons": [
+    "extent_top",
+    "extent_bottom"
+   ],
+   "run_w": 0.96,
+   "run_ends": [
+    470,
+    624
+   ],
+   "body": -0.003,
+   "W": 160.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_abpwhite_occlx_19",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 155,
+   "x": 255,
+   "strength": 1.311,
+   "share": 0.822,
+   "reasons": [],
+   "run_w": 0.53,
+   "run_ends": [
+    228,
+    257
+   ],
+   "body": 0.617,
+   "W": 55.0,
+   "on": "other barrel",
+   "gt": 1,
+   "gt_box": [
+    232,
+    121,
+    288,
+    181
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "missed",
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_black_close_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 264,
+   "x": 278,
+   "strength": 1.24,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.25,
+   "run_ends": [
+    213,
+    377
+   ],
+   "body": -0.315,
+   "W": 130.8,
+   "on": "barrel of the other color",
+   "gt": 2,
+   "gt_box": [
+    154,
+    245,
+    426,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_close_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 172,
+   "x": 43,
+   "strength": 1.176,
+   "share": 0.891,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.51,
+   "run_ends": [
+    11,
+    45
+   ],
+   "body": 0.298,
+   "W": 66.8,
+   "on": "other barrel",
+   "gt": 0,
+   "gt_box": [
+    0,
+    132,
+    51,
+    207
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 190,
+   "x": 384,
+   "strength": 1.407,
+   "share": 0.923,
+   "reasons": [],
+   "run_w": 0.76,
+   "run_ends": [
+    355,
+    415
+   ],
+   "body": -0.091,
+   "W": 79.3,
+   "on": "barrel of the other color",
+   "gt": 2,
+   "gt_box": [
+    350,
+    128,
+    418,
+    199
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 192,
+   "x": 450,
+   "strength": 1.243,
+   "share": 0.923,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.71,
+   "run_ends": [
+    422,
+    479
+   ],
+   "body": -0.221,
+   "W": 80.7,
+   "on": "barrel of the other color",
+   "gt": 3,
+   "gt_box": [
+    418,
+    129,
+    485,
+    203
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_cluster_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 172,
+   "x": 232,
+   "strength": 1.233,
+   "share": 0.8,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.43,
+   "run_ends": [
+    210,
+    239
+   ],
+   "body": -0.155,
+   "W": 66.8,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    206,
+    122,
+    263,
+    182
+   ],
+   "state_C1s": "missed",
+   "state_N10S1": "found",
+   "free_C1s": true,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_far_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 153,
+   "x": 217,
+   "strength": 1.285,
+   "share": 0.884,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.35,
+   "run_ends": [
+    198,
+    217
+   ],
+   "body": -0.208,
+   "W": 53.6,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    194,
+    115,
+    239,
+    160
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_far_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 152,
+   "x": 301,
+   "strength": 1.215,
+   "share": 0.907,
+   "reasons": [],
+   "run_w": 0.74,
+   "run_ends": [
+    282,
+    321
+   ],
+   "body": -0.176,
+   "W": 52.9,
+   "on": "barrel of the other color",
+   "gt": 1,
+   "gt_box": [
+    279,
+    112,
+    323,
+    157
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_black_held_01",
+   "kind": "barrels",
+   "regime": "tall",
+   "color": "blue",
+   "row": 359,
+   "x": 307,
+   "strength": 1.33,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.1,
+   "run_ends": [
+    199,
+    416
+   ],
+   "body": -0.05,
+   "W": 197.0,
+   "on": "barrel of the other color",
+   "gt": 2,
+   "gt_box": [
+    90,
+    327,
+    521,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_glass_close_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 271,
+   "x": 279,
+   "strength": 1.718,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.34,
+   "run_ends": [
+    212,
+    394
+   ],
+   "body": -0.156,
+   "W": 135.7,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    164,
+    249,
+    438,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 143,
+   "x": 580,
+   "strength": 1.708,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 0.99,
+   "run_ends": [
+    557,
+    603
+   ],
+   "body": -0.182,
+   "W": 46.6,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_neg_02",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "blue",
+   "row": 99,
+   "x": 580,
+   "strength": 1.087,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.74,
+   "run_ends": [
+    572,
+    600
+   ],
+   "body": -1.129,
+   "W": 16.1,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 119,
+   "x": 395,
+   "strength": 2.561,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 1.9,
+   "run_ends": [
+    381,
+    438
+   ],
+   "body": -0.465,
+   "W": 30.0,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 120,
+   "x": 422,
+   "strength": 2.433,
+   "share": 1.0,
+   "reasons": [
+    "orange_min",
+    "extent_top"
+   ],
+   "run_w": 1.86,
+   "run_ends": [
+    381,
+    438
+   ],
+   "body": -0.208,
+   "W": 30.7,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_occl_02",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "orange",
+   "row": 121,
+   "x": 504,
+   "strength": 1.23,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 1.28,
+   "run_ends": [
+    489,
+    529
+   ],
+   "body": 0.434,
+   "W": 31.3,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_occlx_16",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 138,
+   "x": 371,
+   "strength": 2.486,
+   "share": 1.0,
+   "reasons": [],
+   "run_w": 3.17,
+   "run_ends": [
+    327,
+    464
+   ],
+   "body": 0.48,
+   "W": 43.2,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_glass_occlx_16",
+   "kind": "cluttered empty",
+   "regime": "far",
+   "color": "orange",
+   "row": 139,
+   "x": 440,
+   "strength": 1.718,
+   "share": 1.0,
+   "reasons": [
+    "orange_min"
+   ],
+   "run_w": 3.17,
+   "run_ends": [
+    329,
+    468
+   ],
+   "body": 0.202,
+   "W": 43.9,
+   "on": "nothing",
+   "gt": null,
+   "gt_box": null,
+   "state_C1s": null,
+   "state_N10S1": null,
+   "free_C1s": true,
+   "free_N10S1": true
+  },
+  {
+   "stem": "4A8B_window_light_top_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 286,
+   "x": 330,
+   "strength": 1.363,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.34,
+   "run_ends": [
+    208,
+    404
+   ],
+   "body": -0.087,
+   "W": 146.1,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    163,
+    259,
+    452,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_light_topstripe_01",
+   "kind": "barrels",
+   "regime": "cut",
+   "color": "orange",
+   "row": 475,
+   "x": 296,
+   "strength": 1.762,
+   "share": 0.942,
+   "reasons": [],
+   "run_w": 0.76,
+   "run_ends": [
+    191,
+    401
+   ],
+   "body": null,
+   "W": 278.0,
+   "on": "close-up barrel",
+   "gt": 0,
+   "gt_box": [
+    173,
+    240,
+    426,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  },
+  {
+   "stem": "4A8B_window_light_topstripe_01",
+   "kind": "barrels",
+   "regime": "far",
+   "color": "blue",
+   "row": 265,
+   "x": 323,
+   "strength": 1.374,
+   "share": 1.0,
+   "reasons": [
+    "extent_top"
+   ],
+   "run_w": 1.37,
+   "run_ends": [
+    209,
+    389
+   ],
+   "body": -0.122,
+   "W": 131.5,
+   "on": "barrel of the other color",
+   "gt": 0,
+   "gt_box": [
+    173,
+    240,
+    426,
+    480
+   ],
+   "state_C1s": "found",
+   "state_N10S1": "found",
+   "free_C1s": false,
+   "free_N10S1": false
+  }
+ ]
+}
