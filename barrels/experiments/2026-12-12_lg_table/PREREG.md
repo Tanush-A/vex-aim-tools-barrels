@@ -228,3 +228,42 @@ them. One command per noise model (`run_checks.py old`, `run_checks.py cal`), ea
 the five versions against `today` (pass rule, six seeds, count gate, flicker clause), the two C1s versions against C1s
 and the three N10S1 versions against N10S1 (`--skip gate,flicker`). Results: `results/2026-12-12_lg_table/versions_old`,
 `versions_cal`, `vs_C1s_old`, `vs_C1s_cal`, `vs_N10S1_old`, `vs_N10S1_cal`.
+
+---
+
+## Amendment 3 (2026-12-13, before the next judged run): the checks are staged. Reason: compute, not results
+
+**Why.** The coordinator's compute triage of 2026-12-13: with one OpenCV thread a frame costs 2 to 3 times the planning
+figure, and a three-version full check under one noise took 5.6 hours of a shared slot. The five-version full check of
+Amendment 2 (`run_checks.py old`) waited 5.5 hours for a slot, ran 4 minutes and was stopped on the coordinator's
+instruction before it wrote any result. **No judged number of this experiment existed when this amendment was written.**
+The pass rule of Amendment 1 can no longer be run in full for every version. This replaces Amendment 2's commands:
+
+- **Stage 1, every version, clean photos only** (`check.py --clean`: the pass rule on the clean photos; no noise
+  seeds, no count gate, no flicker clause), against its base. Against today no second run is made: found is set beside 168.08 and boxes off a barrel beside 3.02, from the same run.
+- **Stage 2, ONE finalist for the whole item:** the full check under the old noise (six seeds, the count gate, the
+  flicker clause).
+- **Stage 3, only if the finalist passes stage 2:** the camera-matched noise, its seeds only (no gate, no flicker).
+
+**Dropped, for compute only:** the six noise seeds, the count gate and the flicker clause for every version but the
+finalist; the camera-matched noise for every version (for the finalist: seeds only, and only after a stage 2 pass);
+`N10S1_q2p` beyond the clean photos. A version without stage 2 and 3 is reported as "clean photos only", never as
+passed or failed.
+
+**Versions at stage 1.**
+
+- Use 2, as registered: `C1s_tr`, `C1s_ta` (base C1s); `N10S1b_tr`, `N10S1b_ta` (base N10S1), with `N10S1_q2p` beside them.
+- Use 1: the coordinator asks for every version of both uses on the clean photos. **The verdict of Amendment 2 stands**
+  (STOP: no table rule separates safe from unsafe places held out). For the record only, the versions that verdict
+  would have built, each with the limit fitted on all ten places (`switch.json`):
+  `N10S1_tg` = N10S1's patches only when `in_wide` is at most 0.62265 (base N10S1);
+  `C1s_tg` = C1s + N10S1's patches whenever the reader says ok (its best rule held out was "always safe"; base C1s);
+  `C1s_p` = C1s + the patches with no switch at all, the reference that shows what the switch itself does.
+  `N10S1_tw` is not run: its rule is "never safe", so it is N10S1 itself.
+
+**The finalist (fixed now, before stage 1 runs).** Eligible: against its own base on the clean photos a version gains
+more barrels than it loses, has no box on a clean empty frame, and its boxes off a barrel are not up by more than 1.0.
+A use 1 version must also find more than its reference without the switch (`C1s_p` for `C1s_tg`; N10S1 for
+`N10S1_tg`): otherwise its gain is the patches' own, which is item L-e, not the table's. Among the eligible versions
+the finalist is the one with the largest change in found against its base. If none is eligible there is no stage 2,
+and that is the result.
