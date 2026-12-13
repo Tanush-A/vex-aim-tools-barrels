@@ -57,6 +57,8 @@ By the rule set in advance, which allows no failing seed, neither version passes
 - **Brightness 1.** The judge's headline still averages it in. With it out today reads 172.5, not 168.1, and C1s 190.1.
 - **Still open from the last report:** the still recording under a lamp, stray boxes as a count or a share, and the walkthroughs. The walkthrough list now also has L-a's rule, the one-sided stripe and the shape rule.
 
-**Not run, said plainly.** The single pieces were judged on the clean photos only. Exceptions: L-f's old-noise run and L-b's camera-matched run. If a combined version had failed, the piece at fault would not have been known without more runs. L-f's hold-one-place-out fold was not run. L-b's rule was not measured on N10S1. Time per frame of C2 and N2 is not measured yet.
+**Not run, said plainly.** The single pieces were judged on the clean photos only. Exceptions: L-f's old-noise run and L-b's camera-matched run. If a combined version had failed, the piece at fault would not have been known without more runs. L-f's hold-one-place-out fold was not run. L-b's rule was not measured on N10S1.
+
+Speed, measured on the quiet laptop: today 68 ms a frame, C1s 253, N10S1 243, C2 272, N2 380. That is about 3.7 frames a second for C2 and 2.6 for N2. Speed work has not started.
 
 Housekeeping: the gallery has 14 tabs with Dave's two frames in each, at `results/versions/gallery/index.html` in the versions worktree. Heavy runs now go through a gate of three slots with one OpenCV thread each.

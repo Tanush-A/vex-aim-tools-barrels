@@ -147,7 +147,7 @@ By place on the clean photos (today / C2 / N2): black table 5 / 18 / 22 of 26; o
 
 Dave's two frames, looking only: every version boxes the orange close-up of `robot_snap0`. On `robot_snap2` today, C1s and C2 draw a wrong orange box on the blue barrel; N10S1 and N2 draw the blue barrel (the close-up yield); no version boxes the orange barrel.
 
-**Cautions.** C2's gain over C1s is 8 barrels on 8 frames; N2's over its base 4 on 4. The pieces were screened on the clean photos only, so if a combined version had failed, the piece at fault would not be known without more runs. The dim part of the camera-matched noise still rests on 13 recorded frames at two places. Tests: 1103 passed on the merged tree; today 168.08 and identical to `pipeline.detect_frame`.
+**Cautions.** C2's gain over C1s is 8 barrels on 8 frames; N2's over its base 4 on 4. The pieces were screened on the clean photos only, so if a combined version had failed, the piece at fault would not be known without more runs. The dim part of the camera-matched noise still rests on 13 recorded frames at two places. Time per frame on the quiet laptop (mean, ms): today 68, C1s 253, N10S1 243, C2 272, N2 380, so about 3.7 and 2.6 frames a second; the still camera's window of three frames takes about 0.8 s and 1.1 s to fill. Tests: 1103 passed on the merged tree; today 168.08 and identical to `pipeline.detect_frame`.
 
 ### L-b: stage 12's specks (branch `wip/exp-lb-specks`, merged into `wip/versions`)
 
