@@ -96,4 +96,8 @@ the hand. No piece of this block adds, changes or removes a box on either frame.
   at fault would not be known without more runs.
 - The dim part of the camera-matched noise rests on 13 recorded frames at two places.
 - A full check took 55 to 76 minutes of a job slot per version and noise model with three slots busy.
-- Time per frame of C2 and N2 is not measured here.
+- Time per frame, laptop, quiet machine, OpenCV's default threads (`experiments/2026-12-10_r8_speed/time_versions.py`,
+  `results/2026-12-13_c2/speed/times.json`; mean / median / 90th percentile, ms): today 68 / 59 / 106; C1s 253 / 264 /
+  373; N10S1 243 / 246 / 352; C2 272 / 287 / 390; N2 380 / 394 / 515. So C2 costs 8 % more than C1s (about 3.7 frames a
+  second) and N2 57 % more than N10S1 (about 2.6 a second). The still camera's window of three frames takes about 0.8 s
+  (C2) and 1.1 s (N2) to fill once the robot stops.

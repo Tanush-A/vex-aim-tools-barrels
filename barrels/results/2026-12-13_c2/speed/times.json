@@ -1,0 +1,37 @@
+{
+ "today": {
+  "frames": 261,
+  "mean_ms": 68.1,
+  "median_ms": 59.2,
+  "p90_ms": 105.9,
+  "max_ms": 180.8
+ },
+ "C1s": {
+  "frames": 261,
+  "mean_ms": 252.7,
+  "median_ms": 263.8,
+  "p90_ms": 373.0,
+  "max_ms": 471.4
+ },
+ "N10S1": {
+  "frames": 261,
+  "mean_ms": 242.5,
+  "median_ms": 245.6,
+  "p90_ms": 352.1,
+  "max_ms": 469.2
+ },
+ "C2": {
+  "frames": 261,
+  "mean_ms": 272.3,
+  "median_ms": 287.0,
+  "p90_ms": 389.9,
+  "max_ms": 497.6
+ },
+ "N2": {
+  "frames": 261,
+  "mean_ms": 379.6,
+  "median_ms": 393.9,
+  "p90_ms": 514.7,
+  "max_ms": 606.5
+ }
+}
