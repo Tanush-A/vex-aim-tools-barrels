@@ -267,3 +267,26 @@ A use 1 version must also find more than its reference without the switch (`C1s_
 `N10S1_tg`): otherwise its gain is the patches' own, which is item L-e, not the table's. Among the eligible versions
 the finalist is the one with the largest change in found against its base. If none is eligible there is no stage 2,
 and that is the result.
+
+---
+
+## Amendment 4 (2026-12-13, written before the stage 1 results were read): no stage 2 or 3 for this item
+
+**Why.** The coordinator's second change of plan, for compute and not for any result: every item of the block hands back
+its stage 1 results; the coordinator combines the pieces that pass stage 1 into two finalists (C2 on C1s; N2 on N10S1 +
+body proposer + touching boundary + still camera) and gives those two the one full check under both noise models. That
+plan and its rule are registered on `origin/wip/exp-c2`, `barrels/experiments/2026-12-13_c2/PREREG.md`.
+
+**So for L-g:** stage 1 only. No version of this item gets noise seeds, the count gate, the flicker clause or the
+camera-matched noise here. No version is reported as passed or failed; each is "clean photos only".
+
+**What is reported per version, against its own base on the clean photos:** found, barrels gained and lost, boxes off
+a barrel, boxes on clean empty frames, boxes on cluttered empty frames. Two rules are read off those numbers and both
+are shown:
+
+- the finalist rule of Amendment 3 (kept as written, though no finalist is run);
+- **the coordinator's rule for a piece that adds barrels to enter a combination:** found up by 0.5 or more, gained at
+  least three times lost, no box on a clean empty frame, boxes off a barrel up by at most 0.5, boxes on cluttered empty
+  frames not up.
+
+The verdict of Amendment 2 on use 1 (STOP) stands whatever its clean-photo numbers are.
