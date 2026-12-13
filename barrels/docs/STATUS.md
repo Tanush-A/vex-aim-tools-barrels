@@ -30,7 +30,7 @@
   - **C2 and N2 planned** (`wip/exp-c2`, `experiments/2026-12-13_c2/PREREG.md`): the pieces that pass on the clean photos combined on C1s and on N10S1 + C1s's pieces; these two get the full check under both noises.
   - **L-a done, enters C2 and N2:** cause confirmed from the reason log; a box of the other color no longer blocks a new box when the two stand like one barrel in front of another. Clean photos: C1s +1.44 (5 gained, 0 lost), N10S1 +1.00 (1 / 0), today +0.33 (3 / 0); nothing else moves. Five frames, four of one wood-desk scene. No noise check yet.
   - **L-b** (stage 12 specks): running.
-  - **L-c + L-e** (close-up path; the combinations never run): running.
+  - **L-e done (clean photos):** C1s's pieces on N10S1 add +1.69 (9 gained, 0 lost); N10S1's close-up rules change nothing on C1s; the patches without correction lose 6. **L-c done (clean photos):** a one-sided stripe on the rows the frame cuts finds 3 more close-ups on each base (+0.75, 0 lost, nothing on empty frames); it enters C2 and N2. With everything, N10S1_Cs_O finds 191.61. No noise check yet.
   - **L-f done:** the asymmetric sandwich is not a finalist (today +1.4 on 7 lamp frames, C1s +0.1, N10S1 +0.9, two new boxes on cluttered empty frames; the Dave-like form puts a candidate on a clean empty frame). The per-part tables are the result: under a warm lamp the fixed colors paint almost no blue (saturation about 40 against 113) and lose lit orange over hue 13; stage 11 paints most of the rest. Old noise only.
   - **L-g** (the table from the bottom rows): running.
 
