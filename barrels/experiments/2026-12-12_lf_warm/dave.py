@@ -86,9 +86,29 @@ def boxes(names) -> str:
     return "\n".join(L)
 
 
+def cands() -> str:
+    """What stage 11 and the asymmetric pass see on the two frames with the numbers ALREADY fixed on train (the pick and
+    the wood desk fold): every candidate, its strength and what refused it. Nothing here feeds back into a number."""
+    from dataclasses import replace
+    L = ["# Dave's two frames: the candidates of stage 11 and of the asymmetric pass (LOOKING ONLY; numbers fixed on train before)", ""]
+    for name in FRAMES:
+        frame = load(name)
+        L += [f"## {name}", ""]
+        for tag, s, w in (("the pick", 1.15, 0.95), ("the wood desk fold", 1.3, 0.8)):
+            log: list = []
+            got = pl.detect_frame(frame, contrast_cfg=replace(cn.ContrastConfig(), x_asym=True, x_asym_strong=s, x_asym_weak=w), log=log)
+            L.append(f"- {tag} (upper {s}, lower {w}): boxes " + ("; ".join(f"{M.CNAME[b.color]} {tuple(int(v) for v in b.bbox)} ({b.source})" for b in got) or "none"))
+            for e in log:
+                if isinstance(e, dict) and e.get("stage") in ("contrast", "contrast_asym"):
+                    L.append(f"  - {e['stage']}: {M.CNAME[e['color']]} at ({e['x']}, {e['row']}), strength {e['strength']}, "
+                             f"{'refused: ' + ', '.join(e['reasons']) if e['reasons'] else 'painted ' + str(e['painted']) + ' px'}")
+        L.append("")
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "parts"
-    text = parts() if cmd == "parts" else boxes(sys.argv[2:])
+    text = parts() if cmd == "parts" else cands() if cmd == "cands" else boxes(sys.argv[2:])
     M.OUT.mkdir(parents=True, exist_ok=True)
-    (M.OUT / ("dave.md" if cmd == "parts" else "dave_boxes.md")).write_text(text + "\n")
+    (M.OUT / {"parts": "dave.md", "cands": "dave_cands.md"}.get(cmd, "dave_boxes.md")).write_text(text + "\n")
     print(text)
