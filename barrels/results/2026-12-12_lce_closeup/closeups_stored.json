@@ -1,0 +1,1127 @@
+[
+ {
+  "stem": "4A8B_both_abpgray_close_01",
+  "i": 0,
+  "place": "abp_gray",
+  "color": "orange",
+  "bbox": [
+   189,
+   250,
+   467,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "abp_gray",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_both_abpgray_held_01",
+  "i": 0,
+  "place": "abp_gray",
+  "color": "blue",
+  "bbox": [
+   97,
+   330,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "abp_gray",
+   "held",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_campus_light_held_01",
+  "i": 0,
+  "place": "campus_study",
+  "color": "blue",
+  "bbox": [
+   97,
+   332,
+   512,
+   479
+  ],
+  "flags": [],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "campus_study",
+   "held",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_campus_light_top_01",
+  "i": 0,
+  "place": "campus_study",
+  "color": "orange",
+  "bbox": [
+   160,
+   280,
+   493,
+   478
+  ],
+  "flags": [],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "campus_study",
+   "top",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_campus_light_topstripe_01",
+  "i": 0,
+  "place": "campus_study",
+  "color": "orange",
+  "bbox": [
+   221,
+   238,
+   468,
+   477
+  ],
+  "flags": [],
+  "why": "tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "campus_study",
+   "topstripe",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool1_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool1_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampcool3_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool3_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool6_bathtile_close_01",
+  "i": 0,
+  "place": "home_bathtile",
+  "color": "orange",
+  "bbox": [
+   122,
+   242,
+   395,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_bathtile",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool6_glass_close_01",
+  "i": 0,
+  "place": "home_glass",
+  "color": "orange",
+  "bbox": [
+   164,
+   249,
+   438,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool6_ottoman_close_01",
+  "i": 0,
+  "place": "home_ottoman",
+  "color": "orange",
+  "bbox": [
+   218,
+   232,
+   470,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool6_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampcool6_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid1_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampmid1_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampmid3_bathtile_close_01",
+  "i": 0,
+  "place": "home_bathtile",
+  "color": "orange",
+  "bbox": [
+   122,
+   242,
+   395,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_bathtile",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid3_glass_close_01",
+  "i": 0,
+  "place": "home_glass",
+  "color": "orange",
+  "bbox": [
+   164,
+   249,
+   438,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid3_ottoman_close_01",
+  "i": 0,
+  "place": "home_ottoman",
+  "color": "orange",
+  "bbox": [
+   218,
+   232,
+   470,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampmid3_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid3_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid6_bathtile_close_01",
+  "i": 0,
+  "place": "home_bathtile",
+  "color": "orange",
+  "bbox": [
+   122,
+   242,
+   395,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_bathtile",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid6_glass_close_01",
+  "i": 0,
+  "place": "home_glass",
+  "color": "orange",
+  "bbox": [
+   164,
+   249,
+   438,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid6_ottoman_close_01",
+  "i": 0,
+  "place": "home_ottoman",
+  "color": "orange",
+  "bbox": [
+   218,
+   232,
+   470,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampmid6_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampmid6_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm1_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampwarm1_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": false,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampwarm3_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm3_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm6_bathtile_close_01",
+  "i": 0,
+  "place": "home_bathtile",
+  "color": "orange",
+  "bbox": [
+   122,
+   242,
+   395,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_bathtile",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm6_glass_close_01",
+  "i": 0,
+  "place": "home_glass",
+  "color": "orange",
+  "bbox": [
+   164,
+   249,
+   438,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm6_ottoman_close_01",
+  "i": 0,
+  "place": "home_ottoman",
+  "color": "orange",
+  "bbox": [
+   218,
+   232,
+   470,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_ottoman",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "missed"
+ },
+ {
+  "stem": "4A8B_lampwarm6_wood_close_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   109,
+   239,
+   358,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "close",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_lampwarm6_wood_held_01",
+  "i": 0,
+  "place": "home_wooddesk",
+  "color": "blue",
+  "bbox": [
+   97,
+   335,
+   514,
+   480
+  ],
+  "flags": [
+   "held",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_wooddesk",
+   "held",
+   "01",
+   0
+  ],
+  "today": "missed",
+  "C1s": "missed",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_overheaddim_palewood_close_01",
+  "i": 0,
+  "place": "uc_palewood",
+  "color": "orange",
+  "bbox": [
+   291,
+   243,
+   566,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "uc_palewood",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_window_black_close_02",
+  "i": 2,
+  "place": "home_black",
+  "color": "orange",
+  "bbox": [
+   154,
+   245,
+   426,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_black",
+   "close",
+   "02",
+   2
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_window_black_held_01",
+  "i": 2,
+  "place": "home_black",
+  "color": "orange",
+  "bbox": [
+   90,
+   327,
+   521,
+   480
+  ],
+  "flags": [
+   "held",
+   "truncated"
+  ],
+  "why": "bottom",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_black",
+   "held",
+   "01",
+   2
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_window_glass_close_01",
+  "i": 0,
+  "place": "home_glass",
+  "color": "orange",
+  "bbox": [
+   164,
+   249,
+   438,
+   480
+  ],
+  "flags": [
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_glass",
+   "close",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_window_light_top_01",
+  "i": 0,
+  "place": "home_white",
+  "color": "orange",
+  "bbox": [
+   163,
+   259,
+   452,
+   480
+  ],
+  "flags": [
+   "bottom_estimated",
+   "no_stripe",
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_white",
+   "top",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ },
+ {
+  "stem": "4A8B_window_light_topstripe_01",
+  "i": 0,
+  "place": "home_white",
+  "color": "orange",
+  "bbox": [
+   173,
+   240,
+   426,
+   480
+  ],
+  "flags": [
+   "bottom_estimated",
+   "truncated"
+  ],
+  "why": "bottom+tall",
+  "in_scope": true,
+  "placement": [
+   "4A8B",
+   "home_white",
+   "topstripe",
+   "01",
+   0
+  ],
+  "today": "found",
+  "C1s": "found",
+  "N10S1": "found"
+ }
+]

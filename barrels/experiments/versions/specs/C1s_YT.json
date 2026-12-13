@@ -1,0 +1,31 @@
+{
+ "note": "L-e: C1s + N10S1's two close-up rules: close-up yield and the two-color close-up (2026-12-12)",
+ "from": "2026-12-12_lce_closeup",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "yield": true
+ }
+}
