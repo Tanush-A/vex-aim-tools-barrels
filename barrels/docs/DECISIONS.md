@@ -19,6 +19,14 @@ Short records: decision, why, who, alternatives. Newest first.
 
 Dated entries below, newest first.
 
+## 2026-12-19 — Plain names, speed parked, brightness 1 out of the headline, one test look on both candidates
+
+- **Plain names** (Tanush: the codes are hard to recall). From now on, in chat and in new docs: **Current** = today's detector (`pipeline.detect_frame`); **Careful** = C2 (no picture correction: frame edge, stage 12, box smoothing, body against the table, touching boundary, still-camera filter, the overlap fix, the one-sided stripe, the clump-size rule); **Strong** = N2 (Careful's pieces on top of picture correction and wider colors in barrel-sized patches, with the close-up rules). Older codes stay in `EXPERIMENTS.md` as history; a new version gets a plain name, not a code.
+- **Speed is not a constraint for now** (Tanush): no candidate is held back for its time per frame until the detector works well enough; speed comes back later.
+- **Brightness 1 is left out of every headline number** (it was already out of scope; the judge's headline still averaged it in).
+- **One planned test look on both Careful and Strong**, Current and the vendor beside them.
+- **Who:** Tanush; logged by the navigator.
+
 ## 2026-12-09 — After the meeting with Dave (2026-12-04): normal places, add-only correction, versions side by side
 
 - **Goal:** as many normal places as possible; extreme ones out (a very orange, brightly lit table). Most of what is left is the color step: open exploration, plus research into color constancy, adaptive thresholds and classic non-neural methods (Dave: people adapt, so there is a way; the adaptive thresholds we tried were shallow).
