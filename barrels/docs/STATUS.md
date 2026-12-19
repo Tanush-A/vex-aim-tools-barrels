@@ -24,7 +24,7 @@
 
 ## Open
 
-- **2026-12-19 (Tanush):** plain names **Current / Careful (C2) / Strong (N2)**; speed parked; brightness 1 out of every headline; one planned test look on Careful and Strong. Pass rule with one failing noise copy: open.
+- **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
 
 - **Logic block L-a to L-g done 2026-12-13 (`reports/OVERNIGHT-2026-12-13.md`; tables in `EXPERIMENTS.md`).** Exploration: no test look, no merge. **Waiting for Tanush** (report, "Decisions"): C2, N2 or both for a test look; whether one failing seed of six with a known cause blocks a candidate; the yield rule on C2; brightness 1 in the headline; and from before: the lamp recording, strays as a count or a share, the walkthroughs. Each item on its own `wip/exp-l…` branch, merged into `wip/versions`; bases C1s and N10S1. **Compute triage since 2026-12-13:** a full check costs hours of a job slot per version, so every candidate is screened on the clean photos (`check.py --clean`) and only one finalist per item gets the seeds, the gate, the flicker run and the camera-matched noise. State by L-number:
   - **L-d done:** most misses are color problems. Brightness 1 out, C1s misses 28.9 of 219: 19.8 not painted by any step (black table, ottoman, lamp 3), 4.5 logic, 4.6 a box that does not count. today 37.7 / 1.7 / 7.2, N10S1 12.8 / 6.0 / 5.3. Largest logic rule: the add-only rule against a box of the other color (1.5, L-a). Tables: `results/2026-12-12_ld_census/census.md` on `wip/versions`.

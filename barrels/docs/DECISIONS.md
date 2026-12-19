@@ -19,12 +19,13 @@ Short records: decision, why, who, alternatives. Newest first.
 
 Dated entries below, newest first.
 
-## 2026-12-19 — Plain names, speed parked, brightness 1 out of the headline, one test look on both candidates
+## 2026-12-19 — Plain names, speed parked, brightness 1 out of the headline, one test look on both candidates, noise-copy failures do not block
 
-- **Plain names** (Tanush: the codes are hard to recall). From now on, in chat and in new docs: **Current** = today's detector (`pipeline.detect_frame`); **Careful** = C2 (no picture correction: frame edge, stage 12, box smoothing, body against the table, touching boundary, still-camera filter, the overlap fix, the one-sided stripe, the clump-size rule); **Strong** = N2 (Careful's pieces on top of picture correction and wider colors in barrel-sized patches, with the close-up rules). Older codes stay in `EXPERIMENTS.md` as history; a new version gets a plain name, not a code.
+- **Plain names** (Tanush: the codes are hard to recall; names must say what the version is). **Current** = today's detector (`pipeline.detect_frame`); **No-correction** = C2 (the best version that changes no pixel: frame edge, stage 12, box smoothing, body against the table, touching boundary, still-camera filter, the overlap fix, the one-sided stripe, the clump-size rule); **With-correction** = N2 (No-correction's pieces on top of picture correction and wider colors in barrel-sized patches, with the close-up rules). Older codes stay in `EXPERIMENTS.md` as history; a new version gets a name that says what it adds.
 - **Speed is not a constraint for now** (Tanush): no candidate is held back for its time per frame until the detector works well enough; speed comes back later.
 - **Brightness 1 is left out of every headline number** (it was already out of scope; the judge's headline still averaged it in).
-- **One planned test look on both Careful and Strong**, Current and the vendor beside them.
+- **One planned test look on both No-correction and With-correction**, Current and the vendor beside them.
+- **A failing noise copy does not block a candidate** when the base version fails it too; it goes on the fix list.
 - **Who:** Tanush; logged by the navigator.
 
 ## 2026-12-09 — After the meeting with Dave (2026-12-04): normal places, add-only correction, versions side by side

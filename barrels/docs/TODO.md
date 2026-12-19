@@ -2,6 +2,21 @@
 
 **Updated:** 2026-12-13 (logic: block L-a to L-g done, `reports/OVERNIGHT-2026-12-13.md`) · 2026-12-11 (navigator: next logic block L-a to L-e) · 2026-12-10 (logic block R1 to R6 done, `reports/OVERNIGHT-2026-12-10.md`; lead candidate C1s) · 2026-12-09 (logic: R1 to R5 running on branches; navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
 
+## Now (2026-12-19): the test look, then the color block
+
+**T. One planned test look** on **No-correction** (C2) and **With-correction** (N2), with **Current** and the vendor beside them. Pre-registered before any test frame is opened; one configuration each; nothing changed afterwards. Brightness 1 out of every headline.
+
+**Then the color block** (two thirds of what No-correction misses is never painted; in normal light close-ups 8/8, touching 21/21, hidden 45/52):
+
+| # | what | state |
+|---|---|---|
+| **M1** | Warm-light color: the lit blue lid (hue right, saturation 40–50 against 113) and lit orange past hue 13. Paint them without the walls, jars and tiles that plain wider ranges paint. One idea: a pixel may take the wider range only if its color is far from the table's own colors (the bottom-rows reader of L-g, per pixel, not per frame) | open |
+| **M2** | Stage 11's channel for dark bands (research 2026-12-12, rule C): smaller offset than +8, a floor per side scaled by its own noise, the symmetric rule kept | open |
+| **M3** | Stage 12 in noise units: paint only pixels nearer the barrel's color than the camera noise at that brightness allows (the dim-scene strays) | open |
+| **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | open |
+| **M5** | The two failing noise copies: the still-camera filter loses thin slivers of half-hidden barrels (median of 3 drops pixels painted in only one copy); stage 12 blue boxes on the cluttered glass frame | open |
+| **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | open |
+
 ## Next logic block (navigator, 2026-12-11, from looking at the C1s gallery)
 
 | # | what | state |
