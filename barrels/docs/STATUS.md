@@ -25,7 +25,7 @@
 ## Open
 
 - **Logic block of 2026-12-20, running (this bullet is replaced when it ends).** First the planned test look T, then the color block M1 to M6. State by item:
-  - **T, the test look: started.** Plain names added as aliases on `wip/exp-test-look-3` (Current = today, No-correction = C2, With-correction = N2). The plan (`experiments/2026-12-20_test_look/PREREG.md`) and the runner are written and are being rehearsed on train frames. No test frame opened yet.
+  - **T, the test look: started.** Plain names added as aliases on `wip/exp-test-look-3` (Current = today, No-correction = C2, With-correction = N2). The plan (`experiments/2026-12-20_test_look/PREREG.md`) and the runner were rehearsed on every fourth train frame (clean boxes equal the stored train runs on 66 of 66 frames) and pushed at a3123173 on 2026-12-20 14:12, before any test frame was opened. The one run started at 14:13.
   - **M1 to M6:** start after the test look is published.
 
 - **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
