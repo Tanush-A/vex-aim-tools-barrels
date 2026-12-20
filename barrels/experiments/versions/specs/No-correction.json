@@ -1,0 +1,5 @@
+{
+ "note": "The best version that changes no pixel: frame edge, stage 12, box smoothing, body against the table, touching boundary, still-camera filter, the overlap fix, the one-sided stripe, the clump-size rule (the plain name of C2, DECISIONS 2026-12-19)",
+ "from": "DECISIONS 2026-12-19",
+ "alias": "C2"
+}

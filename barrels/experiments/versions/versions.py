@@ -32,7 +32,13 @@ def _arms():
 
 
 def load() -> dict[str, dict]:
-    return {p.stem: json.loads(p.read_text()) for p in sorted(SPECS.glob("*.json"))}
+    """Every version by name. A file with ``"alias": "<name>"`` is a plain name for another version (DECISIONS
+    2026-12-19: Current, No-correction, With-correction): it runs that version's spec, whatever that spec becomes."""
+    d = {p.stem: json.loads(p.read_text()) for p in sorted(SPECS.glob("*.json"))}
+    for v in d.values():
+        if "alias" in v:
+            v["spec"] = d[v["alias"]]["spec"]
+    return d
 
 
 def names() -> list[str]:
