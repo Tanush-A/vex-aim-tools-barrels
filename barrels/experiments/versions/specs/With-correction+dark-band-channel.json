@@ -1,0 +1,46 @@
+{
+ "note": "With-correction (N2) + stage 11's comparison on dark bands (M2): where the darkest band is under stage 11's brightness floor, the bands are read as sums with offset 2, both sides at least 1.15 and 5 times their own noise, no band far darker than the others (2026-12-20)",
+ "from": "2026-12-20_m2_dark_bands",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_overlap": 1.0
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true,
+   "x_dark": true
+  }
+ }
+}
