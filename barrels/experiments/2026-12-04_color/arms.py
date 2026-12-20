@@ -192,6 +192,11 @@ def make(arm: str | dict):
         seg = None
         xm = spec.get("x_mask")                 # R2 (2026-12-09): a steadier color step (experiments/2026-12-09_r2_mask/maskx.py)
         segfn = (lambda fr, mdl: _r2_maskx().segment(fr, mdl, xm, state.setdefault("x_mem", {}))) if xm else None
+        if spec.get("still_gentle"):           # M5a (2026-12-20): a gentler still camera (experiments/2026-12-20_m5a_still_camera/gentle.py)
+            if "m5a_segfn" not in state:
+                corrected = bool(spec.get("stack") and spec["stack"][0])
+                state["m5a_segfn"] = _m5a().hook(spec, state, stack.corr.exposure_then_half_gray if corrected else None)
+            segfn = state["m5a_segfn"]
         if "sized" in spec:
             if "wide" not in state:
                 state["wide"] = model_for(spec["sized"]["win"])
@@ -247,6 +252,17 @@ def _with_body(detect, spec, dcfg, ccfg):
         boxes = detect(frame, hints)
         return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
     return detect_body
+
+
+def _m5a():
+    """The module of experiment M5a (a gentler still camera), loaded only by a spec with ``"still_gentle"``."""
+    import importlib.util
+    if "m5a_gentle" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("m5a_gentle", HERE.parent / "2026-12-20_m5a_still_camera" / "gentle.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["m5a_gentle"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["m5a_gentle"]
 
 
 def _persist():

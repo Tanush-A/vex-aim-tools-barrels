@@ -59,6 +59,8 @@ def make(name: str):
             sys.modules["r2_tavg"] = importlib.util.module_from_spec(s2)
             s2.loader.exec_module(sys.modules["r2_tavg"])
         d = sys.modules["r2_tavg"].wrap(d, sp["avg"])
+        if sp.get("still_gentle"):              # M5a (2026-12-20): a gentler still camera; its color step also reads the copies
+            d0.state["still_buf"] = d.buf       # themselves (experiments/2026-12-20_m5a_still_camera/gentle.py)
 
     def detect(frame, hints=(), trace=None):     # trace: a dict that gets the mask after each step (stack.run), for gallery.py
         return d(frame, hints) if trace is None else d(frame, hints, trace=trace)

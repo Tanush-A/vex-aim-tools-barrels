@@ -1,0 +1,43 @@
+{
+ "note": "No-correction with the still camera's memory kept only where it touches paint the median picture paints (M5a's fallback rule, 2026-12-20)",
+ "from": "2026-12-20_m5a_still_camera",
+ "base": "C2",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_overlap": 1.0
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  },
+  "still_gentle": {
+   "memory": "touch"
+  }
+ }
+}
