@@ -1,0 +1,123 @@
+{
+ "grid": [
+  2,
+  4,
+  6,
+  8,
+  12
+ ],
+ "win": "w35",
+ "key": "hs",
+ "t_all": 4,
+ "folds": {
+  "abp_gray": 4,
+  "abp_white": 4,
+  "campus_study": 4,
+  "home_bathtile": 4,
+  "home_black": 4,
+  "home_glass": 2,
+  "home_ottoman": 4,
+  "home_white": 4,
+  "home_wooddesk": 6,
+  "uc_palewood": 4
+ },
+ "same": false,
+ "stop1": {
+  "C": {
+   "px": 141711,
+   "kept": 22578,
+   "hit": true,
+   "barrels": 64,
+   "with_px": 51,
+   "half_kept": 33,
+   "none_kept": 13
+  },
+  "N": {
+   "px": 30716,
+   "kept": 21946,
+   "hit": false,
+   "barrels": 49,
+   "with_px": 42,
+   "half_kept": 29,
+   "none_kept": 2
+  }
+ },
+ "stop2": {
+  "C": [
+   [
+    "abp_gray",
+    "blue"
+   ],
+   [
+    "abp_white",
+    "orange"
+   ],
+   [
+    "abp_white",
+    "blue"
+   ],
+   [
+    "campus_study",
+    "blue"
+   ],
+   [
+    "home_glass",
+    "blue"
+   ],
+   [
+    "home_ottoman",
+    "orange"
+   ],
+   [
+    "home_white",
+    "blue"
+   ],
+   [
+    "uc_palewood",
+    "blue"
+   ]
+  ],
+  "N": [
+   [
+    "abp_gray",
+    "blue"
+   ],
+   [
+    "abp_white",
+    "orange"
+   ],
+   [
+    "abp_white",
+    "blue"
+   ],
+   [
+    "campus_study",
+    "blue"
+   ],
+   [
+    "home_bathtile",
+    "orange"
+   ],
+   [
+    "home_bathtile",
+    "blue"
+   ],
+   [
+    "home_glass",
+    "blue"
+   ],
+   [
+    "home_white",
+    "blue"
+   ],
+   [
+    "home_wooddesk",
+    "blue"
+   ],
+   [
+    "uc_palewood",
+    "blue"
+   ]
+  ]
+ }
+}
