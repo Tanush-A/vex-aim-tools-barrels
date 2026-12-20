@@ -10,7 +10,7 @@
 
 | # | what | state |
 |---|---|---|
-| **M1** | Warm-light color: the lit blue lid (hue right, saturation 40–50 against 113) and lit orange past hue 13. Paint them without the walls, jars and tiles that plain wider ranges paint. One idea: a pixel may take the wider range only if its color is far from the table's own colors (the bottom-rows reader of L-g, per pixel, not per frame) | started 2026-12-20 (logic) |
+| **M1** | Warm-light color: the lit blue lid (hue right, saturation 40–50 against 113) and lit orange past hue 13. Paint them without the walls, jars and tiles that plain wider ranges paint. One idea: a pixel may take the wider range only if its color is far from the table's own colors (the bottom-rows reader of L-g, per pixel, not per frame) | M1a done 2026-12-20: "far from the table" does not separate barrels from walls, jars and tiles (they are far from the table too); no version adopted. M1b (other ways) running |
 | **M2** | Stage 11's channel for dark bands (research 2026-12-12, rule C): smaller offset than +8, a floor per side scaled by its own noise, the symmetric rule kept | started 2026-12-20 (logic) |
 | **M3** | Stage 12 in noise units: paint only pixels nearer the barrel's color than the camera noise at that brightness allows (the dim-scene strays) | started 2026-12-20 (logic) |
 | **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | started 2026-12-20 (logic) |
