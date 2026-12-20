@@ -129,6 +129,9 @@ def main() -> int:
             L.append(f"| {seed} | not run | | | | | |")
             continue
         text = p.read_text()
+        if "raw count:" not in text:
+            L.append(f"| {seed} | not finished | | | | | |")
+            continue
         tot = eval(text.strip().splitlines()[-1].split("raw count:")[1])        # the script's own dict of totals
         clean = {n: 0 for n in tot}
         for line in text.splitlines():
