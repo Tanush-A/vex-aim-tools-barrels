@@ -95,6 +95,15 @@ class DetConfig:
     x_overlap: float = 0.0       # > 0: a later step (stage 11, the frame-edge rule, stage 12, the body proposer) no longer refuses a new
                                  # box for lying on an earlier box of the OTHER color when the two are two barrels by the rule of
                                  # ``overlap.already_there`` (src/barrels/overlap.py). Stages 1-10 themselves never read it
+    # EXPERIMENT (M4, hidden barrels in normal light, 2026-12-20); 0 = today's behaviour
+    x_side_photo: float = 0.0    # > 0: a partly seen stripe that no reason and no outline places gets a box one barrel wide from
+                                 # the end that is NOT cut, when the photo shows a straight edge that runs on past the barrel at
+                                 # exactly one end of what is seen (a box or a book in front: src/barrels/sidecut.py, the rule of
+                                 # 2026-11-27_occl_photo with its numbers). Asked only while a caller has handed the photo over
+                                 # (``sidecut.photo``); without it nothing changes
+    x_side_slack: float = 0.0    # with x_side_photo: barrel color counts as "beyond the cut line" only when more than 2 px + this
+                                 # x the rows from the band's edge beyond it (0.1 = the arm "slack" of 2026-11-27: a real box edge
+                                 # curves a little)
 
     def to_dict(self) -> dict:
         return asdict(self) | {"x_cuts": [list(c) for c in self.x_cuts]}     # lists: the same after a round trip through JSON
@@ -1266,8 +1275,19 @@ def centred(s: Stripe, seen: SeenSpan, W: float, cfg: DetConfig) -> tuple[int, i
     return None
 
 
+def _cut_in_photo(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraModel, W: float, cfg: DetConfig,
+                  rows: tuple | None) -> tuple[int, int] | None:
+    """EXPERIMENT x_side_photo (M4, 2026-12-20; 0 = None, today). Left and right edge of a box W wide from the end of the
+    seen part that is not cut, when the photo shows that exactly one end is cut by a thing standing in front
+    (``sidecut.place``). ``rows`` = the box's (top, bottom). None without the field, without ``rows`` or without a photo."""
+    if cfg.x_side_photo <= 0 or rows is None:
+        return None
+    from . import sidecut
+    return sidecut.place(s, seen, mask, cam, W, cfg, rows[0], rows[1])
+
+
 def thin_slice(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraModel, W: float,
-               cfg: DetConfig) -> tuple[int, int, str] | None:
+               cfg: DetConfig, rows: tuple | None = None) -> tuple[int, int, str] | None:
     """The sides for a thin piece of stripe (narrower than a stripe is tall, or taller than wide). A thin piece gets here
     only as a full slice, seen from top to bottom: ``box_from_stripe`` refuses one with an inferred edge before the sides
     are asked. It skips the reasons for a hidden side; in this order:
@@ -1285,11 +1305,14 @@ def thin_slice(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraModel
     if (seen.x0 <= 0) != (seen.x1 >= w):
         return (seen.x1 - Wi, seen.x1, "thin_frame") if seen.x0 <= 0 else (seen.x0, seen.x0 + Wi, "thin_frame")
     placed = own_end_by_outline(s, mask, cam, cfg, seen.x0, seen.x1)
-    return None if placed is None else (*placed, "thin_outline")
+    if placed is not None:
+        return (*placed, "thin_outline")
+    placed = _cut_in_photo(s, seen, mask, cam, W, cfg, rows)         # EXPERIMENT x_side_photo: 4. one end cut by a thing in front
+    return None if placed is None else (*placed, "thin_photo_cut")
 
 
 def partly_seen(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraModel, W: float, pred_bottom: float, cfg: DetConfig,
-                found: tuple = (), use_outline: bool = True) -> tuple[int, int, str] | None:
+                found: tuple = (), use_outline: bool = True, rows: tuple | None = None) -> tuple[int, int, str] | None:
     """The sides for a stripe narrower than stripe_full x W that is not thin (hidden or not: the color step can leave a
     stripe narrow). In this order:
 
@@ -1310,6 +1333,9 @@ def partly_seen(s: Stripe, seen: SeenSpan, mask: np.ndarray, cam: geo.CameraMode
             placed = own_end_by_outline(s, mask, cam, cfg, seen.x0, seen.x1)
             if placed is not None:
                 return (*placed, "outline")
+            placed = _cut_in_photo(s, seen, mask, cam, W, cfg, rows)     # EXPERIMENT x_side_photo: one end cut by a thing in front;
+            if placed is not None:                                       # like the outline it never takes the place of a found box
+                return (*placed, "photo_cut")
         return centred(s, seen, W, cfg)
 
     m, span, full = cfg.x_side_mix * W, seen.x1 - seen.x0, cfg.stripe_full * W
@@ -1338,7 +1364,7 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
     x0, y0, x1, y1 = s.bbox
     m = cfg.x_side_mix * W
     if m > 0 and not s.thin and abs((x1 - x0) - cfg.stripe_full * W) < m:        # EXPERIMENT x_side_mix: near the switch, both answers, mixed
-        pb = partly_seen(s, seen_span(s, mask, W, top, bottom, cfg, others), mask, cam, W, pred_bottom, cfg, found, use_outline)
+        pb = partly_seen(s, seen_span(s, mask, W, top, bottom, cfg, others), mask, cam, W, pred_bottom, cfg, found, use_outline, (top, bottom))
         if pb is not None:
             wb = (_body_columns(mask, s.body, x0, x1, top, bottom, y0, y1, cap_px=cfg.body_width * W, others=others, share=_col_share(cfg))
                   if bottom - top >= 2 else (x0, x1))
@@ -1352,8 +1378,8 @@ def place_sides(s: Stripe, mask: np.ndarray, cam: geo.CameraModel, W: float, top
         return x0, x1, "whole_stripe"
     seen = seen_span(s, mask, W, top, bottom, cfg, others)
     if s.thin:
-        return thin_slice(s, seen, mask, cam, W, cfg)
-    return partly_seen(s, seen, mask, cam, W, pred_bottom, cfg, found, use_outline)
+        return thin_slice(s, seen, mask, cam, W, cfg, (top, bottom))
+    return partly_seen(s, seen, mask, cam, W, pred_bottom, cfg, found, use_outline, (top, bottom))
 
 
 # ---------------------------------------------------------------- the box holds body color

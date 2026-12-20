@@ -231,9 +231,23 @@ def make(arm: str | dict):
     elif spec.get("body") is not None:
         w = _with_body(detect, spec, dcfg, ccfg)
     else:
-        return detect
+        return _with_photo(detect, dcfg)
     w.state = state
-    return w
+    return _with_photo(w, dcfg)
+
+
+def _with_photo(fn, dcfg):
+    """M4 (2026-12-20): a version whose ``det`` has ``x_side_photo`` hands the frame's photo to ``barrels.sidecut`` for
+    the time the frame is read (every pass of stages 1-10 on it). Every other version: ``fn`` itself, untouched."""
+    if dcfg.x_side_photo <= 0:
+        return fn
+    from barrels import sidecut
+
+    def detect_photo(frame, hints=(), **kw):
+        with sidecut.photo(frame.rgb):
+            return fn(frame, hints, **kw)
+    detect_photo.state = fn.state
+    return detect_photo
 
 
 def _with_body(detect, spec, dcfg, ccfg):

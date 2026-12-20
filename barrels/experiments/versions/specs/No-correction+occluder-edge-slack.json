@@ -1,0 +1,41 @@
+{
+ "note": "No-correction (C2) + the same with the allowance of 0.1 px per row for a box edge that curves a little (arm slack of 2026-11-27; that number was chosen with occlx_03 in the fit: reported, in-sample) (M4, 2026-12-20)",
+ "from": "2026-12-20_m4_hidden",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_overlap": 1.0,
+   "x_side_photo": 1.0,
+   "x_side_slack": 0.1
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  }
+ }
+}
