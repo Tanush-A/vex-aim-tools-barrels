@@ -10,12 +10,12 @@
 
 | # | what | state |
 |---|---|---|
-| **M1** | Warm-light color: the lit blue lid (hue right, saturation 40–50 against 113) and lit orange past hue 13. Paint them without the walls, jars and tiles that plain wider ranges paint. One idea: a pixel may take the wider range only if its color is far from the table's own colors (the bottom-rows reader of L-g, per pixel, not per frame) | open |
-| **M2** | Stage 11's channel for dark bands (research 2026-12-12, rule C): smaller offset than +8, a floor per side scaled by its own noise, the symmetric rule kept | open |
-| **M3** | Stage 12 in noise units: paint only pixels nearer the barrel's color than the camera noise at that brightness allows (the dim-scene strays) | open |
-| **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | open |
-| **M5** | The two failing noise copies: the still-camera filter loses thin slivers of half-hidden barrels (median of 3 drops pixels painted in only one copy); stage 12 blue boxes on the cluttered glass frame | open |
-| **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | open |
+| **M1** | Warm-light color: the lit blue lid (hue right, saturation 40–50 against 113) and lit orange past hue 13. Paint them without the walls, jars and tiles that plain wider ranges paint. One idea: a pixel may take the wider range only if its color is far from the table's own colors (the bottom-rows reader of L-g, per pixel, not per frame) | started 2026-12-20 (logic) |
+| **M2** | Stage 11's channel for dark bands (research 2026-12-12, rule C): smaller offset than +8, a floor per side scaled by its own noise, the symmetric rule kept | started 2026-12-20 (logic) |
+| **M3** | Stage 12 in noise units: paint only pixels nearer the barrel's color than the camera noise at that brightness allows (the dim-scene strays) | started 2026-12-20 (logic) |
+| **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | started 2026-12-20 (logic) |
+| **M5** | The two failing noise copies: the still-camera filter loses thin slivers of half-hidden barrels (median of 3 drops pixels painted in only one copy); stage 12 blue boxes on the cluttered glass frame | started 2026-12-20 (logic) |
+| **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | started 2026-12-20 (logic) |
 
 ## Next logic block (navigator, 2026-12-11, from looking at the C1s gallery)
 

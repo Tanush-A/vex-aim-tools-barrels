@@ -26,7 +26,13 @@
 
 - **Logic block of 2026-12-20, running (this bullet is replaced when it ends).** First the planned test look T, then the color block M1 to M6. State by item:
   - **T, the test look: done 2026-12-20** (`results/2026-12-20_test_look/summary.md` on `wip/versions`; plan pushed at a3123173 before any test frame was opened; one run; nothing changed afterwards). In scope, of 61 placements: Current 44.95, No-correction 47.95, With-correction 47.98; per frame 70, 77, 82 of 106. All of the gain is in harsh light. No box on an empty frame on the photo; under noise copies each candidate puts a box on a clean empty frame in some copies, Current never. On the 31 vendor frames ours find 18, 20, 21 of 32 against the vendor's 23, with far tighter boxes. Black table: train 5 / 18 / 22 of 26, test 3 / 5 / 4 of 11. Both are "not worse than Current" by the plan's rule. **Waiting for Tanush:** which candidate goes to the walkthrough.
-  - **M1 to M6:** starting now.
+  - **M1, warm-light color: started**, two workers: M1a, wider colors only for pixels far from the table's own colors (Tanush's idea); M1b, other ways (limits that follow the light, color relative to its surroundings, only things that stand on the table).
+  - **M2, stage 11 on dark bands: started** (a smaller offset, a floor per side scaled by its noise, the symmetric rule kept).
+  - **M3, stage 12 in noise units: started**, with the second half of M5 (stage 12's blue boxes on the cluttered glass frame).
+  - **M4, hidden barrels in normal light: started** (find the 7 of 52 and their causes first).
+  - **M5, first half, the still-camera filter on thin slivers: started** (gentler, not removed).
+  - **M6, Dave's orange barrel: started** (diagnose only).
+  - **How it is judged:** every candidate on the clean photos; the pieces that pass are combined into one finalist per base, which gets the six noise copies under both noise models and the gate with the flicker clause. The entry rule was fixed before any item had a result (`experiments/2026-12-20_color_block_finalists/PREREG.md` on `wip/exp-color-block-finalists`).
 
 - **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
 
