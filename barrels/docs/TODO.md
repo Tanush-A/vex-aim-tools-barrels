@@ -15,7 +15,7 @@
 | **M3** | Stage 12 in noise units: paint only pixels nearer the barrel's color than the camera noise at that brightness allows (the dim-scene strays) | started 2026-12-20 (logic) |
 | **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | started 2026-12-20 (logic) |
 | **M5** | The two failing noise copies: the still-camera filter loses thin slivers of half-hidden barrels (median of 3 drops pixels painted in only one copy); stage 12 blue boxes on the cluttered glass frame | started 2026-12-20 (logic) |
-| **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | started 2026-12-20 (logic) |
+| **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | done 2026-12-20 (diagnosis): it misses on stage 11's lower side only (0.48 against 1.15); the train frames do not hold the case, so a fix needs new frames (shot list in `EXPERIMENTS.md`) |
 
 ## Next logic block (navigator, 2026-12-11, from looking at the C1s gallery)
 

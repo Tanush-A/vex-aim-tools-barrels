@@ -31,7 +31,7 @@
   - **M3, stage 12 in noise units: started**, with the second half of M5 (stage 12's blue boxes on the cluttered glass frame).
   - **M4, hidden barrels in normal light: started** (find the 7 of 52 and their causes first).
   - **M5, first half, the still-camera filter on thin slivers: started** (gentler, not removed).
-  - **M6, Dave's orange barrel: started** (diagnose only).
+  - **M6 done (diagnosis only):** the orange barrel on Dave's frame misses on one number, stage 11's lower side (0.48 against 1.15; the upper side reads 1.43). Let through by hand it gets a box. Its stripe is gray, its lower body dim and pale, its upper body one blob with the hand. The geometry is not the blocker and a smaller channel offset does not rescue it. **The train frames do not hold this case** (0 of 243 orange barrels), so a fix needs new frames: a dark table under one warm lamp, the barrel at 5 to 12 cm, with and without a hand (`results/2026-12-20_m6_dave_orange/` on `wip/versions`).
   - **How it is judged:** every candidate on the clean photos; the pieces that pass are combined into one finalist per base, which gets the six noise copies under both noise models and the gate with the flicker clause. The entry rule was fixed before any item had a result (`experiments/2026-12-20_color_block_finalists/PREREG.md` on `wip/exp-color-block-finalists`).
 
 - **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
