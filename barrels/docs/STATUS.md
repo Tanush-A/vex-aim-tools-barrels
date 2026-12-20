@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-13 (logic block L-a to L-g done: C2 187.0 and N2 192.6, each one failing seed under the camera-matched noise). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-20 (logic: the test look T started; before it: 2026-12-19 names and decisions, 2026-12-13 block L-a to L-g done). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -23,6 +23,10 @@
 `BarrelViewer` and `BarrelTracker` in their own windows; the `b` key in Dave's camera viewer (checked on the robot 2026-12-02; it now hides the vendor's boxes, not yet seen live). Seen live: boxes flicker under very small changes (TODO F1); `camview.measure_rate(robot)` for the live rate (**not yet run**). Commands: `RUNBOOK.md`.
 
 ## Open
+
+- **Logic block of 2026-12-20, running (this bullet is replaced when it ends).** First the planned test look T, then the color block M1 to M6. State by item:
+  - **T, the test look: started.** Plain names added as aliases on `wip/exp-test-look-3` (Current = today, No-correction = C2, With-correction = N2). The plan (`experiments/2026-12-20_test_look/PREREG.md`) and the runner are written and are being rehearsed on train frames. No test frame opened yet.
+  - **M1 to M6:** start after the test look is published.
 
 - **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
 

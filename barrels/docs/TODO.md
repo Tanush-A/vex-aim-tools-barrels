@@ -4,7 +4,7 @@
 
 ## Now (2026-12-19): the test look, then the color block
 
-**T. One planned test look** on **No-correction** (C2) and **With-correction** (N2), with **Current** and the vendor beside them. Pre-registered before any test frame is opened; one configuration each; nothing changed afterwards. Brightness 1 out of every headline.
+**T. One planned test look** on **No-correction** (C2) and **With-correction** (N2), with **Current** and the vendor beside them. *(logic, started 2026-12-20: plan and runner written, rehearsing on train frames.)* Pre-registered before any test frame is opened; one configuration each; nothing changed afterwards. Brightness 1 out of every headline.
 
 **Then the color block** (two thirds of what No-correction misses is never painted; in normal light close-ups 8/8, touching 21/21, hidden 45/52):
 
