@@ -258,3 +258,89 @@ def as_response(rgb: np.ndarray, rd: Reading, cfg: cn.ContrastConfig, k: float =
     """The reading in the shape ``contrast.find``, ``measure`` and ``paint`` take. ``good`` = every pixel that is not
     clipped (dark pixels are read); ``chan`` = stage 11's own per-pixel channel (for its "reddish at all" check)."""
     return cn.Response(cn.channel(rgb, cfg.offset), rd.sm.keep, rd.score, rd.share, strength(rd, k), rd.sm.rb, None, None, None, None, rgb)
+
+
+# ---------------------------------------------------------------- 4. the detector half (added after PREREG.md was committed)
+
+def dark_window(sm: Sums, cfg: cn.ContrastConfig) -> np.ndarray:
+    """H x W bool: the stripe points where the dark-band reading is used (``sm`` made with ``bright=True``).
+
+    DARK: the darkest of the three bands has a mean brightness (the pixels' brightest channel) under ``cfg.v_min``,
+    stage 11's own brightness floor: the windows stage 11 mostly cannot read. Everywhere else stage 11's own reading
+    stands. RATIO (``cfg.x_dark_ratio`` above 0): the brightest band is at most that many times as bright as the
+    darkest, brightness = the mean of the band's R mean and B mean. A barrel's bands are two paints in one light; a
+    black band beside bright ones is a black thing (black reads as neutral, and neutral is "bluer" than orange)."""
+    v = np.stack(sm.bright)
+    ok = (sm.win[0][2] > 0) & (sm.win[1][2] > 0) & (sm.win[2][2] > 0) & (v.min(0) < cfg.v_min)
+    if cfg.x_dark_ratio > 0:
+        m = np.stack([(r + b) / 2 for r, b, _ in sm.win])
+        ok &= m.max(0) <= cfg.x_dark_ratio * np.maximum(m.min(0), MEAN_FLOOR)
+    return ok
+
+
+def orange_part(rgb: np.ndarray, kp: np.ndarray, c: cn.Candidate, rb: cn.RowBands, offset: float) -> float | None:
+    """The channel of the part of candidate ``c`` that should be orange (an orange barrel's body: the mean of its two
+    body cells; a blue barrel's stripe), read as this module reads a band: mean R and mean B of the not-clipped pixels
+    of a cell (the middle 60 % of the predicted width, the band's rows), then ``log((mean R + o) / (mean B + o))``.
+    None when a cell has under 4 such pixels. Stage 11 reads the same cells per pixel at offset 8, where a dark orange
+    is squeezed under its 0.8."""
+    h, w = kp.shape
+    y = c.row
+    xa, xb = max(0, int(round(c.x + 0.5 - 0.3 * c.width))), min(w, int(round(c.x + 0.5 + 0.3 * c.width)))
+
+    def cell(a: int, b: int) -> float | None:
+        g = kp[a:b, xa:xb]
+        if xb <= xa or int(g.sum()) < 4:
+            return None
+        px = np.asarray(rgb)[a:b, xa:xb][g].astype(np.float64)
+        return float(_ratio(px[:, 0].mean(), px[:, 2].mean(), offset))
+    if c.color == BLUE:
+        return cell(rb.s0[y], rb.s1[y])
+    u, lo = cell(rb.u0[y], rb.u1[y]), cell(rb.l0[y], rb.l1[y])
+    return None if u is None or lo is None else (u + lo) / 2
+
+
+def extend(rgb: np.ndarray, out: np.ndarray, free: np.ndarray, cands: list, cam: geo.CameraModel, cfg: cn.ContrastConfig,
+           skip_boxes: tuple = (), feat: np.ndarray | None = None) -> list:
+    """The dark-band candidates of one picture, painted into ``out`` (the mask stage 11 painted; only pixels where
+    ``free`` is True are written). ``cands``: stage 11's candidates (and the one-sided ones); ``skip_boxes``: the boxes
+    already found. In order:
+
+    1. the bands read as sums at ``cfg.x_dark_offset`` (``sums``, ``read``);
+    2. a point is strong where both sides have the color's sign, each is at least ``cfg.x_dark_k`` times its own spread
+       (``strength``), and the window is dark with no band far darker than the others (``dark_window``);
+    3. ``contrast.find`` with stage 11's own numbers (width share, ``strength_min`` on the smaller side);
+    4. a candidate whose stripe point lies in a found box (``found_already``) or in an earlier candidate's predicted
+       box (``stage11_here``) is left alone;
+    5. ``contrast.measure`` with dark pixels read; its "reddish at all" check is asked of ``orange_part`` (this
+       reading's channel) with stage 11's number;
+    6. ``contrast.paint``, dark pixels paintable.
+
+    Returns the new candidates; each has ``info["dark"]`` and ``info["painted"]`` (0 = left alone or refused, see
+    ``info["reasons"]``). The caller runs stages 1 to 10 on the mask and adds a box only where none was found."""
+    rgb = np.asarray(rgb)
+    sm = sums(rgb, cam, cfg, bright=True)
+    rd = read(sm, cam, cfg, cfg.x_dark_offset)
+    gate = dark_window(sm, cfg)
+    st = {color: np.where(gate, s, 0.0) for color, s in strength(rd, cfg.x_dark_k).items()}
+    if not any(bool((s >= cfg.strength_min).any()) for s in st.values()):
+        return []
+    resp = cn.Response(cn.channel(rgb, cfg.offset), sm.keep, rd.score, rd.share, st, sm.rb, None, None, None, None, rgb)
+    new = cn.find(rgb, cam, cfg, resp=resp)
+    for c in new:
+        if any(cn._inside(b, c.x, c.row) for b in skip_boxes):
+            c.info = {"reasons": ["found_already"], "painted": 0, "dark": True}
+            continue
+        if any(cn._inside(k.box, c.x, c.row) for k in cands):
+            c.info = {"reasons": ["stage11_here"], "painted": 0, "dark": True}
+            continue
+        if feat is None:
+            feat = cn.features(rgb, cfg.feat_offset, cfg.bright)
+        info = cn.measure(c, resp, feat, cfg)
+        if "unreadable" not in info["reasons"] and not cfg.x_orange_vs_table:
+            op = orange_part(rgb, sm.keep, c, sm.rb, cfg.x_dark_offset)
+            info["orange_part"] = op
+            info["reasons"] = [r for r in info["reasons"] if r != "orange_min"] + ([] if op is not None and op >= cfg.orange_min else ["orange_min"])
+        c.info["dark"] = True
+        c.info["painted"] = cn.paint(c, feat, resp.good, out, cfg, free)
+    return new

@@ -144,6 +144,15 @@ class ContrastConfig:
     # on the rows where the frame's bottom edge cuts the lower body band (stage 11 reads none of them), a stripe is read
     # against the upper body band alone, with the numbers above. False: today.
     x_oneside_cut: bool = False
+    # EXPERIMENT M2 (2026-12-20, experiments/2026-12-20_m2_dark_bands): stage 11's comparison on dark bands (contrast_dark.py).
+    # False = today. True: where the darkest of a window's three bands is under ``v_min`` (stage 11 leaves most of it out), the
+    # bands are read as sums (dark pixels included) with a small offset; a candidate needs both sides at ``strength_min`` and at
+    # ``x_dark_k`` times their own spread under the camera-matched noise model; then stage 11's own checks and paint. Adds only.
+    x_dark: bool = False
+    x_dark_offset: float = 2.0      # log((mean R + o) / (mean B + o)): about the camera's black level (8 = stage 11's own offset)
+    x_dark_k: float = 5.0           # each side is at least this many times its own spread
+    x_dark_ratio: float = 2.93      # the brightest band is at most this many times as bright as the darkest (mean of R and B): a
+    #                                 black band beside bright ones is a black thing, not a barrel in weak light. 0 = not asked
 
 
 # ---------------------------------------------------------------- 1. the channel
@@ -629,6 +638,9 @@ def contrast_mask(rgb: np.ndarray, base: np.ndarray, cam: geo.CameraModel = geo.
     if cfg.x_oneside_cut:                               # EXPERIMENT L-c (2026-12-13), off by default: a close barrel whose lower
         from . import contrast_oneside as co            # body the frame cuts, read from its stripe against the upper body alone
         cands = cands + co.extend(rgb, out, free, cands, cam, cfg, skip_boxes, feat)
+    if cfg.x_dark:                                      # EXPERIMENT M2 (2026-12-20), off by default: a barrel in weak light, whose
+        from . import contrast_dark as cdk              # bands the brightness floor leaves out, read from the bands' sums
+        cands = cands + cdk.extend(rgb, out, free, cands, cam, cfg, skip_boxes, feat)
     return out, cands
 
 
