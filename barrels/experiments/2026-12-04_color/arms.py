@@ -219,6 +219,10 @@ def make(arm: str | dict):
             import functools
             assert not spec.get("s12_persist"), "s12_solid and s12_persist each put their own Stage12 in: they are not composed"
             s12_make = functools.partial(_solid().Solid12, rule=spec["s12_solid"])
+        if spec.get("s12_noise") is not None:       # 2026-12-20_m3_stage12_noise: stage 12 in noise units (noise12.py); {} = measure only.
+            import functools                        # One Stage12 does both: its own pixel rule first, then s12_solid's clump rule (if the spec has it)
+            assert not spec.get("s12_persist"), "s12_noise and s12_persist each put their own Stage12 in: they are not composed"
+            s12_make = functools.partial(_noise12().Noise12, rule=spec["s12_noise"], solid=spec.get("s12_solid"))
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace,
@@ -247,6 +251,18 @@ def _with_body(detect, spec, dcfg, ccfg):
         boxes = detect(frame, hints)
         return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
     return detect_body
+
+
+def _noise12():
+    """The module of experiment 2026-12-20_m3_stage12_noise (stage 12 in noise units), loaded only by a spec with
+    ``"s12_noise"``."""
+    import importlib.util
+    if "m3_noise12" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("m3_noise12", HERE.parent / "2026-12-20_m3_stage12_noise" / "noise12.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["m3_noise12"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["m3_noise12"]
 
 
 def _persist():
