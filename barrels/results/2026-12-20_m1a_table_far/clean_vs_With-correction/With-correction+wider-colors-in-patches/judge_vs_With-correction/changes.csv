@@ -1,0 +1,4 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_window_abpwhite_occlx_06,1,orange,133 115 181 160,off,found,gained,abp_white,window_abpwhite,1
+4A8B_window_abpwhite_occlx_17,1,blue,0 124 19 183,found,missed,lost,abp_white,window_abpwhite,1
+4A8B_window_black_occl_04,1,orange,267 129 334 193,found,missed,lost,home_black,window_black,1
