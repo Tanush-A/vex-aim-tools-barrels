@@ -1,6 +1,6 @@
 # STATUS.md — where we are
 
-**Updated:** 2026-12-20 (logic: the test look T started; before it: 2026-12-19 names and decisions, 2026-12-13 block L-a to L-g done). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
+**Updated:** 2026-12-20 (logic: the test look T done and published; the color block M1 to M6 starting). One screen. The plan is `TODO.md`; the week's story for Dave is `meetings/MEETING-2026-11-27.md`; the history before today is `archive/STATUS-before-2026-11-30.md`.
 
 ## What runs
 
@@ -25,8 +25,8 @@
 ## Open
 
 - **Logic block of 2026-12-20, running (this bullet is replaced when it ends).** First the planned test look T, then the color block M1 to M6. State by item:
-  - **T, the test look: started.** Plain names added as aliases on `wip/exp-test-look-3` (Current = today, No-correction = C2, With-correction = N2). The plan (`experiments/2026-12-20_test_look/PREREG.md`) and the runner were rehearsed on every fourth train frame (clean boxes equal the stored train runs on 66 of 66 frames) and pushed at a3123173 on 2026-12-20 14:12, before any test frame was opened. The one run started at 14:13.
-  - **M1 to M6:** start after the test look is published.
+  - **T, the test look: done 2026-12-20** (`results/2026-12-20_test_look/summary.md` on `wip/versions`; plan pushed at a3123173 before any test frame was opened; one run; nothing changed afterwards). In scope, of 61 placements: Current 44.95, No-correction 47.95, With-correction 47.98; per frame 70, 77, 82 of 106. All of the gain is in harsh light. No box on an empty frame on the photo; under noise copies each candidate puts a box on a clean empty frame in some copies, Current never. On the 31 vendor frames ours find 18, 20, 21 of 32 against the vendor's 23, with far tighter boxes. Black table: train 5 / 18 / 22 of 26, test 3 / 5 / 4 of 11. Both are "not worse than Current" by the plan's rule. **Waiting for Tanush:** which candidate goes to the walkthrough.
+  - **M1 to M6:** starting now.
 
 - **2026-12-19 (Tanush):** plain names **Current / No-correction (C2) / With-correction (N2)**; speed parked; brightness 1 out of every headline; one planned test look on No-correction and With-correction; a noise copy that the base version also fails does not block.
 
