@@ -205,6 +205,9 @@ def make(arm: str | dict):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
         elif xm:
             seg = lambda fr: segfn(fr, m)
+        if (spec.get("warm") or {}).get("where") == "color":   # M1b (2026-12-20): blue under lamp light, painted in the color step (read off the photo itself)
+            from barrels import warmcolor
+            seg = (lambda s0: lambda fr: warmcolor.paint(frame, s0(fr) if s0 is not None else pl.segment(fr, m)[0], warmcolor.from_spec(spec["warm"]), CAM, m))(seg)
         d = dcfg
         if spec.get("cutout"):                                 # R3 (2026-12-09): experiments/2026-12-09_r3_cutout/cutout.py
             seg, d = _cutout().prepare(frame, spec["cutout"], m, CAM, dcfg, ccfg, seg, corrected=bool(spec.get("stack") and spec["stack"][0]))
@@ -225,15 +228,38 @@ def make(arm: str | dict):
                              s12_make=s12_make)
         return _DETECT_FRAME(frame, m, CAM, d, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     detect.state = state                        # what the arm remembers between frames (x_mem: the sticky color step, R2)
+    w = detect
     if spec.get("shape"):           # EXPERIMENT shape checks (2026-12-09, experiments/2026-12-09_shape_checks): only removes boxes
         from barrels import shape_checks
         w = shape_checks.wrap(detect, spec, make, CAM)
     elif spec.get("body") is not None:
         w = _with_body(detect, spec, dcfg, ccfg)
-    else:
+    if spec.get("warm") and spec["warm"].get("where", "pass") == "pass":     # M1b (2026-12-20): LAST, after the version's whole answer; adds only
+        w = _with_warm(w, spec, dcfg)
+    if w is detect:
         return detect
     w.state = state
     return w
+
+
+def _with_warm(inner, spec, dcfg):
+    """``warm`` with ``where = "pass"`` (2026-12-20_m1b_warm_color): the version's boxes, then ``warmcolor.add_pass``: blue
+    paint read under lamp light goes into the version's own color mask, stages 1-10 run on it, and a box on no box of
+    the version is added; nothing is moved or removed. ``warm`` is a dict of ``warmcolor.WarmConfig`` fields."""
+    from barrels import warmcolor
+    wcfg = warmcolor.from_spec(spec["warm"])
+    base = {k: v for k, v in spec.items() if k != "warm"}
+
+    def detect_warm(frame, hints=(), trace=None):
+        boxes = inner(frame, hints) if trace is None else inner(frame, hints, trace=trace)
+        if not (wcfg.light or wcfg.relative):
+            return boxes
+        info = {} if trace is not None else None
+        out = warmcolor.add_pass(frame, color_mask(base, frame), boxes, wcfg, CAM, dcfg, model_for(spec.get("color", {})), info)
+        if trace is not None:
+            trace["warm"] = info
+        return out
+    return detect_warm
 
 
 def _with_body(detect, spec, dcfg, ccfg):
@@ -300,6 +326,10 @@ def color_mask(arm, frame):
     """The color step's mask of an arm (what stages 1-10 read first): for looking, not for scoring."""
     import numpy as np
     spec = ARMS[arm] if isinstance(arm, str) else arm
+    if (spec.get("warm") or {}).get("where") == "color":        # M1b: the same paint as in ``make`` (read off the photo itself)
+        from barrels import warmcolor
+        return warmcolor.paint(frame, color_mask({k: v for k, v in spec.items() if k != "warm"}, frame), warmcolor.from_spec(spec["warm"]), CAM,
+                               model_for(spec.get("color", {})))
     m = model_for(spec.get("color", {}))
     fc = frame
     if spec.get("stack") and spec["stack"][0]:
