@@ -1,0 +1,13 @@
+{
+ "background 2 (the rule, pre-registered)": {"noise": {"background": 2.0}},
+ "background 1": {"noise": {"background": 1.0}},
+ "background 1.5": {"noise": {"background": 1.5}},
+ "background 3": {"noise": {"background": 3.0}},
+ "background 4": {"noise": {"background": 4.0}},
+ "both tests 1": {"noise": {"both": 1.0}},
+ "both tests 2": {"noise": {"both": 2.0}},
+ "the limit alone 2": {"noise": {"limit": 2.0}},
+ "the limit alone 4": {"noise": {"limit": 4.0}},
+ "within 12 units of the barrel's color": {"noise": {"within": 12.0}},
+ "control, no noise model: a fixed distance of 0.8 x the limit": {"noise": {"ratio": 0.8}}
+}
