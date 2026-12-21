@@ -41,3 +41,31 @@ also fail (DECISIONS 2026-12-19). The flicker clause is reported under both nois
 
 Headline numbers leave brightness 1 out. Train frames only. Dave's two frames are looked at afterwards in the gallery
 and choose nothing. Nothing merges into `barrels`.
+
+## Amendment 1 (2026-12-20, about 16:55, before any run of a finalist): which pieces entered
+
+Read from each item's clean-photo results (in scope, against its own base). M5a, the gentler still camera, has not
+reported yet; its first full check is running.
+
+| piece | on No-correction | on With-correction | No-correction finalist | With-correction finalist |
+|---|---|---|---|---|
+| M4, the occluder's edge from the photo (`det.x_side_photo`) | +1.00; 1 gained, 0 lost | +1.25; 2 / 0 | in | in |
+| M4, the same with a slack number | +2.00; 2 / 0 | +2.25; 3 / 0 | out: the slack was never held out | out |
+| M1b, blue limits that follow the light, add-only (`warm`) | +0.67; 4 / 0 | 0 / 0 | in | out (no gain) |
+| M1a, wider colors far from the table (`table_far`) | −0.92; 4 / 9 in patches | 0.00; 2 / 2 | out | out |
+| M2, the dark-band channel (`contrast.x_dark`) | +2.00; 8 / 0, boxes off a barrel +0.60, cluttered-empty up | +1.50; 6 / 0, boxes off a barrel +1.60 | out | out |
+| M3, stage 12 in noise units (`s12_noise`) | stopped at its own bar, not judged | the same | out | out |
+| M6 | diagnosis only | | | |
+| M5a, the gentler still camera | pending | pending | see below | see below |
+
+So the finalists are **`No-correction+occluder-edge+light-following-blue`** and **`With-correction+occluder-edge`**
+(the second is M4's version; its clean result is already known: 199.75 in scope, 2 gained, 0 lost). Expected on the
+clean photos if the pieces simply add: the first about 194.17 in scope, 5 gained, 0 lost against No-correction.
+Nothing else of the finalists is known as this is written.
+
+**M5a.** The slots are free now, so these two finalists are run without M5a's piece. If M5a's piece later enters by the
+rule above, each finalist is run again with it added, and both sets of results are reported.
+
+Runs, each through the job gate with `--jobs 3`, results under `results/2026-12-20_color_block_finalists/`: the clean
+stage of the first finalist against Current and against No-correction; then for each finalist the full check under
+the judge's noise and under the camera-matched noise; then the six noise copies against its base under both.

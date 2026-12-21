@@ -1,0 +1,46 @@
+{
+ "note": "No-correction + the occluder's edge read from the photo for a half-hidden barrel (M4) + blue limits that follow the light, as an add-only pass (M1b): the No-correction finalist of the color block (2026-12-20)",
+ "from": "2026-12-20_color_block_finalists",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_overlap": 1.0,
+   "x_side_photo": 1.0
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  },
+  "warm": {
+   "light": true,
+   "w0": 0.1,
+   "h1": 80,
+   "s1": 25
+  }
+ }
+}
