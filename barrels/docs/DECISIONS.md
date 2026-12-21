@@ -6,7 +6,7 @@ Short records: decision, why, who, alternatives. Newest first.
 
 | rule | since | entry |
 |---|---|---|
-| **Image correction is on the table** (white balance, exposure gain, local contrast), judged like any other candidate; until one is adopted the default path changes no pixel. Was "never correct the image" (2026-10-07) | 2026-12-02 | 2026-12-02 |
+| **Image correction is on the table** (white balance, exposure gain, local contrast), judged like any other candidate; it may correct the picture the color step reads (With-correction) or only add boxes (the add-only limit of 2026-12-09 was lifted 2026-12-20); until one is adopted the default path changes no pixel. Was "never correct the image" (2026-10-07) | 2026-12-02 / 2026-12-20 | 2026-12-02, 2026-12-20 |
 | **Front end = the hs model** `eb863d84` (hue sector + HSV-saturation floor per class, fit once on the home frames); v1 `afd85483` is history | 2026-11-09 | 2026-11-09 |
 | **The stripe is the barrel anchor**; stripeless pieces only where a stripe could not be seen; hardening a–g in force | 2026-11-05 / 2026-11-09 | 2026-11-05, 2026-11-09 |
 | **Score = the v2 rule** (IoU ≥ 0.5 + bottom within a tenth of the height, every barrel counts, clean-negative box disqualifies); width ratio reported alongside | 2026-11-02 / 2026-11-09 | 2026-11-02 |
@@ -15,9 +15,17 @@ Short records: decision, why, who, alternatives. Newest first.
 | **Selection rules are written before a sweep runs**; a rule that picks a regressing config is reported as a rule flaw, not re-picked | 2026-10-19 / 2026-11-08 | 2026-11-08 |
 | **Main code is explained before it lands** (pipeline, geometry, detector, eval): plain-English walkthrough Tanush acknowledges; HOW-IT-WORKS in the same commit | 2026-11-02 | `CLAUDE.md` |
 | **Docs first, repo is the single source of truth**; every claim from a committed script + `results/` + an `EXPERIMENTS.md` entry; small data in git | 2026-10-14 | 2026-10-14 |
-| **Display-only persistence in the live view is allowed** (`BarrelTracker`); nothing temporal feeds the per-image answer | 2026-11-06 | 2026-11-06 |
+| **Display-only persistence in the live view is allowed** (`BarrelTracker`). **A candidate may read the last three frames of a stopped robot** (the still camera); the default path answers from one image. Was "nothing temporal feeds the per-image answer" | 2026-11-06 / 2026-12-20 | 2026-11-06, 2026-12-20 |
 
 Dated entries below, newest first.
+
+## 2026-12-20 — Docs brought in line with the candidates: correction in the color step is allowed, a stopped robot may read three frames
+
+- **Image correction may correct the picture the color step reads, not only add boxes.** With-correction (N2) is built on N10S1, whose correction replaces the color step's picture (`"stack": ["K", ...]` with no add-only wrapper in `experiments/versions/specs/N2.json` on `wip/versions`), and Tanush sent it to the test look on 2026-12-19. That lifts the add-only limit of 2026-12-09 and its rejection of "N10S1 as it is". Both forms stay candidates, judged like any other: pre-registered, `judge.py`, `--gate`, a walkthrough and "understood" before a merge. The default path still changes no pixel.
+- **A candidate may read the last three frames of a stopped robot** (the still camera: the median of the last 3 frames with sticky pixels, in No-correction and With-correction). That lifts "nothing temporal feeds the per-image answer" (2026-11-06) for a stopped robot (Dave, meeting 2026-12-04, as logged 2026-12-09: the detector is off while the robot moves). Unchanged: `BarrelTracker`'s persistence is display only, and Current answers from one image. When reading numbers: on a single photo the still camera has one frame and does nothing, so the photo numbers of a test look do not test it; it acts in the noise copies and on recordings.
+- **Not a disagreement, noted so it is not read as one:** the train totals come in two counts, of 219 placements. With brightness 1 averaged in (the judge's headline until 2026-12-19): Current 168.1, No-correction 187.0, With-correction 192.6. With brightness 1 out (every headline since 2026-12-19): 172.5, 192.5, 198.5.
+- **Docs changed with this entry:** `CLAUDE.md` (the "no image correction" rule, the scope paragraph, the current facts), `PROBLEM.md` (the "Now" block, the v2 method and out-of-scope lines), the standing table above, `STATUS.md`, `TODO.md` (the hidden-barrel count in normal light is M4's: 7 of 127 barrels missed, 6 of them among the 30 flagged hidden; "45/52" was not reproduced). The lines that describe the default path as changing no pixel and answering from one image (`README.md`, `HOW-IT-WORKS-SHORT.md`, `ARCHITECTURE.md`) stay: they are true of Current. The v1 record at the end of `PROBLEM.md` and the dated entries below stay as written.
+- **Who:** Tanush, 2026-12-20, after a catch-up read of the docs ("use the recent versions as like the correct ones, especially with correction and with reading 3 frames"); logged by Claude Code. **Alternatives:** hold the candidates to the older rules (add-only correction; one image only), which would rule out With-correction as built and the still camera in both.
 
 ## 2026-12-19 — Plain names, speed parked, brightness 1 out of the headline, one test look on both candidates, noise-copy failures do not block
 
@@ -31,7 +39,7 @@ Dated entries below, newest first.
 ## 2026-12-09 — After the meeting with Dave (2026-12-04): normal places, add-only correction, versions side by side
 
 - **Goal:** as many normal places as possible; extreme ones out (a very orange, brightly lit table). Most of what is left is the color step: open exploration, plus research into color constancy, adaptive thresholds and classic non-neural methods (Dave: people adapt, so there is a way; the adaptive thresholds we tried were shallow).
-- **Image correction is add-only:** today's colors keep their boxes; the corrected picture only adds where nothing was found (Tanush is skeptical of correction: it adds false barrels). Replaces "correction for the color step" (S3F's mode K) as the way correction may be adopted.
+- **Image correction is add-only:** today's colors keep their boxes; the corrected picture only adds where nothing was found (Tanush is skeptical of correction: it adds false barrels). Replaces "correction for the color step" (S3F's mode K) as the way correction may be adopted. *(Lifted 2026-12-20: With-correction corrects the picture the color step reads; see the entry of that date.)*
 - **Versions side by side:** every judged detector version stays runnable by name with its own gallery tab; new ideas are tried on more than one version.
 - **Flicker** is judged on still frames only (Dave: the detector is off while the robot moves) and becomes part of the gate.
 - **Light in scope:** brightness 1 out for now; brightness 3 in (corrected by Tanush the same day). Updates 2026-11-29, which had put dim light in scope.
