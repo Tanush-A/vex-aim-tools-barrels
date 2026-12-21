@@ -83,3 +83,52 @@ loses 15 barrels over the three copies; the fallback gains 5 and loses 5.
 The six noise copies, found against Current's own copy (placements): base mean 189.42, this version 188.67 (lower on
 five copies by 0.1 to 1.7, higher on copy 4 by 0.9). The black table gives most of it: 122 placements over the six
 copies for the base, 114 for this version. Boxes off a barrel: base mean 9.77, this version 7.91, lower on every copy.
+
+## Full check 2, the flicker run by place (the judge's noise; No-correction -> No-correction+gentler-still-camera)
+
+| place | steady | flickering (of ever found) | edge moves (of compared) | stray boxes that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|
+| abp_gray | 15 -> 15 | 0 of 15 -> 0 of 15 | 0 of 16 -> 0 of 16 | 0 -> 0 | 0 -> 0 | 0 -> 0 |
+| abp_white | 27 -> 27 | 1 of 28 -> 1 of 28 | 1 of 29 -> 1 of 29 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| campus_study | 35 -> 35 | 0 of 35 -> 0 of 35 | 2 of 35 -> 1 of 35 | 0 -> 0 | 0 -> 0 | 0 -> 0 |
+| home_bathtile | 57 -> 57 | 0 of 57 -> 0 of 57 | 6 of 57 -> 6 of 57 | 11 -> 12 | 0 -> 0 | 2 -> 3 |
+| home_black | 13 -> 11 | 12 of 25 -> 14 of 25 | 5 of 25 -> 5 of 25 | 0 -> 0 | 7 -> 6 | 5 -> 4 |
+| home_glass | 75 -> 75 | 0 of 75 -> 0 of 75 | 4 of 75 -> 3 of 75 | 7 -> 9 | 0 -> 0 | 1 -> 1 |
+| home_ottoman | 42 -> 42 | 2 of 44 -> 2 of 44 | 12 of 45 -> 8 of 45 | 0 -> 0 | 2 -> 1 | 8 -> 4 |
+| home_white | 28 -> 28 | 0 of 28 -> 0 of 28 | 1 of 28 -> 1 of 28 | 0 -> 0 | 0 -> 0 | 0 -> 0 |
+| home_wooddesk | 96 -> 97 | 7 of 103 -> 5 of 102 | 21 of 110 -> 19 of 108 | 1 -> 1 | 5 -> 2 | 9 -> 9 |
+| uc_palewood | 13 -> 13 | 0 of 13 -> 1 of 14 | 0 of 13 -> 1 of 14 | 3 -> 1 | 0 -> 0 | 0 -> 1 |
+| all | 401 -> 400 | 22 of 423 -> 23 of 423 | 52 of 433 -> 45 of 432 | 22 -> 23 | 14 -> 9 | 26 -> 23 |
+
+The six noise copies, found against Current's own copy: base mean 187.82, this version 187.89. The black table over
+the six copies: 108 placements for the base, 108 for this version (lower on two copies, higher on two).
+
+## Full check 3, the flicker run by place (camera-matched noise; With-correction -> With-correction+gentler-still-camera)
+
+| place | steady | flickering (of ever found) | edge moves (of compared) | stray boxes that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|
+| abp_gray | 14 -> 14 | 2 of 16 -> 2 of 16 | 1 of 16 -> 3 of 16 | 4 -> 5 | 0 -> 0 | 1 -> 1 |
+| abp_white | 27 -> 27 | 1 of 28 -> 1 of 28 | 1 of 29 -> 1 of 29 | 1 -> 1 | 0 -> 0 | 1 -> 1 |
+| campus_study | 35 -> 35 | 0 of 35 -> 0 of 35 | 1 of 35 -> 1 of 35 | 1 -> 1 | 0 -> 0 | 0 -> 0 |
+| home_bathtile | 57 -> 56 | 2 of 59 -> 3 of 59 | 8 of 59 -> 9 of 58 | 18 -> 10 | 0 -> 0 | 4 -> 3 |
+| home_black | 11 -> 11 | 14 of 25 -> 14 of 25 | 12 of 24 -> 10 of 24 | 0 -> 0 | 0 -> 4 | 4 -> 5 |
+| home_glass | 73 -> 73 | 2 of 75 -> 2 of 75 | 5 of 75 -> 6 of 75 | 13 -> 15 | 0 -> 0 | 1 -> 2 |
+| home_ottoman | 36 -> 36 | 17 of 53 -> 13 of 49 | 27 of 53 -> 19 of 47 | 1 -> 1 | 6 -> 4 | 9 -> 7 |
+| home_white | 27 -> 28 | 1 of 28 -> 0 of 28 | 2 of 29 -> 2 of 29 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| home_wooddesk | 89 -> 90 | 23 of 112 -> 24 of 114 | 55 of 117 -> 52 of 116 | 7 -> 2 | 7 -> 5 | 27 -> 21 |
+| uc_palewood | 13 -> 13 | 0 of 13 -> 0 of 13 | 1 of 14 -> 1 of 14 | 0 -> 0 | 1 -> 1 | 0 -> 1 |
+| all | 382 -> 383 | 62 of 444 -> 59 of 442 | 113 of 451 -> 104 of 443 | 45 -> 35 | 14 -> 14 | 48 -> 42 |
+
+The six noise copies, found against Current's own copy: base mean 193.19, this version 190.60, lower on every copy. The
+black table: 132 placements over the six copies for the base, 116 for this version. Boxes off a barrel: 9.53 and 8.58.
+
+**Why copies 2 and 3 fail.** Boxes on cluttered empty frames more than 3.6 over Current's. All on one frame,
+`window_glass_occlx_16` (stage 12's blue boxes; the frame that fails the base on copy 4). Boxes on that frame per copy
+(`experiments/2026-12-13_c2/seed_empty.py`, `looks.py`):
+
+| | copy 1 | 2 | 3 | 4 | 5 | 6 | sum |
+|---|---|---|---|---|---|---|---|
+| With-correction (base) | 3 | 2 | 3 | 5 | 2 | 2 | 17 |
+| the touching memory alone | 3 | 3 | 2 | 5 | 2 | 2 | 17 |
+| the vote alone | 3 | 2 | 2 | 3 | 2 | 2 | 14 |
+| With-correction+gentler-still-camera | 0 | 3 | 5 | 5 | 2 | 0 | 15 |
