@@ -61,3 +61,25 @@ The still camera adds about twice the paint it drops. It cuts the paint's flicke
 On the fresh copies 11 to 13 the still camera finds 21 more barrels than the newest copy alone (45 gained, 24 lost),
 and at the home white table 28, 28, 28 against 27, 26, 27. Against today's still camera the lead rule gains 10 and
 loses 15 barrels over the three copies; the fallback gains 5 and loses 5.
+
+## Full check 1, the flicker run by place (camera-matched noise; No-correction -> No-correction+gentler-still-camera)
+
+`flicker_by_place.py`; brightness 1 left out.
+
+| place | steady | flickering (of ever found) | edge moves (of compared) | stray boxes that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|
+| abp_gray | 14 -> 14 | 2 of 16 -> 2 of 16 | 2 of 16 -> 4 of 16 | 4 -> 4 | 0 -> 0 | 1 -> 1 |
+| abp_white | 27 -> 27 | 1 of 28 -> 1 of 28 | 1 of 29 -> 1 of 29 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| campus_study | 35 -> 35 | 0 of 35 -> 0 of 35 | 2 of 35 -> 2 of 35 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| home_bathtile | 56 -> 56 | 1 of 57 -> 1 of 57 | 9 of 57 -> 10 of 57 | 22 -> 19 | 0 -> 0 | 4 -> 5 |
+| home_black | 10 -> 9 | 15 of 25 -> 16 of 25 | 7 of 23 -> 8 of 19 | 0 -> 0 | 6 -> 6 | 6 -> 6 |
+| home_glass | 73 -> 73 | 2 of 75 -> 2 of 75 | 2 of 75 -> 3 of 75 | 10 -> 8 | 0 -> 0 | 1 -> 1 |
+| home_ottoman | 32 -> 35 | 12 of 44 -> 11 of 46 | 18 of 46 -> 18 of 46 | 1 -> 1 | 2 -> 3 | 11 -> 10 |
+| home_white | 27 -> 28 | 1 of 28 -> 0 of 28 | 2 of 29 -> 2 of 29 | 0 -> 0 | 1 -> 1 | 0 -> 1 |
+| home_wooddesk | 88 -> 88 | 18 of 106 -> 16 of 104 | 29 of 114 -> 31 of 112 | 2 -> 2 | 9 -> 8 | 12 -> 11 |
+| uc_palewood | 13 -> 13 | 1 of 14 -> 1 of 14 | 1 of 14 -> 1 of 14 | 4 -> 4 | 0 -> 0 | 0 -> 1 |
+| all | 375 -> 378 | 53 of 428 -> 50 of 428 | 73 of 438 -> 80 of 432 | 43 -> 38 | 18 -> 18 | 37 -> 38 |
+
+The six noise copies, found against Current's own copy (placements): base mean 189.42, this version 188.67 (lower on
+five copies by 0.1 to 1.7, higher on copy 4 by 0.9). The black table gives most of it: 122 placements over the six
+copies for the base, 114 for this version. Boxes off a barrel: base mean 9.77, this version 7.91, lower on every copy.
