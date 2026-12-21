@@ -1,0 +1,86 @@
+# M5a: the gentler still camera beside its bases
+
+Every row is one full check (`experiments/versions/check.py`): the clean photos, six noise copies against Current, the count gate, the flicker run (brightness 1 left out). The base rows are the stored runs of 2026-12-13 on the same noise copies.
+
+| version | noise | found, clean photos | noise copies PASS | count gate | flicker clause | steady barrels | flickering | edge moves | stray boxes that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| No-correction (the base, stored) | camera-matched | 187.0 | 5 of 6 (FAIL: seed 4) | PASS | PASS | 375 | 53 of 428 | 73 of 438 | 43 | 18 of 435 | 37 of 432 |
+| **No-correction+gentler-still-camera** | camera-matched | 187.0 | 6 of 6 | PASS | PASS | 378 | 50 of 428 | 80 of 432 | 38 | 18 of 429 | 38 of 429 |
+
+## No-correction+gentler-still-camera, camera-matched noise: each noise copy beside the base
+
+| noise copy | base: verdict, found, boxes off a barrel, cluttered-empty | this version: verdict, found, boxes off a barrel, cluttered-empty | places where found differs (base -> this version) |
+|---|---|---|---|
+| 1 | PASS, 191.14, 9.22, 1.4 | PASS, 190.11, 5.93, 0.2 | home_wooddesk 10.89 -> 11.11; home_ottoman 10.0 -> 9.75; home_black 22.0 -> 21.0 |
+| 2 | PASS, 188.16, 9.28, 2.4 | PASS, 187.05, 7.59, 1.6 | home_wooddesk 11.11 -> 11.0; home_bathtile 14.0 -> 14.25; home_ottoman 10.25 -> 10.0; home_black 18.0 -> 17.0 |
+| 3 | PASS, 188.83, 9.89, 3.4 | PASS, 187.33, 7.44, 2.0 | home_ottoman 10.0 -> 10.5; home_black 20.0 -> 18.0 |
+| 4 | FAIL, 186.28, 9.28, 1.0 | PASS, 187.19, 7.74, 1.0 | home_white 26.0 -> 28.0; home_wooddesk 10.78 -> 10.89; home_glass 15.0 -> 14.8; abp_white 28.0 -> 27.0 |
+| 5 | PASS, 189.58, 10.03, 2.4 | PASS, 189.47, 7.98, 2.4 | home_white 27.0 -> 28.0; home_wooddesk 10.78 -> 10.67; uc_palewood 13.0 -> 14.0; home_black 20.0 -> 18.0 |
+| 6 | PASS, 192.53, 10.89, 2.4 | PASS, 190.86, 10.76, 0.4 | home_wooddesk 10.78 -> 11.11; home_black 23.0 -> 21.0 |
+
+Clean photos: base found 187.0, boxes off a barrel 3.47, clean-empty 0, cluttered-empty 0.0; this version 187.0, 3.47, 0, 0.0.
+Flicker clause, this version: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: stray boxes that come and go. Base: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: stray boxes that come and go.
+
+## What was measured before any judged run
+
+Scripts in `experiments/2026-12-20_m5a_still_camera/`: `two_barrels.py`, `census.py`, `looks.py`. Full tables:
+`census.md`, `look_cal_seeds11-13.md`, `look_cal_homewhite_seeds14-19.md`.
+
+### The two barrels on noise copy 4 (camera-matched noise)
+
+Paint of the barrel's color inside its label box padded 8 px.
+
+| | newest copy alone | still camera | the still camera drops | the still camera adds |
+|---|---|---|---|---|
+| `window_light_occl_01` barrel 1 (blue, behind the orange barrel) | 784 px | 861 px | 10 px (9 painted in one copy only; 3 thin, 7 solid) | 87 px (52 kept only by the memory, 35 by the median picture; 60 above the barrel's top, on the wall) |
+| `window_light_occl_02` barrel 1 (orange, behind the blue barrel) | 651 px | 659 px | 2 px at the right edge (one painted in one copy, one in two) | 10 px (one above the top row) |
+
+- `occl_01`: the memory keeps a clump of blue-gray wall pixels that one old copy painted above the barrel. The top
+  showing above the front barrel then reads 6 rows higher (108, not 114) and 47 px wide, not 43. At row 108 a barrel is
+  37.7 px wide; 47 is over 1.2 times that; stage 6 refuses it ("not barrel-wide for its row"). No box.
+- `occl_02`: the top is 39 px wide, not 40, and starts one row higher. The bottom reading switches from the predicted
+  row 161 to a seen end at row 152. The box is 9 px shorter and no longer counts.
+
+### The paint on all train frames (brightness 1 out, 231 frames, pixels per frame)
+
+| | judge's noise | camera-matched noise |
+|---|---|---|
+| painted, newest copy alone | 11944 | 12057 |
+| painted, still camera | 12808 | 13199 |
+| dropped by the still camera: thin on a barrel / thin off / solid on a barrel / solid off | 118 / 412 / 24 / 40 | 99 / 495 / 114 / 242 |
+| added by the still camera: on a barrel / off | 396 / 1063 | 556 / 1536 |
+| false paint against the clean photo: newest copy alone, still camera | 837, 1171 | 1366, 1761 |
+| missing paint against the clean photo: newest copy alone, still camera | 830, 300 | 1246, 498 |
+| paint that changes from one frame to the next in a still scene: no still camera, still camera | 2337, 211 | 3585, 589 |
+
+The still camera adds about twice the paint it drops. It cuts the paint's flicker by 84 to 91 %.
+
+### What each rule would do to the paint (camera-matched / judge's noise)
+
+| rule | paint flicker given back | false paint off a barrel (today 1347 / 871) | paint on a barrel dropped against the newest copy (today 212 / 142) |
+|---|---|---|---|
+| median only, no memory | +36 % / +39 % | 738 / 415 | 280 / 189 |
+| memory only where it touches (the fallback rule) | +7 % / +5 % | 1177 / 737 | 215 / 144 |
+| newest copy's paint where it touches | +7 % / +4 % | 1628 / 1095 | 67 / 25 |
+| memory where it touches + newest where it touches | +17 % / +12 % | 1458 / 960 | 70 / 27 |
+| newest copy's thin paint | +9 % / +8 % | 1644 / 1185 | 133 / 28 |
+| all of the newest copy's paint | +12 % / +8 % | 1769 / 1201 | 32 / 5 |
+| vote of the three copies + memory | −5 % / −2 % | 1235 / 823 | 231 / 153 |
+| vote with 1 px tolerance + memory | +8 % / +6 % | 1975 / 1378 | 48 / 8 |
+| **vote + memory only where it touches (the lead rule)** | **+1 % / +1 %** | **999 / 670** | 232 / 153 |
+
+### Boxes on noise copies, looks only (camera-matched noise; found per frame / boxes not the one box on their barrel)
+
+| | copy 4, home white (16 frames) | fresh copies 11 to 13, all 261 train frames | fresh copies 14 to 19, home white |
+|---|---|---|---|
+| No-correction (the still camera today) | 26 / 1 | 1226 / 77 | 167 / 1 |
+| the newest copy alone (no still camera) | 28 / 0 | 1205 / 78 | 166 / 2 |
+| median only | 27 / 0 | 1218 / 67 | |
+| memory only where it touches (fallback) | 27 / 0 | 1226 / 79 | |
+| memory where it touches + newest where it touches | 28 / 0 | 1224 / 87 | 166 / 1 |
+| vote + memory | 27 / 0 | 1223 / 66 | |
+| vote + memory only where it touches (lead) | 28 / 0 | 1221 / 64 | 167 / 1 |
+
+On the fresh copies 11 to 13 the still camera finds 21 more barrels than the newest copy alone (45 gained, 24 lost),
+and at the home white table 28, 28, 28 against 27, 26, 27. Against today's still camera the lead rule gains 10 and
+loses 15 barrels over the three copies; the fallback gains 5 and loses 5.
