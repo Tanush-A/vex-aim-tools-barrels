@@ -89,3 +89,19 @@ that check shows the same.
 
 Known of these two versions when this was written: nothing but that their specs build. As amendment 1 says, the
 finalists without the gentler still camera are reported beside them.
+
+## Amendment 3 (2026-12-20, about 20:20, before any run named here)
+
+M5a has reported (its branch at b1948be9, merged here at 7b8d301e). `With-correction+gentler-still-camera` under the
+camera-matched noise: 3 of 6 noise copies PASS against With-correction's 5 of 6. Copies 2 and 3 fail where the base
+passes, on boxes on cluttered empty frames, all on the one frame `window_glass_occlx_16`. The rule for a piece that
+works on noise asks for "no failing copy that the base does not also fail", so the piece **does not enter the
+With-correction finalist**. `With-correction+occluder-edge+gentler-still-camera` is not run. Its spec stays
+registered and unjudged. The With-correction finalist is `With-correction+occluder-edge`, as run.
+
+The gentler No-correction finalist (`No-correction+occluder-edge+light-following-blue+gentler-still-camera`): its full
+check under the judge's noise is in (6 of 6 copies PASS, count gate PASS, flicker clause PASS); the one under the
+camera-matched noise is running. **Added run:** against its base No-correction on the six noise copies under both noise
+models, without the gate and the flicker run, as amendment 1 lists for each finalist. Results under
+`results/2026-12-20_color_block_finalists/vs_base_old/` and `vs_base_cal/`. Known of that run when this was written:
+nothing.
