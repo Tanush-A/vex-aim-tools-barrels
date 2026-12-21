@@ -69,3 +69,23 @@ rule above, each finalist is run again with it added, and both sets of results a
 Runs, each through the job gate with `--jobs 3`, results under `results/2026-12-20_color_block_finalists/`: the clean
 stage of the first finalist against Current and against No-correction; then for each finalist the full check under
 the judge's noise and under the camera-matched noise; then the six noise copies against its base under both.
+
+## Amendment 2 (2026-12-20, about 19:15, before any run of a finalist with the gentler still camera)
+
+M5a's own full checks of `No-correction+gentler-still-camera` are in (read from its branch at 7839cfe9; its report
+is still to come). Clean photos: the boxes are those of No-correction on every frame (187.00). Camera-matched noise:
+6 of 6 noise copies PASS (No-correction: 5 of 6; the failing copy 4, two half-hidden barrels at the home white table,
+now passes), count gate PASS, flicker clause PASS, steady 378 (375), flickering 50 of 428 (53 of 428), edge moves 80
+of 432 (73 of 438), strays 38 (43), shown on/off 18 of 429 (18 of 435). Judge's noise: 6 of 6, gate PASS, flicker
+clause PASS, flickering 23 of 423 (22 of 423), strays 23 (22). So by the rule for a piece that works on noise it
+**enters the No-correction finalist**. For With-correction its full check is still running; it enters there only if
+that check shows the same.
+
+- **`No-correction+occluder-edge+light-following-blue+gentler-still-camera`**: run now, under the camera-matched noise
+  first, then the judge's noise, on branch `wip/exp-color-block-finalists-gentle` in its own checkout (the first
+  finalists' runs are still using the other one).
+- **`With-correction+occluder-edge+gentler-still-camera`**: the spec is written; it is run only if M5a's piece enters
+  on With-correction.
+
+Known of these two versions when this was written: nothing but that their specs build. As amendment 1 says, the
+finalists without the gentler still camera are reported beside them.

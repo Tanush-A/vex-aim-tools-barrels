@@ -1,0 +1,50 @@
+{
+ "note": "With-correction with a gentler still camera: a pixel is painted when two of the three copies paint it, each read on its own, and the memory keeps a pixel only where it touches such paint (M5a, 2026-12-20)",
+ "from": "2026-12-20_m5a_still_camera",
+ "base": "N2",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_overlap": 1.0
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "still_gentle": {
+   "base": "vote",
+   "memory": "touch"
+  }
+ }
+}

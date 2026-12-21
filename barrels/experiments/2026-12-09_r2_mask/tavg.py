@@ -73,4 +73,5 @@ def wrap(inner, cfg: dict):
         st.reset()
         return inner(pic, hints)
     detect.reset, detect.still, detect.k = st.reset, still, st.k
+    detect.buf = st.buf                     # the camera frames kept (M5a, 2026-12-20: read by a spec with still_gentle only)
     return detect
