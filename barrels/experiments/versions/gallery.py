@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A gallery with a tab per detector version, for looking (Tanush 2026-12-09; also TODO P4 in gallery form).
 
-    python experiments/versions/gallery.py [--versions today,R1] [--out DIR] [--jobs 4] [--fresh] [--live] [--open]
+    python experiments/versions/gallery.py [--versions Current,No-correction] [--out DIR] [--jobs 4] [--fresh] [--live] [--open]
 
 One static page (``index.html`` plus JPEG files in subfolders; no web requests, no libraries). A tab per version of
 ``specs/*.json`` (the live variants, whose spec has ``hints`` or ``track``, only with ``--live``: on a still photo they
@@ -37,8 +37,23 @@ Under the step view, per piece: the boxes added, changed or removed against the 
 (one more clean run per piece and photo, ``PIECES``; one worker renders every version of a photo, so a run two
 versions share, such as C1s for C1s_ov without its piece, is made once).
 
+The pieces of the color block of 2026-12-20 (M1a, M1b, M2, M4; added 2026-12-20), each with its line "against the same
+version without it" as above. Blue that follows the light (``warm``; an add-only pass at the very end, or in the color
+step): its paint in its own color, an outline on a box it added, and the light reading under the step view. The
+occluder's edge read from the photo (``det.x_side_photo``): no paint; the traced run hands the photo over as
+``arms._with_photo`` does (``sidecut.photo``, in ``trace_run``), and a box that is new or other than in the same version
+without the rule gets a dashed outline. Stage 11 on dark bands (``contrast.x_dark``) and the wider colors far from the
+table (``table_far``): their own paint, read through taps. A spec key this file does not know (``KNOWN_KEYS``,
+``KNOWN_SUB``) never stops a tab: the boxes are the version's own, the tab says which key the step view does not know,
+and a row says so when the traced run drew other boxes or could not run.
+
+Names (DECISIONS 2026-12-19): a tab carries the name it was asked for, in full (shortened on the tab itself only
+past 48 letters; the full name is in its tooltip and in the line under the tabs). ``--versions Current,No-correction``
+shows the plain names (spec files with ``"alias"``); ``summary.md`` says which spec each one runs.
+
 ``summary.md`` also says, per version, on how many train photos the boxes drawn differ from the clean boxes its
-experiment stored (``STORED``; expected 0) and how many rows have a note on the step view.
+experiment stored (``stored_dir``; expected 0), which rows have a note on the step view, and what Dave's two frames
+show (looking only).
 
 Cache: a version's pictures live in ``v/<name>-<hash of its spec>/``; a second run renders only new or changed versions
 (and frames whose label changed). On a cache hit a few frames are run again; if their boxes changed (the code under the
@@ -74,15 +89,29 @@ from barrels import conditions as cnd, counting as ct, io, judge as jg, pipeline
 from barrels.io import BLUE, ORANGE, OTHER  # noqa: E402
 
 OUT = ROOT / "results" / "versions" / "gallery"
-RENDER = "4"                         # raise when the drawing changes: every cached picture is then made again
+RENDER = "5"                         # raise when the drawing changes: every cached picture is then made again
 DAVE = (Path.home() / "Downloads" / "robot_snap0.png", Path.home() / "Downloads" / "robot_snap2.png")
 SPOT = 6                                # frames run again per cached version, to see that its boxes are still the same
 KNOWN_KEYS = {"stack", "det", "sized", "contrast", "yield", "hints", "track", "color", "blur", "gray", "body", "cutout", "addonly",
-              "avg", "x_mask", "favg", "s12_solid"}
+              "avg", "x_mask", "favg", "s12_solid", "warm", "table_far"}
+# The experiments' switches (fields that start with ``x_``) inside a spec entry that the step view knows: it shows them,
+# or they paint nothing and need nothing. Another ``x_`` field is named on the tab (``unknown_keys``).
+KNOWN_SUB = {
+    "det": {"x_closeup_two", "x_horizon_clip", "x_join_cut", "x_join_span", "x_low_seam", "x_overlap", "x_robust", "x_robust_cols",
+            "x_side_mix", "x_side_photo", "x_side_slack", "x_stripe_fill"},
+    "contrast": {"x_asym", "x_asym_strong", "x_asym_weak", "x_asym_lower", "x_dark", "x_dark_offset", "x_dark_k", "x_dark_ratio",
+                 "x_half", "x_half_body", "x_half_part", "x_half_run", "x_half_wmax", "x_low_keep", "x_oneside_cut", "x_orange_vs_table",
+                 "x_pass_mean"},
+    "body": {"x_table"},
+}
 
-# The pieces of the logic block of 2026-12-12: key -> (plain words, the spec entry it sits in, the fields of that entry
-# that belong to it; None = the whole entry). ``pieces_of`` takes one out of a spec.
+# The pieces of the logic blocks of 2026-12-12 and 2026-12-20: key -> (plain words, the spec entry it sits in, the
+# fields of that entry that belong to it; None = the whole entry). ``pieces_of`` takes one out of a spec.
 PIECES = {
+    "photo": ("the occluder's edge read from the photo (M4)", "det", ("x_side_photo", "x_side_slack")),
+    "warm": ("blue that follows the light (M1b)", "warm", None),
+    "dark": ("stage 11 on dark bands (M2)", "contrast", ("x_dark", "x_dark_offset", "x_dark_k", "x_dark_ratio")),
+    "tablefar": ("the wider colors far from the table (M1a)", "table_far", None),
     "overlap": ("the already-there rule (L-a)", "det", ("x_overlap",)),
     "oneside": ("the one-sided stripe (L-c)", "contrast", ("x_oneside_cut",)),
     "solid": ("stage 12 fits one barrel (L-b)", "s12_solid", None),
@@ -90,10 +119,12 @@ PIECES = {
     "lowseam": ("the lowest-row seam (L-d2)", "det", ("x_low_seam",)),
     "table": ("the bottom-row table in the body proposer (L-g)", "body", ("x_table",)),
 }
-# The clean boxes a version's experiment stored (``check.py --clean`` writes boxes.json), under results/.
+# The clean boxes a version's experiment stored (``check.py --clean`` writes boxes.json), under results/. A version
+# that is not listed here is looked for in the results folder of its experiment (``stored_dir``).
 STORED = {
     "today": "versions/today", "C1s": "versions/C1s", "N10S1": "versions/N10S1",
     "C2": "2026-12-13_c2/clean_vs_today/C2", "N2": "2026-12-13_c2/clean_vs_today/N2",
+    "Current": "versions/today", "No-correction": "2026-12-13_c2/clean_vs_today/C2", "With-correction": "2026-12-13_c2/clean_vs_today/N2",
     "C1s_ov": "2026-12-12_la_overlap/stage1_vs_C1s/C1s_ov", "N10S1_ov": "2026-12-12_la_overlap/stage1_vs_N10S1/N10S1_ov",
     "C1s_shape": "2026-12-12_lb_specks/clean_vs_C1s/C1s_shape",
     "C1s_O": "2026-12-12_lce_closeup/versions_old/C1s_O", "C1s_YTO": "2026-12-12_lce_closeup/versions_old/C1s_YTO",
@@ -117,12 +148,16 @@ STEPS = {
     "sized": ("the wider color windows, in barrel-sized patches", "wider windows", "#B5651D", "#0FA3A3"),
     "blur": ("the fixed colors, on the smoothed picture", "smoothed picture", "#B5651D", "#0FA3A3"),
     "xmask": ("the steadier color step (R2: sticky pixels or pixel hysteresis)", "steady colors", "#E0A060", "#6090E0"),
+    "tablefar": ("the wider colors far from the table (M1a): a pixel of the wider range whose color is far from every color the table "
+                 "shows in the bottom rows (with the patch rule: only in a barrel-sized patch)", "far from the table", "#FF4081", "#76FF03"),
     "color": ("the color step of this version (no step view)", "color step", "#FF8C00", "#2F6BFF"),
     "cutout": ("the stripe cutout (R3): colors inside a fitting outline; thin line: the boundary between touching barrels; "
                "outline: a box it changed", "cutout", "#FF5E8A", "#7B68EE"),
     "contrast": ("stage 11, the stripe by contrast", "stage 11", "#FF2D2D", "#A259FF"),
     "oneside": ("the one-sided stripe (L-c): stage 11 on the rows where the frame cuts the lower body; outline: a box on its stripe",
                 "one-sided stripe", "#B3001B", "#6A1FD0"),
+    "dark": ("stage 11 on dark bands (M2): the stripe read from the bands' sums where stage 11's brightness floor leaves a band out; "
+             "outline: a box on its stripe", "dark bands", "#FF7043", "#E040FB"),
     "edge": ("the frame-edge rule", "edge rule", "#FF4FD8", "#2EDB5A"),
     "gray": ("stage 11b, the stripe by structure", "stage 11b", "#C8FF00", "#5E7B99"),
     "stage12": ("stage 12, colors from this frame", "stage 12", "#FFE3BF", "#C6DCFF"),
@@ -131,10 +166,16 @@ STEPS = {
     "asym": ("the asymmetric pass (L-f, run last): its stripe paint; outline: a box it added", "asymmetric pass", "#B5B500", "#008B8B"),
     "body": ("the body-against-table proposer (R6, add-only): its stripe paint; outline: a box it added", "body proposer", "#FF9E9E", "#9EFFE8"),
     "addonly": ("the add-only correction (R5): the pass's paint in a box it added; outline: that box", "add-only", "#E8B0FF", "#B0FFB0"),
+    "warm": ("blue that follows the light (M1b): blue with wider limits where the light reads as a lamp, in barrel-sized patches "
+             "(it paints blue only); outline: a box it added", "lamp-light blue", "#FFF59D", "#00FA9A"),
     "overlap": ("the already-there rule (L-a): a white outline just outside a box it let in on an earlier box of the other color",
                 "already-there rule", "#FFFFFF", "#FFFFFF"),
+    "photo": ("the occluder's edge read from the photo (M4; it paints nothing): a dashed yellow outline outside a box that is new or "
+              "other than in the same version without the rule", "occluder's edge", "#FFEA00", "#FFEA00"),
 }
 ORDER = list(STEPS)
+OUTSIDE = {"overlap": 3, "photo": 6}    # a box outline of these steps is drawn this many pixels outside the box, so that
+                                        # another piece's outline on the same box stays visible
 SPARE = [("#D2B48C", "#708090"), ("#9A9A00", "#008B8B")]       # a step the trace names and this file does not know
 LOST = "#808080"
 
@@ -196,6 +237,53 @@ def pieces_of(spec: dict) -> list[tuple[str, dict]]:
     return out
 
 
+def unknown_keys(spec: dict) -> list[str]:
+    """The keys of a spec the step view does not know: a top-level key outside ``KNOWN_KEYS``, or an experiment's switch
+    (a field that starts with ``x_``) outside ``KNOWN_SUB``. The boxes of such a version are still its own."""
+    out = sorted(set(spec) - KNOWN_KEYS)
+    for k, v in spec.items():
+        if isinstance(v, dict) and k in KNOWN_SUB:
+            out += sorted(f"{k}.{f}" for f in v if str(f).startswith("x_") and f not in KNOWN_SUB[k])
+    return out
+
+
+def stored_dir(name: str, meta: dict) -> str | None:
+    """The folder (under results/) that holds the clean boxes a version's experiment stored (boxes.json), or None.
+    ``STORED`` first; else the results folder of the version's experiment (the spec file's ``"from"``): its
+    ``clean_vs_<base>/<name>/``, the base being the name up to the first "+", else any ``clean_vs_*/<name>/`` there
+    (``check.py --clean --out``); else ``versions/<name>/`` (``check.py``'s own folder). The folder of a test look is
+    never looked into: the gallery holds no test frame."""
+    if name in STORED:
+        return STORED[name]
+    res = ROOT / "results"
+    frm = str(meta.get("from", ""))
+    if frm and "/" not in frm and "test_look" not in frm and (res / frm).is_dir():
+        first = f"clean_vs_{name.split('+')[0]}"
+        subs = sorted(p.name for p in (res / frm).iterdir() if p.is_dir() and p.name.startswith("clean_vs_"))
+        for s in sorted(subs, key=lambda s: s != first):
+            if (res / frm / s / name / "boxes.json").exists():
+                return f"{frm}/{s}/{name}"
+    if (res / "versions" / name / "boxes.json").exists():
+        return f"versions/{name}"
+    return None
+
+
+def short_name(name: str) -> str:
+    """A version's name as its tab shows it: in full up to 48 letters, else its start and its end (the tab's tooltip and
+    the line under the tabs always have the full name)."""
+    return name if len(name) <= 48 else name[:28] + "…" + name[-18:]
+
+
+def dave_words(row: dict) -> str:
+    """One of Dave's frames in a version, in words, for ``summary.md``: the boxes drawn, what each piece did, what the
+    pieces read. For looking only."""
+    bs = sorted(row["boxes"], key=lambda b: b[1])
+    s = "no box" if not bs else f"{len(bs)} box{'' if len(bs) == 1 else 'es'}: " + "; ".join(
+        f"{'orange' if b[0] == int(ORANGE) else 'blue'} at columns {b[1]} to {b[3]}, rows {b[2]} to {b[4]} ({b[5]})" for b in bs)
+    pc = "; ".join(f"{PIECES[k][0]}: {a} added, {c} changed, {r} removed" for k, a, c, r in row.get("pc", []) if a or c or r)
+    return s + (f". {pc}" if pc else "") + (f". {row['note']}" if row.get("note") else "") + (f". NOTE: {row['flag']}" if row.get("flag") else "")
+
+
 def box_diff(new, old) -> list[int]:
     """[added, changed, removed]: the boxes ``new`` against the boxes ``old``. A box with the same color and corners in
     both is unchanged; a box of ``new`` on a left-over box of ``old`` of its color (``counting.is_on``) is that box,
@@ -222,10 +310,14 @@ def legend_keys(spec: dict, seen: list[str]) -> list[str]:
     try:
         has += ["corrected"] if st[0] else []
         has += ["sized"] if "sized" in spec else ["blur"] if spec.get("blur") else ["xmask"] if spec.get("x_mask") else []
+        has += ["tablefar"] if spec.get("table_far") else []
         has += ["cutout"] if spec.get("cutout") else []
         con, dcf = spec.get("contrast") or {}, spec.get("det") or {}
         has += ["contrast"]
         has += ["oneside"] if con.get("x_oneside_cut") else []
+        has += ["dark"] if con.get("x_dark") else []
+        has += ["warm"] if spec.get("warm") else []
+        has += ["photo"] if dcf.get("x_side_photo") else []
         has += ["edge"] if st[1] else []
         has += ["gray"] if spec.get("gray") is not None else []
         has += ["stage12"] if st[2] else []
@@ -298,7 +390,8 @@ def seg_panel(bgr: np.ndarray, steps: list, boxes, marks: list = (), drop: np.nd
     boxes as thin light outlines. ``marks`` (``trace_run``): (step, "box", class, bbox), a box that step added or
     changed, outlined in the step's color; (step, "line", class, (column, top, bottom)), a boundary the step drew
     (the cutout's boundary between touching barrels), a thin line. A box of the step ``overlap`` (the already-there
-    rule) is outlined in white 3 pixels outside the box, so that another piece's outline on the same box stays visible.
+    rule) is outlined in white 3 pixels outside the box, and a box of the step ``photo`` (the occluder's edge) in yellow
+    dashes 6 pixels outside it (``OUTSIDE``), so that another piece's outline on the same box stays visible.
     ``drop``: a class mask of paint a rule took away before any step had it (``s12_solid``): shown dim, where the final
     mask has nothing, and counted as the step ``s12drop``. Returns (picture, [[step, orange pixels, blue
     pixels], ...], pixels painted by an earlier step that are not in the final mask, [[step, boxes, lines], ...])."""
@@ -341,8 +434,11 @@ def seg_panel(bgr: np.ndarray, steps: list, boxes, marks: list = (), drop: np.nd
         col = _bgr(step_style(k)[3 if c == BLUE else 2])
         if kind == "box":
             x0, y0, x1, y1 = (int(v) for v in geom)
-            g = 3 if k == "overlap" else 0
-            cv2.rectangle(im, (x0 - g, y0 - g), (x1 - 1 + g, y1 - 1 + g), col, 2)
+            g = OUTSIDE.get(k, 0)
+            if k == "photo":                    # dashed: the rule paints nothing, and the box may carry other outlines
+                dashed(im, (x0 - g, y0 - g, x1 + g, y1 + g), col, 2)
+            else:
+                cv2.rectangle(im, (x0 - g, y0 - g), (x1 - 1 + g, y1 - 1 + g), col, 2)
             mk.setdefault(k, [0, 0])[0] += 1
         else:
             x, y0, y1 = min(max(int(round(geom[0])), 0), w - 1), max(0, int(geom[1])), min(h - 1, int(geom[2]))
@@ -418,9 +514,14 @@ def _tap(spec: dict):
     [(the mask the asymmetric pass painted or None, the mask it was given, the boxes it added)]; ``solid`` [(stage 12's paint before the
     fits-one-barrel rule, after it)], only when the rule took paint away; ``rec`` (``overlap.RECORD``: every new box
     that lies on an earlier box, and whether that blocked it); ``front`` [(color, x, row)], the stage 11 candidates the
-    already-there rule no longer leaves alone (their stripe point is inside an earlier box of the other color)."""
+    already-there rule no longer leaves alone (their stripe point is inside an earlier box of the other color).
+    The pieces of 2026-12-20, each only when the spec has it: ``dark`` [(stage 11's mask before the dark-band reading
+    painted, the same mask after it, its candidates)]; ``warm`` [(the mask ``warmcolor.paint`` was given, the mask it
+    gave back (the same object when it painted nothing), what it read: the light reading, the limits, the pixels)];
+    ``tf`` [(the color mask ``tablefar.candidates`` was given, the mask with the far pixels of the wider range, what it
+    read)]."""
     from barrels import contrast as cn, contrast_asym as ca, contrast_oneside as co, detector as det, overlap as ov
-    T: dict = {"oneside": [], "asym": [], "solid": [], "rec": [], "front": []}
+    T: dict = {"oneside": [], "asym": [], "solid": [], "rec": [], "front": [], "dark": [], "warm": [], "tf": []}
     undo = []
 
     def put(obj, name, new):
@@ -456,6 +557,35 @@ def _tap(spec: dict):
         return r
     put(co, "extend", extend)
     put(ca, "asym_pass", asym_pass)
+    if (spec.get("contrast") or {}).get("x_dark"):          # M2: stage 11 on dark bands paints into stage 11's mask
+        from barrels import contrast_dark as cdk
+        real_dark = cdk.extend
+
+        def dark_extend(rgb, out, *a, **k):
+            before = out.copy()
+            new = real_dark(rgb, out, *a, **k)
+            T["dark"].append((before, out, new))
+            return new
+        put(cdk, "extend", dark_extend)
+    if spec.get("warm"):                                    # M1b: blue that follows the light (the pass and the color step
+        from barrels import warmcolor as wc                 # both paint through warmcolor.paint)
+        real_paint = wc.paint
+
+        def warm_paint(frame, mask, cfg, cam=None, model=None, info=None):
+            i = {} if info is None else info                # what the piece read; it only writes to this dict
+            out = real_paint(frame, mask, cfg, cam, model, i)
+            T["warm"].append((np.asarray(mask), out, dict(i)))
+            return out
+        put(wc, "paint", warm_paint)
+    if spec.get("table_far"):                               # M1a: the wider colors far from the table (in the color step)
+        from barrels import tablefar as tfar
+        real_cand = tfar.candidates
+
+        def candidates(frame, base, *a, **k):
+            out, info = real_cand(frame, base, *a, **k)
+            T["tf"].append((np.asarray(base), out, dict(info)))
+            return out, info
+        put(tfar, "candidates", candidates)
     if (spec.get("det") or {}).get("x_overlap"):
         put(ov, "found_already", found_already)
         put(ov, "RECORD", T["rec"])             # a list: overlap.blocked writes to it and answers the same
@@ -486,6 +616,38 @@ def _let_in(T: dict, boxes) -> list:
             or (b.source == cn.SOURCE and any(c == int(b.color) and cn._inside(b.bbox, x, y) for c, x, y in T["front"]))]
 
 
+def _split_color(steps: list, T: dict) -> dict:
+    """The color step of a traced run (the step just before stage 11) split into the version's own color step and the
+    pieces of 2026-12-20 that paint on top of it, in the order ``arms.make`` puts them on: the wider colors far from
+    the table (``table_far``; step ``tablefar``), then blue that follows the light when it is painted in the color step
+    (``warm`` with ``where = "color"``; step ``warm``). ``steps`` is changed in place. Returns what the pieces read on
+    this photo: ``{"tf": ..., "light": ...}``. A piece whose masks do not fit the color step's mask (something changed
+    the mask after it) is left inside the color step."""
+    names = [k for k, _ in steps]
+    i = names.index("contrast") - 1 if "contrast" in names else -1
+    if i < 0 or not (T["tf"] or T["warm"]):
+        return {}
+    name, top = steps[i]
+    out, seq = {}, []
+    for given, painted, info in T["warm"]:
+        if painted is top or (painted.shape == top.shape and np.array_equal(painted, top)):
+            out["light"] = info
+            if painted is not given and not np.array_equal(given, top):
+                seq.insert(0, ("warm", top))
+                top = given
+            break
+    for base, _cand, info in T["tf"]:
+        if base.shape == top.shape and bool(np.all((base == OTHER) | (base == top))):       # the piece adds only
+            out["tf"] = info
+            if not np.array_equal(base, top):
+                seq.insert(0, ("tablefar", top))
+                top = base
+            break
+    if seq:
+        steps[i:i + 1] = [(name, top)] + seq
+    return out
+
+
 def _core(spec: dict, frame) -> tuple[list, list, list, dict]:
     """``arms.make`` of a spec with no wrapper left (no body, no add-only), traced: (boxes, [(step, mask), ...], marks,
     extra). A new detector each call: its memory (the sticky color step) is empty, as on the clean photo of a still
@@ -502,18 +664,27 @@ def _core(spec: dict, frame) -> tuple[list, list, list, dict]:
     if spec.get("x_mask") and "sized" not in spec and not spec.get("blur"):
         steps = [("xmask" if k == "blur" else k, m) for k, m in steps]     # arms.make calls every own color step "blur"
     marks: list = []
-    extra: dict = {}
+    extra: dict = _split_color(steps, T)        # the color step's own pieces (table_far, warm in the color step)
     names = [k for k, _ in steps]
-    if T["oneside"] and "contrast" in names:
+    if "contrast" in names:
         i = names.index("contrast")
-        for before, after, new in T["oneside"]:
-            if after is steps[i][1] or np.array_equal(after, steps[i][1]):          # stage 11's own call (not another reader's)
-                if not np.array_equal(before, after):
-                    steps[i:i + 1] = [("contrast", before), ("oneside", steps[i][1])]
-                pts = [c for c in new if c.info.get("painted")]
-                marks += [("oneside", "box", b.color, b.bbox) for b in boxes
-                          if b.source == cn.SOURCE and any(c.color == b.color and cn._inside(b.bbox, c.x, c.row) for c in pts)]
-                break
+        final = steps[i][1]
+        chain = []                              # stage 11's extensions, in the order contrast_mask runs them; each
+        for key in ("oneside", "dark"):         # painted into stage 11's own mask
+            for before, after, new in T[key]:
+                if after is final or np.array_equal(after, final):                  # stage 11's own call (not another reader's)
+                    chain.append((key, before, new))
+                    break
+        seq = [("contrast", chain[0][1])] if chain else []
+        for j, (key, before, new) in enumerate(chain):
+            after = chain[j + 1][1] if j + 1 < len(chain) else final               # the mask when the next extension began
+            if not np.array_equal(before, after):
+                seq.append((key, after))
+            pts = [c for c in new if c.info.get("painted")]
+            marks += [(key, "box", b.color, b.bbox) for b in boxes
+                      if b.source == cn.SOURCE and any(c.color == b.color and cn._inside(b.bbox, c.x, c.row) for c in pts)]
+        if len(seq) > 1:
+            steps[i:i + 1] = seq
     for mask, given, added in T["asym"]:
         if mask is not None and steps:          # the pass paints on the mask BEFORE stage 12 (stack.run): the step view
             m = steps[-1][1].copy()             # keeps stage 12's paint and puts the pass's own paint on top of it
@@ -543,7 +714,7 @@ def _paint_in(base: np.ndarray, more: np.ndarray, boxes, keep: np.ndarray | None
     return out
 
 
-def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
+def _trace(spec: dict, frame) -> tuple[list, list, list, dict]:
     """(boxes, [(step, mask), ...], marks, extra) of a version on ONE clean photo of a still scene, for the step view. The
     pieces are taken off in the order ``versions.make`` and ``arms.make`` put them on, outermost first:
 
@@ -551,6 +722,9 @@ def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
       read unchanged, so the trace runs without them (the boxes are compared with the real run all the same);
     - ``addonly`` (R5): the base spec traced; each add pass (on its own picture, when its light allows) traced; a box of
       the pass on no box so far is added (``addonly.merge``); step ``addonly`` = the pass's paint inside those boxes;
+    - ``warm`` as an add-only pass (M1b, the last thing ``arms.make`` puts on): the version without it traced;
+      ``warmcolor.add_pass`` on its color mask, as ``arms._with_warm``; step ``warm`` = the blue it painted, on top of
+      the last step's mask; the boxes it added are outlined. (``warm`` in the color step is split off in ``_core``.)
     - ``body`` (R6): the version without it traced; ``bodytable.propose`` on the color mask, as ``arms._with_body``;
       step ``body`` = the stripes it painted, inside the boxes it added (its mask is caught at its own stages 1-10);
     - ``cutout`` (R3): traced with and without; the color steps of the run without it, step ``cutout`` = the color
@@ -561,9 +735,12 @@ def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
       already-there rule). ``det.x_low_seam`` and ``body.x_table`` need nothing: they are fields of the configs the
       pieces are built with here as in ``arms.make``.
 
-    ``extra``: ``{"drop": class mask}`` when stage 12's fits-one-barrel rule took paint away.
+    ``extra``: ``{"drop": class mask}`` when stage 12's fits-one-barrel rule took paint away; ``"light"``: what blue
+    that follows the light read (the light reading ``w``, the moved limits, the pixels); ``"tf"``: what the wider
+    colors far from the table read (the pixels of the wider range, those far from the table, whether the table was read).
 
-    For looking only: nothing here changes a box of the version (``render`` compares the two runs' boxes)."""
+    Called through ``trace_run`` (the photo for ``det.x_side_photo``, and a memo). For looking only: nothing here
+    changes a box of the version (``render`` compares the two runs' boxes)."""
     A = V._arms()
     if spec.get("avg") or spec.get("favg"):
         return trace_run(_without(spec, "avg", "favg"), frame)
@@ -583,6 +760,27 @@ def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
                 marks = marks + [("addonly", "box", b.color, b.bbox) for b in added]
             boxes = merged
         return boxes, steps, marks, extra
+    warm = spec.get("warm") or {}
+    if warm and warm.get("where", "pass") == "pass":
+        from barrels import detector as det, warmcolor as wc
+        base = _without(spec, "warm")
+        boxes, steps, marks, extra = trace_run(base, frame)
+        wcfg = wc.from_spec(warm)
+        if not (wcfg.light or wcfg.relative):
+            return boxes, steps, marks, extra
+        dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
+        info: dict = {}
+        with _tap(spec) as T:                   # the tap keeps the mask the pass was given and the mask it painted
+            out = list(wc.add_pass(frame, A.color_mask(base, frame), boxes, wcfg, A.CAM, dcfg, A.model_for(spec.get("color", {})), info))
+        added = [b for b in out if not any(b is k for k in boxes)]
+        for given, painted, _ in T["warm"][-1:]:
+            if painted is not given and steps:  # the pass paints on the color mask: the step view keeps every later step's
+                m = steps[-1][1].copy()         # paint and puts the pass's own blue on top of it
+                sel = (painted != given) & (m == OTHER)
+                m[sel] = painted[sel]
+                steps = steps + [("warm", m)]
+        marks = marks + [("warm", "box", b.color, b.bbox) for b in added] + [("overlap", "box", b.color, b.bbox) for b in _let_in(T, added)]
+        return out, steps, marks, {**extra, "light": info}
     if spec.get("body") is not None:
         from barrels import bodytable as bt, contrast as cn, detector as det
         boxes, steps, marks, extra = trace_run(_without(spec, "body"), frame)
@@ -631,6 +829,67 @@ def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
     return _core(spec, frame)
 
 
+_TRACE: dict = {}
+
+
+def trace_run(spec: dict, frame) -> tuple[list, list, list, dict]:
+    """``_trace`` of a spec on a photo. A version whose ``det`` has ``x_side_photo`` (M4, the occluder's edge) gets the
+    photo of the frame handed to ``sidecut`` for the whole traced run, as ``arms._with_photo`` does for the real one:
+    every pass of stages 1 to 10 that the pieces make on this frame can then ask the rule, here as there. Made once per
+    worker, photo and spec (``render_frame`` empties the memo; the frame is kept with the answer, so its id stays its
+    own): a version's traced run without one piece is often another version's whole traced run."""
+    k = (id(frame), json.dumps(spec, sort_keys=True))
+    if k not in _TRACE:
+        if float((spec.get("det") or {}).get("x_side_photo") or 0) > 0:
+            from barrels import sidecut
+            with sidecut.photo(frame.rgb):
+                r = _trace(spec, frame)
+        else:
+            r = _trace(spec, frame)
+        _TRACE[k] = (frame, r)
+    b, s, m, e = _TRACE[k][1]
+    return list(b), list(s), list(m), dict(e)
+
+
+def _notes(spec: dict, extra: dict) -> str:
+    """What the pieces of 2026-12-20 read on this photo, in plain words (a line under the step view): the light reading
+    of blue that follows the light and the limits it gives; the pixels of the wider colors far from the table."""
+    out = []
+    li = extra.get("light") or {}
+    if "w" in li and spec.get("warm"):
+        from barrels import warmcolor as wc
+        cfg = wc.from_spec(spec["warm"])
+        lo = V._arms().model_for(spec.get("color", {})).boxes[BLUE].lo
+        h0, s0 = float(lo[0]), float(lo[1])
+        s = f"light reading {li['w']:.3f}"
+        if cfg.light and li.get("limits"):
+            h, sf = li["limits"]
+            s += (f": lamp light, blue hue from {h} and saturation from {sf} (fixed: {h0:g} and {s0:g})" if (h < h0 or sf < s0)
+                  else f": no lamp (it starts at {cfg.w0:g}), the fixed blue limits")
+        if cfg.relative:
+            s += f"; bluer than both sides is {'on' if li['w'] >= cfg.w_rel else 'off'} (on from {cfg.w_rel:g})"
+        if li.get("raw"):
+            s += f"; {li['raw']:,} new blue pixels" + (f", {li.get('kept', 0):,} of them in barrel-sized patches" if cfg.patch else "")
+        out.append(s)
+    tf = extra.get("tf") or {}
+    if "ext" in tf:
+        s = f"wider colors: {tf['ext']:,} pixels in the wider range"
+        if "ok" in tf:
+            s += f", {tf.get('kept', 0):,} far from the table" if tf["ok"] else "; the table could not be read, so none is taken"
+        out.append(s)
+    return " · ".join(out)
+
+
+_PHOTO: dict = {}
+
+
+def _photo(key: str, stem: str, path: str | None):
+    """The photo of a row, read once while a worker renders that row for every version (``render_frame``)."""
+    if key not in _PHOTO:
+        _PHOTO[key] = _frame(stem, path)
+    return _PHOTO[key]
+
+
 def _frame(stem: str, path: str | None):
     if path:                                        # Dave's frames: not in our data, no label
         return pl.Frame.from_image(cv2.imread(path))
@@ -651,19 +910,21 @@ def _row(key: str, boxes, gts, clean, fc) -> dict:
 
 def render(task: tuple) -> dict:
     name, vdir, key, stem, path = task
-    frame = _frame(stem, path)
+    frame = _photo(key, stem, path)
     bgr = np.asarray(frame.bgr)
     boxes = _clean(name, key, frame)                # THE boxes of the version: the clean judge's run of versions.make(name)
     sp = _spec(name)
     steps, marks, extra, flag = [], [], {}, ""
+    new = unknown_keys(sp)                          # a key added after this file: the boxes above are right all the same
+    why = f" (the step view does not know {', '.join(new)})" if new else ""
     try:
         traced, steps, marks, extra = trace_run(sp, frame)
         if not steps:
-            flag = "no step view for this version"
+            flag = "no step view for this version" + why
         elif sig(traced) != sig(boxes):
-            flag = "the traced run drew other boxes: the step view may not match"
+            flag = "the traced run drew other boxes: the step view may not match" + why
     except Exception as e:                          # a version built after this file: boxes always, masks when possible
-        flag = f"no step view for this version ({type(e).__name__})"
+        flag = f"no step view for this version ({type(e).__name__})" + why
     if not steps:
         marks, extra = [], {}
         try:
@@ -673,22 +934,34 @@ def render(task: tuple) -> dict:
     gts, clean = _truth(stem, path)
     fc = None if gts is None else ct.classify_frame(stem, boxes, gts, clean)
     cv2.imwrite(f"{vdir}/{key}_b.jpg", box_panel(bgr, boxes, gts, fc), JPEG)
-    seg, px, n_lost, mk = seg_panel(bgr, steps, boxes, marks, extra.get("drop"))
-    cv2.imwrite(f"{vdir}/{key}_s.jpg", seg, JPEG_SEG)
-    pc = []                                         # per piece of 2026-12-12: the boxes against the same version without it
+    pc = []                                         # per piece (PIECES): the boxes against the same version without it
     for k, without in pieces_of(sp):
         try:
-            pc.append([k, *box_diff(boxes, _clean(without, key, frame))])
+            wb = _clean(without, key, frame)
+            pc.append([k, *box_diff(boxes, wb)])
+            if k == "photo" and steps:              # the occluder's edge paints nothing: outline what it changed or added
+                old = {(int(b.color), tuple(int(v) for v in b.bbox)) for b in wb}
+                marks = list(marks) + [("photo", "box", b.color, b.bbox) for b in boxes
+                                       if (int(b.color), tuple(int(v) for v in b.bbox)) not in old]
         except Exception as e:
             flag = flag or f"the version without {PIECES[k][0]} could not run ({type(e).__name__}): no comparison"
-    return {"name": name, **_row(key, boxes, gts, clean, fc), "px": px, "lost": n_lost, "mk": mk, "flag": flag, "pc": pc}
+    seg, px, n_lost, mk = seg_panel(bgr, steps, boxes, marks, extra.get("drop"))
+    cv2.imwrite(f"{vdir}/{key}_s.jpg", seg, JPEG_SEG)
+    try:
+        note = _notes(sp, extra)
+    except Exception:
+        note = ""
+    return {"name": name, **_row(key, boxes, gts, clean, fc), "px": px, "lost": n_lost, "mk": mk, "flag": flag, "pc": pc, "note": note}
 
 
 def render_frame(tasks: list) -> list[dict]:
-    """Every version of ONE photo (``render`` tasks of the same key), in one worker: the clean runs are shared."""
-    _MEMO.clear()
+    """Every version of ONE photo (``render`` tasks of the same key), in one worker: the photo, the clean runs and the
+    traced runs are shared."""
+    for memo in (_MEMO, _TRACE, _PHOTO):
+        memo.clear()
     out = [render(t) for t in tasks]
-    _MEMO.clear()
+    for memo in (_MEMO, _TRACE, _PHOTO):
+        memo.clear()
     return out
 
 
@@ -744,10 +1017,13 @@ def _grouping():
     return mod
 
 
-def frame_list(limit: int = 0) -> tuple[list[dict], dict[str, str]]:
-    """([{key, stem, path, sec, cond}] in page order, {condition: plain words})."""
+def frame_list(limit: int = 0, only: tuple = ()) -> tuple[list[dict], dict[str, str]]:
+    """([{key, stem, path, sec, cond}] in page order, {condition: plain words}). ``only``: just these train frames (a
+    name that is not an ordinary train frame is left out) and Dave's two."""
     old = _grouping()
     stems = sorted(jg.train_frames()[cnd.ORDINARY])
+    if only:
+        stems = [s for s in stems if s in set(only)]
     if limit:
         stems = stems[::max(1, len(stems) // limit)]
     by: dict[str, list[str]] = {}
@@ -787,7 +1063,7 @@ h3{font-size:14px;margin:18px 0 4px}
 .barin{max-width:1768px;margin:0 auto}
 .line{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
 .line+.line{margin-top:6px}
-.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:4px 12px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:3px 9px;border-radius:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
 select{font:inherit;padding:2px 4px}
 label{white-space:nowrap}
@@ -843,6 +1119,8 @@ let cur = 0, cmp = -1;
 const st = {nok: false, chg: false};
 const num = x => x.toLocaleString('en-US');
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : (w.endsWith('x') ? 'es' : 's'));
+// what an outlined box of a step is (default: a box the step added)
+const WHAT = {cutout: 'changed', overlap: 'let in', photo: 'new or changed', oneside: 'on its stripe', dark: 'on its stripe'};
 // the pieces of 2026-12-12: this version's boxes against the same version run without the piece
 function pcs(v, a) {
   if (!a || !a.length) return '';
@@ -919,8 +1197,8 @@ function apply() {
     o.cs.innerHTML = (r[6].length ? 'painted, in pixels: ' + r[6].map(p => { const l = v.legend[p[0]];
       return `${l[4]} <i style="background:${l[2]}"></i>${num(p[1])} <i style="background:${l[3]}"></i>${num(p[2])}`; }).join(' · ') : 'nothing painted') +
       (r[7] ? ` · <i style="background:${G.lost}"></i>${num(r[7])} not in the final mask` : '') +
-      (r[9] || []).map(p => { const l = v.legend[p[0]], what = l[0] === 'cutout' ? 'changed' : l[0] === 'overlap' ? 'let in' : 'added';
-        return ` · ${l[4]}: ` + [p[1] ? `${plural(p[1], 'box')} ${what}` : '', p[2] ? `${p[2]} ${p[2] === 1 ? 'boundary' : 'boundaries'}` : ''].filter(Boolean).join(', '); }).join('') + pcs(v, r[10]);
+      (r[9] || []).map(p => { const l = v.legend[p[0]], what = WHAT[l[0]] || 'added';
+        return ` · ${l[4]}: ` + [p[1] ? `${plural(p[1], 'box')} ${what}` : '', p[2] ? `${p[2]} ${p[2] === 1 ? 'boundary' : 'boundaries'}` : ''].filter(Boolean).join(', '); }).join('') + (r[11] ? '<br>' + r[11] : '') + pcs(v, r[10]);
     o.flag.textContent = r[8]; o.flag.classList.toggle('on', !!r[8]);
     const p = perfect(f.n, r), pc = rc ? perfect(f.n, rc) : true;
     o.el.classList.toggle('ok', p === true && pc !== false);
@@ -993,7 +1271,9 @@ document.addEventListener('keydown', e => {
 
 (function start() {
   const q = new URLSearchParams(location.hash.slice(1));
-  const iv = G.vers.findIndex(v => v.name === q.get('v')), ic = G.vers.findIndex(v => v.name === q.get('c'));
+  // a name with "+" typed into the address by hand arrives with a space in its place: both spellings find the tab
+  const at = s => G.vers.findIndex(v => v.name === s || v.name.replace(/\+/g, ' ') === s);
+  const iv = at(q.get('v')), ic = at(q.get('c'));
   if (iv >= 0) cur = iv;
   cmp = ic; $('#cmp').value = String(ic);
   st.nok = q.has('nok'); st.chg = q.has('chg'); st.cnt = q.has('cnt'); $('#nok').checked = st.nok; $('#chg').checked = st.chg; $('#cnt').checked = st.cnt;
@@ -1028,7 +1308,7 @@ def build_page(data: dict, frames: list[dict], notes: dict[str, str], vendor: di
             h3 = "" if sec == "dave" else f"<h3 id='{e(c)}'>{e(notes.get(c, c))} <span class=tag>{e(c)}</span> <span class='stat gstat' data-c='{e(c)}'></span></h3>"
             inner += f"<div class=grp>{h3}{rows}</div>"
         body.append(f"<details id='sec-{sec}'><summary>{head}</summary>{inner}</details>" if sec == "dim1" else f"<section id='sec-{sec}'>{head}{inner}</section>")
-    tabs = "".join(f"<button class=tab title='{e(v['note'])}'>{e(v['name'])}</button>" for v in data["vers"])
+    tabs = "".join(f"<button class=tab title='{e(v['name'])}: {e(v['note'])}'>{e(short_name(v['name']))}</button>" for v in data["vers"])
     opts = "<option value='-1'>nothing</option>" + "".join(f"<option value='{i}'>{e(v['name'])}</option>" for i, v in enumerate(data["vers"]))
     marks = ("<span class=lg><strong>pictures</strong></span>"
              "<span class=lg><b style='border:3px solid #FF8C00'></b><b style='border:3px solid #0078FF'></b>the detector's box, in the barrel's color</span>"
@@ -1046,9 +1326,11 @@ def build_page(data: dict, frames: list[dict], notes: dict[str, str], vendor: di
             f"<div class=line id=legend></div><div class=line>{marks}</div></div></div>"
             "<main><h1>Barrel detector, every train frame, by version</h1>"
             f"<p class=mut>Built {e(built)}. Per row: the chosen version's boxes; its step view (which step painted each pixel); the vendor detector's boxes "
-            "where a vendor file exists; with \"compare with\", the other version's boxes. A version with a piece of the logic block of 2026-12-12 "
-            "(the already-there rule, the one-sided stripe, stage 12 fits one barrel, the asymmetric pass, the lowest-row seam, the bottom-row table) "
-            "has one more line under the step view: the boxes that piece added, changed or removed, against the same version run without it. Counting: <code>counting.classify_frame</code> "
+            "where a vendor file exists; with \"compare with\", the other version's boxes. A version with a piece of the logic blocks of 2026-12-12 and 2026-12-20 "
+            "(the already-there rule, the one-sided stripe, stage 12 fits one barrel, the asymmetric pass, the lowest-row seam, the bottom-row table; "
+            "the occluder's edge read from the photo, blue that follows the light, stage 11 on dark bands, the wider colors far from the table) "
+            "has one more line under the step view: the boxes that piece added, changed or removed, against the same version run without it. "
+            "Dave's two frames are for looking only: they have no truth, and no number is ever chosen from them. Counting: <code>counting.classify_frame</code> "
             "(found = same color, overlap at least 0.5, bottom edge within a tenth of the height; a loose box is on its barrel but fails that; "
             "a wrong box is on another color, a second box on a barrel, or on no barrel). Train frames only.</p>"
             f"<table class=sum id=sum></table>{''.join(body)}</main>"
@@ -1085,6 +1367,7 @@ def main() -> int:
     ap.add_argument("--fresh", action="store_true", help="render every picture again")
     ap.add_argument("--no-spot", action="store_true", help="trust the cache without running a few frames again")
     ap.add_argument("--limit", type=int, default=0, help="SMOKE TEST ONLY: about this many frames (default folder: gallery_smoke)")
+    ap.add_argument("--frames", default="", help="SMOKE TEST ONLY: just these train frames, a comma list (default folder: gallery_smoke)")
     ap.add_argument("--open", action="store_true", help="open the page when done (macOS)")
     a = ap.parse_args()
     t0 = time.time()
@@ -1094,10 +1377,11 @@ def main() -> int:
     bad = [n for n in names if n not in specs]
     if bad:
         ap.error(f"no spec for {bad}; there are: {', '.join(specs)}")
-    out = Path(a.out) if a.out else (OUT.with_name("gallery_smoke") if a.limit else OUT)
+    smoke = bool(a.limit or a.frames)
+    out = Path(a.out) if a.out else (OUT.with_name("gallery_smoke") if smoke else OUT)
     (out / "v").mkdir(parents=True, exist_ok=True)
 
-    frames, notes = frame_list(a.limit)
+    frames, notes = frame_list(a.limit, tuple(s for s in a.frames.split(",") if s))
     train = [f["stem"] for f in frames if not f["path"]]
     truth = jg.load_truth(train)
     want = {f["key"]: gt_sig(None, True) if f["path"] else gt_sig(truth.gts[f["stem"]], truth.clean[f["stem"]]) for f in frames}
@@ -1186,7 +1470,7 @@ def main() -> int:
             r = rows[n][f["key"]]
             vrows.append(counts_of(r) + [row_sig(r), [[kidx[k], o, b] for k, o, b in r.get("px", []) if k in kidx], r.get("lost", 0), r.get("flag", ""),
                                          [[kidx[k], nb, nl] for k, nb, nl in r.get("mk", []) if k in kidx],
-                                         [[pidx[k], *p] for k, *p in r.get("pc", []) if k in pidx]])
+                                         [[pidx[k], *p] for k, *p in r.get("pc", []) if k in pidx], html.escape(r.get("note", ""))])
         counts = {f["stem"]: ct.FrameCount.from_dict({"stem": f["stem"], "clean": truth.clean[f["stem"]], **rows[n][f["key"]]["st"]}) for f in frames if not f["path"]}
         w = {}
         for g, stems in groups.items():
@@ -1195,22 +1479,24 @@ def main() -> int:
                 w[g] = None if t is None else [round(t.found_w, 2), t.placements, round(t.extra_w, 2)]
             except Exception:
                 w[g] = None
-        unknown = sorted(set(sp) - KNOWN_KEYS)
+        unknown = unknown_keys(sp)
         flagged = sum(1 for r in vrows if r[8])
         warn = "; ".join(filter(None, [
-            f"this version has pieces the step view does not know ({', '.join(unknown)}): their paint may be missing from it" if unknown else "",
+            (f"the step view does not know the key{'s' if len(unknown) > 1 else ''} {', '.join(unknown)} (newer than gallery.py): the boxes are this version's own, "
+             "but that piece has no color or outline of its own in the step view") if unknown else "",
             f"{flagged} of {len(frames)} frames have a note on the step view" if flagged else ""]))
         data["vers"].append({"name": n, "note": specs[n].get("note", ""), "dir": f"v/{vdirs[n].name}", "legend": [[k, *step_style(k)[:1], *step_style(k)[2:], step_style(k)[1]] for k in keys],
                              "warn": warn, "rows": vrows, "w": w, "pieces": [PIECES[k][0] for k in pkeys]})
         # the check: the boxes drawn against the clean boxes the version's experiment stored; what each piece did
-        st_path = ROOT / "results" / STORED[n] / "boxes.json" if n in STORED else None
+        sd = stored_dir(n, specs[n])
+        st_path = ROOT / "results" / sd / "boxes.json" if sd else None
         if st_path is not None and st_path.exists():
             st = json.loads(st_path.read_text())
             comp = [s for s in train if s in st]
             differ = [s for s in comp if row_sig(rows[n][s]) != ";".join(sorted(f"{int(b[0])}:{','.join(str(int(v)) for v in b[1])}" for b in st[s]))]
-            stored = (f"results/{STORED[n]}/boxes.json", len(comp), differ)
+            stored = (f"results/{sd}/boxes.json", len(comp), differ)
         else:
-            stored = ("none stored" if n not in STORED else f"results/{STORED[n]}/boxes.json is not there", 0, [])
+            stored = ("none stored" if sd is None else f"results/{sd}/boxes.json is not there", 0, [])
         pcs = [p for s in train for p in rows[n][s].get("pc", [])]
         tot = {k: [sum(p[j] for p in pcs if p[0] == k) for j in (1, 2, 3)] + [sum(1 for p in pcs if p[0] == k and any(p[1:]))] for k in pkeys}
         checks_md.append((n, stored, flagged, tot))
@@ -1233,14 +1519,25 @@ def main() -> int:
         md.append(f"| {n} | `{where}` | {nc} | {len(differ) if nc else ''} | {flagged} |")
         print(f"check {n}: boxes differ from the stored clean boxes on {len(differ)} of {nc} train photos ({where}); {flagged} rows with a note on the step view"
               + (f"; differ: {', '.join(differ[:6])}" if differ else ""))
+    noted = [(n, f["stem"], rows[n][f["key"]]["flag"]) for n in names for f in frames if rows[n][f["key"]].get("flag")]
+    if noted:
+        md += ["", "## The rows with a note on the step view", "", "| version | frame | note |", "|---|---|---|"]
+        md += [f"| {n} | {s} | {t} |" for n, s, t in noted[:300]] + ([f"| | | and {len(noted) - 300} more |"] if len(noted) > 300 else [])
     if any(tot for *_, tot in checks_md):
-        md += ["", "## The pieces of 2026-12-12, each against the same version run without it (train photos)", "",
+        md += ["", "## The pieces of 2026-12-12 and 2026-12-20, each against the same version run without it (train photos)", "",
                "| version | piece | boxes added | boxes changed | boxes removed | photos with a change |", "|---|---|---|---|---|---|"]
         for n, _, _, tot in checks_md:
             md += [f"| {n} | {PIECES[k][0]} | {a} | {c} | {r} | {nf} |" for k, (a, c, r, nf) in tot.items()]
+    md += ["", "## The versions", "", "A tab carries the name it was asked for. A plain name (DECISIONS 2026-12-19) runs the spec of the version beside it.", "",
+           "| version | runs the spec of | what it is |", "|---|---|---|"]
+    md += [f"| {n} | {specs[n].get('alias', '')} | {specs[n].get('note', '')} |" for n in names]
+    dave = [f for f in frames if f["path"]]
+    if dave:
+        md += ["", "## Dave's two frames (looking only: no truth, and no number is ever chosen from them)", "",
+               "| version | " + " | ".join(f["stem"] for f in dave) + " |", "|---|" + "---|" * len(dave)]
+        md += [f"| {n} | " + " | ".join(dave_words(rows[n][f["key"]]) for f in dave) + " |" for n in names]
     (out / "index.html").write_text(build_page(data, frames, notes, ven, ven_dir.name, time.strftime("%Y-%m-%d %H:%M")))
-    if not a.limit:
-        (out / "summary.md").write_text("\n".join(md) + "\n")
+    (out / ("summary_smoke.md" if smoke else "summary.md")).write_text("\n".join(md) + "\n")     # a smoke test never writes summary.md
     n_ven = sum(1 for f in frames if ven.get(f["key"]) and not ven[f["key"]].get("none"))
     print(f"{len(frames)} frames ({len(frames) - len(train)} of Dave's), {len(names)} versions, vendor boxes on {n_ven} frames, {time.time() - t0:.0f} s")
     print(out / "index.html")
