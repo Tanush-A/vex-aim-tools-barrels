@@ -19,6 +19,22 @@ Short records: decision, why, who, alternatives. Newest first.
 
 Dated entries below, newest first.
 
+## 2026-12-21 — After the catch-up: both lines stay alive, the empty-frame check and a second try at M3's near miss are a go, the gentler still camera is dropped
+
+Tanush, in the catch-up chat, on the open list of `reports/OVERNIGHT-2026-12-20.md`. Things to note; nothing was run and no code changed.
+
+- **Both lines stay alive.** From now on every new piece is tested on both No-correction and With-correction, even if only one of them is adopted in the end ("keep them both like alive, even if we only adopt one").
+- **The occluder edge and the light-following blue:** try them and add them if they work, on both lines. Tanush has not been walked through either yet.
+- **The box on a clean empty frame under noise copies: go** (item 4 of the report): many noise copies of the train frames' empty scenes, to find the failure there; no test frame is reopened. For the logic chat, with its own plan.
+- **The gentler still camera: dropped.** No second round.
+- **M3's near miss: a second try is a go** ("it seems like it might be useful"): No-correction with stage 12's background test at one noise unit, and by the rule above the same on With-correction. Its own plan; the report recommends a stricter bar, since it is a second look at the same frames.
+- **The walkthrough:** Tanush has "enough of a walkthrough" from the catch-up for now. No merge was asked for; the rule that main code is explained and acknowledged before it lands is unchanged.
+- **Not decided, explained in chat the same day:** the close-up yield on No-correction (what it does, below) and stray boxes as a count or a share (the flicker clause counts stray boxes that come and go against a fixed number taken from Current; a version that finds more barrels also draws more boxes, so the other reading, as put to Tanush in chat, is strays as a share of all the boxes a version draws; the docs name the question and do not define the share; it decides one verdict, `With-correction+occluder-edge`, 48 against a limit of 47).
+- **The two close-up rules, read from the code** (`experiments/2026-12-02_stack/stack.py`, `src/barrels/detector.py` on `wip/versions`). *Close-up yield:* before stage 11 runs, the close-up boxes of stage 4 are not given to it as "found already"; when stage 11 paints a stripe of the OTHER color inside such a box, the box is taken out, and it comes back if stages 1 to 10 on the painted mask draw nothing in its place. *Two-color close-up:* in stage 4, a stripeless piece whose body ends inside the frame is still kept as a close-up when, in at least 0.4 of its columns, the other color runs from the body's bottom down to the frame bottom and fills at least half of those rows; its box is then drawn down to the frame bottom.
+- **New frames:** Tanush will try to shoot, especially more of Dave's frames.
+- **For looking:** a side-by-side page Current / No-correction / With-correction / vendor built from the gallery's pictures (`results/versions/gallery/side_by_side.html` in the versions worktree, not committed).
+- **Who:** Tanush, 2026-12-21; logged by Claude Code. **Alternatives:** carry only No-correction forward (rejected: both stay alive); a second round for the gentler still camera (dropped).
+
 ## 2026-12-20 — Docs brought in line with the candidates: correction in the color step is allowed, a stopped robot may read three frames
 
 - **Image correction may correct the picture the color step reads, not only add boxes.** With-correction (N2) is built on N10S1, whose correction replaces the color step's picture (`"stack": ["K", ...]` with no add-only wrapper in `experiments/versions/specs/N2.json` on `wip/versions`), and Tanush sent it to the test look on 2026-12-19. That lifts the add-only limit of 2026-12-09 and its rejection of "N10S1 as it is". Both forms stay candidates, judged like any other: pre-registered, `judge.py`, `--gate`, a walkthrough and "understood" before a merge. The default path still changes no pixel.
