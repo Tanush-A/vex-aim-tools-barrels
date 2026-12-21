@@ -1,80 +1,50 @@
 # The gallery of detector versions
 
-Built 2026-12-13 08:25 by `experiments/versions/gallery.py`. The page: `index.html` in this folder (not committed).
+Built 2026-12-20 17:38 by `experiments/versions/gallery.py`. The page: `index.html` in this folder (not committed).
 Counted per frame by `counting.classify_frame`; "by placement" counts each physical barrel once (`counting.tally`).
 
 | version | section | frames | barrels | found, per frame | by placement | loose box | missed | wrong boxes | perfect frames |
 |---|---|---|---|---|---|---|---|---|---|
-| today | normal light | 70 | 127 | 119 | 119.0 of 127 | 3 | 5 | 0 | 62 |
-| today | harsh light | 161 | 347 | 243 | 67.7 of 107 | 14 | 90 | 13 | 77 |
-| today | normal + harsh (in scope) | 231 | 474 | 362 | 172.5 of 219 | 17 | 95 | 13 | 139 |
-| today | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| today | all train frames | 261 | 537 | 362 | 168.1 of 219 | 17 | 158 | 13 | 142 |
-| C1s | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s | harsh light | 161 | 347 | 282 | 85.1 of 107 | 8 | 57 | 16 | 97 |
-| C1s | normal + harsh (in scope) | 231 | 474 | 402 | 190.1 of 219 | 10 | 62 | 16 | 160 |
-| C1s | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s | all train frames | 261 | 537 | 402 | 184.8 of 219 | 10 | 125 | 16 | 163 |
-| N10S1 | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 1 | 62 |
-| N10S1 | harsh light | 161 | 347 | 292 | 89.8 of 107 | 8 | 47 | 12 | 106 |
-| N10S1 | normal + harsh (in scope) | 231 | 474 | 412 | 194.8 of 219 | 10 | 52 | 13 | 168 |
-| N10S1 | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
-| N10S1 | all train frames | 261 | 537 | 413 | 189.2 of 219 | 10 | 114 | 13 | 172 |
-| C2 | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C2 | harsh light | 161 | 347 | 290 | 87.5 of 107 | 8 | 49 | 15 | 103 |
-| C2 | normal + harsh (in scope) | 231 | 474 | 410 | 192.5 of 219 | 10 | 54 | 15 | 166 |
-| C2 | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C2 | all train frames | 261 | 537 | 410 | 187.0 of 219 | 10 | 117 | 15 | 169 |
-| N2 | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 1 | 62 |
-| N2 | harsh light | 161 | 347 | 305 | 93.5 of 107 | 8 | 34 | 12 | 117 |
-| N2 | normal + harsh (in scope) | 231 | 474 | 425 | 198.5 of 219 | 10 | 39 | 13 | 179 |
-| N2 | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
-| N2 | all train frames | 261 | 537 | 426 | 192.6 of 219 | 10 | 101 | 13 | 183 |
-| C1s_ov | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_ov | harsh light | 161 | 347 | 287 | 86.8 of 107 | 8 | 52 | 16 | 99 |
-| C1s_ov | normal + harsh (in scope) | 231 | 474 | 407 | 191.8 of 219 | 10 | 57 | 16 | 162 |
-| C1s_ov | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_ov | all train frames | 261 | 537 | 407 | 186.2 of 219 | 10 | 120 | 16 | 165 |
-| N10S1_ov | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 1 | 62 |
-| N10S1_ov | harsh light | 161 | 347 | 293 | 90.8 of 107 | 8 | 46 | 12 | 107 |
-| N10S1_ov | normal + harsh (in scope) | 231 | 474 | 413 | 195.8 of 219 | 10 | 51 | 13 | 169 |
-| N10S1_ov | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
-| N10S1_ov | all train frames | 261 | 537 | 414 | 190.2 of 219 | 10 | 113 | 13 | 173 |
-| C1s_shape | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_shape | harsh light | 161 | 347 | 282 | 85.1 of 107 | 8 | 57 | 15 | 98 |
-| C1s_shape | normal + harsh (in scope) | 231 | 474 | 402 | 190.1 of 219 | 10 | 62 | 15 | 161 |
-| C1s_shape | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_shape | all train frames | 261 | 537 | 402 | 184.8 of 219 | 10 | 125 | 15 | 164 |
-| C1s_O | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_O | harsh light | 161 | 347 | 285 | 85.8 of 107 | 8 | 54 | 16 | 100 |
-| C1s_O | normal + harsh (in scope) | 231 | 474 | 405 | 190.8 of 219 | 10 | 59 | 16 | 163 |
-| C1s_O | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_O | all train frames | 261 | 537 | 405 | 185.6 of 219 | 10 | 122 | 16 | 166 |
-| C1s_YTO | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_YTO | harsh light | 161 | 347 | 286 | 86.0 of 107 | 8 | 53 | 15 | 101 |
-| C1s_YTO | normal + harsh (in scope) | 231 | 474 | 406 | 191.0 of 219 | 10 | 58 | 15 | 164 |
-| C1s_YTO | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_YTO | all train frames | 261 | 537 | 406 | 185.7 of 219 | 10 | 121 | 15 | 167 |
-| N10S1_Cs_O | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 1 | 62 |
-| N10S1_Cs_O | harsh light | 161 | 347 | 304 | 92.5 of 107 | 8 | 35 | 12 | 116 |
-| N10S1_Cs_O | normal + harsh (in scope) | 231 | 474 | 424 | 197.5 of 219 | 10 | 40 | 13 | 178 |
-| N10S1_Cs_O | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
-| N10S1_Cs_O | all train frames | 261 | 537 | 425 | 191.6 of 219 | 10 | 102 | 13 | 182 |
-| C1s_asym | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 2 | 61 |
-| C1s_asym | harsh light | 161 | 347 | 283 | 85.2 of 107 | 9 | 55 | 16 | 98 |
-| C1s_asym | normal + harsh (in scope) | 231 | 474 | 403 | 190.2 of 219 | 11 | 60 | 18 | 159 |
-| C1s_asym | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_asym | all train frames | 261 | 537 | 403 | 184.9 of 219 | 11 | 123 | 18 | 162 |
-| C1s_low | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_low | harsh light | 161 | 347 | 280 | 85.2 of 107 | 13 | 54 | 17 | 95 |
-| C1s_low | normal + harsh (in scope) | 231 | 474 | 400 | 191.2 of 219 | 15 | 59 | 17 | 158 |
-| C1s_low | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_low | all train frames | 261 | 537 | 400 | 185.9 of 219 | 15 | 122 | 17 | 161 |
-| C1s_ta | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
-| C1s_ta | harsh light | 161 | 347 | 281 | 84.8 of 107 | 8 | 58 | 16 | 97 |
-| C1s_ta | normal + harsh (in scope) | 231 | 474 | 401 | 189.8 of 219 | 10 | 63 | 16 | 160 |
-| C1s_ta | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
-| C1s_ta | all train frames | 261 | 537 | 401 | 184.6 of 219 | 10 | 126 | 16 | 163 |
+| Current | normal light | 70 | 127 | 119 | 119.0 of 127 | 3 | 5 | 0 | 62 |
+| Current | harsh light | 161 | 347 | 243 | 67.7 of 107 | 14 | 90 | 13 | 77 |
+| Current | normal + harsh (in scope) | 231 | 474 | 362 | 172.5 of 219 | 17 | 95 | 13 | 139 |
+| Current | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
+| Current | all train frames | 261 | 537 | 362 | 168.1 of 219 | 17 | 158 | 13 | 142 |
+| No-correction | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
+| No-correction | harsh light | 161 | 347 | 290 | 87.5 of 107 | 8 | 49 | 15 | 103 |
+| No-correction | normal + harsh (in scope) | 231 | 474 | 410 | 192.5 of 219 | 10 | 54 | 15 | 166 |
+| No-correction | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
+| No-correction | all train frames | 261 | 537 | 410 | 187.0 of 219 | 10 | 117 | 15 | 169 |
+| With-correction | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 1 | 62 |
+| With-correction | harsh light | 161 | 347 | 305 | 93.5 of 107 | 8 | 34 | 12 | 117 |
+| With-correction | normal + harsh (in scope) | 231 | 474 | 425 | 198.5 of 219 | 10 | 39 | 13 | 179 |
+| With-correction | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
+| With-correction | all train frames | 261 | 537 | 426 | 192.6 of 219 | 10 | 101 | 13 | 183 |
+| No-correction+occluder-edge | normal light | 70 | 127 | 121 | 121.0 of 127 | 2 | 4 | 0 | 64 |
+| No-correction+occluder-edge | harsh light | 161 | 347 | 290 | 87.5 of 107 | 8 | 49 | 15 | 103 |
+| No-correction+occluder-edge | normal + harsh (in scope) | 231 | 474 | 411 | 193.5 of 219 | 10 | 53 | 15 | 167 |
+| No-correction+occluder-edge | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
+| No-correction+occluder-edge | all train frames | 261 | 537 | 411 | 188.0 of 219 | 10 | 116 | 15 | 170 |
+| With-correction+occluder-edge | normal light | 70 | 127 | 121 | 121.0 of 127 | 2 | 4 | 1 | 63 |
+| With-correction+occluder-edge | harsh light | 161 | 347 | 306 | 93.8 of 107 | 8 | 33 | 12 | 118 |
+| With-correction+occluder-edge | normal + harsh (in scope) | 231 | 474 | 427 | 199.8 of 219 | 10 | 37 | 13 | 181 |
+| With-correction+occluder-edge | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
+| With-correction+occluder-edge | all train frames | 261 | 537 | 428 | 193.9 of 219 | 10 | 99 | 13 | 185 |
+| No-correction+light-following-blue | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
+| No-correction+light-following-blue | harsh light | 161 | 347 | 294 | 88.2 of 107 | 8 | 45 | 15 | 107 |
+| No-correction+light-following-blue | normal + harsh (in scope) | 231 | 474 | 414 | 193.2 of 219 | 10 | 50 | 15 | 170 |
+| No-correction+light-following-blue | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 0 | 3 |
+| No-correction+light-following-blue | all train frames | 261 | 537 | 414 | 187.4 of 219 | 10 | 113 | 15 | 173 |
+| No-correction+dark-band-channel | normal light | 70 | 127 | 120 | 120.0 of 127 | 2 | 5 | 0 | 63 |
+| No-correction+dark-band-channel | harsh light | 161 | 347 | 298 | 89.5 of 107 | 9 | 40 | 18 | 103 |
+| No-correction+dark-band-channel | normal + harsh (in scope) | 231 | 474 | 418 | 194.5 of 219 | 11 | 45 | 18 | 166 |
+| No-correction+dark-band-channel | brightness 1 (out of scope) | 30 | 63 | 0 | 0.0 of 21 | 0 | 63 | 3 | 3 |
+| No-correction+dark-band-channel | all train frames | 261 | 537 | 418 | 189.0 of 219 | 11 | 108 | 21 | 169 |
+| With-correction+table-far-colors-in-patches | normal light | 70 | 127 | 121 | 121.0 of 127 | 1 | 5 | 1 | 63 |
+| With-correction+table-far-colors-in-patches | harsh light | 161 | 347 | 304 | 92.5 of 107 | 9 | 34 | 12 | 116 |
+| With-correction+table-far-colors-in-patches | normal + harsh (in scope) | 231 | 474 | 425 | 198.5 of 219 | 10 | 39 | 13 | 179 |
+| With-correction+table-far-colors-in-patches | brightness 1 (out of scope) | 30 | 63 | 1 | 0.3 of 21 | 0 | 62 | 0 | 4 |
+| With-correction+table-far-colors-in-patches | all train frames | 261 | 537 | 426 | 192.6 of 219 | 10 | 101 | 13 | 183 |
 
 ## The check: the boxes drawn against the stored clean boxes, and the step view
 
@@ -83,36 +53,67 @@ when the traced run behind the step view drew other boxes than the version, or c
 
 | version | stored clean boxes | train photos compared | photos whose boxes differ | rows with a note on the step view |
 |---|---|---|---|---|
-| today | `results/versions/today/boxes.json` | 261 | 0 | 0 |
-| C1s | `results/versions/C1s/boxes.json` | 261 | 0 | 0 |
-| N10S1 | `results/versions/N10S1/boxes.json` | 261 | 0 | 0 |
-| C2 | `results/2026-12-13_c2/clean_vs_today/C2/boxes.json` | 261 | 0 | 0 |
-| N2 | `results/2026-12-13_c2/clean_vs_today/N2/boxes.json` | 261 | 0 | 0 |
-| C1s_ov | `results/2026-12-12_la_overlap/stage1_vs_C1s/C1s_ov/boxes.json` | 261 | 0 | 0 |
-| N10S1_ov | `results/2026-12-12_la_overlap/stage1_vs_N10S1/N10S1_ov/boxes.json` | 261 | 0 | 0 |
-| C1s_shape | `results/2026-12-12_lb_specks/clean_vs_C1s/C1s_shape/boxes.json` | 261 | 0 | 0 |
-| C1s_O | `results/2026-12-12_lce_closeup/versions_old/C1s_O/boxes.json` | 261 | 0 | 0 |
-| C1s_YTO | `results/2026-12-12_lce_closeup/versions_old/C1s_YTO/boxes.json` | 261 | 0 | 0 |
-| N10S1_Cs_O | `results/2026-12-12_lce_closeup/versions_old/N10S1_Cs_O/boxes.json` | 261 | 0 | 0 |
-| C1s_asym | `results/2026-12-12_lf_warm/versions_old/C1s_asym/boxes.json` | 261 | 0 | 0 |
-| C1s_low | `results/2026-12-12_ld2_bottom/clean_vs_C1s/C1s_low/boxes.json` | 261 | 0 | 0 |
-| C1s_ta | `results/2026-12-12_lg_table/clean_vs_C1s/C1s_ta/boxes.json` | 261 | 0 | 0 |
+| Current | `results/versions/today/boxes.json` | 261 | 0 | 0 |
+| No-correction | `results/2026-12-13_c2/clean_vs_today/C2/boxes.json` | 261 | 0 | 0 |
+| With-correction | `results/2026-12-13_c2/clean_vs_today/N2/boxes.json` | 261 | 0 | 0 |
+| No-correction+occluder-edge | `results/2026-12-20_m4_hidden/clean_vs_No-correction/No-correction+occluder-edge/boxes.json` | 261 | 0 | 0 |
+| With-correction+occluder-edge | `results/2026-12-20_m4_hidden/clean_vs_With-correction/With-correction+occluder-edge/boxes.json` | 261 | 0 | 0 |
+| No-correction+light-following-blue | `results/2026-12-20_m1b_warm_color/clean_vs_No-correction/No-correction+light-following-blue/boxes.json` | 261 | 0 | 0 |
+| No-correction+dark-band-channel | `results/2026-12-20_m2_dark_bands/clean_vs_No-correction/No-correction+dark-band-channel/boxes.json` | 261 | 0 | 0 |
+| With-correction+table-far-colors-in-patches | `results/2026-12-20_m1a_table_far/clean_vs_With-correction/With-correction+table-far-colors-in-patches/boxes.json` | 261 | 0 | 0 |
 
-## The pieces of 2026-12-12, each against the same version run without it (train photos)
+## The pieces of 2026-12-12 and 2026-12-20, each against the same version run without it (train photos)
 
 | version | piece | boxes added | boxes changed | boxes removed | photos with a change |
 |---|---|---|---|---|---|
-| C2 | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
-| C2 | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
-| C2 | stage 12 fits one barrel (L-b) | 0 | 0 | 1 | 1 |
-| N2 | the already-there rule (L-a) | 1 | 0 | 0 | 1 |
-| N2 | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
-| C1s_ov | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
-| N10S1_ov | the already-there rule (L-a) | 1 | 0 | 0 | 1 |
-| C1s_shape | stage 12 fits one barrel (L-b) | 0 | 0 | 1 | 1 |
-| C1s_O | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
-| C1s_YTO | the one-sided stripe (L-c) | 4 | 0 | 1 | 4 |
-| N10S1_Cs_O | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
-| C1s_asym | the asymmetric pass (L-f) | 4 | 3 | 0 | 6 |
-| C1s_low | the lowest-row seam (L-d2) | 4 | 130 | 0 | 99 |
-| C1s_ta | the bottom-row table in the body proposer (L-g) | 0 | 0 | 1 | 1 |
+| No-correction | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
+| No-correction | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction | stage 12 fits one barrel (L-b) | 0 | 0 | 1 | 1 |
+| With-correction | the already-there rule (L-a) | 1 | 0 | 0 | 1 |
+| With-correction | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction+occluder-edge | the occluder's edge read from the photo (M4) | 1 | 1 | 0 | 2 |
+| No-correction+occluder-edge | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
+| No-correction+occluder-edge | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction+occluder-edge | stage 12 fits one barrel (L-b) | 0 | 0 | 1 | 1 |
+| With-correction+occluder-edge | the occluder's edge read from the photo (M4) | 2 | 2 | 0 | 4 |
+| With-correction+occluder-edge | the already-there rule (L-a) | 1 | 0 | 0 | 1 |
+| With-correction+occluder-edge | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction+light-following-blue | blue that follows the light (M1b) | 4 | 0 | 0 | 4 |
+| No-correction+light-following-blue | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
+| No-correction+light-following-blue | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction+light-following-blue | stage 12 fits one barrel (L-b) | 0 | 0 | 1 | 1 |
+| No-correction+dark-band-channel | stage 11 on dark bands (M2) | 15 | 2 | 0 | 10 |
+| No-correction+dark-band-channel | the already-there rule (L-a) | 5 | 2 | 0 | 5 |
+| No-correction+dark-band-channel | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+| No-correction+dark-band-channel | stage 12 fits one barrel (L-b) | 0 | 1 | 3 | 3 |
+| With-correction+table-far-colors-in-patches | the wider colors far from the table (M1a) | 1 | 45 | 1 | 41 |
+| With-correction+table-far-colors-in-patches | the already-there rule (L-a) | 0 | 0 | 0 | 0 |
+| With-correction+table-far-colors-in-patches | the one-sided stripe (L-c) | 3 | 0 | 0 | 3 |
+
+## The versions
+
+A tab carries the name it was asked for. A plain name (DECISIONS 2026-12-19) runs the spec of the version beside it.
+
+| version | runs the spec of | what it is |
+|---|---|---|
+| Current | today | Today's detector, pipeline.detect_frame: the fixed colors, the ten-stage detector, the stripe by contrast (the plain name of today, DECISIONS 2026-12-19) |
+| No-correction | C2 | The best version that changes no pixel: frame edge, stage 12, box smoothing, body against the table, touching boundary, still-camera filter, the overlap fix, the one-sided stripe, the clump-size rule (the plain name of C2, DECISIONS 2026-12-19) |
+| With-correction | N2 | No-correction's pieces on top of picture correction and wider colors in barrel-sized patches, with the close-up rules (the plain name of N2, DECISIONS 2026-12-19) |
+| No-correction+occluder-edge |  | No-correction (C2) + a barrel hidden at one side by a thing that is not a barrel gets its box when the photo shows the thing's straight edge running on past the barrel at exactly one end of what is seen (src/barrels/sidecut.py; the rule and numbers of 2026-11-27_occl_photo, arm cut) (M4, 2026-12-20) |
+| With-correction+occluder-edge |  | With-correction (N2) + a barrel hidden at one side by a thing that is not a barrel gets its box when the photo shows the thing's straight edge running on past the barrel at exactly one end of what is seen (src/barrels/sidecut.py; the rule and numbers of 2026-11-27_occl_photo, arm cut) (M4, 2026-12-20) |
+| No-correction+light-following-blue |  | No-correction + blue follows the light (under lamp light the blue hue range and saturation floor go down), in barrel-sized patches, as an add-only pass after the version's answer (M1b, 2026-12-20) |
+| No-correction+dark-band-channel |  | No-correction (C2) + stage 11's comparison on dark bands (M2): where the darkest band is under stage 11's brightness floor, the bands are read as sums with offset 2, both sides at least 1.15 and 5 times their own noise, no band far darker than the others (2026-12-20) |
+| With-correction+table-far-colors-in-patches |  | With-correction + wider colors far from the table, in barrel-sized patches: a pixel may take a wider color range (orange hue to 20, blue hue from 95, blue S from 35) only when its color is at least 4 hue steps from every color the table shows in the bottom rows, and only in a patch the size of a barrel (M1a, 2026-12-20) |
+
+## Dave's two frames (looking only: no truth, and no number is ever chosen from them)
+
+| version | robot_snap0 | robot_snap2 |
+|---|---|---|
+| Current | 1 box: orange at columns 211 to 439, rows 248 to 480 (det1) | 1 box: orange at columns 30 to 205, rows 269 to 480 (det1) |
+| No-correction | 1 box: orange at columns 211 to 439, rows 248 to 480 (det1) | 1 box: orange at columns 30 to 205, rows 269 to 480 (det1) |
+| With-correction | 1 box: orange at columns 211 to 438, rows 248 to 480 (det1) | 1 box: blue at columns 0 to 200, rows 197 to 382 (contrast) |
+| No-correction+occluder-edge | 1 box: orange at columns 211 to 439, rows 248 to 480 (det1) | 1 box: orange at columns 30 to 205, rows 269 to 480 (det1) |
+| With-correction+occluder-edge | 1 box: orange at columns 211 to 438, rows 248 to 480 (det1) | 1 box: blue at columns 0 to 200, rows 197 to 382 (contrast) |
+| No-correction+light-following-blue | 1 box: orange at columns 211 to 439, rows 248 to 480 (det1). light reading 0.075: no lamp (it starts at 0.1), the fixed blue limits | 1 box: orange at columns 30 to 205, rows 269 to 480 (det1). light reading 0.212: lamp light, blue hue from 80 and saturation from 25 (fixed: 103 and 113); 12,733 new blue pixels, 44 of them in barrel-sized patches |
+| No-correction+dark-band-channel | 1 box: orange at columns 211 to 439, rows 248 to 480 (det1) | 1 box: orange at columns 30 to 205, rows 269 to 480 (det1) |
+| With-correction+table-far-colors-in-patches | 1 box: orange at columns 211 to 438, rows 248 to 480 (det1). wider colors: 40,872 pixels in the wider range, 560 far from the table | 1 box: blue at columns 16 to 202, rows 198 to 374 (det2). the wider colors far from the table (M1a): 0 added, 1 changed, 0 removed. wider colors: 108,200 pixels in the wider range, 28,690 far from the table |

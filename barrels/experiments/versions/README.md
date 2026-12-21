@@ -32,8 +32,9 @@ these train frames and Dave's two).
 label changed. For a cached version six frames are run again; if their boxes are not the cached ones (the code under
 the spec changed), the whole version is rendered again. So to add tabs, run the same command with the longer list:
 the tabs already there are not rendered again. The page holds exactly the versions of `--versions`, in that order.
-A version of the 2026-12-20 block costs about nine minutes of one job slot with three jobs (it is run once for its
-boxes, once traced, and once more without each of its pieces); `Current` about one minute.
+A version with pieces is slow to render: it is run once for its boxes, once traced, and once more without each of its
+pieces. The eight tabs of 2026-12-20 (263 photos each) took 64 minutes with three jobs in one job slot, about eight
+minutes a tab.
 
 ### What the page shows
 
