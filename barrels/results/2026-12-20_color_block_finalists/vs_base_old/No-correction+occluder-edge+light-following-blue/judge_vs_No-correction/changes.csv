@@ -1,0 +1,6 @@
+stem,barrel,color,bbox,before,after,kind,place,condition,judged
+4A8B_lampmid3_wood_held_01,1,blue,97 335 514 480,missed,found,gained,home_wooddesk,lampmid3_wood,1
+4A8B_lampmid6_wood_held_01,1,blue,97 335 514 480,missed,found,gained,home_wooddesk,lampmid6_wood,1
+4A8B_lampwarm3_wood_held_01,1,blue,97 335 514 480,missed,found,gained,home_wooddesk,lampwarm3_wood,1
+4A8B_lampwarm6_wood_held_01,1,blue,97 335 514 480,missed,found,gained,home_wooddesk,lampwarm6_wood,1
+4A8B_window_abpwhite_occlx_02,1,orange,92 119 143 170,missed,found,gained,abp_white,window_abpwhite,1
