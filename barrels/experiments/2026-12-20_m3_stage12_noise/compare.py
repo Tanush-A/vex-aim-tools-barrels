@@ -70,7 +70,7 @@ def row(name: str, noise: str, s12: dict) -> str:
         copies, gate, flick = "", "", ""
         cl = " ".join(f"{r['base_cluttered_empty']:g}" for r in jb["noise"])
     elif j is None:
-        return f"| {name} | {noise} | not run | | | | | | | | |"
+        return f"| {name} | {noise} | not judged (the stop bar was hit in the scan, below) | | | | | | | | |"
     else:
         n = SC.numbers(d / "boxes.json") if (d / "boxes.json").exists() else None
         found, scope = f"{j['clean']['found']}", (f"{n['scope']}" if n else "?")
@@ -98,8 +98,6 @@ def main() -> int:
         names = ["Current"]
         for b, n in NEW.items():
             names += [b, n]
-        if noise == "old" and not any((MINE / f"versions_old" / n).exists() for n in NEW.values()):
-            continue
         L += [f"## {title}", "",
               "| version | noise | found, every frame | found, brightness 1 out | black table: clean / copies | noise copies PASS | count gate | flicker clause | "
               "strays that come and go (bright / dim) | of them stage 12's | cluttered-empty boxes per copy |", "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -110,13 +108,54 @@ def main() -> int:
     for b, n in NEW.items():
         p = MINE / "clean_vs_base" / n / f"judge_vs_{b}.json"
         if not p.exists():
-            L.append(f"| {n} | {b} | not run | | | | | | | |")
+            L.append(f"| {n} | {b} | not judged (the stop) | | | | | | | |")
             continue
         c = json.loads(p.read_text())["clean"]
         L.append(f"| {n} | {b} | {c['verdict']} | {c['base_found']} -> {c['found']} | {c['d_found']:+.2f} | {c['gained']} / {c['lost']} | {c['base_extra']} -> {c['extra']} | "
                  f"{c['clean_empty']} | {c['base_cluttered_empty']} -> {c['cluttered_empty']} | {c['places'][BLACK][0]:g} -> {c['places'][BLACK][1]:g} |")
+    L += whatif_lines()
     print("\n".join(L))
     return 0
+
+
+def whatif_lines() -> list[str]:
+    """The what-if scan (stage 12 alone again with each rule, from the stored masks; NOT a judged run), both bases."""
+    L = ["", "## The what-if scan under the camera-matched noise (stage 12 alone with each rule; measuring, not a judged run)", "",
+         "Kept = of the distinct barrels only stage 12 finds in the base's flicker replay, how many some run still finds. Strays = stray boxes that "
+         "come and go in that replay (11 runs a frame). Black table and empty frames: counted per frame on the judge's noise copies "
+         "(the clean photo / copies 1 to 6; raw box counts, not the judge's weighted ones). The bar of PREREG.md: at least 95 % kept; the "
+         "black table on the judge's copies at least 95 % of the base's in sum and not lower on the clean photo; and at least a third of "
+         "stage 12's strays removed. The column says which part fails.", "",
+         "| base | rule | barrels kept | stage 12's strays (removed) | meets the bar | the version's strays (bright / dim) | found, flicker replay: clean / mean of 10 re-shots | "
+         "black table, judge copies | boxes on empty frames, judge copies |", "|---|---|---|---|---|---|---|---|---|"]
+    for base in NEW:
+        pf, pj = MINE / "whatif_cal_flicker" / f"{base}.json", MINE / "whatif_cal_judge" / f"{base}.json"
+        if not pf.exists():
+            L.append(f"| {base} | not run | | | | | | | |")
+            continue
+        F = json.loads(pf.read_text())
+        J = json.loads(pj.read_text())["summary"] if pj.exists() else {}
+        none = F["summary"]["none"]
+        for lab, s in F["summary"].items():
+            nb, ns = len(none["barrel_keys"]), none["s12_stray_blinking"]
+            kept = len(set(s["barrel_keys"]) & set(none["barrel_keys"]))
+            rem = ns - s["s12_stray_blinking"]
+            vb = s["version_blinking"]
+            j, j0 = J.get(lab), J.get("none")
+            why = []                                    # the bar of PREREG.md, both halves
+            if kept < 0.95 * nb:
+                why.append("barrels")
+            if j and j0 and (j["black"][0] < j0["black"][0] or sum(j["black"]) < 0.95 * sum(j0["black"])):
+                why.append("black table")
+            if rem < ns / 3:
+                why.append("strays")
+            meets = "" if lab == "none" else ("yes" if not why else "no: " + ", ".join(why))
+            black = f"{j['black'][0]} / {' '.join(str(v) for v in j['black'][1:])}" if j else "not run"
+            empty = f"{j['empty'][0]} / {' '.join(str(v) for v in j['empty'][1:])}" if j else "not run"
+            rule = json.dumps(F["rules"][lab].get("noise") or {})
+            L.append(f"| {base} | {lab} `{rule}` | {kept} of {nb} | {s['s12_stray_blinking']} ({rem}) | {meets} | {vb['bright'] + vb['dim']} ({vb['bright']} / {vb['dim']}) | "
+                     f"{s['found'][0]} / {sum(s['found'][1:]) / max(1, len(s['found']) - 1):.1f} | {black} | {empty} |")
+    return L
 
 
 if __name__ == "__main__":
