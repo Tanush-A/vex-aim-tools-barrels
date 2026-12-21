@@ -6,6 +6,8 @@ Every row is one full check (`experiments/versions/check.py`): the clean photos,
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | No-correction (the base, stored) | camera-matched | 187.0 | 5 of 6 (FAIL: seed 4) | PASS | PASS | 375 | 53 of 428 | 73 of 438 | 43 | 18 of 435 | 37 of 432 |
 | **No-correction+gentler-still-camera** | camera-matched | 187.0 | 6 of 6 | PASS | PASS | 378 | 50 of 428 | 80 of 432 | 38 | 18 of 429 | 38 of 429 |
+| No-correction (the base, stored) | the judge's | 187.0 | 6 of 6 | PASS | PASS | 401 | 22 of 423 | 52 of 433 | 22 | 14 of 432 | 26 of 431 |
+| **No-correction+gentler-still-camera** | the judge's | 187.0 | 6 of 6 | PASS | PASS | 400 | 23 of 423 | 45 of 432 | 23 | 9 of 429 | 23 of 429 |
 
 ## No-correction+gentler-still-camera, camera-matched noise: each noise copy beside the base
 
@@ -20,6 +22,20 @@ Every row is one full check (`experiments/versions/check.py`): the clean photos,
 
 Clean photos: base found 187.0, boxes off a barrel 3.47, clean-empty 0, cluttered-empty 0.0; this version 187.0, 3.47, 0, 0.0.
 Flicker clause, this version: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: stray boxes that come and go. Base: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: stray boxes that come and go.
+
+## No-correction+gentler-still-camera, the judge's noise: each noise copy beside the base
+
+| noise copy | base: verdict, found, boxes off a barrel, cluttered-empty | this version: verdict, found, boxes off a barrel, cluttered-empty | places where found differs (base -> this version) |
+|---|---|---|---|
+| 1 | PASS, 187.92, 5.53, 0.4 | PASS, 188.25, 4.64, 0.4 | home_wooddesk 10.67 -> 11.0 |
+| 2 | PASS, 185.8, 5.53, 0.4 | PASS, 183.92, 5.73, 0.6 | home_wooddesk 11.0 -> 10.67; home_glass 14.8 -> 15.0; home_ottoman 10.75 -> 11.0; abp_white 28.0 -> 27.0; home_black 16.0 -> 15.0 |
+| 3 | PASS, 188.75, 5.48, 0.4 | PASS, 186.25, 5.49, 0.8 | home_ottoman 10.5 -> 11.0; home_black 19.0 -> 16.0 |
+| 4 | PASS, 188.0, 6.72, 0.4 | PASS, 188.11, 6.72, 0.4 | home_wooddesk 11.0 -> 11.11 |
+| 5 | PASS, 187.36, 6.59, 1.6 | PASS, 189.47, 7.28, 1.4 | home_wooddesk 11.11 -> 11.22; home_black 18.0 -> 20.0 |
+| 6 | PASS, 189.11, 8.04, 1.4 | PASS, 191.36, 6.73, 1.4 | home_ottoman 10.75 -> 11.0; home_black 19.0 -> 21.0 |
+
+Clean photos: base found 187.0, boxes off a barrel 3.47, clean-empty 0, cluttered-empty 0.0; this version 187.0, 3.47, 0, 0.0.
+Flicker clause, this version: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: stray boxes that come and go. Base: FLICKER: PASS. No measure is worse than the baseline by more than its margin. Worse inside the margin: shown on/off.
 
 ## What was measured before any judged run
 
@@ -84,3 +100,25 @@ The still camera adds about twice the paint it drops. It cuts the paint's flicke
 On the fresh copies 11 to 13 the still camera finds 21 more barrels than the newest copy alone (45 gained, 24 lost),
 and at the home white table 28, 28, 28 against 27, 26, 27. Against today's still camera the lead rule gains 10 and
 loses 15 barrels over the three copies; the fallback gains 5 and loses 5.
+
+## Full check 1, the flicker run by place (camera-matched noise; No-correction -> No-correction+gentler-still-camera)
+
+`flicker_by_place.py`; brightness 1 left out.
+
+| place | steady | flickering (of ever found) | edge moves (of compared) | stray boxes that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|
+| abp_gray | 14 -> 14 | 2 of 16 -> 2 of 16 | 2 of 16 -> 4 of 16 | 4 -> 4 | 0 -> 0 | 1 -> 1 |
+| abp_white | 27 -> 27 | 1 of 28 -> 1 of 28 | 1 of 29 -> 1 of 29 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| campus_study | 35 -> 35 | 0 of 35 -> 0 of 35 | 2 of 35 -> 2 of 35 | 0 -> 0 | 0 -> 0 | 1 -> 1 |
+| home_bathtile | 56 -> 56 | 1 of 57 -> 1 of 57 | 9 of 57 -> 10 of 57 | 22 -> 19 | 0 -> 0 | 4 -> 5 |
+| home_black | 10 -> 9 | 15 of 25 -> 16 of 25 | 7 of 23 -> 8 of 19 | 0 -> 0 | 6 -> 6 | 6 -> 6 |
+| home_glass | 73 -> 73 | 2 of 75 -> 2 of 75 | 2 of 75 -> 3 of 75 | 10 -> 8 | 0 -> 0 | 1 -> 1 |
+| home_ottoman | 32 -> 35 | 12 of 44 -> 11 of 46 | 18 of 46 -> 18 of 46 | 1 -> 1 | 2 -> 3 | 11 -> 10 |
+| home_white | 27 -> 28 | 1 of 28 -> 0 of 28 | 2 of 29 -> 2 of 29 | 0 -> 0 | 1 -> 1 | 0 -> 1 |
+| home_wooddesk | 88 -> 88 | 18 of 106 -> 16 of 104 | 29 of 114 -> 31 of 112 | 2 -> 2 | 9 -> 8 | 12 -> 11 |
+| uc_palewood | 13 -> 13 | 1 of 14 -> 1 of 14 | 1 of 14 -> 1 of 14 | 4 -> 4 | 0 -> 0 | 0 -> 1 |
+| all | 375 -> 378 | 53 of 428 -> 50 of 428 | 73 of 438 -> 80 of 432 | 43 -> 38 | 18 -> 18 | 37 -> 38 |
+
+The six noise copies, found against Current's own copy (placements): base mean 189.42, this version 188.67 (lower on
+five copies by 0.1 to 1.7, higher on copy 4 by 0.9). The black table gives most of it: 122 placements over the six
+copies for the base, 114 for this version. Boxes off a barrel: base mean 9.77, this version 7.91, lower on every copy.
