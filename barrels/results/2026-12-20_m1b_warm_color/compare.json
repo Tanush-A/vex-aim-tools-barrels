@@ -1,0 +1,1508 @@
+{
+ "No-correction+light-following-blue": {
+  "base": "No-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 186.99999999999997,
+   "found": 187.44444444444443,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 537,
+   "gained": 4,
+   "lost": 0,
+   "base_extra": 3.466666666666667,
+   "extra": 3.466666666666667,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "frames_changed": 4
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 192.5,
+   "found": 193.16666666666669,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 474,
+   "gained": 4,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    }
+   ],
+   "base_extra": 3.8,
+   "extra": 3.8,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      106,
+      338,
+      498,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      101,
+      336,
+      511,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      104,
+      339,
+      457,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      105,
+      339,
+      451,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 4
+  },
+  "enters": true,
+  "why_not": "",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "No-correction+light-following-blue-no-size-guard": {
+  "base": "No-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 186.99999999999997,
+   "found": 187.69444444444443,
+   "base_per_frame": 410,
+   "per_frame": 415,
+   "barrels": 537,
+   "gained": 5,
+   "lost": 0,
+   "base_extra": 3.466666666666667,
+   "extra": 4.050000000000001,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "frames_changed": 10
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 192.5,
+   "found": 193.41666666666669,
+   "base_per_frame": 410,
+   "per_frame": 415,
+   "barrels": 474,
+   "gained": 5,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampmid3_bathtile_occl_02",
+     "i": 0,
+     "color": "orange",
+     "flags": [
+      "occluded"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_touch_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [],
+     "before": "missed",
+     "after": "off",
+     "kind": "other"
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    }
+   ],
+   "base_extra": 3.8,
+   "extra": 4.549999999999999,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_bathtile_occl_02",
+     "color": "orange",
+     "bbox": [
+      351,
+      105,
+      378,
+      138
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      106,
+      338,
+      498,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_core_01",
+     "color": "orange",
+     "bbox": [
+      334,
+      103,
+      368,
+      139
+     ],
+     "source": "warm",
+     "state": "wrong_color",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      101,
+      336,
+      511,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_touch_02",
+     "color": "orange",
+     "bbox": [
+      191,
+      107,
+      225,
+      144
+     ],
+     "source": "warm",
+     "state": "nothing",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      104,
+      339,
+      457,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_bathtile_touch_01",
+     "color": "orange",
+     "bbox": [
+      348,
+      108,
+      391,
+      150
+     ],
+     "source": "warm",
+     "state": "wrong_color",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_touch_01",
+     "color": "blue",
+     "bbox": [
+      224,
+      132,
+      304,
+      205
+     ],
+     "source": "warm",
+     "state": "off",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_core_01",
+     "color": "orange",
+     "bbox": [
+      188,
+      118,
+      238,
+      174
+     ],
+     "source": "warm",
+     "state": "wrong_color",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      105,
+      339,
+      451,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 10
+  },
+  "enters": false,
+  "why_not": "boxes off a barrel +0.75",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "No-correction+light-following-blue-in-color-step": {
+  "base": "No-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 186.99999999999997,
+   "found": 187.44444444444443,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 537,
+   "gained": 4,
+   "lost": 0,
+   "base_extra": 3.466666666666667,
+   "extra": 3.216666666666667,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "frames_changed": 18
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 192.5,
+   "found": 193.16666666666669,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 474,
+   "gained": 4,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    }
+   ],
+   "base_extra": 3.8,
+   "extra": 3.55,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_bathtile_clutter_01",
+     "color": "orange",
+     "bbox": [
+      410,
+      106,
+      441,
+      141
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid3_bathtile_edge_01",
+     "color": "orange",
+     "bbox": [
+      279,
+      122,
+      331,
+      179
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      106,
+      338,
+      498,
+      480
+     ],
+     "source": "det1",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_clutter_01",
+     "color": "blue",
+     "bbox": [
+      74,
+      132,
+      148,
+      207
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_clutter_01",
+     "color": "orange",
+     "bbox": [
+      409,
+      105,
+      440,
+      142
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_clutter_01",
+     "color": "orange",
+     "bbox": [
+      494,
+      125,
+      565,
+      191
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_core_01",
+     "color": "orange",
+     "bbox": [
+      327,
+      104,
+      358,
+      139
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_core_01",
+     "color": "blue",
+     "bbox": [
+      379,
+      140,
+      445,
+      223
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_core_01",
+     "color": "blue",
+     "bbox": [
+      479,
+      109,
+      512,
+      146
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_bathtile_edge_01",
+     "color": "blue",
+     "bbox": [
+      0,
+      127,
+      28,
+      192
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_clutter_01",
+     "color": "blue",
+     "bbox": [
+      83,
+      145,
+      173,
+      237
+     ],
+     "source": "contrast",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_core_01",
+     "color": "blue",
+     "bbox": [
+      79,
+      132,
+      153,
+      204
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_core_01",
+     "color": "orange",
+     "bbox": [
+      154,
+      165,
+      281,
+      299
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_core_01",
+     "color": "blue",
+     "bbox": [
+      276,
+      114,
+      315,
+      158
+     ],
+     "source": "contrast",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_edge_01",
+     "color": "blue",
+     "bbox": [
+      0,
+      143,
+      42,
+      225
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_touch_01",
+     "color": "orange",
+     "bbox": [
+      323,
+      127,
+      389,
+      197
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_clutter_01",
+     "color": "blue",
+     "bbox": [
+      536,
+      124,
+      593,
+      180
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      101,
+      336,
+      511,
+      480
+     ],
+     "source": "det1",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      104,
+      339,
+      457,
+      480
+     ],
+     "source": "det1",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_clutter_01",
+     "color": "blue",
+     "bbox": [
+      86,
+      149,
+      171,
+      240
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_core_01",
+     "color": "blue",
+     "bbox": [
+      81,
+      126,
+      162,
+      206
+     ],
+     "source": "contrast",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_core_01",
+     "color": "orange",
+     "bbox": [
+      144,
+      166,
+      284,
+      299
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_core_01",
+     "color": "orange",
+     "bbox": [
+      416,
+      125,
+      481,
+      190
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_edge_01",
+     "color": "orange",
+     "bbox": [
+      267,
+      140,
+      350,
+      229
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_touch_01",
+     "color": "blue",
+     "bbox": [
+      269,
+      128,
+      332,
+      196
+     ],
+     "source": "body",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_touch_01",
+     "color": "orange",
+     "bbox": [
+      321,
+      128,
+      390,
+      198
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      105,
+      339,
+      451,
+      480
+     ],
+     "source": "det1",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 18
+  },
+  "enters": true,
+  "why_not": "",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "No-correction+light-following-blue+bluer-than-sides": {
+  "base": "No-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 186.99999999999997,
+   "found": 187.44444444444443,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 537,
+   "gained": 4,
+   "lost": 0,
+   "base_extra": 3.466666666666667,
+   "extra": 3.577777777777778,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "frames_changed": 5
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 192.5,
+   "found": 193.16666666666669,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 474,
+   "gained": 4,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    }
+   ],
+   "base_extra": 3.8,
+   "extra": 3.966666666666667,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      106,
+      338,
+      498,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      101,
+      336,
+      511,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      104,
+      339,
+      457,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_cluster_01",
+     "color": "orange",
+     "bbox": [
+      96,
+      113,
+      144,
+      162
+     ],
+     "source": "warm",
+     "state": "wrong_color",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      105,
+      337,
+      451,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 5
+  },
+  "enters": true,
+  "why_not": "",
+  "held_out": "no: fitted on all ten places"
+ },
+ "No-correction+light-following-blue+bluer-than-sides (held out)": {
+  "base": "No-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 186.99999999999997,
+   "found": 187.44444444444443,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 537,
+   "gained": 4,
+   "lost": 0,
+   "base_extra": 3.466666666666667,
+   "extra": 3.577777777777778,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "frames_changed": 5
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 192.5,
+   "found": 193.16666666666669,
+   "base_per_frame": 410,
+   "per_frame": 414,
+   "barrels": 474,
+   "gained": 4,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "held",
+      "no_stripe",
+      "truncated"
+     ],
+     "before": "missed",
+     "after": "found",
+     "kind": "gained"
+    }
+   ],
+   "base_extra": 3.8,
+   "extra": 3.9666666666666663,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.0,
+   "cluttered": 0.0,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      106,
+      338,
+      498,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      101,
+      334,
+      511,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampmid6_wood_occl_01",
+     "color": "orange",
+     "bbox": [
+      235,
+      93,
+      256,
+      116
+     ],
+     "source": "warm",
+     "state": "nothing",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampwarm3_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      104,
+      339,
+      457,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    },
+    {
+     "stem": "4A8B_lampwarm6_wood_held_01",
+     "color": "blue",
+     "bbox": [
+      105,
+      334,
+      451,
+      480
+     ],
+     "source": "warm",
+     "state": "found",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 5
+  },
+  "enters": true,
+  "why_not": "",
+  "held_out": "yes (wood desk from the fit without it)"
+ },
+ "With-correction+light-following-blue": {
+  "base": "With-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 192.6111111111111,
+   "found": 192.6111111111111,
+   "base_per_frame": 426,
+   "per_frame": 426,
+   "barrels": 537,
+   "gained": 0,
+   "lost": 0,
+   "base_extra": 2.7222222222222223,
+   "extra": 2.7222222222222223,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "frames_changed": 0
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 198.5,
+   "found": 198.5,
+   "base_per_frame": 425,
+   "per_frame": 425,
+   "barrels": 474,
+   "gained": 0,
+   "lost": 0,
+   "changes": [],
+   "base_extra": 2.833333333333333,
+   "extra": 2.833333333333333,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "new_boxes": [],
+   "frames_changed": 0
+  },
+  "enters": false,
+  "why_not": "found +0.00, under +0.5; gained 0 against lost 0",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "With-correction+light-following-blue-no-size-guard": {
+  "base": "With-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 192.6111111111111,
+   "found": 192.6111111111111,
+   "base_per_frame": 426,
+   "per_frame": 426,
+   "barrels": 537,
+   "gained": 0,
+   "lost": 0,
+   "base_extra": 2.7222222222222223,
+   "extra": 2.7222222222222223,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "frames_changed": 1
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 198.5,
+   "found": 198.5,
+   "base_per_frame": 425,
+   "per_frame": 425,
+   "barrels": 474,
+   "gained": 0,
+   "lost": 0,
+   "changes": [
+    {
+     "stem": "4A8B_lampwarm6_ottoman_clutter_01",
+     "i": 1,
+     "color": "blue",
+     "flags": [
+      "occluded"
+     ],
+     "before": "missed",
+     "after": "off",
+     "kind": "other"
+    }
+   ],
+   "base_extra": 2.833333333333333,
+   "extra": 2.833333333333333,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampwarm6_ottoman_clutter_01",
+     "color": "blue",
+     "bbox": [
+      297,
+      119,
+      345,
+      170
+     ],
+     "source": "warm",
+     "state": "off",
+     "empty": false,
+     "clean": false
+    }
+   ],
+   "frames_changed": 1
+  },
+  "enters": false,
+  "why_not": "found +0.00, under +0.5; gained 0 against lost 0",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "With-correction+light-following-blue-in-color-step": {
+  "base": "With-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 192.6111111111111,
+   "found": 192.3611111111111,
+   "base_per_frame": 426,
+   "per_frame": 425,
+   "barrels": 537,
+   "gained": 0,
+   "lost": 1,
+   "base_extra": 2.7222222222222223,
+   "extra": 2.7222222222222223,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "frames_changed": 3
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 198.5,
+   "found": 198.25,
+   "base_per_frame": 425,
+   "per_frame": 424,
+   "barrels": 474,
+   "gained": 0,
+   "lost": 1,
+   "changes": [
+    {
+     "stem": "4A8B_lampwarm6_ottoman_edge_01",
+     "i": 0,
+     "color": "blue",
+     "flags": [
+      "truncated"
+     ],
+     "before": "found",
+     "after": "off",
+     "kind": "lost"
+    }
+   ],
+   "base_extra": 2.833333333333333,
+   "extra": 2.833333333333333,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "new_boxes": [
+    {
+     "stem": "4A8B_lampmid3_bathtile_clutter_01",
+     "color": "orange",
+     "bbox": [
+      409,
+      106,
+      441,
+      141
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampmid6_ottoman_clutter_01",
+     "color": "blue",
+     "bbox": [
+      83,
+      146,
+      173,
+      237
+     ],
+     "source": "det2",
+     "state": "found",
+     "empty": false,
+     "clean": false
+    },
+    {
+     "stem": "4A8B_lampwarm6_ottoman_edge_01",
+     "color": "blue",
+     "bbox": [
+      0,
+      140,
+      38,
+      217
+     ],
+     "source": "det2",
+     "state": "off",
+     "empty": false,
+     "clean": true
+    }
+   ],
+   "frames_changed": 3
+  },
+  "enters": false,
+  "why_not": "found -0.25, under +0.5; gained 0 against lost 1",
+  "held_out": "yes (every fold gives these numbers)"
+ },
+ "With-correction+light-following-blue+bluer-than-sides": {
+  "base": "With-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 192.6111111111111,
+   "found": 192.6111111111111,
+   "base_per_frame": 426,
+   "per_frame": 426,
+   "barrels": 537,
+   "gained": 0,
+   "lost": 0,
+   "base_extra": 2.7222222222222223,
+   "extra": 2.7222222222222223,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "frames_changed": 0
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 198.5,
+   "found": 198.5,
+   "base_per_frame": 425,
+   "per_frame": 425,
+   "barrels": 474,
+   "gained": 0,
+   "lost": 0,
+   "changes": [],
+   "base_extra": 2.833333333333333,
+   "extra": 2.833333333333333,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "new_boxes": [],
+   "frames_changed": 0
+  },
+  "enters": false,
+  "why_not": "found +0.00, under +0.5; gained 0 against lost 0",
+  "held_out": "no: fitted on all ten places"
+ },
+ "With-correction+light-following-blue+bluer-than-sides (held out)": {
+  "base": "With-correction",
+  "judge": {
+   "placements": 219,
+   "base_found": 192.6111111111111,
+   "found": 192.6111111111111,
+   "base_per_frame": 426,
+   "per_frame": 426,
+   "barrels": 537,
+   "gained": 0,
+   "lost": 0,
+   "base_extra": 2.7222222222222223,
+   "extra": 2.7222222222222223,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "frames_changed": 0
+  },
+  "scope": {
+   "placements": 219,
+   "base_found": 198.5,
+   "found": 198.5,
+   "base_per_frame": 425,
+   "per_frame": 425,
+   "barrels": 474,
+   "gained": 0,
+   "lost": 0,
+   "changes": [],
+   "base_extra": 2.833333333333333,
+   "extra": 2.833333333333333,
+   "base_clean_empty": 0,
+   "clean_empty": 0,
+   "base_cluttered": 0.45,
+   "cluttered": 0.45,
+   "new_boxes": [],
+   "frames_changed": 0
+  },
+  "enters": false,
+  "why_not": "found +0.00, under +0.5; gained 0 against lost 0",
+  "held_out": "yes (wood desk from the fit without it)"
+ }
+}
