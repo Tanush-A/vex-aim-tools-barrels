@@ -1,6 +1,6 @@
 # TODO.md — what is next
 
-**Updated:** 2026-12-20 (logic: the test look T done; M1 to M6 started) · 2026-12-13 (logic: block L-a to L-g done, `reports/OVERNIGHT-2026-12-13.md`) · 2026-12-11 (navigator: next logic block L-a to L-e) · 2026-12-10 (logic block R1 to R6 done, `reports/OVERNIGHT-2026-12-10.md`; lead candidate C1s) · 2026-12-09 (logic: R1 to R5 running on branches; navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
+**Updated:** 2026-12-20 (logic: the test look T and the color block M1 to M6 done, `reports/OVERNIGHT-2026-12-20.md`) · 2026-12-13 (logic: block L-a to L-g done, `reports/OVERNIGHT-2026-12-13.md`) · 2026-12-11 (navigator: next logic block L-a to L-e) · 2026-12-10 (logic block R1 to R6 done, `reports/OVERNIGHT-2026-12-10.md`; lead candidate C1s) · 2026-12-09 (logic: R1 to R5 running on branches; navigator: the plan after the 2026-12-04 meeting, R1–R8) · 2026-12-04 (the color + logic + flicker block, on `wip/exp-color`; 2026-12-03: flicker part (b) and the stack with the edge blend, on branches; `wip/speed` and `wip/eval-contrast` merged; `b` key checked live; earlier: 2026-11-30 doc cleanup; the full list of 2026-11-18 to 2026-11-29 is `archive/TODO-2026-11-18-to-11-29.md`). Rule: updated whenever a task starts, finishes or changes priority, together with `STATUS.md`. Roles since 2026-11-29: the navigator chat plans and owns this order; the logic chat builds, measures and records.
 
 ## Now (2026-12-19): the test look, then the color block
 
@@ -16,6 +16,8 @@
 | **M4** | Hidden barrels in normal light: 7 of 52 missed, a detector problem, not color | done 2026-12-20: 7 of 127 barrels in normal light (6 of the 30 flagged hidden), six causes; one small fix (the occluder's edge from the photo, +1 placement, one barrel) goes to the finalists; the count "7 of 52" was not reproduced |
 | **M5** | The two failing noise copies: the still-camera filter loses thin slivers of half-hidden barrels (median of 3 drops pixels painted in only one copy); stage 12 blue boxes on the cluttered glass frame | done 2026-12-20. First half (M5a): the still camera loses the two barrels by adding paint (its memory), not by dropping it; a gentler rule fixes the failing copy on No-correction (in its finalist) and fails its plan on With-correction. Second half (with M3): the glass-frame boxes are not noise; nothing adopted |
 | **M6** | Dave's orange barrel (look only): lit body half painted, the blue stripe reads gray (saturation about 0), the lower body in shadow. Every route fails: stripe uncolored, contrast 1.52 above / 0.52 below, no close-up. Diagnose what a fix would need | done 2026-12-20 (diagnosis): it misses on stage 11's lower side only (0.48 against 1.15); the train frames do not hold the case, so a fix needs new frames (shot list in `EXPERIMENTS.md`) |
+
+**Block done 2026-12-20** (`reports/OVERNIGHT-2026-12-20.md`). The finalists: `No-correction+occluder-edge+light-following-blue` passes every check (+1.44 over No-correction, two physical barrels, "no clear difference" by the judge); the gentler still camera fails against its own base at the black table; `With-correction+occluder-edge` fails the flicker clause by one stray box under the camera-matched noise. The decisions wait in "Waiting on a decision" below.
 
 ## Next logic block (navigator, 2026-12-11, from looking at the C1s gallery)
 
@@ -75,6 +77,8 @@ Reading for L-f, L-g and Dave's idea (research chat, 2026-12-12, nothing run on 
 
 **Add at every place from now on** (the two unadopted experiments below need them): a close-up, a barrel cut by the frame side, a touching pair of the same color, a barrel half behind a box or a book. **Also asked:** the home white table with vendor files (makes the ASSUMED vendor rows measured). **Added 2026-12-02 (Tanush):** barrels off the table (on a book, held above the table), with vendor files, to see who copes when the geometry's "stands on the table" fails; vendor files at the wood desk and the black table under the dim lamp (is "too dark" a miss for the vendor too?); the backlit black table outdoors (F2).
 
+**Added 2026-12-20 (from M6, M2 and M1b):** a dark table under one warm lamp with an orange barrel at 5 to 12 cm, with and without a hand (Dave's case; the train frames hold none); a second dark-band place besides the ottoman; lamp-lit orange barrels on a table that is not wood or tile.
+
 ## Waiting on a decision
 
 | what | where | needs |
@@ -82,6 +86,11 @@ Reading for L-f, L-g and Dave's idea (research chat, 2026-12-12, nothing run on 
 | Side occlusion by the occluder's straight edge in the photo: weak PASS, +2 barrels, 0 lost | `wip/exp-occl-photo` | more real side cuts (shoot), then judge again |
 | Contrast gaps (close-ups, frame-cut, touching): +8 in-sample, each fix at one place | `wip/exp-contrast-gaps` | frames of those cases at other places |
 | The viewer's `b` key | `viewer/`, `qml/` (commit `0c5f52d`) | Dave's approval |
+| Which line goes to the walkthrough (recommended: No-correction, then the occluder edge; the light-following blue optional) | `reports/OVERNIGHT-2026-12-20.md` | Tanush |
+| The gentler still camera: fixes the failing copy at the home white table, loses the black table against its own base | `experiments/2026-12-20_m5a_still_camera/`, the finalists' `ENTRY.md` (`wip/versions`) | a second round with its own plan (the copies against the base in its rule), or drop |
+| A box on a clean empty frame under noise copies, seen on the test frames only | `results/2026-12-20_test_look/summary.md` (`wip/versions`) | a new item: many noise copies of the train frames' empty scenes; no test frame reopened |
+| M3's near miss: No-correction with stage 12's background test at one noise unit (strays 43 → 31, one barrel short of the bar) | `experiments/2026-12-20_m3_stage12_noise/ENTRY.md` | its own plan, with a stricter bar |
+| The occluder edge on With-correction: flicker clause FAIL by one stray box under the camera-matched noise | the finalists' `ENTRY.md` | strays as a count or a share |
 
 ## Open (logic)
 
@@ -115,6 +124,7 @@ Reading for L-f, L-g and Dave's idea (research chat, 2026-12-12, nothing run on 
 
 ## Done (newest first; details in `EXPERIMENTS.md` and `DECISIONS.md`)
 
+- **2026-12-20:** the planned test look on Current, No-correction and With-correction (44.95 / 47.95 / 47.98 of 61 placements; both candidates not worse than Current); the color block M1 to M6 and its finalists (`reports/OVERNIGHT-2026-12-20.md`); the plain names as aliases in `wip/versions`; the gallery with nine tabs.
 - **2026-12-02:** `wip/speed` and `wip/eval-contrast` merged (every condition judged, 261 frames, 219 placements, 10 places; margins +5.70 / −4.75; every place protected; N7 done); the `b` key checked live; vendor boxes hidden under `b`.
 - **2026-11-30:** frame rate per stage measured; speed-up built on `wip/speed`; doc cleanup (meetings and reports in their own folders, TODO and STATUS rewritten); P3 OpenCV table.
 - **2026-11-29:** the `b` key in Dave's camera viewer.

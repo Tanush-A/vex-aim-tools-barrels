@@ -8,7 +8,8 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 | date | experiment | headline |
 |---|---|---|
-| 2026-12-20 | **M5a: the still camera on half-hidden barrels** (`wip/exp-m5a-still-camera`, merges into `wip/versions` with the finalists; `experiments/2026-12-20_m5a_still_camera/ENTRY.md`, `results/.../compare.md`) | **The still camera loses the two barrels mostly by adding paint, not by dropping it. A gentler rule fixes the failing noise copy on No-correction and fails its plan on With-correction.** Its memory keeps a clump of wall pixels that one old copy painted above the back barrel; the barrel's top then reads too wide and stage 6 refuses it. The rule: a pixel is painted when two of the three copies paint it, and the memory keeps a pixel only where it touches such paint; no new number; the clean photos are unchanged (same boxes on 261 of 261 frames). `No-correction+gentler-still-camera`: 6 of 6 noise copies under both noise models (the base 5 of 6 under the camera-matched noise), count gate and flicker clause PASS, strays that come and go 43 → 38; cost 0.75 placements per copy under the camera-matched noise, at the black table. `With-correction+gentler-still-camera`: 3 of 6 copies against the base's 5 of 6, on stage 12's boxes on the one cluttered glass frame; the piece does not enter there. Rests on two barrels on one noise copy at one place |
+| 2026-12-20 | **The color block's finalists** (`wip/exp-color-block-finalists`, `wip/exp-color-block-finalists-gentle`, merged into `wip/versions`; `experiments/2026-12-20_color_block_finalists/ENTRY.md`) | **One finalist passes everything, with a small gain; the gentler still camera does not pass.** `No-correction+occluder-edge+light-following-blue`: 194.17 of 219 in scope (No-correction 192.5; 5 gained, 0 lost; two physical barrels), +1.44 over its base on every noise copy under both noise models, count gate and flicker clause PASS under both; the judge calls the gain "no clear difference". With the gentler still camera: 6 of 6 copies against Current under both noise models, but against its own base one copy fails under the judge's noise and three under the camera-matched noise, each at the black table (122 → 114 placements over six copies). `With-correction+occluder-edge`: 199.75 (base 198.5; 2 gained, 0 lost), passes the count rule, flicker clause FAIL under the camera-matched noise by one stray box (48; limit 47) |
+| 2026-12-20 | **M5a: the still camera on half-hidden barrels** (`wip/exp-m5a-still-camera`, merged into `wip/versions`; `experiments/2026-12-20_m5a_still_camera/ENTRY.md`, `results/.../compare.md`) | **The still camera loses the two barrels mostly by adding paint, not by dropping it. A gentler rule fixes the failing noise copy on No-correction and fails its plan on With-correction.** Its memory keeps a clump of wall pixels that one old copy painted above the back barrel; the barrel's top then reads too wide and stage 6 refuses it. The rule: a pixel is painted when two of the three copies paint it, and the memory keeps a pixel only where it touches such paint; no new number; the clean photos are unchanged (same boxes on 261 of 261 frames). `No-correction+gentler-still-camera`: 6 of 6 noise copies under both noise models (the base 5 of 6 under the camera-matched noise), count gate and flicker clause PASS, strays that come and go 43 → 38; cost 0.75 placements per copy under the camera-matched noise, at the black table. `With-correction+gentler-still-camera`: 3 of 6 copies against the base's 5 of 6, on stage 12's boxes on the one cluttered glass frame; the piece does not enter there. Rests on two barrels on one noise copy at one place |
 | 2026-12-20 | **M3 and the second half of M5: stage 12 in noise units; the glass-frame boxes** (`wip/exp-m3-stage12-noise`, merged into `wip/versions`; `experiments/2026-12-20_m3_stage12_noise/ENTRY.md`) | **Stopped at the pre-registered bar on both bases; not judged.** Stage 12 tests a pixel against a fixed limit and against the background colors. On the limit the cabinet's paint is not marginal (7 noise units inside; the ottoman's dark barrels 2 to 3), so a noise-unit limit takes dark barrels first. On the background test the cabinet is marginal (1.2 units clear, the black table's barrels 5.7 to 9.5), but dark barrels on dark tables are as marginal (1.4 to 1.8): no rule keeps 95 % of the barrels only stage 12 finds and removes a third of its strays. 42 to 48 % of the cabinet's paint is a steady line where cabinet and floor mix, not noise. The glass-frame boxes are not noise either: the still camera changes which box stage 12 learns from, and the things are barrel-colored |
 | 2026-12-20 | **M1b: warm-light color by other ways** (`wip/exp-m1b-warm-color`, merged into `wip/versions`; `experiments/2026-12-20_m1b_warm_color/ENTRY.md`, `results/.../measure.md`) | **A light reading separates lamp-lit blue from walls and jars; orange cannot be separated from lamp-lit wood.** How yellow the brightest pixels are, (R − B) / (R + G + B), follows the lamp and not the table: about 0 in daylight, 0.12 to 0.34 under the mid and warm lamps. Where it reads as a lamp, blue limits of hue from 80 and saturation from 25 paint at most 392 pixels off the barrels in any train frame (up to 214,000 in daylight); the same numbers in all ten held-out fits. As an add-only pass with a size guard: No-correction 192.50 → 193.17 (4 gained, 0 lost, no new box anywhere); With-correction unchanged. All four gained barrels are one barrel, the blue lid held at the lens on the wood desk under four lamp settings. Lit orange (hue 16 to 21) is the color of the lamp-lit wood and tile: stopped at measuring. Clean photos only |
 | 2026-12-20 | **M4: hidden barrels in normal light** (`wip/exp-m4-hidden`, merged into `wip/versions`; `experiments/2026-12-20_m4_hidden/ENTRY.md`, `results/.../census.md`) | **Seven barrels, six causes, one small safe fix.** No-correction misses 7 of the 127 labelled barrels on the 60 normal-light train frames; six of them are among the 30 flagged hidden (the count "7 of 52" could not be reproduced on train frames). Causes: no reason for a hidden side (2), a hand-estimated label bottom (1), a cap too short (1), a wedge between two barrels (1), paint (1), the frame's side (1). The one fix reads the straight edge of the thing in front from the photo (the rule of 2026-11-27, numbers unchanged): No-correction +1.00 placement (1 barrel, nothing lost), With-correction +1.25, Current +1.25; boxes off a barrel and empty frames unchanged. It rests on one barrel behind one black box at the ABP white table, and the rule was shaped on those frames in November. Clean photos only |
@@ -127,7 +128,124 @@ One entry per experiment, newest first; the index is the fast path, the entries 
 
 Rules of the block: train frames only; brightness 1 out, brightness 3 in; no learned parts; Dave's frames for looking only; the test look's results choose nothing. Every candidate is judged on the clean photos; the pieces that pass are combined into one finalist per base (No-correction, With-correction), which gets the six noise copies under both noise models and the gate with the flicker clause (`experiments/2026-12-20_color_block_finalists/PREREG.md`, written before any item had a result).
 
-### M5a: the still camera on half-hidden barrels (branch `wip/exp-m5a-still-camera`; merges into `wip/versions` with the finalists)
+### The finalists: the pieces that entered, combined on each base (branches `wip/exp-color-block-finalists` and `wip/exp-color-block-finalists-gentle`, merged into `wip/versions`)
+
+Plan `experiments/2026-12-20_color_block_finalists/PREREG.md`, written before any item had a result; amendment 1 (which pieces entered) before any finalist ran; amendments 2 and 3 (the gentler still camera: on No-correction, not on With-correction) before the runs they name. Each finalist: the clean photos, the full check against Current under both noise models (six noise copies, count gate, flicker clause), and the six noise copies against its own base under both. `python -m pytest`: 1130 passed on the merged branch. The full entry: `experiments/2026-12-20_color_block_finalists/ENTRY.md`.
+
+**Short version.**
+
+- **One finalist passes everything: `No-correction+occluder-edge+light-following-blue`.** 194.17 of 219 placements on
+  the clean photos (No-correction 192.5), 5 barrels gained, 0 lost. The same +1.44 over its base on every noise copy
+  under both noise models. Count gate PASS and flicker clause PASS under both. Its one failing noise copy under the
+  camera-matched noise is No-correction's own.
+- **The gain is small.** The judge calls it "no clear difference" on the clean photos and on every copy: +1.44 against
+  the +5.70 it takes to be sure. The five barrels are two physical barrels.
+- **`With-correction+occluder-edge` passes the count rule and fails the flicker clause** under the camera-matched
+  noise by one stray box (48; its base 45; limit 47). Under the judge's noise everything passes.
+- **The gentler still camera does not pass as it is.** Against Current the finalist with it passes all six copies
+  under both noise models, and the failing copy is fixed. Against its own base it fails three copies under the
+  camera-matched noise and one under the judge's, each time on found at the black table.
+
+**The three versions.**
+
+| | `No-correction+occluder-edge+light-following-blue` | the same `+gentler-still-camera` | `With-correction+occluder-edge` |
+|---|---|---|---|
+| pieces | M4's occluder edge from the photo; M1b's blue limits that follow the light | the same and M5a's rule | M4's occluder edge |
+| clean photos, in scope, of 219 | 194.17 (base 192.5) | 194.17, the same boxes | 199.75 (base 198.5) |
+| clean photos, the judge's count | 188.44 (base 187.00) | 188.44 | 193.86 (base 192.61) |
+| gained / lost against its base, clean | 5 / 0 | 5 / 0 | 2 / 0 |
+| against Current, clean | PASS, 54 / 1 | PASS, 54 / 1 | PASS, 71 / 5 |
+| boxes off a barrel, clean | 3.47 (base 3.47) | 3.47 | 2.72 (base 2.72) |
+| box on a clean empty frame, any run | none | none | none |
+
+**Against Current: the full checks.**
+
+| | noise | noise copies PASS | count gate | flicker clause | steady | flickering | edge moves | strays that come and go | shown on/off | shown jumps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| No-correction (base, stored) | judge's | 6 of 6 | PASS | PASS | 401 | 22 of 423 | 52 of 433 | 22 | 14 of 432 | 26 of 431 |
+| `…+occluder-edge+light-following-blue` | judge's | 6 of 6 | PASS | PASS | 406 | 22 of 428 | 51 of 438 | 25 (limit 28) | 14 of 437 | 25 of 436 |
+| the same `+gentler-still-camera` | judge's | 6 of 6 | PASS | PASS | 405 | 23 of 428 | 45 of 437 | 25 | 9 of 434 | 23 of 434 |
+| No-correction (base, stored) | camera-matched | 5 of 6 (copy 4) | PASS | PASS | 375 | 53 of 428 | 73 of 438 | 43 | 18 of 435 | 37 of 432 |
+| `…+occluder-edge+light-following-blue` | camera-matched | 5 of 6 (copy 4, as the base) | PASS | PASS | 380 | 54 of 434 | 75 of 444 | 45 (limit 47) | 18 of 440 | 37 of 437 |
+| the same `+gentler-still-camera` | camera-matched | **6 of 6** | PASS | PASS | 383 | 51 of 434 | 83 of 439 | 41 | 18 of 434 | 38 of 434 |
+| `With-correction+occluder-edge` | judge's | 6 of 6 | PASS | PASS | 402 | 36 of 438 | 74 of 443 | 26 (base 25; limit 28) | 9 of 442 | 36 of 442 |
+| With-correction (base, stored) | camera-matched | 5 of 6 (copy 4) | PASS | PASS | 382 | 62 of 444 | 113 of 451 | 45 | 14 of 444 | 48 of 441 |
+| `With-correction+occluder-edge` | camera-matched | 5 of 6 (copy 4, as the base) | PASS | **FAIL** | 385 | 62 of 447 | 113 of 454 | **48** (limit 47) | 15 of 446 | 48 of 442 |
+
+Copy 4 under the camera-matched noise: No-correction and its finalist lose two half-hidden barrels at the home white
+table (28 to 26). With-correction and its finalist have boxes on the cluttered glass frame over the limit (5.51).
+The three stray boxes the occluder edge adds on With-correction are on `lampcool3_wood_occl_04`,
+`lampwarm3_wood_occl_02` and `lampwarm3_wood_occl_04`. The two it adds on No-correction are at the bathroom tile.
+
+**Against its own base: the six noise copies.**
+
+Found by the judge's count, base to version, with barrels gained / lost. The verdict is the judge's, with the base as
+the baseline.
+
+| copy | `…+light-following-blue`, judge's noise | camera-matched | `+gentler-still-camera`, judge's noise | camera-matched | `With-correction+occluder-edge`, judge's noise | camera-matched |
+|---|---|---|---|---|---|---|
+| 1 | +1.44, 5 / 0 | +1.44, 5 / 0 | +1.78, 9 / 1 | +0.42, 8 / 3, PASS | +1.00, 1 / 0 | +1.00, 1 / 0 |
+| 2 | +1.44, 5 / 0 | +1.44, 5 / 0 | −0.44, 10 / 8 | +0.33, 7 / 4, PASS | +1.00, 1 / 0 | +1.00, 1 / 0 |
+| 3 | +1.44, 5 / 0 | +1.44, 5 / 0 | **−1.06, 10 / 6, FAIL** | **−0.06, 8 / 3, FAIL** | +1.00, 1 / 0 | +1.00, 1 / 0 |
+| 4 | +1.44, 5 / 0 | +1.44, 5 / 0 | +1.56, 7 / 1 | +2.36, 12 / 6 | +1.00, 1 / 0 | 0.00, 1 / 1 |
+| 5 | +1.44, 5 / 0 | +1.44, 5 / 0 | +3.56, 8 / 0 | **+1.33, 10 / 6, FAIL** | +1.00, 1 / 0 | +1.00, 1 / 0 |
+| 6 | +1.44, 5 / 0 | +1.44, 5 / 0 | +3.69, 9 / 1 | **−0.22, 11 / 5, FAIL** | +1.00, 1 / 0 | +1.00, 1 / 0 |
+| mean | +1.44 | +1.44 | +1.51 | +0.69 | +1.00 | +0.83 |
+
+Boxes off a barrel for `With-correction+occluder-edge`, mean per copy: 5.14 to 5.25 under the judge's noise, 9.53 to 9.66
+under the camera-matched noise. For `…+light-following-blue`: level but for one copy (+0.25) under each noise model.
+
+Where no verdict is written it is "no clear difference": no count moved by more than a change that means nothing
+moves it. The two PASS verdicts are for boxes off a barrel falling by more than the noise.
+
+**The gentler still camera at the black table**, found there, base to version:
+
+| copy | 1 | 2 | 3 | 4 | 5 | 6 | sum |
+|---|---|---|---|---|---|---|---|
+| judge's noise | 18 to 18 | 16 to 15 | **19 to 16** | 18 to 18 | 18 to 20 | 19 to 21 | 108 to 108 |
+| camera-matched noise | 22 to 21 | 18 to 17 | **20 to 18** | 19 to 19 | **20 to 18** | **23 to 21** | 122 to 114 |
+
+The place margin is one placement. Every FAIL is "found at home_black". Under the judge's noise the black table
+swings both ways and is level over the six copies. Under the camera-matched noise it is lower on five copies of six.
+What the rule buys in the same runs, camera-matched: the home white table 165 to 168 over the six copies (copy 4: 26
+to 28), boxes off a barrel 9.77 to 7.93 per copy, boxes on cluttered empty frames lower or level on every copy.
+M5a's entry says why the black table pays: there the still camera's extra paint itself finds barrels, and the rule
+takes some of that paint out with the false paint.
+
+**Verdict by the plan.**
+
+The rule: PASS against Current on the clean photos; the count gate PASS; no box on a clean empty frame in any run;
+against its base more gained than lost; no noise copy fails that the base version does not also fail. The flicker
+clause is reported.
+
+- **`No-correction+occluder-edge+light-following-blue` passes.** The one failing copy is the base's own. Flicker
+  clause PASS under both noise models.
+- **`With-correction+occluder-edge`: passes the rule, and fails the flicker clause.** Its failing copy against Current is the base's own. No copy
+  fails against the base: +1.00 on eleven of the twelve copies, and level on copy 4 under the camera-matched noise (one
+  barrel gained at the ABP white table, one lost at the pale wood). Flicker clause PASS under the judge's noise, FAIL under the
+  camera-matched noise by one stray box.
+- **`…+gentler-still-camera` does not pass.** Four copies fail against the base that the base, by construction, does
+  not fail. The plan's sentence is read here in its strict sense: it counts the copies of step 3 as well as those of
+  step 2. Read on step 2 alone (against Current) this version would pass, 6 of 6 under both noise models.
+- `With-correction+occluder-edge+gentler-still-camera` was not run (amendment 3).
+
+**Cautions.**
+
+- **Few barrels.** The No-correction finalist's five gained barrels are two physical barrels: one held blue barrel at
+  the wood desk under four lamp settings, and one barrel at the ABP white table. The With-correction finalist's two
+  are one blue barrel at the ottoman under the warm lamp (`lampwarm6_ottoman_clutter_01`) and the same orange barrel at
+  the ABP white table (`window_abpwhite_occlx_02`); under noise only the second is gained.
+- **The judge does not call the gain a gain.** +1.44 and +1.00 are inside the margin of +5.70. What the runs show is
+  that the pieces cost nothing measurable, not that they are a clear step up.
+- **None of the pieces was seen by the test look,** which measured No-correction and With-correction as they stood.
+- **A gap in the entry rule.** The rule for a piece that works on noise looked at the noise copies against Current.
+  M5a's piece met it. Only step 3, the copies against the base, showed what it costs at the black table. Next time
+  the entry rule for such a piece should ask for the copies against its base.
+- **The black table is one place, 10 frames, 26 placements.** Its count under noise moves by two or three placements
+  between copies for every version.
+- The dim part of the camera-matched noise rests on 13 recorded frames at two places.
+
+### M5a: the still camera on half-hidden barrels (branch `wip/exp-m5a-still-camera`; merged into `wip/versions`)
 
 The first half of M5: under the camera-matched noise, copy 4, No-correction and With-correction lose two half-hidden barrels at the home white table (28 → 26), and the brief said the median of three copies drops thin paint that only one copy has. Measured first; plan `experiments/2026-12-20_m5a_still_camera/PREREG.md` (dc8d2224) after the measuring and before any judged run; three full checks allowed, all three used. Train frames only.
 
