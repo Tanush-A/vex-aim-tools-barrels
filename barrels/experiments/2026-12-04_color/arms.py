@@ -205,6 +205,15 @@ def make(arm: str | dict):
             seg = lambda fr: pl.segment(_blur(fr, spec["blur"]), m)[0]
         elif xm:
             seg = lambda fr: segfn(fr, m)
+        if spec.get("table_far"):               # M1a (2026-12-20): a wider window only on pixels far from the table's own colors (barrels.tablefar)
+            if "tf_wide" not in state:
+                state["tf_wide"] = model_for(spec["table_far"]["win"])
+            px_tf = segfn or (lambda f, mdl: pl.segment(f, mdl)[0])
+            seg = _table_far(seg if seg is not None else (lambda fr: px_tf(fr, m)), lambda fr: px_tf(_blur(fr, spec.get("blur")), m),
+                             lambda fr: px_tf(_blur(fr, spec.get("blur")), state["tf_wide"]), spec["table_far"], dcfg)
+        if (spec.get("warm") or {}).get("where") == "color":   # M1b (2026-12-20): blue under lamp light, painted in the color step (read off the photo itself)
+            from barrels import warmcolor
+            seg = (lambda s0: lambda fr: warmcolor.paint(frame, s0(fr) if s0 is not None else pl.segment(fr, m)[0], warmcolor.from_spec(spec["warm"]), CAM, m))(seg)
         d = dcfg
         if spec.get("cutout"):                                 # R3 (2026-12-09): experiments/2026-12-09_r3_cutout/cutout.py
             seg, d = _cutout().prepare(frame, spec["cutout"], m, CAM, dcfg, ccfg, seg, corrected=bool(spec.get("stack") and spec["stack"][0]))
@@ -219,21 +228,62 @@ def make(arm: str | dict):
             import functools
             assert not spec.get("s12_persist"), "s12_solid and s12_persist each put their own Stage12 in: they are not composed"
             s12_make = functools.partial(_solid().Solid12, rule=spec["s12_solid"])
+        if spec.get("s12_noise") is not None:       # 2026-12-20_m3_stage12_noise: stage 12 in noise units (noise12.py); {} = measure only.
+            import functools                        # One Stage12 does both: its own pixel rule first, then s12_solid's clump rule (if the spec has it)
+            assert not spec.get("s12_persist"), "s12_noise and s12_persist each put their own Stage12 in: they are not composed"
+            s12_make = functools.partial(_noise12().Noise12, rule=spec["s12_noise"], solid=spec.get("s12_solid"))
         if spec.get("stack") or trace is not None:   # traced, an arm without a stack runs stack.run with every piece off: pipeline.detect_frame's boxes
             return stack.run(frame, *(spec.get("stack") or (None, False, False)), model=m, cam=CAM, det_cfg=d, hints=hints, seg=seg, ccfg=ccfg,
                              yield_closeups=spec.get("yield", False), gray=spec.get("gray"), deep_hints=spec.get("hints") == 2, trace=trace,
                              s12_make=s12_make)
         return _DETECT_FRAME(frame, m, CAM, d, mask=seg(frame) if seg else None, contrast_cfg=ccfg, hints=hints)
     detect.state = state                        # what the arm remembers between frames (x_mem: the sticky color step, R2)
+    w = detect
     if spec.get("shape"):           # EXPERIMENT shape checks (2026-12-09, experiments/2026-12-09_shape_checks): only removes boxes
         from barrels import shape_checks
         w = shape_checks.wrap(detect, spec, make, CAM)
     elif spec.get("body") is not None:
         w = _with_body(detect, spec, dcfg, ccfg)
-    else:
-        return detect
+    if spec.get("warm") and spec["warm"].get("where", "pass") == "pass":     # M1b (2026-12-20): LAST, after the version's whole answer; adds only
+        w = _with_warm(w, spec, dcfg)
+    if w is detect:
+        return _with_photo(detect, dcfg)
     w.state = state
-    return w
+    return _with_photo(w, dcfg)
+
+
+def _with_photo(fn, dcfg):
+    """M4 (2026-12-20): a version whose ``det`` has ``x_side_photo`` hands the frame's photo to ``barrels.sidecut`` for
+    the time the frame is read (every pass of stages 1-10 on it). Every other version: ``fn`` itself, untouched."""
+    if dcfg.x_side_photo <= 0:
+        return fn
+    from barrels import sidecut
+
+    def detect_photo(frame, hints=(), **kw):
+        with sidecut.photo(frame.rgb):
+            return fn(frame, hints, **kw)
+    detect_photo.state = fn.state
+    return detect_photo
+
+
+def _with_warm(inner, spec, dcfg):
+    """``warm`` with ``where = "pass"`` (2026-12-20_m1b_warm_color): the version's boxes, then ``warmcolor.add_pass``: blue
+    paint read under lamp light goes into the version's own color mask, stages 1-10 run on it, and a box on no box of
+    the version is added; nothing is moved or removed. ``warm`` is a dict of ``warmcolor.WarmConfig`` fields."""
+    from barrels import warmcolor
+    wcfg = warmcolor.from_spec(spec["warm"])
+    base = {k: v for k, v in spec.items() if k != "warm"}
+
+    def detect_warm(frame, hints=(), trace=None):
+        boxes = inner(frame, hints) if trace is None else inner(frame, hints, trace=trace)
+        if not (wcfg.light or wcfg.relative):
+            return boxes
+        info = {} if trace is not None else None
+        out = warmcolor.add_pass(frame, color_mask(base, frame), boxes, wcfg, CAM, dcfg, model_for(spec.get("color", {})), info)
+        if trace is not None:
+            trace["warm"] = info
+        return out
+    return detect_warm
 
 
 def _with_body(detect, spec, dcfg, ccfg):
@@ -247,6 +297,37 @@ def _with_body(detect, spec, dcfg, ccfg):
         boxes = detect(frame, hints)
         return bt.propose(frame.rgb, color_mask(spec, frame), boxes, CAM, dcfg, pcfg, ccfg)
     return detect_body
+
+
+def _table_far(base_seg, core_fn, wide_fn, rule: dict, dcfg):
+    """M1a (2026-12-20, experiments/2026-12-20_m1a_table_far): the color step ``base_seg`` plus the pixels a wider window
+    adds that are far from the table's own colors (``barrels.tablefar``), for a spec with ``"table_far"``:
+    ``{"win": the wider window, "t": the distance in hue steps (0 = no table test), "patch": None or the numbers of
+    colorx.sized}``. With ``patch`` the added pixels are kept only in barrel-sized patches (the patch rule of the
+    2026-12-04 block, with ``base_seg``'s mask as its core). Adds only. ``seg.last``: what the last frame read."""
+    from barrels import tablefar as tfar
+    patch = rule.get("patch")
+
+    def seg(fr):
+        base = base_seg(fr)
+        cand, seg.last = tfar.candidates(fr, base, core_fn, wide_fn, CAM, dcfg, float(rule.get("t", 0.0)))
+        if cand is base or patch is None:
+            return cand
+        return colorx.sized(fr, False, True, CAM, segment=lambda f, wide: cand if wide else base, **patch)
+    seg.last = {}
+    return seg
+
+
+def _noise12():
+    """The module of experiment 2026-12-20_m3_stage12_noise (stage 12 in noise units), loaded only by a spec with
+    ``"s12_noise"``."""
+    import importlib.util
+    if "m3_noise12" not in sys.modules:
+        sp = importlib.util.spec_from_file_location("m3_noise12", HERE.parent / "2026-12-20_m3_stage12_noise" / "noise12.py")
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules["m3_noise12"] = mod
+        sp.loader.exec_module(mod)
+    return sys.modules["m3_noise12"]
 
 
 def _persist():
@@ -300,6 +381,10 @@ def color_mask(arm, frame):
     """The color step's mask of an arm (what stages 1-10 read first): for looking, not for scoring."""
     import numpy as np
     spec = ARMS[arm] if isinstance(arm, str) else arm
+    if (spec.get("warm") or {}).get("where") == "color":        # M1b: the same paint as in ``make`` (read off the photo itself)
+        from barrels import warmcolor
+        return warmcolor.paint(frame, color_mask({k: v for k, v in spec.items() if k != "warm"}, frame), warmcolor.from_spec(spec["warm"]), CAM,
+                               model_for(spec.get("color", {})))
     m = model_for(spec.get("color", {}))
     fc = frame
     if spec.get("stack") and spec["stack"][0]:
@@ -310,7 +395,14 @@ def color_mask(arm, frame):
         wide = model_for(spec["sized"]["win"])
         if spec["sized"].get("table"):          # L-g: the same gate as in ``make`` (no sticky memory here: for looking and for the body proposer's paint)
             dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
-            return _tablegate().gate(lambda fr: colorx.sized(fr, m, wide, CAM, **kw), lambda fr: pl.segment(fr, m)[0], lambda fr: pl.segment(fr, wide)[0],
+            mask = _tablegate().gate(lambda fr: colorx.sized(fr, m, wide, CAM, **kw), lambda fr: pl.segment(fr, m)[0], lambda fr: pl.segment(fr, wide)[0],
                                      spec["sized"]["table"], CAM, dcfg)(fc)
-        return colorx.sized(fc, m, wide, CAM, **kw)
-    return pl.segment(fc, m)[0]
+        else:
+            mask = colorx.sized(fc, m, wide, CAM, **kw)
+    else:
+        mask = pl.segment(fc, m)[0]
+    if spec.get("table_far"):                   # M1a: the same step as in ``make`` (no sticky memory here)
+        dcfg = dataclasses.replace(det.DetConfig(), **spec.get("det", {}))
+        wide_tf = model_for(spec["table_far"]["win"])
+        mask = _table_far(lambda fr: mask, lambda fr: pl.segment(fr, m)[0], lambda fr: pl.segment(fr, wide_tf)[0], spec["table_far"], dcfg)(fc)
+    return mask

@@ -1,0 +1,9 @@
+{
+ "note": "Current + a barrel hidden at one side by a thing that is not a barrel gets its box when the photo shows the thing's straight edge running on past the barrel at exactly one end of what is seen (src/barrels/sidecut.py; the rule and numbers of 2026-11-27_occl_photo, arm cut) (M4, 2026-12-20)",
+ "from": "2026-12-20_m4_hidden",
+ "spec": {
+  "det": {
+   "x_side_photo": 1.0
+  }
+ }
+}

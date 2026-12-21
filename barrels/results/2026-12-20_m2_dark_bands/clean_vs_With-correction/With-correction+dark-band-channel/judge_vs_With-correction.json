@@ -1,0 +1,64 @@
+{
+ "base": "With-correction",
+ "photo_noise": "old",
+ "margins": "/Users/tanush/Desktop/Celeste/vex-aim-tools/.claude/worktrees/agent-a8b90ae9773aaed54/barrels/results/baseline/margins.json",
+ "clean": {
+  "verdict": "NO CLEAR DIFFERENCE",
+  "found": 194.22,
+  "base_found": 192.61,
+  "d_found": 1.61,
+  "per_frame": 433,
+  "base_per_frame": 426,
+  "gained": 7,
+  "lost": 0,
+  "extra": 4.66,
+  "base_extra": 2.72,
+  "clean_empty": 0,
+  "cluttered_empty": 0.85,
+  "base_cluttered_empty": 0.45,
+  "places": {
+   "home_white": [
+    28.0,
+    28.0
+   ],
+   "campus_study": [
+    35.0,
+    35.0
+   ],
+   "abp_gray": [
+    15.0,
+    15.0
+   ],
+   "home_wooddesk": [
+    12.11,
+    12.22
+   ],
+   "home_bathtile": [
+    14.25,
+    14.25
+   ],
+   "home_glass": [
+    15.0,
+    15.0
+   ],
+   "home_ottoman": [
+    11.25,
+    12.75
+   ],
+   "uc_palewood": [
+    13.0,
+    13.0
+   ],
+   "abp_white": [
+    27.0,
+    27.0
+   ],
+   "home_black": [
+    22.0,
+    22.0
+   ]
+  },
+  "reason": "no count moved by more than a change that means nothing moves it."
+ },
+ "noise": []
+}

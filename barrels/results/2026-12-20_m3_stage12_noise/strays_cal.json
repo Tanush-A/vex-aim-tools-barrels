@@ -1,0 +1,42 @@
+{
+ "No-correction": {
+  "by": {
+   "stage 12 (alone or with another step)": [
+    4,
+    15
+   ],
+   "stage 11 (contrast, frame edge)": [
+    1,
+    10
+   ],
+   "stages 1-10": [
+    5,
+    6
+   ],
+   "body proposer": [
+    0,
+    2
+   ]
+  }
+ },
+ "With-correction": {
+  "by": {
+   "stage 12 (alone or with another step)": [
+    6,
+    15
+   ],
+   "stage 11 (contrast, frame edge)": [
+    2,
+    6
+   ],
+   "stages 1-10": [
+    7,
+    7
+   ],
+   "body proposer": [
+    0,
+    2
+   ]
+  }
+ }
+}

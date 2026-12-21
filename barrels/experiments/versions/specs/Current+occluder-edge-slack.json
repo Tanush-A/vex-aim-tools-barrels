@@ -1,0 +1,10 @@
+{
+ "note": "Current + the same with the allowance of 0.1 px per row for a box edge that curves a little (arm slack of 2026-11-27; that number was chosen with occlx_03 in the fit: reported, in-sample) (M4, 2026-12-20)",
+ "from": "2026-12-20_m4_hidden",
+ "spec": {
+  "det": {
+   "x_side_photo": 1.0,
+   "x_side_slack": 0.1
+  }
+ }
+}

@@ -259,6 +259,7 @@ def paint_feat(frame: pl.Frame, b: Base, cfg: Stage12Config, info: dict) -> np.n
         return None
     if table is not None and all(np.linalg.norm(table - r) >= cfg.distinct * d for r in refs.values()):
         bgs = bgs + [table]
+    info["_bgs"] = bgs                          # for an experiment's filter_paint (2026-12-20_m3_stage12_noise); not read here
     keys = list(refs)
     dref = np.stack([_dist(f, refs[c]) for c in keys], 0)
     cand = dref.min(0) < cfg.match * d          # only these can be painted: the nearest-of-all test runs on them alone
@@ -399,6 +400,7 @@ class Stage12:
             raise ValueError(f"method must be 'feat' or 'hs', got {cfg.method!r}")
         if paint is None:
             return res
+        self.paint_info = info                     # for an experiment's filter_paint: this frame's references and d (2026-12-20_m3_stage12_noise)
         paint = self.filter_paint(paint)
         if cfg.region == "near":
             paint[~near_mask(b.boxes, paint.shape, cfg)] = OTHER

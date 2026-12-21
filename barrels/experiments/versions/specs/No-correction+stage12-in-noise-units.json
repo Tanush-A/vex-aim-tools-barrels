@@ -1,0 +1,42 @@
+{
+ "note": "No-correction (C2) + stage 12 in noise units: stage 12 paints a pixel only when it is nearer the barrel's color than every background color by 2 times the pixel's own camera noise; then the clump-size rule as before (M3, 2026-12-20)",
+ "from": "2026-12-20_m3_stage12_noise",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_overlap": 1.0
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  },
+  "s12_noise": {
+   "background": 2.0
+  }
+ }
+}

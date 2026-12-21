@@ -1,0 +1,9 @@
+{
+ "note": "Current + stage 11's comparison on dark bands (M2): where the darkest band is under stage 11's brightness floor, the bands are read as sums with offset 2, both sides at least 1.15 and 5 times their own noise, no band far darker than the others (2026-12-20)",
+ "from": "2026-12-20_m2_dark_bands",
+ "spec": {
+  "contrast": {
+   "x_dark": true
+  }
+ }
+}

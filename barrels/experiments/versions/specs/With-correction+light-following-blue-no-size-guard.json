@@ -1,0 +1,52 @@
+{
+ "note": "With-correction + blue follows the light, without the size guard, as an add-only pass (M1b, 2026-12-20)",
+ "from": "2026-12-20_m1b_warm_color",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_overlap": 1.0
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "warm": {
+   "light": true,
+   "w0": 0.1,
+   "h1": 80,
+   "s1": 25,
+   "patch": false
+  }
+ }
+}

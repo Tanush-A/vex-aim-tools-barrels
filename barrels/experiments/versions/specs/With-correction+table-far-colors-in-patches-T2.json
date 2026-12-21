@@ -1,0 +1,59 @@
+{
+ "note": "the same with the distance 2: the number picked when the glass table is left out of the fit; used only for that place's held-out frames (M1a, 2026-12-20)",
+ "from": "2026-12-20_m1a_table_far",
+ "base": "With-correction",
+ "spec": {
+  "stack": [
+   "K",
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_horizon_clip": true,
+   "x_closeup_two": 0.4,
+   "x_side_mix": 0.1,
+   "x_overlap": 1.0
+  },
+  "sized": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 60
+   },
+   "mode": "nodown",
+   "link": 10,
+   "fill": 0.4
+  },
+  "yield": true,
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true
+  },
+  "table_far": {
+   "win": {
+    "o_hi": 20,
+    "b_lo": 95,
+    "b_s": 35
+   },
+   "t": 2,
+   "patch": {
+    "mode": "nodown",
+    "link": 10,
+    "fill": 0.4
+   }
+  }
+ }
+}

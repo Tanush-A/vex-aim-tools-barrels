@@ -1,0 +1,41 @@
+{
+ "note": "REFERENCE, not a candidate (M2): No-correction + the dark-band reading with the offset left at 8 (is it the offset, or the dark pixels?) (2026-12-20)",
+ "from": "2026-12-20_m2_dark_bands",
+ "spec": {
+  "stack": [
+   null,
+   true,
+   true
+  ],
+  "det": {
+   "edge_mix": 0.25,
+   "x_side_mix": 0.1,
+   "x_horizon_clip": true,
+   "x_overlap": 1.0
+  },
+  "body": {},
+  "cutout": {
+   "colors": false,
+   "adjacent": true
+  },
+  "avg": {
+   "k": 3,
+   "how": "median"
+  },
+  "x_mask": {
+   "kind": "sticky",
+   "z0": 2.0
+  },
+  "contrast": {
+   "x_oneside_cut": true,
+   "x_dark": true,
+   "x_dark_offset": 8.0
+  },
+  "s12_solid": {
+   "fit": [
+    1.2,
+    1.15
+   ]
+  }
+ }
+}
