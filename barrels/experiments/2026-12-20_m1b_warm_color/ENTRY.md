@@ -44,7 +44,13 @@ chat does not edit `docs/`; this file is the entry.
 
 Gained / lost are barrels per frame, brightness 1 out. "Held out: yes" for rule 1 because every leave-one-place-out
 fit gives the numbers the named version carries. Clean photos only: no noise copy, no gate, no flicker run.
-AGAINST-CURRENT-PLACEHOLDER
+
+**Against Current** (the judge's count, 168.08; `clean_vs_Current`): every version reads PASS, as its base does.
+`No-correction+light-following-blue` 187.44 (+19.37; 53 gained, 1 lost; boxes off a barrel 3.02 to 3.47; no box on
+an empty frame); without the guard 187.69 (54 / 1; 4.05); in the color step 187.44 (53 / 1; 3.22); with rule 2 187.44
+(53 / 1; 3.58). `With-correction+light-following-blue`, without the guard and with rule 2: 192.61 (+24.53; 69 / 5;
+2.72; cluttered-empty boxes 0 to 0.45), the base's own numbers; in the color step 192.36 (69 / 6). For reference the
+bases alone: No-correction 187.00 (49 / 1), With-correction 192.61 (69 / 5).
 
 ## Step 1, measured before any rule existed (`results/2026-12-20_m1b_warm_color/measure.md`, `misses.md`)
 
@@ -136,17 +142,18 @@ is `pipeline.detect_frame` (checked by `check.py`) at 168.08; `python -m pytest`
 **No-correction.**
 - `+light-following-blue` (the primary): boxes differ on 4 of 261 frames. Each is one new blue box, drawn by the
   pass, on the held lid (`lampmid3_wood_held_01`, `lampmid6_wood_held_01`, `lampwarm3_wood_held_01`,
-  `lampwarm6_wood_held_01`). The lid reads hue 99 to 102 at saturation 96 to 118 under the mid lamp and hue 85 to 90
-  at saturation 33 to 52 under the warm lamp; the rule paints 29,000 to 42,000 px of it, and stage 4 (a piece with
-  its stripe below the frame) makes the box. Under the cool lamp the same lid stays missed: the light reads 0.05, the
+  `lampwarm6_wood_held_01`). The lid's median reads hue 99 to 101 at saturation 96 to 118 under the mid lamp and hue 85
+  to 90 at saturation 33 to 52 under the warm lamp; the rule paints 29,000 to 42,000 px of it, and stages 1 to 10
+  box it as a close-up (a piece whose stripe is below the frame). Under the cool lamp the same lid stays missed: the light reads 0.05, the
   limits do not move, and its hue (99 to 102) is just under the fixed 103. Wood desk 11.00 to 11.44 in the judge's
   count; no other place moves.
 - `-no-size-guard`: 10 frames differ. One more barrel (`lampmid3_bathtile_occl_02`, a half-hidden orange barrel whose
   blue stripe gets paint), the first blue barrel of the touching pair on the warm ottoman gets a box that is off
-  (one box across both), and 4 new boxes that are not the one box on their barrel: three orange boxes on far blue
+  (one box across both), and 4 new boxes that are not the one box on their barrel: three orange boxes on blue
   barrels that already have their box (`lampmid6_wood_core_01`, `lampwarm6_bathtile_touch_01`,
-  `lampwarm6_wood_core_01`; the already-there rule lets a box of the other color in when it stands apart) and one on
-  nothing (`lampmid6_wood_touch_02`). The guard removes all of this: speckled paint does not fill its box.
+  `lampwarm6_wood_core_01`; in the one looked at, the far blue barrel of `lampmid6_wood_core_01`, the already-there
+  rule let a box of the other color in beside the barrel's own) and one on nothing (`lampmid6_wood_touch_02`). The
+  guard removes all of this, the one extra barrel included.
 - `-in-color-step`: 18 frames differ, 27 boxes are drawn by other steps than before (stages 1 to 10 where stage 11
   drew them); the same 4 barrels gained, none lost, one box off a barrel fewer (`lampwarm6_ottoman_core_01`).
 - `+bluer-than-sides`: the primary's 4 barrels and one wrong orange box (`lampwarm6_wood_cluster_01`; with the wood
@@ -178,9 +185,9 @@ Looked at after every number was fixed. They chose nothing.
   limits would paint 156 px there.
 - **`robot_snap2`** (the blue barrel at the left, the orange one, the hand): the light reads 0.21, so the limits are
   fully down (hue from 80, saturation from 25). Rule 1 paints 12,733 px, all of them the lit lid of the blue barrel and
-  nothing else: not the hand, not the table. **The size guard then refuses it** (44 px kept): the patch is the lid
-  alone, and a lid's lower edge is far above the barrel's foot, so the guard takes the barrel for a farther, smaller
-  one. Rule 2 paints nothing (close-up rows: its side boxes leave the frame).
+  nothing else: not the hand, not the table. **The size guard then refuses it** (44 px kept). The likely reason, not
+  checked further because these frames may not steer anything: the patch is the lid alone, and the guard sizes a
+  patch from its lowest row, which for a lid is far above the barrel's foot. Rule 2 paints nothing there.
 - Boxes on `robot_snap2`: No-correction keeps its wrong orange close-up box on the blue barrel in every variant; the
   add-only pass cannot add a blue box on a box that is already there. With-correction keeps its blue box. Only
   `With-correction+light-following-blue-in-color-step` changes: a blue box from stages 1 to 10 and a second, wrong

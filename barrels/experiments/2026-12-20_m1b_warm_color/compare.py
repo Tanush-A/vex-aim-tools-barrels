@@ -150,7 +150,8 @@ def main():
                 out[vname] = {"base": base, "judge": {k: v for k, v in mj.items() if k not in ("changes", "new_boxes")}, "scope": ms, "enters": ok, "why_not": why, "held_out": ho}
     L += ["| version | what it adds | found, judge's | found, in scope | gained / lost | boxes off a barrel | clean-empty boxes | cluttered-empty boxes | against Current (judge's verdict, found, gained / lost) | held out | enters the finalists by the rule |",
           "|---|---|---|---|---|---|---|---|---|---|---|"] + rows
-    L += ["", "The entry rule (fixed by the coordinator before any item had a result): against its own base, brightness 1 out: found up by at least 0.5; gained at least three times lost; no box on a clean empty frame; boxes off a barrel up by at most 0.5; cluttered-empty boxes not up.", "",
+    L += ["", "The entry rule (fixed by the coordinator before any item had a result): against its own base, brightness 1 out: found up by at least 0.5; gained at least three times lost; no box on a clean empty frame; boxes off a barrel up by at most 0.5; cluttered-empty boxes not up.",
+          "The last column applies that rule's numbers only. By this item's own plan (PREREG.md) the versions with rule 2 are STOPPED all the same: they find nothing the primary does not and add a box off a barrel; and no variant is proposed beyond the primary.", "",
           "## Barrels found per frame, by warm-lamp set (in scope)", "", "| version | " + " | ".join(by_group) + " |", "|---|" + "---|" * len(by_group)] + sets
     L += ["", "## Checks", ""] + [f"- {x}" for x in ident]
     L += ["", "## Every change, version by version (in scope)", ""] + details
